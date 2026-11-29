@@ -172,8 +172,14 @@ bool ServerCapabilities::validTorrentShareLimits(const QJsonObject &record) cons
             const double number = value.toDouble();
             if (!std::isfinite(number) || (number < 0 && number != -1 && number != -2))
                 return false;
-            if (field != QLatin1String("ratio_limit")
-                && (number != std::floor(number) || number > std::numeric_limits<int>::max()))
+            const bool ratio = field == QLatin1String("ratio_limit");
+            if (!ratio && (number != std::floor(number)
+                || number > std::numeric_limits<int>::max()))
+                return false;
+            // Through 5.1.0 the daemon silently clamps explicit limits.
+            // Reject values it cannot preserve instead of reporting success.
+            if (hasLegacyShareLimitBounds()
+                && number > (ratio ? LegacyRatioMaximum : LegacySeedingMinutesMaximum))
                 return false;
         }
     }

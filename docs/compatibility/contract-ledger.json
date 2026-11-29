@@ -604,6 +604,21 @@
         "historicalTorrentShareLimitWrites",
         "test_torrent_share_write_review_covers_release_lock"
       ]
+    },
+    {
+      "id": "torrent-share-setter-review",
+      "scope": "Every locked release's per-torrent share setter, 44 distinct backend blobs, and exact per-release constant declarations. This is not the full session inheritance or timer enforcement audit.",
+      "status": "source-reviewed-partial",
+      "findings": "-2 is inheritance and -1 unlimited throughout. Old setters normalize values below -2 to unlimited; the client rejects ambiguous negatives instead. Through 5.1.0 ratio maximum is 9999 and time maxima are 525600 minutes. From 5.1.1 onward these upper clamps are removed; int remains the backend time type. 4.6.0 introduces inactive time. Its legacy setter uses MAX_SEEDING_TIME to clamp after comparing MAX_INACTIVE_SEEDING_TIME, both equal 525600. 5.0.0 internal per-torrent action setter precedes its Web API availability in 5.2.0. 5.3.0 switches to combined struct setter. Setter notification does not prove timer enforcement semantics. Client now constrains old UI controls and refuses out-of-range writes before HTTP dispatch rather than accepting a silent clamp. Modern widget range unchanged; full native UI bounds audit remains separate.",
+      "evidence": [
+        {
+          "path": "docs/compatibility/torrent-share-setter-review.json"
+        }
+      ],
+      "regression_tests": [
+        "historicalTorrentShareLimitWrites",
+        "test_torrent_share_setter_review_covers_release_lock"
+      ]
     }
   ],
   "adjacent_status": [

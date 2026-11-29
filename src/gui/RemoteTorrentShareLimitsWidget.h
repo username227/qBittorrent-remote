@@ -18,6 +18,7 @@ public:
     ~RemoteTorrentShareLimitsWidget() override;
     void load(const QJsonObject &torrent);
     void setSupportedFields(const QStringList &fields);
+    void setLegacyBounds(bool legacy);
     QJsonObject changes() const;
 private:
     std::unique_ptr<Ui::TorrentShareLimitsWidget> m_ui;
