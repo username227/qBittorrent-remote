@@ -347,6 +347,8 @@ void RemoteAddTorrentDialog::refreshDefaultControls()
                 : tr("Forcing a new subfolder requires qBittorrent 4.3.2 or later."));
         }
     gate(m_ui->startTorrentCheckBox, m_addCapabilities.addStoppedSyntax() != Status::Unknown);
+    if (m_ui->startTorrentCheckBox->isTristate())
+        m_ui->startTorrentCheckBox->setToolTip(tr("Partially checked: use the server's start preference, which this version does not report. Check or uncheck to override it."));
     gate(m_ui->seedModeCheckBox, m_addCapabilities.addSeedModeSyntax() != Status::Unknown);
     gate(m_ui->addToQueueTopCheckBox, m_addCapabilities.addQueueTop() == Status::Supported);
     m_ui->groupBoxSavePath->setEnabled(editable && m_ui->comboTMM->currentIndex() == 0);
@@ -367,7 +369,10 @@ void RemoteAddTorrentDialog::loadServerDefaults()
     m_stopConditionSupported = false;
     m_mergeTrackersDefault = QJsonValue(QJsonValue::Undefined);
     m_ui->comboTMM->setCurrentIndex(0);
+    if (m_ui->contentLayoutComboBox->count() > 3)
+        m_ui->contentLayoutComboBox->removeItem(3);
     m_ui->contentLayoutComboBox->setCurrentIndex(0);
+    m_ui->startTorrentCheckBox->setTristate(false);
     m_ui->startTorrentCheckBox->setChecked(true);
     m_ui->addToQueueTopCheckBox->setChecked(false);
     m_ui->seedModeCheckBox->setChecked(false);
@@ -430,6 +435,15 @@ void RemoteAddTorrentDialog::loadServerDefaults()
             ui.stopConditionComboBox->setToolTip(QString());
         }
         ui.startTorrentCheckBox->setChecked(!stopped);
+        // These releases accept tri-state overrides, but app/preferences does
+        // not disclose the configured values. Do not manufacture defaults.
+        if (caps.addStartAndLayoutDefaults() == Status::Unsupported)
+        {
+            ui.startTorrentCheckBox->setTristate(true);
+            ui.startTorrentCheckBox->setCheckState(Qt::PartiallyChecked);
+            ui.contentLayoutComboBox->addItem(dialog->tr("Server default"));
+            ui.contentLayoutComboBox->setCurrentIndex(3);
+        }
         dialog->m_defaultsLoading = false;
         ui.buttonBox->button(QDialogButtonBox::Ok)->setToolTip(QString());
         dialog->refreshDefaultControls();
@@ -719,7 +733,9 @@ Remote::AddTorrentOptions RemoteAddTorrentDialog::options() const
     result.category = m_ui->categoryComboBox->currentText().trimmed();
     if (m_ui->tagsLineEdit->isEnabled())
         result.tags = m_ui->tagsLineEdit->text().trimmed();
-    result.stopped = m_ui->startTorrentCheckBox->isEnabled() && !m_ui->startTorrentCheckBox->isChecked();
+    result.preserveStoppedDefault = m_ui->startTorrentCheckBox->checkState() == Qt::PartiallyChecked;
+    result.stopped = m_ui->startTorrentCheckBox->isEnabled()
+        && m_ui->startTorrentCheckBox->checkState() == Qt::Unchecked;
     result.queueTop = m_ui->addToQueueTopCheckBox->isEnabled() && m_ui->addToQueueTopCheckBox->isChecked();
     if (m_stopConditionSupported)
         result.stopCondition = m_ui->stopConditionComboBox->currentData().toString();
@@ -731,8 +747,8 @@ Remote::AddTorrentOptions RemoteAddTorrentDialog::options() const
         QStringLiteral("Subfolder"),
         QStringLiteral("NoSubfolder")
     };
-    result.contentLayout = layouts.value(m_ui->contentLayoutComboBox->currentIndex(),
-                                          QStringLiteral("Original"));
+    // Index 3 is the explicit server-default choice for early releases.
+    result.contentLayout = layouts.value(m_ui->contentLayoutComboBox->currentIndex());
     return result;
 }
 

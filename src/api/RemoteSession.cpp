@@ -2032,7 +2032,7 @@ QString appendAddOptions(QUrlQuery &form, const AddTorrentOptions &options,
         form.addQueryItem(QStringLiteral("category"), options.category);
     if (!options.tags.isEmpty())
         form.addQueryItem(QStringLiteral("tags"), options.tags);
-    if (caps.addStoppedSyntax() != Status::Unknown)
+    if (!options.preserveStoppedDefault && caps.addStoppedSyntax() != Status::Unknown)
         addBool(caps.addStoppedSyntax() == Status::Supported ? "stopped" : "paused", options.stopped);
     if (options.sequential)
         addBool("sequentialDownload", true);
