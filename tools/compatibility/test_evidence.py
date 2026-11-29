@@ -253,6 +253,24 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(properties[4]["first_release"], "4.5.1")
         self.assertEqual(properties[5]["first_release"], "5.0.0")
 
+    def test_category_share_edit_review_covers_modern_release_lock(self):
+        lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
+        review = json.loads((ROOT / "category-share-edit-review.json").read_text(encoding="utf-8"))
+        rows = review["releases"]
+        expected = [r for r in lock["releases"] if r["version"].startswith(("5.2.", "5.3."))]
+        self.assertEqual([(r["version"], r["commit"]) for r in rows],
+                         [(r["version"], r["commit"]) for r in expected])
+        self.assertEqual(len(rows), 7)
+        for row in rows:
+            for key in ("controller_blob", "session_blob", "category_options_blob"):
+                self.assertRegex(row[key], r"^[0-9a-f]{40}$")
+            self.assertEqual(row["semantics"], "replace-with-default-share-limits"
+                             if row["version"].startswith("5.2.") else "patch-existing-options")
+        self.assertEqual(len({r["category_options_blob"] for r in rows[:5]}), 1)
+        self.assertEqual(len({r["category_options_blob"] for r in rows[5:]}), 1)
+        self.assertNotEqual(rows[0]["category_options_blob"], rows[-1]["category_options_blob"])
+        self.assertEqual(review["status"], "source-reviewed-partial")
+
     def test_empty_4_1_0_live_evidence(self):
         evidence = json.loads((ROOT / "evidence/qbt-4.1.0-baseline.json").read_text(encoding="utf-8"))
         self.assertEqual(evidence["expected_daemon"], "4.1.0")

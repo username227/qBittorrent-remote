@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "status": "source-reviewed-partial",
+  "scope": "Category-edit safety boundary: every locked 5.2.x and 5.3.x release; selected global/category inheritance getter boundaries. This is not the full 68-release transitive session audit, a live daemon test, or a complete share-limit mutation audit.",
+  "paths": {
+    "controller": "src/webui/api/torrentscontroller.cpp",
+    "session": "src/base/bittorrent/sessionimpl.cpp",
+    "category_options": "src/base/bittorrent/categoryoptions.h"
+  },
+  "releases": [
+    {
+      "version": "5.2.0",
+      "commit": "b2270f7f6fec1b10117564f642b961621ae0058a",
+      "controller_blob": "5a529eb6691696149d6c777fb226a23d6630c0cc",
+      "session_blob": "ef91d04ef372a1e31b764aad2c275ed8db31d122",
+      "category_options_blob": "04e96a244629dda1821be281c7c223eaa5109976",
+      "semantics": "replace-with-default-share-limits"
+    },
+    {
+      "version": "5.2.1",
+      "commit": "7e8db603f207fec1ee5dc192cacf44fed264452c",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "session_blob": "ef91d04ef372a1e31b764aad2c275ed8db31d122",
+      "category_options_blob": "04e96a244629dda1821be281c7c223eaa5109976",
+      "semantics": "replace-with-default-share-limits"
+    },
+    {
+      "version": "5.2.2",
+      "commit": "89aad1aad9fc7d819a28db3dc01f19c6b1f1be8c",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "session_blob": "5f3f101fd1ba7fb0082c0755d4b67fa67e562031",
+      "category_options_blob": "04e96a244629dda1821be281c7c223eaa5109976",
+      "semantics": "replace-with-default-share-limits"
+    },
+    {
+      "version": "5.2.3",
+      "commit": "0b63c3d17373f6132ea211c9dcd4241284ccdfaf",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "session_blob": "5f3f101fd1ba7fb0082c0755d4b67fa67e562031",
+      "category_options_blob": "04e96a244629dda1821be281c7c223eaa5109976",
+      "semantics": "replace-with-default-share-limits"
+    },
+    {
+      "version": "5.2.4",
+      "commit": "a1e4649cb8ae581925acc161dbab5cbc6584c542",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "session_blob": "5f3f101fd1ba7fb0082c0755d4b67fa67e562031",
+      "category_options_blob": "04e96a244629dda1821be281c7c223eaa5109976",
+      "semantics": "replace-with-default-share-limits"
+    },
+    {
+      "version": "5.3.0",
+      "commit": "9213075dd5f7b352208361c6a84c1c115efc898e",
+      "controller_blob": "e5c17d3e1ba754d3e09fc70e8845d3c68b0803cd",
+      "session_blob": "ca5551ab1f06e25c53a38ae3d45138739f8d8101",
+      "category_options_blob": "1c2aa568cd201f7b030a65916fb8ffa272b55bf6",
+      "semantics": "patch-existing-options"
+    },
+    {
+      "version": "5.3.1",
+      "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+      "controller_blob": "3bcc486ea07d312c821071c89500e5f3070c2bcc",
+      "session_blob": "a203687302e0d7816193929ff5ae8982294f0e19",
+      "category_options_blob": "1c2aa568cd201f7b030a65916fb8ffa272b55bf6",
+      "semantics": "patch-existing-options"
+    }
+  ],
+  "findings": [
+    "Every locked 5.2.x editCategoryAction requires category and savePath, creates a default CategoryOptions object, sets the paths, and passes the replacement to setCategoryOptions. It does not parse share-limit fields. CategoryOptions defaults ratio/time fields to inheritance and action to Default. The session setter assigns currentOptions = options and persists the replacement. A seemingly unrelated path edit can erase existing category-specific settings.",
+    "5.3.0 and 5.3.1 start with categoryOptions(category), patch only supplied path fields, and invoke applyShareLimitsParams before replacing the options. This preserves unspecified limits.",
+    "The 5.2.0 category getters recursively resolve each configured ratio and time limit through parent categories to the global getters. 5.3.0/5.3.1 categoryShareLimits resolves the three numeric fields, match mode and action separately, falling back through parent categories and ultimately shareLimits(). The client must continue displaying server-reported effective max_ratio, rather than reconstructing it from configured ratio_limit.",
+    "No safe 5.2.x category edit request can preserve native category limits atomically using this endpoint. Disable editing on affected versions regardless of currently cached settings. Unknown identities are not proof of safe editing; keep creation and other category operations separate. Earlier known releases are not blocked by this specific share-limit safety gate; their endpoint availability and other semantics remain separate audit work."
+  ],
+  "selected_boundary_evidence": [
+    {
+      "version": "4.1.0",
+      "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "b8189d1266fcbd2ff90d2d000b1f9474715452a0",
+      "finding": "globalMaxRatio and globalMaxSeedingMinutes return session members."
+    },
+    {
+      "version": "4.6.0",
+      "commit": "7bc49423c7e6a69554a27b75fdc2f4ea7606ad84",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "aeaa546985c47759d085a194593a9b6ae2eff22c",
+      "finding": "globalMaxInactiveSeedingMinutes returns the corresponding session member."
+    },
+    {
+      "version": "5.1.4",
+      "commit": "33e5e772200b5e2f9d23af8870ce7436ec216faa",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "b18c4ee8b7eea3976099e55c8d8b00db2cedd1c4",
+      "finding": "All three global getters return session members."
+    },
+    {
+      "version": "5.2.0",
+      "commit": "b2270f7f6fec1b10117564f642b961621ae0058a",
+      "path": "src/base/bittorrent/categoryoptions.cpp",
+      "blob": "b7b39102a33cbb092454c279c995a3dff868e962",
+      "finding": "Category JSON serializes configured ratio, both time limits and action; not match mode."
+    },
+    {
+      "version": "5.3.1",
+      "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+      "path": "src/base/bittorrent/categoryoptions.cpp",
+      "blob": "b86f97b8e4707e901a112c21ee85ba2056020b17",
+      "finding": "Category JSON serializes configured limits and mode/action from ShareLimits."
+    }
+  ],
+  "pending": [
+    "Complete the 68-release session helper inventory, including defaults, action semantics and timer enforcement.",
+    "Audit share-limit writes, legacy category path edit parameter preservation and API availability across all locked versions.",
+    "Magnet decoding and duplicate detection remain pending."
+  ]
+}
