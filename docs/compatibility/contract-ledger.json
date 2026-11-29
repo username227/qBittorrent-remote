@@ -634,6 +634,51 @@
         "test_share_limit_session_review_covers_release_lock",
         "historicalTorrentShareLimitWrites"
       ]
+    },
+    {
+      "id": "duplicate-identity-safety",
+      "scope": "Client duplicate preflight, tracker merge and original-file confirmation; selected upstream identity and magnet boundaries",
+      "status": "source-reviewed-partial",
+      "findings": "4.1.0 InfoHash stores SHA-1 and MagnetUri delegates parsing to libtorrent, including bare hex/base32 conversion. 4.3.4 MagnetUri delegates to libtorrent and selects info_hashes or info_hash by libtorrent version; InfoHash::toTorrentID uses get_best for libtorrent 2. 4.4.0 exposes separate v1/v2 helpers. 5.3.1 still uses get_best and defines a SHA256-to-TorrentID conversion using the underlying data. Do not compare opaque canonical IDs to protocol hashes: reuse the audited per-server protocolHash policy, require a unique matching row before local tracker merge, revalidate at dispatch, and require comparable pre-upload records before original-file deletion. This deliberately retains originals when identity is incomplete, including some valid mixed-protocol collections. The daemon remains authoritative for unknown/ambiguous matches. Full magnet parser, libtorrent internals and session duplicate semantics across all locked releases remain pending.",
+      "evidence": [
+        {
+          "release": "4.1.0",
+          "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+          "path": "src/base/bittorrent/infohash.cpp",
+          "blob": "0080bf9b54b5c610171b18a4f367d1331942bb91"
+        },
+        {
+          "release": "4.1.0",
+          "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+          "path": "src/base/bittorrent/magneturi.cpp",
+          "blob": "a3a7c832544383c86ad0551308e6c00ca2850da0"
+        },
+        {
+          "release": "4.3.4",
+          "commit": "f7e6b964931c305c4a341c75e4b32e4e7b1443ce",
+          "path": "src/base/bittorrent/magneturi.cpp",
+          "blob": "b6f9e11d70032c73ad9276fb4a8abb86e06e2026"
+        },
+        {
+          "release": "4.3.4",
+          "commit": "f7e6b964931c305c4a341c75e4b32e4e7b1443ce",
+          "path": "src/base/bittorrent/infohash.cpp",
+          "blob": "7651136820cac5f7d9c46fef2885ab9e0f8fadd5"
+        },
+        {
+          "release": "4.4.0",
+          "commit": "b9164adb7ae933e81c278cd40d2c529848494e22",
+          "path": "src/base/bittorrent/infohash.cpp",
+          "blob": "907b05fe4b99042838d65428a748647b06b0300e"
+        },
+        {
+          "release": "5.3.1",
+          "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+          "path": "src/base/bittorrent/infohash.cpp",
+          "blob": "e4df6c6191cc3fc04d98a88de5094253ac6dfa96"
+        }
+      ],
+      "live_status": "unverified; authenticated simulated workflow extended, CI required"
     }
   ],
   "adjacent_status": [

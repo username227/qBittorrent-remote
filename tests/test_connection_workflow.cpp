@@ -398,7 +398,9 @@ public:
                                 if (rid == 0)
                                     response = QByteArrayLiteral("{\"rid\":1,\"full_update\":true,\"torrents\":{\"")
                                         + m_existingTorrentHash.toUtf8()
-                                        + QByteArrayLiteral("\":{\"name\":\"Already present\",\"progress\":1,\"state\":\"uploading\",\"private\":")
+                                        + QByteArrayLiteral("\":{\"infohash_v1\":\"")
+                                        + m_existingTorrentHash.toUtf8()
+                                        + QByteArrayLiteral("\",\"name\":\"Already present\",\"progress\":1,\"state\":\"uploading\",\"private\":")
                                         + (m_existingTorrentPrivate ? QByteArrayLiteral("true")
                                                                     : QByteArrayLiteral("false"))
                                         + QByteArrayLiteral("}}}");
@@ -5146,6 +5148,7 @@ private slots:
             for (const auto &p : paths)
                 torrents.insert(hashByPath.value(p), QJsonObject{
                     {QStringLiteral("name"), QFileInfo(p).fileName()},
+                    {QStringLiteral("infohash_v1"), hashByPath.value(p)},
                     {QStringLiteral("state"), QStringLiteral("stoppedDL")}});
             target.setSidebarSnapshot(QJsonObject{{QStringLiteral("torrents"), torrents}});
         };
@@ -13207,8 +13210,19 @@ private slots:
         QCOMPARE(server.commandsFor("/api/v2/torrents/addTrackers"), 0);
     }
 
+    void duplicateTorrentOffersTrackerMergeThroughNativeGui_data()
+    {
+        QTest::addColumn<QString>("identityCase");
+        QTest::addColumn<bool>("duplicate");
+        QTest::newRow("explicit-hash-different-id") << QString("explicit") << true;
+        QTest::newRow("opaque-id-without-protocol-hash") << QString("opaque") << false;
+        QTest::newRow("opaque-id-with-different-protocol-hash") << QString("different") << false;
+    }
+
     void duplicateTorrentOffersTrackerMergeThroughNativeGui()
     {
+        QFETCH(QString, identityCase);
+        QFETCH(bool, duplicate);
         DemoQbittorrentServer server(true);
         QVERIFY(server.start());
 
@@ -13220,7 +13234,13 @@ private slots:
         Remote::TorrentMetadata parsed;
         QVERIFY(Remote::TorrentMetadataReader::read(metadata, parsed));
         QVERIFY(!parsed.infoHashV1.isEmpty());
-        server.setExistingTorrentHash(parsed.infoHashV1);
+        const QString id = duplicate ? QString(40, QLatin1Char('a')) : parsed.infoHashV1;
+        QJsonObject record{{"name", "Already present"}, {"state", "uploading"}, {"private", false}};
+        if (duplicate)
+            record.insert("infohash_v1", parsed.infoHashV1);
+        else if (identityCase == "different")
+            record.insert("infohash_v1", QString(40, QLatin1Char('b')));
+        server.setCompletionSnapshot({{"torrents", QJsonObject{{id, record}}}});
 
         QTemporaryDir temp;
         QVERIFY(temp.isValid());
@@ -13263,13 +13283,52 @@ private slots:
 
         QCOMPARE(interaction.chosenFiles, 1);
         QCOMPARE(interaction.addDialogs, 1);
-        QCOMPARE(interaction.mergePrompts, 1);
-        QCOMPARE(server.commandsFor("/api/v2/torrents/add"), 0);
-        QTRY_COMPARE_WITH_TIMEOUT(server.commandsFor("/api/v2/torrents/addTrackers"), 1, 6000);
-        QUrlQuery merged(QString::fromUtf8(
-            server.lastCommandBody("/api/v2/torrents/addTrackers")));
-        QCOMPARE(merged.queryItemValue(QStringLiteral("hash")), parsed.infoHashV1);
-        QCOMPARE(merged.queryItemValue(QStringLiteral("urls")), QString::fromLatin1(tracker));
+        QCOMPARE(interaction.mergePrompts, duplicate ? 1 : 0);
+        if (duplicate)
+        {
+            QTRY_COMPARE_WITH_TIMEOUT(server.commandsFor("/api/v2/torrents/addTrackers"), 1, 6000);
+            QUrlQuery merged(QString::fromUtf8(
+                server.lastCommandBody("/api/v2/torrents/addTrackers")));
+            QCOMPARE(merged.queryItemValue(QStringLiteral("hash")), id);
+            QCOMPARE(merged.queryItemValue(QStringLiteral("urls")), QString::fromLatin1(tracker));
+            QCOMPARE(server.commandsFor("/api/v2/torrents/add"), 0);
+        }
+        else
+        {
+            QTRY_COMPARE_WITH_TIMEOUT(server.commandsFor("/api/v2/torrents/add"), 1, 6000);
+            QCOMPARE(server.commandsFor("/api/v2/torrents/addTrackers"), 0);
+        }
+
+        // Exercise magnet addition through the same visible transfer view.
+        const QString magnet = QStringLiteral("magnet:?xt=urn:btih:%1&tr=%2")
+            .arg(parsed.infoHashV1, QString::fromLatin1(QUrl::toPercentEncoding(QString::fromLatin1(tracker))));
+        QMimeData mime;
+        mime.setText(magnet);
+        QDragEnterEvent enter(QPoint(10, 10), Qt::CopyAction, &mime, Qt::LeftButton, Qt::NoModifier);
+        QApplication::sendEvent(table->viewport(), &enter);
+        QVERIFY(enter.isAccepted());
+        MergeDuplicateTorrentUi magnetInteraction(QString{});
+        QApplication::instance()->installEventFilter(&magnetInteraction);
+        watchdog.start(10000);
+        QDropEvent drop(QPointF(10, 10), Qt::CopyAction, &mime, Qt::LeftButton, Qt::NoModifier);
+        QApplication::sendEvent(table->viewport(), &drop);
+        watchdog.stop();
+        QApplication::instance()->removeEventFilter(&magnetInteraction);
+        QVERIFY(drop.isAccepted());
+        QCOMPARE(magnetInteraction.addDialogs, 1);
+        QCOMPARE(magnetInteraction.mergePrompts, duplicate ? 1 : 0);
+        if (duplicate)
+        {
+            QTRY_COMPARE_WITH_TIMEOUT(server.commandsFor("/api/v2/torrents/addTrackers"), 2, 6000);
+            QCOMPARE(QUrlQuery(QString::fromUtf8(server.lastCommandBody("/api/v2/torrents/addTrackers")))
+                         .queryItemValue(QStringLiteral("hash")), id);
+            QCOMPARE(server.commandsFor("/api/v2/torrents/add"), 0);
+        }
+        else
+        {
+            QTRY_COMPARE_WITH_TIMEOUT(server.commandsFor("/api/v2/torrents/add"), 2, 6000);
+            QCOMPARE(server.commandsFor("/api/v2/torrents/addTrackers"), 0);
+        }
     }
 
     void downloadsDialogBehaviorAndDuplicateDefaults()
