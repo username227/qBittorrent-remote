@@ -20,7 +20,15 @@ exe="$build_root/qbittorrent-remote.exe"
 
 cd "$source_root"
 echo "Configure started: $(date -u +%FT%TZ)"
-cmake --preset windows-ucrt
+configure_args=()
+if [[ -n "${QBT_REMOTE_GIT_EXECUTABLE:-}" ]]; then
+  git_executable="$(cygpath -m "$QBT_REMOTE_GIT_EXECUTABLE")"
+  [[ -f "$git_executable" ]] || { echo "Runner Git not found: $git_executable" >&2; exit 1; }
+  configure_args+=("-DGIT_EXECUTABLE:FILEPATH=$git_executable")
+fi
+# Keep regular local/release builds unchanged unless explicitly opted in.
+configure_args+=("-DQBT_REMOTE_FAST_TEST_BUILD=${QBT_REMOTE_FAST_TEST_BUILD:-OFF}")
+cmake --preset windows-ucrt "${configure_args[@]}"
 echo "Build started: $(date -u +%FT%TZ)"
 cmake --build --preset windows-ucrt
 echo "CTest started: $(date -u +%FT%TZ)"

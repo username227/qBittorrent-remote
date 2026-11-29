@@ -22,17 +22,32 @@ jobs:
   build-test-package:
     runs-on: windows-2022
     timeout-minutes: 40
+    env:
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_BASEDIR: ${{ github.workspace }}
+      CCACHE_MAXSIZE: 500M
+      CCACHE_COMPILERCHECK: content
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Locate runner Git for build identity
+        shell: pwsh
+        run: |
+          $git = (Get-Command git.exe -CommandType Application | Select-Object -First 1).Source
+          if (-not $git) { throw 'Runner Git is unavailable' }
+          "QBT_REMOTE_GIT_EXECUTABLE=$git" >> $env:GITHUB_ENV
 
       - name: Install MSYS2 UCRT64 toolchain
         uses: msys2/setup-msys2@v2
         with:
           msystem: UCRT64
+          # Reuse the runner's base installation, but still perform a full
+          # package update; never mix an old base with a partial upgrade.
+          release: false
           update: true
+          cache: true
           install: >-
-            git
             mingw-w64-ucrt-x86_64-gcc
             mingw-w64-ucrt-x86_64-ccache
             mingw-w64-ucrt-x86_64-cmake
@@ -49,26 +64,27 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ github.workspace }}/.ccache
-          key: windows-ucrt64-ccache-v1-${{ github.sha }}
+          # A unique attempt key permits saving additional hits/misses
+          # after a rerun. ccache itself verifies compiler and input content.
+          key: windows-ucrt64-ccache-v2-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
+            windows-ucrt64-ccache-v2-${{ github.sha }}-
+            windows-ucrt64-ccache-v2-
             windows-ucrt64-ccache-v1-
 
       - name: Build, CTest, stage and package installer
         shell: msys2 {0}
         env:
-          CCACHE_DIR: ${{ github.workspace }}/.ccache
-          CCACHE_MAXSIZE: 500M
-          CCACHE_COMPILERCHECK: content
           CMAKE_CXX_COMPILER_LAUNCHER: ccache
+          QBT_REMOTE_FAST_TEST_BUILD: "ON"
         run: |
           ccache --zero-stats
+          ccache --show-config
           bash packaging/windows/build-installer.sh
 
       - name: Compiler cache statistics
         if: always()
         shell: msys2 {0}
-        env:
-          CCACHE_DIR: ${{ github.workspace }}/.ccache
         run: ccache --show-stats
 
       - name: Exercise real installer scopes and upgrades
@@ -85,3 +101,5 @@ jobs:
           name: qBittorrent-Remote-Windows-x64-Setup
           path: build/windows-ucrt/dist/*.exe
           if-no-files-found: error
+          # The NSIS executable is already compressed.
+          compression-level: 0
