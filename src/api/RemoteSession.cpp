@@ -994,6 +994,20 @@ void RemoteSession::setPreferences(const QJsonObject &changes,
             accepted();
         return;
     }
+    // The 4.1.x daemon casts this integer without validating it; actions
+    // 2 and 3 do not exist there and can behave like Pause instead.
+    if (m_capabilities.hasLegacyGlobalShareLimitActions()
+        && changes.contains(QStringLiteral("max_ratio_act")))
+    {
+        const auto action = changes.value(QStringLiteral("max_ratio_act"));
+        if (!action.isDouble() || (action.toDouble() != 0 && action.toDouble() != 1))
+        {
+            const QString reason = tr("This server supports only pause and remove for global share limits.");
+            if (rejected) rejected(reason);
+            else emit operationFailed(tr("Update server preferences"), reason);
+            return;
+        }
+    }
     // Form encoding must preserve literal '+', '&', '%' and Unicode
     // (especially future SMTP/proxy credentials), not interpret '+' as space.
     const QByteArray body = QByteArrayLiteral("json=") + QUrl::toPercentEncoding(
