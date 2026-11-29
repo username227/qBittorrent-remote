@@ -2047,6 +2047,27 @@ private slots:
         QCOMPARE(modern->capabilities().status(Feature::PathFreeSpace), Status::Unsupported);
         QCOMPARE(latest->capabilities().status(Feature::PathFreeSpace), Status::Supported);
         QCOMPARE(unrecognized->capabilities().status(Feature::TrackerUrlEditing), Status::Unknown);
+        QCOMPARE(legacy->capabilities().status(Feature::SafeCategoryEditing), Status::Supported);
+        QCOMPARE(modern->capabilities().status(Feature::SafeCategoryEditing), Status::Unsupported);
+        QCOMPARE(latest->capabilities().status(Feature::SafeCategoryEditing), Status::Supported);
+        QCOMPARE(unrecognized->capabilities().status(Feature::SafeCategoryEditing), Status::Unknown);
+
+        QSignalSpy categoryErrors(modern, &Remote::RemoteSession::operationFailed);
+        QSignalSpy unknownCategoryErrors(unrecognized, &Remote::RemoteSession::operationFailed);
+        const QByteArray categoryEditRoute("/api/v2/torrents/editCategory");
+        const QJsonObject categoryFields{{"savePath", "/share/changed"}};
+        modern->saveCategory("Music", categoryFields, true);
+        unrecognized->saveCategory("Music", categoryFields, true);
+        QCOMPARE(categoryErrors.size(), 1);
+        QVERIFY(categoryErrors.first().at(1).toString().contains("reset their share limits"));
+        QCOMPARE(unknownCategoryErrors.size(), 1);
+        latest->saveCategory("Music", categoryFields, true);
+        QTRY_COMPARE_WITH_TIMEOUT(current.commandsFor(categoryEditRoute), 1, 6000);
+        QCOMPARE(boundary.commandsFor(categoryEditRoute), 0);
+        QCOMPARE(unknown.commandsFor(categoryEditRoute), 0);
+        // Creating a category does not overwrite an existing category's settings.
+        modern->saveCategory("New category", categoryFields, false);
+        QTRY_COMPARE_WITH_TIMEOUT(boundary.commandsFor("/api/v2/torrents/createCategory"), 1, 6000);
 
         QSignalSpy oldErrors(old, &Remote::RemoteSession::operationFailed);
         QSignalSpy legacyErrors(legacy, &Remote::RemoteSession::operationFailed);
@@ -2785,6 +2806,41 @@ private slots:
         else
             QCOMPARE(pane->categoryDefinitions().value("Music").toObject().value("savePath").toString(),
                      QString("/share/Music"));
+
+        // Exercise the real menu: the server with replacement-style edits
+        // must not advertise a safe category edit; new category remains available.
+        if (version == "5.2.0" || version == "5.3.1")
+        {
+            QListWidgetItem *music = nullptr;
+            for (int i = 0; i < sidebar->count(); ++i)
+                if (sidebar->item(i)->data(Qt::UserRole).toString() == "category:Music")
+                    music = sidebar->item(i);
+            QVERIFY(music);
+            bool inspected = false;
+            QTimer watchdog;
+            watchdog.setSingleShot(true);
+            connect(&watchdog, &QTimer::timeout, &window, [] {
+                if (auto *popup = QApplication::activePopupWidget()) popup->close();
+            });
+            watchdog.start(5000);
+            QTimer::singleShot(0, &window, [&] {
+                auto *menu = qobject_cast<QMenu *>(QApplication::activePopupWidget());
+                if (!menu) return;
+                const auto close = qScopeGuard([menu] { menu->close(); });
+                auto *edit = menu->findChild<QAction *>("sidebarGroupEdit");
+                auto *add = menu->findChild<QAction *>("sidebarGroupAdd");
+                QVERIFY(edit && add);
+                QCOMPARE(edit->isEnabled(), version == "5.3.1");
+                QVERIFY(add->isEnabled());
+                if (version == "5.2.0")
+                    QVERIFY(edit->toolTip().contains("reset their share limits"));
+                inspected = true;
+            });
+            QVERIFY(QMetaObject::invokeMethod(sidebar, "customContextMenuRequested", Qt::DirectConnection,
+                Q_ARG(QPoint, sidebar->visualItemRect(music).center())));
+            QVERIFY(inspected);
+            QCOMPARE(server.commandsFor("/api/v2/torrents/editCategory"), 0);
+        }
 
         // In both wire contracts the incremental collection is an addition,
         // not a replacement. Removals are transmitted independently.

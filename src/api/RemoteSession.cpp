@@ -1450,6 +1450,13 @@ void RemoteSession::saveCategory(const QString &category, const QJsonObject &fie
     }
     if (edit && fields.isEmpty())
         return;
+    if (edit && m_capabilities.status(ServerCapabilities::Feature::SafeCategoryEditing)
+            != ServerCapabilities::Status::Supported)
+    {
+        emit operationFailed(tr("Edit torrent category"),
+            m_capabilities.unavailableReason(ServerCapabilities::Feature::SafeCategoryEditing));
+        return;
+    }
     QUrlQuery form;
     form.addQueryItem(QStringLiteral("category"), category);
     for (auto it = fields.constBegin(); it != fields.constEnd(); ++it)

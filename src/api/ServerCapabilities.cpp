@@ -101,6 +101,18 @@ ServerCapabilities::Status ServerCapabilities::status(Feature feature) const noe
         break;
     case Feature::BuildInfo: return sinceDaemon(4, 2, 0);
     case Feature::ProcessInfo: return sinceDaemon(5, 2, 0);
+    case Feature::SafeCategoryEditing:
+        // 5.2.x editCategory creates a fresh CategoryOptions, resetting
+        // category-specific share limits without accepting those parameters.
+        // Before 5.2 there are no category share limits to preserve; 5.3
+        // changes the endpoint to patch the existing category options.
+        if (sinceDaemon(5, 2, 0) == Status::Unsupported)
+            return Status::Supported;
+        if (sinceDaemon(5, 2, 0) == Status::Unknown)
+            return Status::Unknown;
+        if (sinceDaemon(5, 3, 0) == Status::Unsupported)
+            return Status::Unsupported;
+        return sinceDaemonAndApi(5, 3, 0, 16, 0);
     case Feature::TrackerTierEditing: return sinceDaemonAndApi(5, 2, 0, 13, 0);
     case Feature::PathFreeSpace: return sinceDaemonAndApi(5, 3, 0, 16, 0);
     case Feature::SelectedTrackerReannounce:
@@ -118,6 +130,10 @@ ServerCapabilities::Status ServerCapabilities::status(Feature feature) const noe
 
 QString ServerCapabilities::unavailableReason(Feature feature) const
 {
+    if (feature == Feature::SafeCategoryEditing && status(feature) == Status::Unsupported)
+        return QCoreApplication::translate("ServerCapabilities",
+            "Editing categories on qBittorrent %1 can reset their share limits. "
+            "Use the server's native interface or upgrade the server to 5.3 or later.").arg(m_daemonText);
     switch (status(feature))
     {
     case Status::Supported: return {};

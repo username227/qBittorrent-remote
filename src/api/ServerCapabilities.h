@@ -18,7 +18,8 @@ public:
     {
         TrackerUrlEditing, TrackerTierEditing, SelectedTrackerReannounce,
         PieceAvailability, CommentEditing, PathFreeSpace,
-        AdvancedModernPreferences, BanRanges, BuildInfo, ProcessInfo
+        AdvancedModernPreferences, BanRanges, BuildInfo, ProcessInfo,
+        SafeCategoryEditing
     };
     enum class TrackerEditSyntax { Unknown, Unsupported, LegacyOrigUrl, ModernUrl };
 

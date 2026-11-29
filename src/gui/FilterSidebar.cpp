@@ -734,6 +734,7 @@ void FilterSidebar::showGroupOptions(QListWidget *list, Group group, const QPoin
         connect(entry, &QAction::triggered, this, [this, group, key, action]() {
             emit groupActionRequested(group, key, action);
         });
+        return entry;
     };
     if (category || tag)
     {
@@ -743,7 +744,13 @@ void FilterSidebar::showGroupOptions(QListWidget *list, Group group, const QPoin
             if (category)
             {
                 add("list-add", tr("Add subcategory..."), "sidebarGroupAddSubcategory", GroupAction::AddSubcategory);
-                add("edit-rename", tr("Edit category..."), "sidebarGroupEdit", GroupAction::Edit);
+                auto *edit = add("edit-rename", tr("Edit category..."), "sidebarGroupEdit", GroupAction::Edit);
+                if (!m_categoryEditingReason.isEmpty())
+                {
+                    edit->setEnabled(false);
+                    edit->setToolTip(m_categoryEditingReason);
+                    menu.setToolTipsVisible(true);
+                }
             }
             add("edit-clear", category ? tr("Remove category") : tr("Remove tag"), "sidebarGroupRemove", GroupAction::Remove);
         }

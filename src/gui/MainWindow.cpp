@@ -3211,6 +3211,9 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
     };
     const auto categoryEditor = [this, connection, session, groupValid](QString name, bool edit, bool assign) {
         if (!groupValid()) return;
+        if (edit && session->capabilities().status(Remote::ServerCapabilities::Feature::SafeCategoryEditing)
+                != Remote::ServerCapabilities::Status::Supported)
+            return;
         const auto &definitions = connection->pane->categoryDefinitions();
         QJsonObject definition = definitions.value(name).toObject();
         if (edit && !definition.value(QStringLiteral("savePath")).isString())
@@ -3621,6 +3624,8 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
             connection->apiVersion = apiVersion;
             using Feature = Remote::ServerCapabilities::Feature;
             const auto &capabilities = connection->session->capabilities();
+            connection->pane->sidebar()->setCategoryEditingReason(
+                capabilities.unavailableReason(Feature::SafeCategoryEditing));
             connection->pane->setLegacyV1TorrentId(capabilities.legacyV1TorrentId());
             connection->pane->setTrackerUrlEditingSupported(
                 connection->session->supportsTrackerUrlEditing(),

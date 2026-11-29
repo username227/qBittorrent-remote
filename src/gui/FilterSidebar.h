@@ -28,6 +28,7 @@ public:
     Q_ENUM(Group)
     Q_ENUM(GroupAction)
     void setGroupActionsEnabled(bool enabled) { m_groupActionsEnabled = enabled; }
+    void setCategoryEditingReason(const QString &reason) { m_categoryEditingReason = reason; }
 
     void refreshFontMetrics();
     void refreshBytePresentation() { updateDirectoryLabels(); }
@@ -59,6 +60,7 @@ private:
     void showGroupOptions(QListWidget *list, Group group, const QPoint &position);
     void appendTorrentActions(QMenu &menu, Group group, const QString &key);
     bool m_groupActionsEnabled = false;
+    QString m_categoryEditingReason;
 
     QListWidget *m_status = nullptr;
     QListWidget *m_categories = nullptr;

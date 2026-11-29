@@ -573,6 +573,22 @@
         "historicalTorrentIdentityPresentation",
         "test_torrent_identity_review_covers_release_lock"
       ]
+    },
+    {
+      "id": "category-share-edit-review",
+      "scope": "Category-edit safety boundary: every locked 5.2.x and 5.3.x release; selected global/category inheritance getter boundaries. This is not the full 68-release transitive session audit, a live daemon test, or a complete share-limit mutation audit.",
+      "status": "source-reviewed-partial",
+      "findings": "All locked 5.2.x editCategory calls replace category share limits with defaults; 5.3.x patch existing settings. Block unsafe and unknown edit semantics in menu and dispatch; creation remains separate. Selected inheritance getter boundaries inspected, not complete.",
+      "evidence": [
+        {
+          "path": "docs/compatibility/category-share-edit-review.json"
+        }
+      ],
+      "regression_tests": [
+        "mixedHistoricalCapabilityDispatch",
+        "historicalCategorySynchronization",
+        "test_category_share_edit_review_covers_modern_release_lock"
+      ]
     }
   ],
   "adjacent_status": [
