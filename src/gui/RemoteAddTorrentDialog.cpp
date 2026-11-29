@@ -25,6 +25,7 @@
 #include <QLineEdit>
 #include <QToolButton>
 #include <QStyle>
+#include <QStandardItemModel>
 #include <QLocale>
 #include <QMessageBox>
 #include <QPlainTextEdit>
@@ -70,7 +71,8 @@ RemoteAddTorrentDialog::RemoteAddTorrentDialog(QSettings &settings,
                                                QList<Remote::ServerProfile> availableServers,
                                                std::function<bool(const QString &)> serverIsConnected,
                                                QList<Remote::TorrentUpload> batchFiles,
-                                               std::function<Remote::RemoteSession *(const QString &)> sessionForServer)
+                                               std::function<Remote::RemoteSession *(const QString &)> sessionForServer,
+                                               Remote::ServerCapabilities standaloneCapabilities)
     : QDialog(settings.value(QStringLiteral("Preferences/Advanced/AttachAddTorrentDialog"), true).toBool()
               ? parent : nullptr)
     , m_settings(settings)
@@ -84,6 +86,7 @@ RemoteAddTorrentDialog::RemoteAddTorrentDialog(QSettings &settings,
     , m_availableServers(std::move(availableServers))
     , m_serverIsConnected(std::move(serverIsConnected))
     , m_sessionForServer(std::move(sessionForServer))
+    , m_standaloneCapabilities(std::move(standaloneCapabilities))
 {
     m_ui->setupUi(this);
     if (!settings.value(QStringLiteral("Preferences/Advanced/AttachAddTorrentDialog"), true).toBool())
@@ -120,9 +123,7 @@ RemoteAddTorrentDialog::RemoteAddTorrentDialog(QSettings &settings,
     // Qt can select the native server path without claiming that the local
     // machine or the Web API can browse an unmounted server filesystem.
     connect(m_ui->comboTMM, QOverload<int>::of(&QComboBox::currentIndexChanged),
-            this, [this](int index) {
-        m_ui->groupBoxSavePath->setEnabled(index == 0);
-    });
+            this, [this](int) { refreshDefaultControls(); });
 
     const QByteArray splitter = settings.value(
         QStringLiteral("Layout/Dialogs/AddTorrent/Splitter")).toByteArray();
@@ -329,10 +330,28 @@ void RemoteAddTorrentDialog::setupOptions()
 void RemoteAddTorrentDialog::refreshDefaultControls()
 {
     const bool editable = !m_defaultsLoading;
-    m_ui->comboTMM->setEnabled(editable);
-    m_ui->contentLayoutComboBox->setEnabled(editable);
-    m_ui->startTorrentCheckBox->setEnabled(editable);
-    m_ui->addToQueueTopCheckBox->setEnabled(editable);
+    using Status = Remote::ServerCapabilities::Status;
+    const auto gate = [this, editable](QWidget *widget, bool supported) {
+        widget->setEnabled(editable && supported);
+        widget->setToolTip(supported ? QString() : tr("Unavailable on the selected server version."));
+    };
+    gate(m_ui->comboTMM, m_addCapabilities.addAutoTMM() == Status::Supported);
+    gate(m_ui->tagsLineEdit, m_addCapabilities.addTagsAndContentLayout() == Status::Supported);
+    const auto layout = m_addCapabilities.addTagsAndContentLayout();
+    gate(m_ui->contentLayoutComboBox, layout != Status::Unknown);
+    if (auto *model = qobject_cast<QStandardItemModel *>(m_ui->contentLayoutComboBox->model()))
+        if (auto *item = model->item(1))
+        {
+            item->setEnabled(layout == Status::Supported);
+            item->setToolTip(layout == Status::Supported ? QString()
+                : tr("Forcing a new subfolder requires qBittorrent 4.3.2 or later."));
+        }
+    gate(m_ui->startTorrentCheckBox, m_addCapabilities.addStoppedSyntax() != Status::Unknown);
+    gate(m_ui->seedModeCheckBox, m_addCapabilities.addSeedModeSyntax() != Status::Unknown);
+    gate(m_ui->addToQueueTopCheckBox, m_addCapabilities.addQueueTop() == Status::Supported);
+    m_ui->groupBoxSavePath->setEnabled(editable && m_ui->comboTMM->currentIndex() == 0);
+    gate(m_ui->groupBoxDownloadPath, m_addCapabilities.addDownloadPath() == Status::Supported
+        && m_ui->comboTMM->currentIndex() == 0);
     const bool stopAvailable = editable && m_stopConditionSupported
         && m_ui->startTorrentCheckBox->isChecked();
     m_ui->stopConditionComboBox->setEnabled(stopAvailable);
@@ -344,12 +363,15 @@ void RemoteAddTorrentDialog::loadServerDefaults()
 {
     const auto generation = ++m_defaultsGeneration;
     m_defaultsLoading = false;
+    m_addCapabilities = m_sessionForServer ? Remote::ServerCapabilities{} : m_standaloneCapabilities;
     m_stopConditionSupported = false;
     m_mergeTrackersDefault = QJsonValue(QJsonValue::Undefined);
     m_ui->comboTMM->setCurrentIndex(0);
     m_ui->contentLayoutComboBox->setCurrentIndex(0);
     m_ui->startTorrentCheckBox->setChecked(true);
     m_ui->addToQueueTopCheckBox->setChecked(false);
+    m_ui->seedModeCheckBox->setChecked(false);
+    m_ui->groupBoxDownloadPath->setChecked(false);
     m_ui->stopConditionComboBox->clear();
     m_ui->stopConditionComboBox->addItem(tr("None"), QStringLiteral("None"));
     m_ui->stopConditionComboBox->setToolTip(tr("Stop-condition support is not available from this server."));
@@ -359,6 +381,7 @@ void RemoteAddTorrentDialog::loadServerDefaults()
         refreshDefaultControls();
         return;
     }
+    m_addCapabilities = session->capabilities();
     m_defaultsLoading = true;
     m_ui->buttonBox->button(QDialogButtonBox::Ok)->setToolTip(tr("Reading the selected server's torrent defaults…"));
     refreshDefaultControls();
@@ -374,15 +397,25 @@ void RemoteAddTorrentDialog::loadServerDefaults()
         const auto merge = values.value(QStringLiteral("merge_trackers"));
         if (merge.isBool()) dialog->m_mergeTrackersDefault = merge;
         auto &ui = *dialog->m_ui;
-        ui.comboTMM->setCurrentIndex(boolean("auto_tmm_enabled", false) ? 1 : 0);
+        using Status = Remote::ServerCapabilities::Status;
+        const auto &caps = dialog->m_addCapabilities;
+        ui.comboTMM->setCurrentIndex(caps.addAutoTMM() == Status::Supported
+            && boolean("auto_tmm_enabled", false) ? 1 : 0);
         const QStringList layouts{QStringLiteral("Original"), QStringLiteral("Subfolder"), QStringLiteral("NoSubfolder")};
         const int layout = layouts.indexOf(values.value(QStringLiteral("torrent_content_layout")).toString());
-        ui.contentLayoutComboBox->setCurrentIndex(layout >= 0 ? layout : 0);
-        ui.addToQueueTopCheckBox->setChecked(boolean("add_to_top_of_queue", false));
+        ui.contentLayoutComboBox->setCurrentIndex(caps.addTagsAndContentLayout() == Status::Supported
+            ? (layout >= 0 ? layout : 0)
+            : caps.addTagsAndContentLayout() == Status::Unsupported
+                && !boolean("create_subfolder_enabled", true) ? 2 : 0);
+        ui.addToQueueTopCheckBox->setChecked(caps.addQueueTop() == Status::Supported
+            && boolean("add_to_top_of_queue", false));
         const QString stop = values.value(QStringLiteral("torrent_stop_condition")).toString();
-        dialog->m_stopConditionSupported = stop == QLatin1String("None")
-            || stop == QLatin1String("MetadataReceived") || stop == QLatin1String("FilesChecked");
-        bool stopped = boolean("add_stopped_enabled", false);
+        dialog->m_stopConditionSupported = caps.addStopCondition() == Status::Supported
+            && (stop == QLatin1String("None") || stop == QLatin1String("MetadataReceived")
+                || stop == QLatin1String("FilesChecked"));
+        bool stopped = caps.addStoppedSyntax() == Status::Unsupported
+            ? boolean("start_paused_enabled", false)
+            : caps.addStoppedSyntax() == Status::Supported && boolean("add_stopped_enabled", false);
         if (dialog->m_stopConditionSupported)
         {
             if (dialog->m_source == Source::Links)
@@ -634,6 +667,8 @@ bool RemoteAddTorrentDialog::setLocalSaveDirectory(const QString &local)
 
 bool RemoteAddTorrentDialog::setLocalIncompleteDirectory(const QString &local)
 {
+    if (m_addCapabilities.addDownloadPath() != Remote::ServerCapabilities::Status::Supported)
+        return false;
     const QString path = Remote::PathMappingStore::toRemote(
         local, m_pathStore.mappings(m_server.id));
     if (path.isEmpty()) return false;
@@ -672,21 +707,23 @@ bool RemoteAddTorrentDialog::validateServerPath(RemoteFileSystemPathComboEdit *c
 Remote::AddTorrentOptions RemoteAddTorrentDialog::options() const
 {
     Remote::AddTorrentOptions result;
-    result.autoTMM = m_ui->comboTMM->currentIndex() == 1;
+    result.autoTMM = m_ui->comboTMM->isEnabled() && m_ui->comboTMM->currentIndex() == 1;
     if (!result.autoTMM)
     {
         result.savePath = resolveServerPath(m_ui->savePath);
-        result.useDownloadPath = m_ui->groupBoxDownloadPath->isChecked();
+        result.useDownloadPath = m_ui->groupBoxDownloadPath->isEnabled()
+            && m_ui->groupBoxDownloadPath->isChecked();
         if (result.useDownloadPath)
             result.downloadPath = resolveServerPath(m_ui->downloadPath);
     }
     result.category = m_ui->categoryComboBox->currentText().trimmed();
-    result.tags = m_ui->tagsLineEdit->text().trimmed();
-    result.stopped = !m_ui->startTorrentCheckBox->isChecked();
-    result.queueTop = m_ui->addToQueueTopCheckBox->isChecked();
+    if (m_ui->tagsLineEdit->isEnabled())
+        result.tags = m_ui->tagsLineEdit->text().trimmed();
+    result.stopped = m_ui->startTorrentCheckBox->isEnabled() && !m_ui->startTorrentCheckBox->isChecked();
+    result.queueTop = m_ui->addToQueueTopCheckBox->isEnabled() && m_ui->addToQueueTopCheckBox->isChecked();
     if (m_stopConditionSupported)
         result.stopCondition = m_ui->stopConditionComboBox->currentData().toString();
-    result.seedMode = m_ui->seedModeCheckBox->isChecked();
+    result.seedMode = m_ui->seedModeCheckBox->isEnabled() && m_ui->seedModeCheckBox->isChecked();
     result.sequential = m_ui->sequentialCheckBox->isChecked();
     result.firstLastPiece = m_ui->firstLastCheckBox->isChecked();
     const QStringList layouts {
@@ -767,7 +804,7 @@ void RemoteAddTorrentDialog::accept()
             QMessageBox::warning(this, tr("Invalid remote destination"), error);
             return;
         }
-        if (m_ui->groupBoxDownloadPath->isChecked())
+        if (m_ui->groupBoxDownloadPath->isEnabled() && m_ui->groupBoxDownloadPath->isChecked())
         {
             if (!validateServerPath(m_ui->downloadPath, &path, &error)
                 || path.isEmpty())
@@ -787,7 +824,7 @@ void RemoteAddTorrentDialog::accept()
         // otherwise a later dialog silently prefills an obsolete destination.
         const QString remote = resolveServerPath(m_ui->savePath);
         rememberPath(remote, false);
-        if (m_ui->groupBoxDownloadPath->isChecked())
+        if (m_ui->groupBoxDownloadPath->isEnabled() && m_ui->groupBoxDownloadPath->isChecked())
             rememberPath(resolveServerPath(m_ui->downloadPath), true);
         if (!m_ui->checkBoxRememberLastSavePath->isChecked() || remote.isEmpty())
             m_settings.remove(savedPathKey());

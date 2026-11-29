@@ -12260,6 +12260,11 @@ private slots:
     {
         DemoQbittorrentServer legacy(true), modern(true);
         modern.enableModernResponses();
+        // The dialog now waits for the selected server's addition defaults
+        // before enabling the destination controls. Exercise a successful read
+        // with manual management on both authenticated server versions.
+        legacy.setServerPreferences({{"auto_tmm_enabled", false}});
+        modern.setServerPreferences({{"auto_tmm_enabled", false}});
         QVERIFY(legacy.start() && modern.start());
         QTemporaryDir temp;
         QVERIFY(temp.isValid());
@@ -12271,8 +12276,12 @@ private slots:
             const QString id = newer ? "modern" : "legacy";
             Remote::ServerProfile profile{id, id, server->url(), "demo", false, false};
             QSignalSpy connected(&session, &Remote::RemoteSession::connected);
+            QSignalSpy connectionFailed(&session, &Remote::RemoteSession::failed);
             session.connectToServer(profile, "demo-password");
-            QTRY_COMPARE_WITH_TIMEOUT(connected.count(), 1, 6000);
+            QTRY_VERIFY_WITH_TIMEOUT(connected.count() == 1 || !connectionFailed.isEmpty(), 6000);
+            QVERIFY2(connected.count() == 1, qPrintable(connectionFailed.isEmpty()
+                ? QStringLiteral("Connection did not complete")
+                : connectionFailed.constFirst().constFirst().toString()));
             RemoteFileDialog directory(&session, id, id, settings, "/browse",
                 RemoteFileDialog::Mode::Directory);
             directory.show();
@@ -12350,11 +12359,17 @@ private slots:
                     [&](const QString &requested) { return requested == id ? &session : nullptr; });
             };
             {
+                const int reads = server->preferenceReads();
                 auto add = newAddDialog();
+                add->show();
+                auto *addButtons = add->findChild<QDialogButtonBox *>("buttonBox");
+                QVERIFY(addButtons);
+                QTRY_VERIFY_WITH_TIMEOUT(addButtons->button(QDialogButtonBox::Ok)->isEnabled(), 6000);
+                QVERIFY(server->preferenceReads() > reads);
                 auto *pathEdit = add->findChild<RemoteFileSystemPathComboEdit *>("savePath");
                 QVERIFY(pathEdit);
                 auto *button = pathEdit->findChild<QToolButton *>("browseFolderButton");
-                QVERIFY(button && button->menu());
+                QVERIFY(button && button->menu() && button->isEnabled());
                 QCOMPARE(button->popupMode(), QToolButton::MenuButtonPopup);
                 checkBrowse(button, nullptr, true);
                 if (!newer)
@@ -12367,11 +12382,17 @@ private slots:
             }
             settings.sync();
             {
+                const int reads = server->preferenceReads();
                 auto add = newAddDialog();
+                add->show();
+                auto *addButtons = add->findChild<QDialogButtonBox *>("buttonBox");
+                QVERIFY(addButtons);
+                QTRY_VERIFY_WITH_TIMEOUT(addButtons->button(QDialogButtonBox::Ok)->isEnabled(), 6000);
+                QVERIFY(server->preferenceReads() > reads);
                 auto *pathEdit = add->findChild<RemoteFileSystemPathComboEdit *>("savePath");
                 QVERIFY(pathEdit);
                 auto *button = pathEdit->findChild<QToolButton *>("browseFolderButton");
-                QVERIFY(button && button->menu());
+                QVERIFY(button && button->menu() && button->isEnabled());
                 checkBrowse(button, nullptr, newer);
                 if (!newer)
                 {
@@ -13752,6 +13773,108 @@ private slots:
             QCOMPARE(interaction.mergePrompts, 0);
             QCOMPARE(server.commandsFor("/api/v2/torrents/add"), 0);
             QCOMPARE(server.commandsFor("/api/v2/torrents/addTrackers"), 0);
+        }
+    }
+
+    void historicalAddOptionsRespectServerVersion_data()
+    {
+        QTest::addColumn<QString>("version");
+        QTest::addColumn<QString>("api");
+        QTest::addColumn<int>("generation");
+        QTest::newRow("4.1.0") << QString("v4.1.0") << QString("2.0") << 0;
+        QTest::newRow("4.1.5") << QString("v4.1.5") << QString("2.1") << 1;
+        QTest::newRow("4.3.2") << QString("v4.3.2") << QString("2.7") << 2;
+        QTest::newRow("4.4.0") << QString("v4.4.0") << QString("2.8") << 3;
+        QTest::newRow("4.5.0") << QString("v4.5.0") << QString("2.8") << 4;
+        QTest::newRow("4.6.0") << QString("v4.6.0") << QString("2.9") << 5;
+        QTest::newRow("5.0.0") << QString("v5.0.0") << QString("2.11") << 6;
+        QTest::newRow("5.3.0") << QString("v5.3.0") << QString("2.16") << 7;
+    }
+
+    void historicalAddOptionsRespectServerVersion()
+    {
+        QFETCH(QString, version);
+        QFETCH(QString, api);
+        QFETCH(int, generation);
+        DemoQbittorrentServer server(true);
+        server.setReportedVersions(version, api);
+        server.setServerPreferences({{"start_paused_enabled", true},
+            {"add_stopped_enabled", false}, {"create_subfolder_enabled", false},
+            {"torrent_content_layout", "NoSubfolder"}, {"torrent_stop_condition", "None"},
+            {"add_to_top_of_queue", true}, {"auto_tmm_enabled", false}});
+        QVERIFY(server.start());
+        Remote::RemoteSession session;
+        const Remote::ServerProfile profile{{}, "Historical", server.url(), "demo", false, false};
+        QSignalSpy connected(&session, &Remote::RemoteSession::connected);
+        QSignalSpy succeeded(&session, &Remote::RemoteSession::operationSucceeded);
+        QSignalSpy failed(&session, &Remote::RemoteSession::operationFailed);
+        session.connectToServer(profile, "demo-password");
+        QTRY_COMPARE_WITH_TIMEOUT(connected.count(), 1, 6000);
+        QTemporaryDir temp;
+        QVERIFY(temp.isValid());
+        QSettings settings(temp.filePath("settings.ini"), QSettings::IniFormat);
+        RemoteAddTorrentDialog dialog(settings, profile, RemoteAddTorrentDialog::Source::Links,
+            "magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567", {}, {}, nullptr,
+            {}, {}, {}, [&session](const QString &) { return &session; });
+        dialog.show();
+        auto *ok = dialog.findChild<QDialogButtonBox *>("buttonBox")->button(QDialogButtonBox::Ok);
+        QTRY_VERIFY_WITH_TIMEOUT(ok->isEnabled(), 6000);
+        auto *start = dialog.findChild<QCheckBox *>("startTorrentCheckBox");
+        auto *queue = dialog.findChild<QCheckBox *>("addToQueueTopCheckBox");
+        auto *seed = dialog.findChild<QCheckBox *>("seedModeCheckBox");
+        auto *tags = dialog.findChild<QLineEdit *>("tagsLineEdit");
+        auto *layout = dialog.findChild<QComboBox *>("contentLayoutComboBox");
+        auto *tmm = dialog.findChild<QComboBox *>("comboTMM");
+        auto *incomplete = dialog.findChild<QGroupBox *>("groupBoxDownloadPath");
+        auto *stop = dialog.findChild<QComboBox *>("stopConditionComboBox");
+        QVERIFY(start && queue && seed && tags && layout && tmm && incomplete && stop);
+        QCOMPARE(start->isChecked(), generation >= 6);
+        QCOMPARE(tmm->isEnabled(), generation >= 1);
+        QCOMPARE(tags->isEnabled(), generation >= 2);
+        QCOMPARE(incomplete->isEnabled(), generation >= 3);
+        QCOMPARE(queue->isEnabled(), generation >= 5);
+        QCOMPARE(layout->currentIndex(), 2);
+        const auto subfolder = layout->model()->index(1, 0);
+        QCOMPARE(bool(layout->model()->flags(subfolder) & Qt::ItemIsEnabled), generation >= 2);
+        start->setChecked(true);
+        QCOMPARE(stop->isEnabled(), generation >= 4);
+        start->setChecked(false);
+        seed->setChecked(true);
+        if (tags->isEnabled()) tags->setText("Music");
+        auto options = dialog.options();
+        QCOMPARE(options.stopped, true);
+        if (generation >= 3)
+        {
+            options.useDownloadPath = true;
+            options.downloadPath = "/incomplete";
+        }
+        session.addTorrentUrls(dialog.links(), options);
+        QTRY_COMPARE_WITH_TIMEOUT(succeeded.count(), 1, 6000);
+        QUrlQuery wire(QString::fromUtf8(server.lastCommandBody("/api/v2/torrents/add")));
+        const QString stoppedKey = generation >= 6 ? "stopped" : "paused";
+        const QString seedKey = generation >= 7 ? "seedMode" : "skip_checking";
+        QCOMPARE(wire.queryItemValue(stoppedKey), QString("true"));
+        QCOMPARE(wire.queryItemValue(seedKey), QString("true"));
+        QVERIFY(!wire.hasQueryItem(generation >= 6 ? "paused" : "stopped"));
+        QVERIFY(!wire.hasQueryItem(generation >= 7 ? "skip_checking" : "seedMode"));
+        QCOMPARE(wire.hasQueryItem("autoTMM"), generation >= 1);
+        QCOMPARE(wire.hasQueryItem("tags"), generation >= 2);
+        QCOMPARE(wire.hasQueryItem("downloadPath"), generation >= 3);
+        QCOMPARE(wire.hasQueryItem("stopCondition"), generation >= 4);
+        QCOMPARE(wire.hasQueryItem("addToTopOfQueue"), generation >= 5);
+        QCOMPARE(wire.queryItemValue(generation >= 2 ? "contentLayout" : "root_folder"),
+                 generation >= 2 ? QString("NoSubfolder") : QString("false"));
+        session.addTorrentFile("test.torrent", "metadata", options);
+        QTRY_COMPARE_WITH_TIMEOUT(succeeded.count(), 2, 6000);
+        const QByteArray multipart = server.lastCommandBody("/api/v2/torrents/add");
+        QVERIFY(multipart.contains("name=\"" + stoppedKey.toUtf8() + "\"\r\n\r\ntrue"));
+        QVERIFY(multipart.contains("name=\"" + seedKey.toUtf8() + "\"\r\n\r\ntrue"));
+        if (generation == 0)
+        {
+            options.tags = "Unsupported";
+            session.addTorrentUrls(dialog.links(), options);
+            QTRY_COMPARE_WITH_TIMEOUT(failed.count(), 1, 6000);
+            QCOMPARE(server.commandsFor("/api/v2/torrents/add"), 2);
         }
     }
 

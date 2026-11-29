@@ -394,6 +394,7 @@ if(BUILD_TESTING)
         userCanSelectSevenTorrentFilesAndUploadOneAuthenticatedBatch
         duplicateTorrentOffersTrackerMergeThroughNativeGui
         privateTorrentsNeverOfferOrSendTrackerMerge
+        historicalAddOptionsRespectServerVersion
         nativeAddTorrentOptionsUseAuthenticatedServerApi
     )
 

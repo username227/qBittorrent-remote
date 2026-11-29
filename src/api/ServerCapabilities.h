@@ -38,6 +38,14 @@ public:
     bool validTorrentShareLimits(const QJsonObject &record) const;
     bool hasLegacyGlobalShareLimitActions() const noexcept
     { return sinceDaemon(4, 2, 0) == Status::Unsupported; }
+    // Existing Add Torrent overrides, selected independently per server.
+    Status addAutoTMM() const noexcept { return sinceDaemon(4, 1, 5); }
+    Status addTagsAndContentLayout() const noexcept { return sinceDaemon(4, 3, 2); }
+    Status addDownloadPath() const noexcept { return sinceDaemon(4, 4, 0); }
+    Status addStopCondition() const noexcept { return sinceDaemon(4, 5, 0); }
+    Status addQueueTop() const noexcept { return sinceDaemon(4, 6, 0); }
+    Status addStoppedSyntax() const noexcept { return sinceDaemon(5, 0, 0); }
+    Status addSeedModeSyntax() const noexcept { return sinceDaemon(5, 3, 0); }
     Status duplicateMetadataAttachment() const noexcept
     { return sinceDaemon(4, 5, 0); }
     bool hasLegacyShareLimitBounds() const noexcept

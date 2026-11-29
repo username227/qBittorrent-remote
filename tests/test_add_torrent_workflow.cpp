@@ -144,7 +144,8 @@ private slots:
             "d4:infod6:lengthi123e4:name7:exampleee");
         RemoteAddTorrentDialog dialog(settings, profile,
             RemoteAddTorrentDialog::Source::TorrentFile, {},
-            QStringLiteral("example.torrent"), metadata);
+            QStringLiteral("example.torrent"), metadata, nullptr, {}, {}, {}, {},
+            Remote::ServerCapabilities::fromVersions("v5.3.1", "2.16.2"));
         dialog.show();
         QTRY_VERIFY(dialog.isVisible());
         // The native .torrent dialog uses the torrent's name as its title.
@@ -223,7 +224,8 @@ private slots:
 
         RemoteAddTorrentDialog reopened(settings, profile,
             RemoteAddTorrentDialog::Source::TorrentFile, {},
-            QStringLiteral("example.torrent"), metadata);
+            QStringLiteral("example.torrent"), metadata, nullptr, {}, {}, {}, {},
+            Remote::ServerCapabilities::fromVersions("v5.3.1", "2.16.2"));
         auto *reopenedSave = reopened.findChild<QComboBox *>(
             QStringLiteral("remoteSavePath"));
         QVERIFY(reopenedSave);
@@ -245,7 +247,8 @@ private slots:
         QCOMPARE(reopened.result(), int(QDialog::Accepted));
         RemoteAddTorrentDialog forgotten(settings, profile,
             RemoteAddTorrentDialog::Source::TorrentFile, {},
-            QStringLiteral("example.torrent"), metadata);
+            QStringLiteral("example.torrent"), metadata, nullptr, {}, {}, {}, {},
+            Remote::ServerCapabilities::fromVersions("v5.3.1", "2.16.2"));
         QVERIFY(forgotten.findChild<QComboBox *>(
             QStringLiteral("remoteSavePath"))->currentText().isEmpty());
 
@@ -253,7 +256,8 @@ private slots:
         other.id = QStringLiteral("server-b");
         RemoteAddTorrentDialog isolated(settings, other,
             RemoteAddTorrentDialog::Source::TorrentFile, {},
-            QStringLiteral("example.torrent"), metadata);
+            QStringLiteral("example.torrent"), metadata, nullptr, {}, {}, {}, {},
+            Remote::ServerCapabilities::fromVersions("v5.3.1", "2.16.2"));
         QVERIFY(!isolated.setLocalSaveDirectory(mount + QStringLiteral("/Music")));
         QVERIFY(isolated.findChild<QComboBox *>(
             QStringLiteral("remoteSavePath"))->currentText().isEmpty());
@@ -284,7 +288,8 @@ private slots:
         RemoteAddTorrentDialog dialog(settings, a,
             RemoteAddTorrentDialog::Source::TorrentFile, {},
             QStringLiteral("example.torrent"), metadata, nullptr, {a, b},
-            [&connected](const QString &id) { return connected.contains(id); });
+            [&connected](const QString &id) { return connected.contains(id); }, {}, {},
+            Remote::ServerCapabilities::fromVersions("v5.3.1", "2.16.2"));
         dialog.show();
         QTRY_VERIFY(dialog.isVisible());
         auto *selector = dialog.findChild<QComboBox *>(
@@ -400,7 +405,8 @@ private slots:
         const QString magnet = QStringLiteral(
             "magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567");
         RemoteAddTorrentDialog dialog(settings, profile,
-            RemoteAddTorrentDialog::Source::Links, magnet);
+            RemoteAddTorrentDialog::Source::Links, magnet, {}, {}, nullptr, {}, {}, {}, {},
+            Remote::ServerCapabilities::fromVersions("v5.3.1", "2.16.2"));
         dialog.show();
         QTRY_VERIFY(dialog.isVisible());
         auto *links = dialog.findChild<QPlainTextEdit *>(

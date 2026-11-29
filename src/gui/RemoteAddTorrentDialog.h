@@ -39,7 +39,8 @@ public:
                            QList<Remote::ServerProfile> availableServers = {},
                            std::function<bool(const QString &)> serverIsConnected = {},
                            QList<Remote::TorrentUpload> batchFiles = {},
-                           std::function<Remote::RemoteSession *(const QString &)> sessionForServer = {});
+                           std::function<Remote::RemoteSession *(const QString &)> sessionForServer = {},
+                           Remote::ServerCapabilities standaloneCapabilities = {});
     ~RemoteAddTorrentDialog() override;
 
     Remote::AddTorrentOptions options() const;
@@ -99,5 +100,9 @@ private:
     bool m_defaultsLoading = false;
     bool m_explicitlyCancelled = false;
     bool m_stopConditionSupported = false;
+    // Explicit capability snapshot for standalone dialog use. Authenticated
+    // sessions always take precedence; never assume a modern server.
+    Remote::ServerCapabilities m_standaloneCapabilities;
+    Remote::ServerCapabilities m_addCapabilities;
     QJsonValue m_mergeTrackersDefault = QJsonValue(QJsonValue::Undefined);
 };
