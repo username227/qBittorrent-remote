@@ -276,6 +276,12 @@ if(BUILD_TESTING)
         tests/test_connection_workflow.cpp
         tests/test_tls_trust_workflow.cpp
     )
+    # CI test drivers are large QtTest translation units, not production
+    # code. Keep the linked application libraries at normal Release flags.
+    option(QBT_REMOTE_FAST_TEST_BUILD "Reduce optimization of Windows CI test drivers" OFF)
+    if(QBT_REMOTE_FAST_TEST_BUILD AND MINGW AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+        target_compile_options(qbittorrent_remote_tests PRIVATE $<$<CONFIG:Release>:-O1>)
+    endif()
     target_compile_definitions(qbittorrent_remote_tests PRIVATE
         QBT_COMPATIBILITY_RELEASE_LOCK="${compatibility_release_lock}")
     target_link_libraries(qbittorrent_remote_tests PRIVATE

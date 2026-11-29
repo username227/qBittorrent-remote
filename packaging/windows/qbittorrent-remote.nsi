@@ -37,7 +37,9 @@ Unicode true
 Name "qBittorrent Remote"
 OutFile "${OUTPUT_FILE}"
 InstallDir "$LOCALAPPDATA\Programs\qBittorrent Remote"
-SetCompressor /SOLID lzma
+; Prefer faster build/extraction over maximum compression. All deployed
+; runtime files and installer scope/upgrade behavior remain unchanged.
+SetCompressor zlib
 BrandingText "qBittorrent Remote"
 VIProductVersion "0.1.0.0"
 VIAddVersionKey "ProductName" "qBittorrent Remote"
