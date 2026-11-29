@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "gui/TorrentModel.h"
+#include "api/TorrentInfoHash.h"
 #include "gui/BytePresentation.h"
 #include "gui/DatePresentation.h"
 #include <QUrl>
@@ -179,6 +180,12 @@ QVariant TorrentModel::data(const QModelIndex &index, int role) const
     // max_ratio since 4.1.0. Preserve the raw record for editing actions.
     if (col == 28)
         value = record.value(QStringLiteral("max_ratio"));
+    if (col == 32 || col == 33)
+    {
+        const QString hash = Remote::protocolInfoHash(record, m_hashes.at(index.row()),
+                                                      m_legacyV1TorrentId, col == 33);
+        value = hash.isEmpty() ? QJsonValue(QJsonValue::Undefined) : QJsonValue(hash);
+    }
 
     if (role == Qt::DecorationRole && col == 0)
         return QIcon(QStringLiteral(":/icons/") + stateIcon(record.value(QStringLiteral("state")).toString())
@@ -429,6 +436,21 @@ void TorrentModel::refreshBytePresentation()
     if (!m_hashes.isEmpty())
         emit dataChanged(index(0, 0), index(m_hashes.size() - 1, columnCount() - 1),
             {Qt::DisplayRole, Qt::ToolTipRole});
+}
+
+void TorrentModel::setLegacyV1TorrentId(bool legacy)
+{
+    if (m_legacyV1TorrentId == legacy) return;
+    m_legacyV1TorrentId = legacy;
+    if (!m_hashes.isEmpty())
+        emit dataChanged(index(0, 32), index(m_hashes.size() - 1, 33),
+                         {Qt::DisplayRole, Qt::ToolTipRole, Qt::UserRole});
+}
+
+QString TorrentModel::protocolHash(const QString &id, bool v2) const
+{
+    if (!m_torrents.contains(id)) return {};
+    return Remote::protocolInfoHash(m_torrents.value(id), id, m_legacyV1TorrentId, v2);
 }
 
 void TorrentModel::clear()

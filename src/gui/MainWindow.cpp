@@ -3621,6 +3621,7 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
             connection->apiVersion = apiVersion;
             using Feature = Remote::ServerCapabilities::Feature;
             const auto &capabilities = connection->session->capabilities();
+            connection->pane->setLegacyV1TorrentId(capabilities.legacyV1TorrentId());
             connection->pane->setTrackerUrlEditingSupported(
                 connection->session->supportsTrackerUrlEditing(),
                 capabilities.unavailableReason(Feature::TrackerUrlEditing));

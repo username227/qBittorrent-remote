@@ -1181,15 +1181,9 @@ void ServerPane::showTorrentContextMenu(const QPoint &position)
             return t.record.value(QStringLiteral("name")).toString();
         });
     copyField(tr("Info hash v1"), QStringLiteral("torrentCopyHashV1"), "hash",
-        [](const SelectedTorrent &t) {
-            const QString v1 = t.record.value(QStringLiteral("infohash_v1")).toString();
-            return v1.isEmpty() && t.hash.size() == 40 ? t.hash : v1;
-        });
+        [this](const SelectedTorrent &t) { return m_model->protocolHash(t.hash, false); });
     copyField(tr("Info hash v2"), QStringLiteral("torrentCopyHashV2"), "hash",
-        [](const SelectedTorrent &t) {
-            const QString v2 = t.record.value(QStringLiteral("infohash_v2")).toString();
-            return v2.isEmpty() && t.hash.size() == 64 ? t.hash : v2;
-        });
+        [this](const SelectedTorrent &t) { return m_model->protocolHash(t.hash, true); });
     copyField(tr("Magnet link"), QStringLiteral("torrentCopyMagnet"), "torrent-magnet",
         [](const SelectedTorrent &t) {
             return t.record.value(QStringLiteral("magnet_uri")).toString();
@@ -1268,6 +1262,12 @@ void ServerPane::finishCommentEdit(const QString &hash)
 void ServerPane::setSelectedTrackerReannounceSupported(bool supported, const QString &reason)
 {
     m_details->setSelectedTrackerReannounceSupported(supported, reason);
+}
+
+void ServerPane::setLegacyV1TorrentId(bool legacy)
+{
+    m_model->setLegacyV1TorrentId(legacy);
+    m_details->setLegacyV1TorrentId(legacy);
 }
 
 void ServerPane::setTrackerUrlEditingSupported(bool supported, const QString &reason)

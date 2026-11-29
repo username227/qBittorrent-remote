@@ -1,0 +1,587 @@
+{
+  "schema": 1,
+  "status": "source-reviewed-partial",
+  "scope": "All locked infohash.h revisions, correlated with prior serializer and backend getter inventories; selected toTorrentID/v1/v2 implementations at the transition boundaries. Not a complete review of hash construction, magnet URI decoding, duplicate matching, or libtorrent internals.",
+  "path": "src/base/bittorrent/infohash.h",
+  "counts": {
+    "releases": 68,
+    "header_revisions": 11
+  },
+  "releases": [
+    {
+      "version": "4.1.0",
+      "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+      "header_revision": 0,
+      "identity": "legacy-v1-id"
+    },
+    {
+      "version": "4.1.1",
+      "commit": "ea5a29018fba738223d0f1143ac97722e3ee9b5f",
+      "header_revision": 0,
+      "identity": "legacy-v1-id"
+    },
+    {
+      "version": "4.1.2",
+      "commit": "d1ebbcb35d8833dabcb5130609f2d37dec1b4f66",
+      "header_revision": 1,
+      "identity": "legacy-v1-id"
+    },
+    {
+      "version": "4.1.3",
+      "commit": "a574c4a70a5a3293d2f6135952c301d930d23627",
+      "header_revision": 1,
+      "identity": "legacy-v1-id"
+    },
+    {
+      "version": "4.1.4",
+      "commit": "0061b752001e2d5c60b88f736e46685a64ea6bb9",
+      "header_revision": 1,
+      "identity": "legacy-v1-id"
+    },
+    {
+      "version": "4.1.5",
+      "commit": "3f0e0a319a6f4833b238842744ed1f37104fcd4c",
+      "header_revision": 1,
+      "identity": "legacy-v1-id"
+    },
+    {
+      "version": "4.1.6",
+      "commit": "ea7e47d11328f408ba435bafaf618b483851c651",
+      "header_revision": 1,
+      "identity": "legacy-v1-id"
+    },
+    {
+      "version": "4.1.7",
+      "commit": "05a82afeb6c927bfc0cda4fe8fb25ecc3faecd86",
+      "header_revision": 1,
+      "identity": "legacy-v1-id"
+    },
+    {
+      "version": "4.1.8",
+      "commit": "359b4649583564407628ebdac234a71c2f25e4dc",
+      "header_revision": 1,
+      "identity": "legacy-v1-id"
+    },
+    {
+      "version": "4.1.9",
+      "commit": "7825d8627f8be4682167bbe091870edad9dc33b6",
+      "header_revision": 1,
+      "identity": "legacy-v1-id"
+    },
+    {
+      "version": "4.1.9.1",
+      "commit": "eea38e7c9ecb1e1df5e889cb42fc93d3f79d429f",
+      "header_revision": 1,
+      "identity": "legacy-v1-id"
+    },
+    {
+      "version": "4.2.0",
+      "commit": "912b0767071f564646e9ced06a8382b0d67423b8",
+      "header_revision": 2,
+      "identity": "legacy-v1-id"
+    },
+    {
+      "version": "4.2.1",
+      "commit": "118af03534e5ded6d3c8323b5dbeeff57b177193",
+      "header_revision": 2,
+      "identity": "legacy-v1-id"
+    },
+    {
+      "version": "4.2.2",
+      "commit": "3c17ad566c94a92b6beefae119db3da5cb26456e",
+      "header_revision": 2,
+      "identity": "legacy-v1-id"
+    },
+    {
+      "version": "4.2.3",
+      "commit": "29e9594859151b774ee5f2f18a989a91d541b6f2",
+      "header_revision": 2,
+      "identity": "legacy-v1-id"
+    },
+    {
+      "version": "4.2.4",
+      "commit": "50f676c30507ece9fca6cc2bf61cf5fe79cf46c2",
+      "header_revision": 2,
+      "identity": "legacy-v1-id"
+    },
+    {
+      "version": "4.2.5",
+      "commit": "2c65b796401f924d6889aadde958de3d2846bb4b",
+      "header_revision": 2,
+      "identity": "legacy-v1-id"
+    },
+    {
+      "version": "4.3.0",
+      "commit": "b925cffddb386b2ca10e58fc9c55d99721cfa2ff",
+      "header_revision": 3,
+      "identity": "legacy-v1-id"
+    },
+    {
+      "version": "4.3.0.1",
+      "commit": "f09ee1b3986e51b9e0a63cefd361e9702a108a24",
+      "header_revision": 3,
+      "identity": "legacy-v1-id"
+    },
+    {
+      "version": "4.3.1",
+      "commit": "587688634561b17229a6f5951478cbdd5ae0c128",
+      "header_revision": 3,
+      "identity": "legacy-v1-id"
+    },
+    {
+      "version": "4.3.2",
+      "commit": "abb854a1e6309bec8ddbcccd7c550cd07c13c16e",
+      "header_revision": 4,
+      "identity": "legacy-v1-id"
+    },
+    {
+      "version": "4.3.3",
+      "commit": "da0b276d5fc4582f40e6fc8f17883083d2662316",
+      "header_revision": 4,
+      "identity": "legacy-v1-id"
+    },
+    {
+      "version": "4.3.4",
+      "commit": "f7e6b964931c305c4a341c75e4b32e4e7b1443ce",
+      "header_revision": 5,
+      "identity": "build-dependent-id"
+    },
+    {
+      "version": "4.3.4.1",
+      "commit": "332b173e080aa2deb2933eb848298fd98b71514b",
+      "header_revision": 5,
+      "identity": "build-dependent-id"
+    },
+    {
+      "version": "4.3.5",
+      "commit": "063844ed44bffd3fbf2ac2792590ba47bf3fb78e",
+      "header_revision": 5,
+      "identity": "build-dependent-id"
+    },
+    {
+      "version": "4.3.6",
+      "commit": "ac8105c304b84c77b7b72fbf4547e7ad977d44fc",
+      "header_revision": 5,
+      "identity": "build-dependent-id"
+    },
+    {
+      "version": "4.3.7",
+      "commit": "0415c0c6f87d0093811f03c99d0e8cefe6945347",
+      "header_revision": 5,
+      "identity": "build-dependent-id"
+    },
+    {
+      "version": "4.3.8",
+      "commit": "9392ce436db5e9ed4e5ce68d9fe1f279f0b89b9f",
+      "header_revision": 5,
+      "identity": "build-dependent-id"
+    },
+    {
+      "version": "4.3.9",
+      "commit": "01519b5e77d2a1e577ebc0c4291611fc37df0d4a",
+      "header_revision": 5,
+      "identity": "build-dependent-id"
+    },
+    {
+      "version": "4.4.0",
+      "commit": "b9164adb7ae933e81c278cd40d2c529848494e22",
+      "header_revision": 6,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "4.4.1",
+      "commit": "4cb386af35bc81ff911c78a5b612857703f4af81",
+      "header_revision": 7,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "4.4.2",
+      "commit": "ede7c8acbb79c1c6627fa03e8402b89f47711f70",
+      "header_revision": 7,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "4.4.3",
+      "commit": "9ed9ffcaf22f281b426cf0ccc524218631bf9bf1",
+      "header_revision": 7,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "4.4.3.1",
+      "commit": "6c546df70bbbb5602ddb91fbbd0e3762e75472c3",
+      "header_revision": 7,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "4.4.4",
+      "commit": "4a56c3f5df344c4984900352a800deefb504ae67",
+      "header_revision": 7,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "4.4.5",
+      "commit": "f9811ec3b0f727562c6fa5376e8a43ca8c8c8fa3",
+      "header_revision": 7,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "4.5.0",
+      "commit": "480e3f02cae0ad7b2463e7e188867d747487c0bb",
+      "header_revision": 8,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "4.5.1",
+      "commit": "927732f1900efcc7a6102c605c513e9f4b7f6454",
+      "header_revision": 8,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "4.5.2",
+      "commit": "97853f31f25bd427b7f821f16c8b1d7131842db8",
+      "header_revision": 8,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "4.5.3",
+      "commit": "04bd33e5b3754c7e070a9fa0cb5df294ac57b219",
+      "header_revision": 8,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "4.5.4",
+      "commit": "c8763f08da080cd9a9ea22caafff999ee54cbaa2",
+      "header_revision": 8,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "4.5.5",
+      "commit": "7d7097b024788814cf74b05ca6857d074467285e",
+      "header_revision": 8,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "4.6.0",
+      "commit": "7bc49423c7e6a69554a27b75fdc2f4ea7606ad84",
+      "header_revision": 8,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "4.6.1",
+      "commit": "92f810873a2ae2387ddcd82e657c7ba1741b0efe",
+      "header_revision": 8,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "4.6.2",
+      "commit": "1773b1ea05d60ccdb2c5185e48410267c5245632",
+      "header_revision": 8,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "4.6.3",
+      "commit": "cfa7a6db46e8376273ec9ae833cf637fe7670b4e",
+      "header_revision": 8,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "4.6.4",
+      "commit": "785320e7f6a5e228caf817b01dca69da0b83a012",
+      "header_revision": 8,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "4.6.5",
+      "commit": "5e81347933adec219dab27a503f8dc9c4a1c522d",
+      "header_revision": 8,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "4.6.6",
+      "commit": "c01265c4cffe98db2ee2fba651f7f254ca8afbec",
+      "header_revision": 8,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "4.6.7",
+      "commit": "839bc696d066aca34ebd994ee1673c4b2d5afd7b",
+      "header_revision": 8,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "5.0.0",
+      "commit": "cce295faeb27ebf9d57498ac5e35490c845b9d4f",
+      "header_revision": 9,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "5.0.1",
+      "commit": "94136262a84293da0d8504724e7143df0d0baa12",
+      "header_revision": 9,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "5.0.2",
+      "commit": "15b60912610d5a1e6712013079d3b2db4b78b85d",
+      "header_revision": 9,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "5.0.3",
+      "commit": "0188e11dd7ece1ee8b6004145c4437d7455745d4",
+      "header_revision": 9,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "5.0.4",
+      "commit": "100ee5dbe0eacfff30147ad1ee666d5c5eb35eb5",
+      "header_revision": 9,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "5.0.5",
+      "commit": "4b794a9930435a8c011601365667b9f7de9d1e64",
+      "header_revision": 9,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "5.1.0",
+      "commit": "da87be2b12893dfb769df8124afeb064f099dc71",
+      "header_revision": 9,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "5.1.1",
+      "commit": "ea9f3800ce70ded6db66b2c9f0d2f0513399e969",
+      "header_revision": 9,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "5.1.2",
+      "commit": "202ff8a099cfc1ca9421e7d30944b3c58a4a47cd",
+      "header_revision": 9,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "5.1.3",
+      "commit": "6ede4e49ff1432ade8a75d37daf076b6000e2a57",
+      "header_revision": 9,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "5.1.4",
+      "commit": "33e5e772200b5e2f9d23af8870ce7436ec216faa",
+      "header_revision": 9,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "5.2.0",
+      "commit": "b2270f7f6fec1b10117564f642b961621ae0058a",
+      "header_revision": 10,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "5.2.1",
+      "commit": "7e8db603f207fec1ee5dc192cacf44fed264452c",
+      "header_revision": 10,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "5.2.2",
+      "commit": "89aad1aad9fc7d819a28db3dc01f19c6b1f1be8c",
+      "header_revision": 10,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "5.2.3",
+      "commit": "0b63c3d17373f6132ea211c9dcd4241284ccdfaf",
+      "header_revision": 10,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "5.2.4",
+      "commit": "a1e4649cb8ae581925acc161dbab5cbc6584c542",
+      "header_revision": 10,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "5.3.0",
+      "commit": "9213075dd5f7b352208361c6a84c1c115efc898e",
+      "header_revision": 10,
+      "identity": "explicit-protocol-fields"
+    },
+    {
+      "version": "5.3.1",
+      "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+      "header_revision": 10,
+      "identity": "explicit-protocol-fields"
+    }
+  ],
+  "variants": [
+    {
+      "first_release": "4.1.0",
+      "blob": "ce8eaebcf432ca2715d4cb50550bdbbbaec155ba",
+      "lines": [
+        "#include <libtorrent/sha1_hash.hpp>",
+        "class InfoHash",
+        "InfoHash(const libtorrent::sha1_hash &nativeHash);",
+        "operator libtorrent::sha1_hash() const;",
+        "libtorrent::sha1_hash m_nativeHash;"
+      ]
+    },
+    {
+      "first_release": "4.1.2",
+      "blob": "dfa766ea081022d8ee9613b89222613d41c9d032",
+      "lines": [
+        "#include <libtorrent/sha1_hash.hpp>",
+        "class InfoHash",
+        "InfoHash(const libtorrent::sha1_hash &nativeHash);",
+        "operator libtorrent::sha1_hash() const;",
+        "libtorrent::sha1_hash m_nativeHash;"
+      ]
+    },
+    {
+      "first_release": "4.2.0",
+      "blob": "049746fae73ed284c268c96204e76cdff2fc18cb",
+      "lines": [
+        "#include <libtorrent/sha1_hash.hpp>",
+        "class InfoHash",
+        "InfoHash(const lt::sha1_hash &nativeHash);",
+        "#if (LIBTORRENT_VERSION_NUM < 10200)",
+        "return lt::sha1_hash::size;",
+        "return lt::sha1_hash::size();",
+        "operator lt::sha1_hash() const;",
+        "lt::sha1_hash m_nativeHash;"
+      ]
+    },
+    {
+      "first_release": "4.3.0",
+      "blob": "bc1eb21ac5454350cd05be4ef6d4b2dc5adf5329",
+      "lines": [
+        "#include <libtorrent/sha1_hash.hpp>",
+        "class InfoHash",
+        "InfoHash(const lt::sha1_hash &nativeHash);",
+        "return lt::sha1_hash::size();",
+        "operator lt::sha1_hash() const;",
+        "lt::sha1_hash m_nativeHash;"
+      ]
+    },
+    {
+      "first_release": "4.3.2",
+      "blob": "81c35f5dd98804485efc1cebd3ea5402e3f8262c",
+      "lines": [
+        "#include <libtorrent/sha1_hash.hpp>",
+        "class InfoHash",
+        "InfoHash(const lt::sha1_hash &nativeHash);",
+        "return lt::sha1_hash::size();",
+        "operator lt::sha1_hash() const;",
+        "lt::sha1_hash m_nativeHash;"
+      ]
+    },
+    {
+      "first_release": "4.3.4",
+      "blob": "e161dbd1de6fa2483491d1bd47ae67b77e8dd058",
+      "lines": [
+        "#if (LIBTORRENT_VERSION_NUM >= 20000)",
+        "class InfoHash;",
+        "class TorrentID : public Digest32<160>",
+        "class InfoHash",
+        "#if (LIBTORRENT_VERSION_NUM >= 20000)",
+        "using WrappedType = lt::info_hash_t;",
+        "using WrappedType = lt::sha1_hash;",
+        "TorrentID toTorrentID() const;"
+      ]
+    },
+    {
+      "first_release": "4.4.0",
+      "blob": "d7848a151527a31c3e85f9741139ce120e807e9f",
+      "lines": [
+        "class InfoHash;",
+        "class TorrentID : public Digest32<160>",
+        "class InfoHash",
+        "using WrappedType = lt::info_hash_t;",
+        "using WrappedType = lt::sha1_hash;",
+        "SHA1Hash v1() const;",
+        "SHA256Hash v2() const;",
+        "TorrentID toTorrentID() const;"
+      ]
+    },
+    {
+      "first_release": "4.4.1",
+      "blob": "dc1ac6a6778d86e2a0b23ce94d8c908ff4e8334e",
+      "lines": [
+        "class InfoHash;",
+        "class TorrentID : public Digest32<160>",
+        "class InfoHash",
+        "using WrappedType = lt::info_hash_t;",
+        "using WrappedType = lt::sha1_hash;",
+        "SHA1Hash v1() const;",
+        "SHA256Hash v2() const;",
+        "TorrentID toTorrentID() const;"
+      ]
+    },
+    {
+      "first_release": "4.5.0",
+      "blob": "0c69e37d4569332cbba7e169da7d7d9afd6bdba8",
+      "lines": [
+        "class InfoHash;",
+        "class TorrentID : public Digest32<160>",
+        "class InfoHash",
+        "using WrappedType = lt::info_hash_t;",
+        "using WrappedType = lt::sha1_hash;",
+        "SHA1Hash v1() const;",
+        "SHA256Hash v2() const;",
+        "TorrentID toTorrentID() const;"
+      ]
+    },
+    {
+      "first_release": "5.0.0",
+      "blob": "d870e0fd257df23cf0625c79f3d82410821fefa0",
+      "lines": [
+        "class InfoHash;",
+        "class TorrentID : public Digest32<160>",
+        "class InfoHash",
+        "using WrappedType = lt::info_hash_t;",
+        "using WrappedType = lt::sha1_hash;",
+        "SHA1Hash v1() const;",
+        "SHA256Hash v2() const;",
+        "TorrentID toTorrentID() const;"
+      ]
+    },
+    {
+      "first_release": "5.2.0",
+      "blob": "2153c104f70f68172b2f7f482f5e2ce7b5a410d2",
+      "lines": [
+        "class InfoHash;",
+        "class TorrentID : public Digest32<160>",
+        "class InfoHash",
+        "using WrappedType = lt::info_hash_t;",
+        "using WrappedType = lt::sha1_hash;",
+        "SHA1Hash v1() const;",
+        "SHA256Hash v2() const;",
+        "TorrentID toTorrentID() const;"
+      ]
+    }
+  ],
+  "additional_evidence": [
+    {
+      "release": "4.3.4",
+      "commit": "f7e6b964931c305c4a341c75e4b32e4e7b1443ce",
+      "path": "src/base/bittorrent/infohash.cpp",
+      "blob": "7651136820cac5f7d9c46fef2885ab9e0f8fadd5"
+    },
+    {
+      "release": "4.4.0",
+      "commit": "b9164adb7ae933e81c278cd40d2c529848494e22",
+      "path": "src/base/bittorrent/infohash.cpp",
+      "blob": "907b05fe4b99042838d65428a748647b06b0300e"
+    },
+    {
+      "release": "5.3.1",
+      "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+      "path": "src/base/bittorrent/infohash.cpp",
+      "blob": "e4df6c6191cc3fc04d98a88de5094253ac6dfa96"
+    }
+  ],
+  "policy": "Only the known 4.1.0–4.3.3 SHA-1 ID contract permits a missing v1 field to fall back to the canonical ID. Explicit absent/null/invalid protocol fields are unavailable. For 4.3.4–4.3.9, ID is build-dependent; 4.4.0 onward explicit v1/v2 fields exist. Preserve API IDs for dispatch; never promote a 40-character opaque ID to SHA-1 by length alone."
+}

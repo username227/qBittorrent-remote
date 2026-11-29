@@ -558,6 +558,21 @@
         "historicalTorrentNumericPresentation",
         "test_metadata_share_getter_review_covers_release_lock"
       ]
+    },
+    {
+      "id": "torrent-identity-review",
+      "scope": "All locked infohash declarations and selected boundary implementations; read-only protocol hash presentation",
+      "status": "source-reviewed-partial",
+      "findings": "22 SHA-1 ID releases, 7 build-dependent ID releases, 39 releases with separate protocol fields. Do not infer a protocol hash from the opaque API ID on modern, transitional or unknown servers. Dispatch ID unchanged. Duplicate detection, magnet decoding, and transitive construction not yet audited.",
+      "evidence": [
+        {
+          "path": "docs/compatibility/torrent-identity-review.json"
+        }
+      ],
+      "regression_tests": [
+        "historicalTorrentIdentityPresentation",
+        "test_torrent_identity_review_covers_release_lock"
+      ]
     }
   ],
   "adjacent_status": [

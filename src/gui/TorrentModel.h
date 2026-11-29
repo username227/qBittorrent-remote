@@ -30,6 +30,8 @@ public:
     void setUseStateColors(bool enabled);
     void setPresentation(bool fullTrackerUrl, const QString &dateFormat);
     void refreshBytePresentation();
+    void setLegacyV1TorrentId(bool legacy);
+    QString protocolHash(const QString &id, bool v2) const;
     QString hashForRow(int row) const;
     const QHash<QString, QJsonObject> &torrents() const noexcept;
     bool hasFullSync() const noexcept { return m_hasFullSync; }
@@ -38,6 +40,7 @@ private:
     QHash<QString, QJsonObject> m_torrents;
     QStringList m_hashes;
     bool m_hasFullSync = false;
+    bool m_legacyV1TorrentId = false;
     bool m_hideZeroValues = false;
     int m_hideZeroMode = 0;
     bool m_useStateColors = true;
