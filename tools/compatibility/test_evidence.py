@@ -290,6 +290,48 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(properties[4]["first_release"], "4.5.1")
         self.assertEqual(properties[5]["first_release"], "5.0.0")
 
+    def test_session_duplicate_review_covers_release_lock(self):
+        lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
+        prior = json.loads((ROOT / "share-limit-session-review.json").read_text(encoding="utf-8"))
+        review = json.loads((ROOT / "session-duplicate-review.json").read_text(encoding="utf-8"))
+        rows, groups = review["releases"], review["groups"]
+        self.assertEqual([(r["version"], r["commit"]) for r in rows],
+                         [(r["version"], r["commit"]) for r in lock["releases"]])
+        self.assertEqual([(r["path"], r["blob"]) for r in rows],
+                         [(r["path"], r["blob"]) for r in prior["releases"]])
+        self.assertEqual(review["counts"], {"releases": 68, "session_blobs": 50,
+                                             "semantic_groups": 11})
+        self.assertEqual(len({r["blob"] for r in rows}), 50)
+        self.assertEqual(len(groups), 11)
+        self.assertEqual([v for g in groups for v in g["releases"]],
+                         [r["version"] for r in rows])
+        for r in rows:
+            g = groups[r["group"]]
+            self.assertIn(r["version"], g["releases"])
+            self.assertIn(r["blob"], g["session_blobs"])
+            version = tuple(map(int, r["version"].split(".")))
+            self.assertEqual(g["lookup"], "v1-map" if version < (4, 3, 4)
+                             else "canonical-id-map" if version < (4, 5, 0)
+                             else "best-id-then-alternate")
+            self.assertEqual(g["merge"], "automatic-public" if version < (4, 5, 0)
+                             else "no-session-merge" if version < (4, 6, 0)
+                             else "preference-public")
+            self.assertEqual(g["metadata_attempt"], version >= (4, 5, 0))
+            self.assertEqual(g["result"], "success-on-merge" if version < (4, 5, 0)
+                             else "false-on-duplicate")
+            self.assertEqual(g["notification"], "none" if version < (4, 6, 0)
+                             else "log" if version < (5, 1, 1)
+                             else "addTorrentFailed" if version < (5, 3, 0)
+                             else "duplicateTorrentDetected")
+        for g in groups:
+            self.assertEqual(g["first_release"], g["releases"][0])
+            subset = [r for r in rows if r["version"] in g["releases"]]
+            self.assertEqual(g["first_commit"], subset[0]["commit"])
+            self.assertEqual(set(g["session_blobs"]), {r["blob"] for r in subset})
+        self.assertEqual([x["release"] for x in review["native_dialog_boundary_evidence"]],
+                         ["4.4.5", "4.5.0", "4.6.0"])
+        self.assertEqual(review["status"], "source-reviewed-partial")
+
     def test_share_limit_session_review_covers_release_lock(self):
         lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
         review = json.loads((ROOT / "share-limit-session-review.json").read_text(encoding="utf-8"))
