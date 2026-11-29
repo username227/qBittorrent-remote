@@ -966,7 +966,78 @@
     "Representative addAction reads tri-state or optional start/layout values; modern session backend resolves omitted values from daemon preferences. Pre-4.6 and modern destination derivation differ; do not infer behavioral equivalence from preference field names."
   ],
   "pending": [
-    "Complete backend semantic audit across all distinct session revisions, including Auto TMM and incomplete path semantics, missing/malformed modern preference handling, numeric limit parsing, SSL constants, metadata cache, search downloader and lifecycle.",
-    "Functional CI pending; live-daemon verification pending."
+    "Complete backend default/lifecycle semantic audit across all distinct relevant source revisions, including numeric limit parsing, SSL constants, metadata cache, search downloader and earlier category helpers. The representative backend evidence here does not establish complete transitive behavior.",
+    "Unreadable-default regression cases added; CI for this checkpoint and live-daemon verification remain pending."
+  ],
+  "representative_backend_default_evidence": [
+    {
+      "version": "4.1.0",
+      "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+      "path": "src/base/bittorrent/torrenthandle.cpp",
+      "blob": "4f49f5c887ec597ec4d526f5271b475720f96fdb",
+      "lines": "116-122",
+      "finding": "Tri-state root-folder and pause defaults."
+    },
+    {
+      "version": "4.1.5",
+      "commit": "3f0e0a319a6f4833b238842744ed1f37104fcd4c",
+      "path": "src/base/bittorrent/torrenthandle.cpp",
+      "blob": "069ad11ab7041dd48e274e0c88e2e4307aa8b17e",
+      "lines": "117-123",
+      "finding": "Tri-state root-folder and pause defaults."
+    },
+    {
+      "version": "4.3.2",
+      "commit": "abb854a1e6309bec8ddbcccd7c550cd07c13c16e",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "dec17fafc5adeff0e16c287738a9ac9682ada49e",
+      "lines": "2061-2067",
+      "finding": "Optional layout and tri-state pause defaults."
+    },
+    {
+      "version": "4.3.3",
+      "commit": "da0b276d5fc4582f40e6fc8f17883083d2662316",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "087c0d34c92a0fbc393671070c9a1ed7f5f8092d",
+      "lines": "2060-2062",
+      "finding": "Optional layout and pause defaults."
+    },
+    {
+      "version": "4.5.0",
+      "commit": "480e3f02cae0ad7b2463e7e188867d747487c0bb",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "9a5b3f44363208e7991e7327b6afcaf7a81fd7af",
+      "lines": "2543-2546",
+      "finding": "Optional layout, pause, stop-condition defaults."
+    },
+    {
+      "version": "4.6.0",
+      "commit": "7bc49423c7e6a69554a27b75fdc2f4ea7606ad84",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "aeaa546985c47759d085a194593a9b6ae2eff22c",
+      "lines": "2670-2674",
+      "finding": "Optional layout, pause, stop-condition and queue-top defaults."
+    },
+    {
+      "version": "5.0.0",
+      "commit": "cce295faeb27ebf9d57498ac5e35490c845b9d4f",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "17c704442871aefd83b1f2110985c92fead1f438",
+      "lines": "2640-2644",
+      "finding": "Optional layout, renamed stopped, stop-condition and queue-top defaults."
+    },
+    {
+      "version": "5.3.1",
+      "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "a203687302e0d7816193929ff5ae8982294f0e19",
+      "lines": "2836-2840",
+      "finding": "Optional layout, stopped, stop-condition and queue-top defaults."
+    }
+  ],
+  "client_default_policy": [
+    "When an authenticated supported server omits a preference or returns an incompatible value, keep it unspecified instead of converting it to false, running, or Original. Start and queue controls use partial check state for omission. Layout uses an explicit Server default item; an unavailable stop-condition preference no longer hides supported choices, and Server default omits stopCondition.",
+    "Only use the exact version-specific preference name and JSON type. Historical 4.1.0–4.1.4 still omit start and layout overrides by default; unsupported controls remain disabled. Known metadata-already-present defaults retain the native MetadataReceived-to-stopped handling. Explicit user selections remain available.",
+    "Management-mode and destination-path handling is separately recorded in torrent-add-path-review.json and torrent-add-category-path-review.json."
   ]
 }

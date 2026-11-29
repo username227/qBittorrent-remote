@@ -395,6 +395,7 @@ if(BUILD_TESTING)
         duplicateTorrentOffersTrackerMergeThroughNativeGui
         privateTorrentsNeverOfferOrSendTrackerMerge
         historicalAddOptionsRespectServerVersion
+        nativeAddUnreadableDefaults
         nativeAddManagementDefaults
         nativeAddIncompletePathDefaults
         nativeAddTorrentOptionsUseAuthenticatedServerApi

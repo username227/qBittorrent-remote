@@ -2044,7 +2044,7 @@ QString appendAddOptions(QUrlQuery &form, const AddTorrentOptions &options,
         addBool("sequentialDownload", true);
     if (options.firstLastPiece)
         addBool("firstLastPiecePrio", true);
-    if (caps.addQueueTop() == Status::Supported)
+    if (caps.addQueueTop() == Status::Supported && !options.preserveQueueTopDefault)
         addBool("addToTopOfQueue", options.queueTop);
     if (caps.addStopCondition() == Status::Supported
         && (options.stopCondition == QLatin1String("None")
