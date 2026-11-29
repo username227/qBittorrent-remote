@@ -34,6 +34,7 @@
 #include <QAction>
 #include <QApplication>
 #include <QClipboard>
+#include <QCryptographicHash>
 #include <QDesktopServices>
 #include <QDir>
 #include <QEvent>
@@ -1847,6 +1848,10 @@ protected:
                 });
                 QTRY_VERIFY_WITH_TIMEOUT(buttons->button(QDialogButtonBox::Ok)->isEnabled(), 6000);
                 category->setEditText(QStringLiteral("Queue Test"));
+                auto *tmm = dialog->findChild<QComboBox *>(QStringLiteral("comboTMM"));
+                QVERIFY(tmm);
+                tmm->setCurrentIndex(0); // Explicit manual destination.
+                QVERIFY(save->isEnabled());
                 save->setEditText(QStringLiteral("/share/QueueTest"));
                 start->setChecked(true);
                 buttons->button(QDialogButtonBox::Ok)->click();
@@ -13914,6 +13919,130 @@ private slots:
             QTRY_COMPARE_WITH_TIMEOUT(failed.count(), 1, 6000);
             QCOMPARE(server.commandsFor("/api/v2/torrents/add"), earlierCommands + 2);
         }
+    }
+
+    void nativeAddManagementDefaults_data()
+    {
+        QTest::addColumn<QString>("version");
+        QTest::addColumn<QString>("api");
+        QTest::addColumn<int>("preference"); // -2 malformed, -1 missing, 0 manual, 1 automatic.
+        QTest::newRow("4.1.5-missing") << QString("v4.1.5") << QString("2.2.0") << -1;
+        QTest::newRow("4.5.5-malformed") << QString("v4.5.5") << QString("2.8.19") << -2;
+        QTest::newRow("5.3.1-missing") << QString("v5.3.1") << QString("2.16.2") << -1;
+        QTest::newRow("5.3.1-manual") << QString("v5.3.1") << QString("2.16.2") << 0;
+        QTest::newRow("5.3.1-automatic") << QString("v5.3.1") << QString("2.16.2") << 1;
+    }
+
+    void nativeAddManagementDefaults()
+    {
+        QFETCH(QString, version);
+        QFETCH(QString, api);
+        QFETCH(int, preference);
+        DemoQbittorrentServer server(true);
+        server.setReportedVersions(version, api);
+        QJsonObject prefs{{"temp_path_enabled", true}};
+        if (preference >= 0)
+            prefs.insert("auto_tmm_enabled", preference == 1);
+        else if (preference == -2)
+            prefs.insert("auto_tmm_enabled", QStringLiteral("false"));
+        server.setServerPreferences(prefs);
+        QVERIFY(server.start());
+        const Remote::ServerProfile profile{"management", "Management", server.url(), "demo", false, false};
+        Remote::RemoteSession session;
+        QSignalSpy connected(&session, &Remote::RemoteSession::connected);
+        QSignalSpy succeeded(&session, &Remote::RemoteSession::operationSucceeded);
+        QSignalSpy failed(&session, &Remote::RemoteSession::operationFailed);
+        session.connectToServer(profile, "demo-password");
+        QTRY_COMPARE_WITH_TIMEOUT(connected.count(), 1, 6000);
+        QTemporaryDir temp;
+        QVERIFY(temp.isValid());
+        QSettings settings(temp.filePath("settings.ini"), QSettings::IniFormat);
+        const QString mount = temp.filePath("mount");
+        QVERIFY(QDir().mkpath(mount));
+        // The saved remote path can coincidentally share a local mount prefix.
+        // Restoring it must not translate it a second time.
+        const QString remembered = mount + QStringLiteral("/Music");
+        Remote::PathMappingStore mapping(settings);
+        QVERIFY(mapping.replace(profile.id, {{mount, QStringLiteral("/different/server/root")}}));
+        const QString key = QStringLiteral("AddTorrent/LastRemoteSavePath/")
+            + QString::fromLatin1(QCryptographicHash::hash(profile.id.toUtf8(), QCryptographicHash::Sha256).toHex());
+        settings.setValue(key, remembered);
+        const QString history = mount + QStringLiteral("/Films");
+        settings.setValue(QStringLiteral("AddTorrent/RemotePathHistory/")
+            + key.section(QLatin1Char('/'), -1) + QStringLiteral("/Save"),
+            QStringList{history, remembered});
+        const QString magnet = "magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567";
+        RemoteAddTorrentDialog dialog(settings, profile, RemoteAddTorrentDialog::Source::Links,
+            magnet, {}, {}, nullptr, {}, {}, {}, [&session](const QString &) { return &session; });
+        dialog.show();
+        auto *box = dialog.findChild<QDialogButtonBox *>("buttonBox");
+        auto *tmm = dialog.findChild<QComboBox *>("comboTMM");
+        auto *save = dialog.findChild<QComboBox *>("remoteSavePath");
+        auto *group = dialog.findChild<QGroupBox *>("groupBoxDownloadPath");
+        auto *category = dialog.findChild<QComboBox *>("categoryComboBox");
+        QVERIFY(box && tmm && save && group && category);
+        QTRY_VERIFY_WITH_TIMEOUT(box->button(QDialogButtonBox::Ok)->isEnabled(), 6000);
+        QCOMPARE(tmm->currentIndex(), preference < 0 ? 2 : preference);
+        QCOMPARE(tmm->count(), preference < 0 ? 3 : 2);
+        QCOMPARE(save->isEnabled(), preference == 0);
+        QCOMPARE(save->currentText(), remembered);
+        category->setEditText("Music");
+        int commands = 0;
+        const auto exercise = [&](const QString &mode, const QString &savePath) {
+            const auto options = dialog.options();
+            QCOMPARE(options.preserveAutoTMMDefault, mode.isEmpty());
+            QCOMPARE(options.savePath, savePath);
+            if (mode != QStringLiteral("false"))
+                QVERIFY(!options.useDownloadPath && !options.disableDownloadPath);
+            session.addTorrentUrls(magnet, options);
+            ++commands;
+            QTRY_COMPARE_WITH_TIMEOUT(succeeded.count(), commands, 6000);
+            const QUrlQuery form(QString::fromUtf8(server.lastCommandBody("/api/v2/torrents/add")));
+            QCOMPARE(form.hasQueryItem("autoTMM"), !mode.isEmpty());
+            QCOMPARE(form.queryItemValue("autoTMM"), mode);
+            QCOMPARE(form.queryItemValue("savepath"), savePath);
+            QCOMPARE(form.queryItemValue("category"), QString("Music"));
+            if (mode != QStringLiteral("false"))
+                QVERIFY(!form.hasQueryItem("downloadPath") && !form.hasQueryItem("useDownloadPath"));
+            session.addTorrentFile("test.torrent", "metadata", options);
+            ++commands;
+            QTRY_COMPARE_WITH_TIMEOUT(succeeded.count(), commands, 6000);
+            const QByteArray multipart = server.lastCommandBody("/api/v2/torrents/add");
+            QCOMPARE(multipart.contains("name=\"autoTMM\""), !mode.isEmpty());
+            if (!mode.isEmpty())
+                QVERIFY(multipart.contains("name=\"autoTMM\"\r\n\r\n" + mode.toUtf8() + "\r\n"));
+            QCOMPARE(multipart.contains("name=\"savepath\""), !savePath.isEmpty());
+            if (!savePath.isEmpty())
+                QVERIFY(multipart.contains("name=\"savepath\"\r\n\r\n" + savePath.toUtf8() + "\r\n"));
+        };
+        exercise(preference < 0 ? QString() : preference == 1 ? QString("true") : QString("false"),
+                 preference == 0 ? remembered : QString());
+        tmm->setCurrentIndex(0);
+        QVERIFY(save->isEnabled());
+        exercise("false", remembered);
+        const int historyIndex = save->findText(history);
+        QVERIFY(historyIndex >= 0);
+        save->setCurrentIndex(historyIndex);
+        // QComboBox::activated represents a user selection, unlike programmatic
+        // text initialization. This path was already remote in the history.
+        QVERIFY(QMetaObject::invokeMethod(save, "activated", Qt::DirectConnection,
+                                          Q_ARG(int, historyIndex)));
+        exercise("false", history);
+        tmm->setCurrentIndex(1);
+        QVERIFY(!save->isEnabled() && !group->isEnabled());
+        exercise("true", {});
+        if (preference < 0)
+        {
+            tmm->setCurrentIndex(2);
+            exercise({}, {});
+            auto contradictory = dialog.options();
+            contradictory.savePath = remembered;
+            session.addTorrentUrls(magnet, contradictory);
+            QTRY_COMPARE_WITH_TIMEOUT(failed.count(), 1, 6000);
+            session.addTorrentFile("test.torrent", "metadata", contradictory);
+            QTRY_COMPARE_WITH_TIMEOUT(failed.count(), 2, 6000);
+        }
+        QCOMPARE(server.commandsFor("/api/v2/torrents/add"), commands);
     }
 
     void nativeAddIncompletePathDefaults_data()

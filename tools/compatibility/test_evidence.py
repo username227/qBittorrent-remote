@@ -391,6 +391,32 @@ class EvidenceTests(unittest.TestCase):
             self.assertIn((src["representative_version"], src["commit"], src["blob"]),
                           [(r["version"], r["commit"], r["source_blob"]) for r in rows])
 
+    def test_torrent_add_category_path_review_covers_applicable_releases(self):
+        session = json.loads((ROOT / "share-limit-session-review.json").read_text(encoding="utf-8"))
+        review = json.loads((ROOT / "torrent-add-category-path-review.json").read_text(encoding="utf-8"))
+        rows = review["releases"]
+        expected = [r for r in session["releases"] if tuple(map(int, r["version"].split("."))) >= (4, 5, 0)]
+        self.assertEqual(rows, [{"version": r["version"], "commit": r["commit"], "session_blob": r["blob"]}
+                                for r in expected])
+        self.assertEqual(review["counts"], {"releases": 32, "session_blobs": 21, "helper_body_groups": 5})
+        sources = {r["blob"]: r for r in review["sources"]}
+        self.assertEqual(len(sources), 21)
+        self.assertEqual(set(sources), {r["session_blob"] for r in rows})
+        self.assertEqual({r["group"] for r in sources.values()}, {0, 1, 2, 3, 4})
+        for row in rows:
+            v = tuple(map(int, row["version"].split(".")))
+            group = (0 if v < (4, 6, 0) else 1 if v < (5, 0, 0) else
+                     2 if v < (5, 2, 0) else 3 if v < (5, 3, 0) else 4)
+            src = sources[row["session_blob"]]
+            self.assertEqual(src["group"], group)
+            self.assertEqual(src["path"], "src/base/bittorrent/sessionimpl.cpp")
+            self.assertEqual(len(src["method_lines"]), (2, 4, 7, 7, 7)[group])
+            self.assertEqual(src["method_lines"], sorted(set(src["method_lines"])))
+            self.assertTrue(all(line > 0 for line in src["method_lines"]))
+        for src in sources.values():
+            self.assertIn((src["representative_version"], src["commit"], src["blob"]),
+                          [(r["version"], r["commit"], r["session_blob"]) for r in rows])
+
     def test_torrent_add_response_review_covers_release_lock(self):
         lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
         prior = json.loads((ROOT / "torrent-share-write-review.json").read_text(encoding="utf-8"))

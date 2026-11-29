@@ -1993,6 +1993,10 @@ QString appendAddOptions(QUrlQuery &form, const AddTorrentOptions &options,
     };
     if (options.autoTMM && caps.addAutoTMM() != Status::Supported)
         return unsupported(RemoteSession::tr("Automatic Torrent Management"));
+    if (options.preserveAutoTMMDefault
+        && (options.autoTMM || !options.savePath.isEmpty() || !options.downloadPath.isEmpty()
+            || options.useDownloadPath || options.disableDownloadPath))
+        return RemoteSession::tr("Choose Manual or Automatic Torrent Management before requesting destination overrides.");
     if (!options.tags.isEmpty() && caps.addTagsAndContentLayout() != Status::Supported)
         return unsupported(RemoteSession::tr("Tags"));
     if (!options.autoTMM && (options.useDownloadPath || options.disableDownloadPath)
@@ -2014,7 +2018,7 @@ QString appendAddOptions(QUrlQuery &form, const AddTorrentOptions &options,
         && caps.addTagsAndContentLayout() == Status::Unknown)
         return unsupported(RemoteSession::tr("No subfolder"));
 
-    if (caps.addAutoTMM() == Status::Supported)
+    if (caps.addAutoTMM() == Status::Supported && !options.preserveAutoTMMDefault)
         addBool("autoTMM", options.autoTMM);
     if (!options.savePath.isEmpty() && !options.autoTMM)
         form.addQueryItem(QStringLiteral("savepath"), options.savePath);

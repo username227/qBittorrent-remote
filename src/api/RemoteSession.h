@@ -63,6 +63,8 @@ struct AddTorrentOptions
     bool seedMode = false;
     // A native dialog can explicitly leave an unreported start preference to the daemon.
     bool preserveStoppedDefault = false;
+    // No management preference was read; destination overrides require an explicit mode.
+    bool preserveAutoTMMDefault = false;
 };
 
 // Only .torrent metadata, never downloaded content or a local filesystem

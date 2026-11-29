@@ -253,7 +253,24 @@ void RemoteAddTorrentDialog::setupPaths()
     if (!remembered.isEmpty())
     {
         m_ui->savePath->setEditText(remembered);
+        // Stored values are already server paths, even if they happen to
+        // match a local mount prefix on this computer.
+        m_ui->savePath->setProperty("explicitRemotePath", remembered);
         m_ui->checkBoxRememberLastSavePath->setChecked(true);
+    }
+
+    // The dropdown contains remote history and mapping roots, not local
+    // paths. Mark a selected entry as remote; actual typing re-enables
+    // translation of a locally mounted path.
+    for (auto *target : {m_ui->savePath, m_ui->downloadPath})
+    {
+        connect(target->comboBox(), QOverload<int>::of(&QComboBox::activated), this,
+                [target](int index) {
+            target->setProperty("explicitRemotePath", target->comboBox()->itemText(index));
+        });
+        connect(target->lineEdit(), &QLineEdit::textEdited, this, [target](const QString &) {
+            target->setProperty("explicitRemotePath", QVariant());
+        });
     }
 
     using PathEdit = RemoteFileSystemPathComboEdit;
@@ -364,6 +381,8 @@ void RemoteAddTorrentDialog::refreshDefaultControls()
         && manual);
     if (m_addCapabilities.addAutoTMM() == Status::Unsupported)
         m_ui->comboTMM->setToolTip(tr("This server version does not accept an automatic-management override. Its configured mode may ignore an explicit save path."));
+    else if (m_ui->comboTMM->currentIndex() == 2)
+        m_ui->comboTMM->setToolTip(tr("The server's management preference could not be read. Leave Server default selected to preserve it, or choose Manual or Automatic to override."));
     if (m_addCapabilities.addDownloadPath() == Status::Supported && manual)
         m_ui->groupBoxDownloadPath->setToolTip(m_downloadPathChoiceKnown
             ? tr("Check to use an incomplete-download folder (leave the path empty for the server-resolved default). Uncheck to download directly to the save path.")
@@ -382,6 +401,8 @@ void RemoteAddTorrentDialog::loadServerDefaults()
     m_addCapabilities = m_sessionForServer ? Remote::ServerCapabilities{} : m_standaloneCapabilities;
     m_stopConditionSupported = false;
     m_mergeTrackersDefault = QJsonValue(QJsonValue::Undefined);
+    if (m_ui->comboTMM->count() > 2)
+        m_ui->comboTMM->removeItem(2);
     m_ui->comboTMM->setCurrentIndex(0);
     if (m_ui->contentLayoutComboBox->count() > 3)
         m_ui->contentLayoutComboBox->removeItem(3);
@@ -419,8 +440,17 @@ void RemoteAddTorrentDialog::loadServerDefaults()
         auto &ui = *dialog->m_ui;
         using Status = Remote::ServerCapabilities::Status;
         const auto &caps = dialog->m_addCapabilities;
-        ui.comboTMM->setCurrentIndex(caps.addAutoTMM() == Status::Supported
-            && boolean("auto_tmm_enabled", false) ? 1 : 0);
+        const auto autoTMM = values.value(QStringLiteral("auto_tmm_enabled"));
+        if (caps.addAutoTMM() == Status::Supported)
+        {
+            if (autoTMM.isBool())
+                ui.comboTMM->setCurrentIndex(autoTMM.toBool() ? 1 : 0);
+            else
+            {
+                ui.comboTMM->addItem(dialog->tr("Server default"));
+                ui.comboTMM->setCurrentIndex(2);
+            }
+        }
         // Do not copy the global temp_path into the field: category paths
         // and the selected management mode can change the effective default.
         const auto tempEnabled = values.value(QStringLiteral("temp_path_enabled"));
@@ -745,7 +775,8 @@ Remote::AddTorrentOptions RemoteAddTorrentDialog::options() const
 {
     Remote::AddTorrentOptions result;
     result.autoTMM = m_ui->comboTMM->isEnabled() && m_ui->comboTMM->currentIndex() == 1;
-    if (!result.autoTMM)
+    result.preserveAutoTMMDefault = m_ui->comboTMM->currentIndex() == 2;
+    if (!result.autoTMM && !result.preserveAutoTMMDefault)
     {
         result.savePath = resolveServerPath(m_ui->savePath);
         result.useDownloadPath = m_ui->groupBoxDownloadPath->isEnabled()
