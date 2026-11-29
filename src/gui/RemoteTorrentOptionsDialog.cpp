@@ -174,6 +174,8 @@ RemoteTorrentOptionsDialog::RemoteTorrentOptionsDialog(
     for (const auto &key : supported)
         if (allSame(key))
             shared.insert(key, first.value(key));
+    if (m_session)
+        m_ui->torrentShareLimitsWidget->setLegacyBounds(m_session->capabilities().hasLegacyShareLimitBounds());
     m_ui->torrentShareLimitsWidget->load(shared);
     m_ui->torrentShareLimitsWidget->setSupportedFields(supported);
 }

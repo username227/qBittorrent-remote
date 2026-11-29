@@ -2012,6 +2012,8 @@ private slots:
         QTest::addColumn<int>("fields");
         QTest::newRow("4.1.0") << QString("4.1.0") << QString("2.0") << 2;
         QTest::newRow("4.6.0") << QString("4.6.0") << QString("2.9.3") << 3;
+        QTest::newRow("5.1.0") << QString("5.1.0") << QString("2.11.0") << 3;
+        QTest::newRow("5.1.1") << QString("5.1.1") << QString("2.11.1") << 3;
         QTest::newRow("5.2.0") << QString("5.2.0") << QString("2.15.1") << 4;
         QTest::newRow("5.3.1") << QString("5.3.1") << QString("2.16.2") << 5;
         QTest::newRow("unknown") << QString("9.9.9") << QString("2.99.0") << 0;
@@ -2044,6 +2046,7 @@ private slots:
         const auto a = historicalRecord(server.optionState(first));
         const auto b = historicalRecord(server.optionState(second));
         const QByteArray route("/api/v2/torrents/setShareLimits");
+        const bool legacyBounds = fields && QVersionNumber::fromString(version) < QVersionNumber(5, 1, 1);
         {
             RemoteTorrentOptionsDialog dialog(&session, {{first, a}, {second, b}},
                 {}, {}, [] { return true; });
@@ -2064,6 +2067,20 @@ private slots:
             if (fields)
             {
                 QCOMPARE(ratio->currentIndex(), -1); // Mixed configured ratios.
+                auto *ratioValue = dialog.findChild<QDoubleSpinBox *>("spinBoxRatioValue");
+                auto *inactiveValue = dialog.findChild<QSpinBox *>("spinBoxInactiveSeedingTimeValue");
+                QVERIFY(ratioValue && inactiveValue);
+                if (legacyBounds)
+                {
+                    QCOMPARE(ratioValue->maximum(), 9999.0);
+                    QCOMPARE(value->maximum(), 525600);
+                    QCOMPARE(inactiveValue->maximum(), 525600);
+                }
+                else
+                {
+                    QVERIFY(ratioValue->maximum() > 9999.0);
+                    QVERIFY(value->maximum() > 525600);
+                }
                 time->setCurrentIndex(2);
                 value->setValue(25);
             }
@@ -2102,6 +2119,35 @@ private slots:
         session.setTorrentShareLimits(first, malformed);
         QCOMPARE(errors.count(), 2);
         QCOMPARE(server.commandsFor(route), prior);
+        if (!fields)
+            return;
+        auto large = a;
+        large.insert("ratio_limit", 10000.0);
+        large.insert("seeding_time_limit", 525601);
+        if (fields >= 3)
+            large.insert("inactive_seeding_time_limit", 525602);
+        session.setTorrentShareLimits(first, large);
+        if (legacyBounds)
+        {
+            QCOMPARE(errors.count(), 3);
+            QCOMPARE(server.commandsFor(route), prior);
+            auto max = a;
+            max.insert("ratio_limit", 9999.0);
+            max.insert("seeding_time_limit", 525600);
+            if (fields >= 3)
+                max.insert("inactive_seeding_time_limit", 525600);
+            session.setTorrentShareLimits(first, max);
+            QTRY_COMPARE_WITH_TIMEOUT(server.optionState(first).value("ratio_limit").toDouble(), 9999.0, 6000);
+            QCOMPARE(server.optionState(first).value("seeding_time_limit").toInt(), 525600);
+        }
+        else
+        {
+            QTRY_COMPARE_WITH_TIMEOUT(server.optionState(first).value("ratio_limit").toDouble(), 10000.0, 6000);
+            QCOMPARE(server.optionState(first).value("seeding_time_limit").toInt(), 525601);
+            QCOMPARE(server.optionState(first).value("inactive_seeding_time_limit").toInt(), 525602);
+            QCOMPARE(errors.count(), 2);
+        }
+        QCOMPARE(server.commandsFor(route), prior + 1);
     }
 
     void mixedHistoricalCapabilityDispatch()

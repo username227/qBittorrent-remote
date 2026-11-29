@@ -253,6 +253,29 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(properties[4]["first_release"], "4.5.1")
         self.assertEqual(properties[5]["first_release"], "5.0.0")
 
+    def test_torrent_share_setter_review_covers_release_lock(self):
+        lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
+        review = json.loads((ROOT / "torrent-share-setter-review.json").read_text(encoding="utf-8"))
+        previous = json.loads((ROOT / "torrent-metadata-share-review.json").read_text(encoding="utf-8"))
+        rows, variants = review["releases"], review["variants"]
+        self.assertEqual([(r["version"], r["commit"]) for r in rows],
+                         [(r["version"], r["commit"]) for r in lock["releases"]])
+        self.assertEqual(len(rows), 68)
+        blobs = [blob for variant in variants for blob in variant["blobs"]]
+        self.assertEqual(len(blobs), 44)
+        self.assertEqual(len(set(blobs)), 44)
+        for row, prior in zip(rows, previous["releases"]):
+            self.assertEqual(row["backend_blob"], prior["backend_blob"])
+            self.assertEqual(row["backend_path"], prior["backend_path"])
+            self.assertIn(row["backend_blob"], variants[row["variant"]]["blobs"])
+            self.assertRegex(row["constant_blob"], r"^[0-9a-f]{40}$")
+            version = tuple(map(int, row["version"].split(".")))
+            legacy = version < (5, 1, 1)
+            self.assertEqual(row["ratio_max"], 9999 if legacy else None)
+            self.assertEqual(row["seeding_minutes_max"], 525600 if legacy else None)
+            self.assertEqual(row["inactive_minutes_max"],
+                             525600 if (4, 6, 0) <= version < (5, 1, 1) else None)
+
     def test_torrent_share_write_review_covers_release_lock(self):
         lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
         review = json.loads((ROOT / "torrent-share-write-review.json").read_text(encoding="utf-8"))

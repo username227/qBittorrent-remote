@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "gui/RemoteTorrentShareLimitsWidget.h"
+#include "api/ServerCapabilities.h"
 #include "ui_remotetorrentsharelimitswidget.h"
 
 #include <QComboBox>
@@ -82,6 +83,18 @@ void RemoteTorrentShareLimitsWidget::load(const QJsonObject &torrent)
         field.first->setCurrentIndex(index >= 0 ? index : -1);
     }
     m_changed.clear();
+}
+
+void RemoteTorrentShareLimitsWidget::setLegacyBounds(bool legacy)
+{
+    // Apply before load(), so initialization never records a user edit.
+    using Caps = Remote::ServerCapabilities;
+    if (legacy)
+    {
+        m_ui->spinBoxRatioValue->setMaximum(Caps::LegacyRatioMaximum);
+        m_ui->spinBoxSeedingTimeValue->setMaximum(Caps::LegacySeedingMinutesMaximum);
+        m_ui->spinBoxInactiveSeedingTimeValue->setMaximum(Caps::LegacySeedingMinutesMaximum);
+    }
 }
 
 void RemoteTorrentShareLimitsWidget::setSupportedFields(const QStringList &fields)
