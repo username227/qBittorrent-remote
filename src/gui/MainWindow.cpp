@@ -292,16 +292,41 @@ TorrentIdentity magnetIdentity(const QString &links)
 QString existingHash(const TorrentModel &model, const QStringList &candidateHashes)
 {
     if (candidateHashes.isEmpty()) return {};
+    QString matchedId;
     for (auto it = model.torrents().cbegin(); it != model.torrents().cend(); ++it)
     {
-        const QJsonObject record = it.value();
-        for (const QString &hash : {it.key(),
-                 record.value(QStringLiteral("infohash_v1")).toString(),
-                 record.value(QStringLiteral("infohash_v2")).toString()})
-            if (!hash.isEmpty() && candidateHashes.contains(hash, Qt::CaseInsensitive))
-                return it.key(); // Server's canonical, authenticated torrent ID.
+        // Reuse the per-server protocol identity policy. The canonical ID
+        // can be a truncated v2 hash rather than the SHA-1 protocol hash.
+        const QString v1 = model.protocolHash(it.key(), false);
+        const QString v2 = model.protocolHash(it.key(), true);
+        if ((!v1.isEmpty() && candidateHashes.contains(v1, Qt::CaseInsensitive))
+            || (!v2.isEmpty() && candidateHashes.contains(v2, Qt::CaseInsensitive)))
+        {
+            if (!matchedId.isEmpty())
+                return {}; // Ambiguous: leave resolution to the daemon.
+            matchedId = it.key();
+        }
     }
-    return {};
+    return matchedId;
+}
+
+bool knownAbsentForDeletion(const TorrentModel &model, const QStringList &hashes)
+{
+    if (hashes.isEmpty() || !model.hasFullSync())
+        return false;
+    for (auto it = model.torrents().cbegin(); it != model.torrents().cend(); ++it)
+    {
+        for (const QString &hash : hashes)
+        {
+            const bool v2 = hash.size() == 64;
+            const QString known = model.protocolHash(it.key(), v2);
+            // A missing protocol hash is not evidence of absence. Keep the
+            // original file if any pre-upload row cannot be compared.
+            if (known.isEmpty() || known.compare(hash, Qt::CaseInsensitive) == 0)
+                return false;
+        }
+    }
+    return true;
 }
 
 // Local metadata paths never cross the remote API boundary. Capture the
@@ -1132,6 +1157,8 @@ void MainWindow::setupActions()
         const auto merge = [owner, server, hash, identity]() {
             if (!owner || !owner->containsConnection(server) || !server->connected)
                 return;
+            if (existingHash(*server->pane->model(), identity.hashes) != hash)
+                return; // Identity may have changed while the dialog was open.
             const auto record = server->pane->model()->torrents().value(hash);
             const auto privacy = record.value(QStringLiteral("private"));
             const auto legacy = record.value(QStringLiteral("is_private"));
@@ -1373,7 +1400,7 @@ void MainWindow::setupActions()
             bool verify = removeAfterAdd && !candidates.isEmpty()
                 && candidates.size() == files.size() && target->pane->model()->hasFullSync();
             for (const auto &original : candidates)
-                if (original.hashes.isEmpty() || !existingHash(*target->pane->model(), original.hashes).isEmpty())
+                if (!knownAbsentForDeletion(*target->pane->model(), original.hashes))
                     verify = false;
             if (!verify)
             {
