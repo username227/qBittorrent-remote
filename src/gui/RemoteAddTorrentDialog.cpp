@@ -246,7 +246,7 @@ void RemoteAddTorrentDialog::setupPaths()
         "Absolute incomplete-download path on %1.").arg(m_server.name));
     m_ui->savePath->lineEdit()->setPlaceholderText(tr("Server default download folder"));
     m_ui->downloadPath->lineEdit()->setPlaceholderText(
-        tr("Remote incomplete-download directory"));
+        tr("Server default incomplete-download folder"));
 
     populatePathChoices();
     const QString remembered = m_settings.value(savedPathKey()).toString();
@@ -263,6 +263,13 @@ void RemoteAddTorrentDialog::setupPaths()
             this, [this](PathEdit::BrowseMode mode) { browseMappedPath(m_ui->downloadPath, mode); });
     configurePathBrowsing();
     m_ui->groupBoxDownloadPath->setChecked(false);
+    connect(m_ui->groupBoxDownloadPath, &QGroupBox::toggled, this, [this](bool) {
+        if (!m_defaultsLoading)
+        {
+            m_downloadPathChoiceKnown = true;
+            refreshDefaultControls();
+        }
+    });
 }
 
 void RemoteAddTorrentDialog::setupOptions()
@@ -352,8 +359,15 @@ void RemoteAddTorrentDialog::refreshDefaultControls()
     gate(m_ui->seedModeCheckBox, m_addCapabilities.addSeedModeSyntax() != Status::Unknown);
     gate(m_ui->addToQueueTopCheckBox, m_addCapabilities.addQueueTop() == Status::Supported);
     m_ui->groupBoxSavePath->setEnabled(editable && m_ui->comboTMM->currentIndex() == 0);
+    const bool manual = m_ui->comboTMM->currentIndex() == 0;
     gate(m_ui->groupBoxDownloadPath, m_addCapabilities.addDownloadPath() == Status::Supported
-        && m_ui->comboTMM->currentIndex() == 0);
+        && manual);
+    if (m_addCapabilities.addAutoTMM() == Status::Unsupported)
+        m_ui->comboTMM->setToolTip(tr("This server version does not accept an automatic-management override. Its configured mode may ignore an explicit save path."));
+    if (m_addCapabilities.addDownloadPath() == Status::Supported && manual)
+        m_ui->groupBoxDownloadPath->setToolTip(m_downloadPathChoiceKnown
+            ? tr("Check to use an incomplete-download folder (leave the path empty for the server-resolved default). Uncheck to download directly to the save path.")
+            : tr("The server's incomplete-download preference could not be read. Leaving this control unchanged preserves it; toggle to override."));
     const bool stopAvailable = editable && m_stopConditionSupported
         && m_ui->startTorrentCheckBox->isChecked();
     m_ui->stopConditionComboBox->setEnabled(stopAvailable);
@@ -377,6 +391,7 @@ void RemoteAddTorrentDialog::loadServerDefaults()
     m_ui->addToQueueTopCheckBox->setChecked(false);
     m_ui->seedModeCheckBox->setChecked(false);
     m_ui->groupBoxDownloadPath->setChecked(false);
+    m_downloadPathChoiceKnown = false;
     m_ui->stopConditionComboBox->clear();
     m_ui->stopConditionComboBox->addItem(tr("None"), QStringLiteral("None"));
     m_ui->stopConditionComboBox->setToolTip(tr("Stop-condition support is not available from this server."));
@@ -406,6 +421,14 @@ void RemoteAddTorrentDialog::loadServerDefaults()
         const auto &caps = dialog->m_addCapabilities;
         ui.comboTMM->setCurrentIndex(caps.addAutoTMM() == Status::Supported
             && boolean("auto_tmm_enabled", false) ? 1 : 0);
+        // Do not copy the global temp_path into the field: category paths
+        // and the selected management mode can change the effective default.
+        const auto tempEnabled = values.value(QStringLiteral("temp_path_enabled"));
+        if (caps.addDownloadPath() == Status::Supported && tempEnabled.isBool())
+        {
+            dialog->m_downloadPathChoiceKnown = true;
+            ui.groupBoxDownloadPath->setChecked(tempEnabled.toBool());
+        }
         const QStringList layouts{QStringLiteral("Original"), QStringLiteral("Subfolder"), QStringLiteral("NoSubfolder")};
         const int layout = layouts.indexOf(values.value(QStringLiteral("torrent_content_layout")).toString());
         ui.contentLayoutComboBox->setCurrentIndex(caps.addTagsAndContentLayout() == Status::Supported
@@ -729,6 +752,8 @@ Remote::AddTorrentOptions RemoteAddTorrentDialog::options() const
             && m_ui->groupBoxDownloadPath->isChecked();
         if (result.useDownloadPath)
             result.downloadPath = resolveServerPath(m_ui->downloadPath);
+        else if (m_ui->groupBoxDownloadPath->isEnabled() && m_downloadPathChoiceKnown)
+            result.disableDownloadPath = true;
     }
     result.category = m_ui->categoryComboBox->currentText().trimmed();
     if (m_ui->tagsLineEdit->isEnabled())
@@ -822,13 +847,10 @@ void RemoteAddTorrentDialog::accept()
         }
         if (m_ui->groupBoxDownloadPath->isEnabled() && m_ui->groupBoxDownloadPath->isChecked())
         {
-            if (!validateServerPath(m_ui->downloadPath, &path, &error)
-                || path.isEmpty())
+            // An empty field is meaningful: use the daemon-resolved default.
+            if (!validateServerPath(m_ui->downloadPath, &path, &error))
             {
-                QMessageBox::warning(this, tr("Invalid remote incomplete path"),
-                                     error.isEmpty()
-                                         ? tr("Enter the remote incomplete-download folder.")
-                                         : error);
+                QMessageBox::warning(this, tr("Invalid remote incomplete path"), error);
                 return;
             }
         }

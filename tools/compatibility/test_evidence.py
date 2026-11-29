@@ -355,6 +355,42 @@ class EvidenceTests(unittest.TestCase):
                 expected.update({"add_to_top_of_queue", "merge_trackers"})
             self.assertEqual(present, expected, r["version"])
 
+    def test_torrent_add_path_review_covers_release_lock(self):
+        lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
+        session = json.loads((ROOT / "share-limit-session-review.json").read_text(encoding="utf-8"))
+        backend = json.loads((ROOT / "torrent-metadata-share-review.json").read_text(encoding="utf-8"))
+        review = json.loads((ROOT / "torrent-add-path-review.json").read_text(encoding="utf-8"))
+        rows = review["releases"]
+        self.assertEqual([(r["version"], r["commit"]) for r in rows],
+                         [(r["version"], r["commit"]) for r in lock["releases"]])
+        self.assertEqual(review["counts"], {"releases": 68, "source_blobs": 48,
+                                            "legacy_constructor_blobs": 13, "session_blobs": 35})
+        sources = {r["blob"]: r for r in review["sources"]}
+        self.assertEqual(len(sources), 48)
+        self.assertEqual(set(sources), {r["source_blob"] for r in rows})
+        for row, ses, back in zip(rows, session["releases"], backend["releases"]):
+            v = tuple(map(int, row["version"].split(".")))
+            self.assertEqual(row["version"], ses["version"])
+            self.assertEqual(row["version"], back["version"])
+            src = sources[row["source_blob"]]
+            if v < (4, 3, 0):
+                expected_blob, expected_path, group = back["backend_blob"], back["backend_path"], "legacy-constructor"
+            else:
+                expected_blob, expected_path = ses["blob"], ses["path"]
+                group = ("legacy-session" if v < (4, 3, 6) else
+                         "relative-savepath" if v < (4, 4, 0) else
+                         "global-manual-paths" if v < (4, 5, 0) else
+                         "category-manual-paths" if v < (4, 6, 0) else "suggested-paths")
+            self.assertEqual((row["source_blob"], src["path"], src["group"]),
+                             (expected_blob, expected_path, group))
+            self.assertGreater(src["auto_tmm_line"], 0)
+            self.assertEqual(src["download_path_line"] is not None, v >= (4, 4, 0))
+            if src["download_path_line"] is not None:
+                self.assertGreater(src["download_path_line"], src["auto_tmm_line"])
+        for src in sources.values():
+            self.assertIn((src["representative_version"], src["commit"], src["blob"]),
+                          [(r["version"], r["commit"], r["source_blob"]) for r in rows])
+
     def test_torrent_add_response_review_covers_release_lock(self):
         lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
         prior = json.loads((ROOT / "torrent-share-write-review.json").read_text(encoding="utf-8"))

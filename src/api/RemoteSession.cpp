@@ -2022,10 +2022,12 @@ QString appendAddOptions(QUrlQuery &form, const AddTorrentOptions &options,
     {
         if (options.disableDownloadPath)
             addBool("useDownloadPath", false);
-        else if (options.useDownloadPath && !options.downloadPath.isEmpty())
+        else if (options.useDownloadPath)
         {
+            // An empty path explicitly enables the server-resolved default.
             addBool("useDownloadPath", true);
-            form.addQueryItem(QStringLiteral("downloadPath"), options.downloadPath);
+            if (!options.downloadPath.isEmpty())
+                form.addQueryItem(QStringLiteral("downloadPath"), options.downloadPath);
         }
     }
     if (!options.category.isEmpty())
