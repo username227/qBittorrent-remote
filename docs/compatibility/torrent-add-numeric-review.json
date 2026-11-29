@@ -1,0 +1,928 @@
+{
+  "schema": 1,
+  "status": "source-reviewed-partial",
+  "scope": "Direct numeric and share-limit enum reads and AddTorrentParams assignments in TorrentsController::addAction, not downstream validation or application.",
+  "path": "src/webui/api/torrentscontroller.cpp",
+  "counts": {
+    "releases": 68,
+    "controller_blobs": 31,
+    "profiles": 6
+  },
+  "releases": [
+    {
+      "version": "4.1.0",
+      "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+      "controller_blob": "e4bd35d786a1b7ebb76a357483e90424b4ef8143",
+      "variant": 0
+    },
+    {
+      "version": "4.1.1",
+      "commit": "ea5a29018fba738223d0f1143ac97722e3ee9b5f",
+      "controller_blob": "2e991256f118fb94d1e24a22739c9dc37f58a91c",
+      "variant": 0
+    },
+    {
+      "version": "4.1.2",
+      "commit": "d1ebbcb35d8833dabcb5130609f2d37dec1b4f66",
+      "controller_blob": "cdb5fd0045a203cff46f35f42bb45e5f321b4739",
+      "variant": 0
+    },
+    {
+      "version": "4.1.3",
+      "commit": "a574c4a70a5a3293d2f6135952c301d930d23627",
+      "controller_blob": "0b23e1e948c9436f2990e7fdfd1daa2167918a85",
+      "variant": 0
+    },
+    {
+      "version": "4.1.4",
+      "commit": "0061b752001e2d5c60b88f736e46685a64ea6bb9",
+      "controller_blob": "660bcab8cb05b718eb4663c74d900b6b21af0680",
+      "variant": 0
+    },
+    {
+      "version": "4.1.5",
+      "commit": "3f0e0a319a6f4833b238842744ed1f37104fcd4c",
+      "controller_blob": "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+      "variant": 0
+    },
+    {
+      "version": "4.1.6",
+      "commit": "ea7e47d11328f408ba435bafaf618b483851c651",
+      "controller_blob": "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+      "variant": 0
+    },
+    {
+      "version": "4.1.7",
+      "commit": "05a82afeb6c927bfc0cda4fe8fb25ecc3faecd86",
+      "controller_blob": "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+      "variant": 0
+    },
+    {
+      "version": "4.1.8",
+      "commit": "359b4649583564407628ebdac234a71c2f25e4dc",
+      "controller_blob": "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+      "variant": 0
+    },
+    {
+      "version": "4.1.9",
+      "commit": "7825d8627f8be4682167bbe091870edad9dc33b6",
+      "controller_blob": "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+      "variant": 0
+    },
+    {
+      "version": "4.1.9.1",
+      "commit": "eea38e7c9ecb1e1df5e889cb42fc93d3f79d429f",
+      "controller_blob": "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+      "variant": 0
+    },
+    {
+      "version": "4.2.0",
+      "commit": "912b0767071f564646e9ced06a8382b0d67423b8",
+      "controller_blob": "cd7535344c1a5c33e3c44db03c73ffb608a7d0d6",
+      "variant": 0
+    },
+    {
+      "version": "4.2.1",
+      "commit": "118af03534e5ded6d3c8323b5dbeeff57b177193",
+      "controller_blob": "258039465a6ee33a9fc0ceb905e5adaa8a87daca",
+      "variant": 0
+    },
+    {
+      "version": "4.2.2",
+      "commit": "3c17ad566c94a92b6beefae119db3da5cb26456e",
+      "controller_blob": "d5b92a57cff2f69c0be67a2c4f7a3b4b94f2cbb6",
+      "variant": 0
+    },
+    {
+      "version": "4.2.3",
+      "commit": "29e9594859151b774ee5f2f18a989a91d541b6f2",
+      "controller_blob": "d5b92a57cff2f69c0be67a2c4f7a3b4b94f2cbb6",
+      "variant": 0
+    },
+    {
+      "version": "4.2.4",
+      "commit": "50f676c30507ece9fca6cc2bf61cf5fe79cf46c2",
+      "controller_blob": "d5b92a57cff2f69c0be67a2c4f7a3b4b94f2cbb6",
+      "variant": 0
+    },
+    {
+      "version": "4.2.5",
+      "commit": "2c65b796401f924d6889aadde958de3d2846bb4b",
+      "controller_blob": "d5b92a57cff2f69c0be67a2c4f7a3b4b94f2cbb6",
+      "variant": 0
+    },
+    {
+      "version": "4.3.0",
+      "commit": "b925cffddb386b2ca10e58fc9c55d99721cfa2ff",
+      "controller_blob": "d969428b1fabdc9943f221b182c3e34ed876cd73",
+      "variant": 0
+    },
+    {
+      "version": "4.3.0.1",
+      "commit": "f09ee1b3986e51b9e0a63cefd361e9702a108a24",
+      "controller_blob": "d969428b1fabdc9943f221b182c3e34ed876cd73",
+      "variant": 0
+    },
+    {
+      "version": "4.3.1",
+      "commit": "587688634561b17229a6f5951478cbdd5ae0c128",
+      "controller_blob": "0ca427db36e2e4050de15ebbda553d8391efb139",
+      "variant": 0
+    },
+    {
+      "version": "4.3.2",
+      "commit": "abb854a1e6309bec8ddbcccd7c550cd07c13c16e",
+      "controller_blob": "5e93fb4b334facea3e0b80bfb79ba5a563d63e30",
+      "variant": 0
+    },
+    {
+      "version": "4.3.3",
+      "commit": "da0b276d5fc4582f40e6fc8f17883083d2662316",
+      "controller_blob": "e8149dd5b0e8cf8d8de256ffb813aaed6617b30e",
+      "variant": 0
+    },
+    {
+      "version": "4.3.4",
+      "commit": "f7e6b964931c305c4a341c75e4b32e4e7b1443ce",
+      "controller_blob": "45edc13e194ae349585ca4bdb34289c730d5c417",
+      "variant": 1
+    },
+    {
+      "version": "4.3.4.1",
+      "commit": "332b173e080aa2deb2933eb848298fd98b71514b",
+      "controller_blob": "45edc13e194ae349585ca4bdb34289c730d5c417",
+      "variant": 1
+    },
+    {
+      "version": "4.3.5",
+      "commit": "063844ed44bffd3fbf2ac2792590ba47bf3fb78e",
+      "controller_blob": "98f65895c0338614e1cee2bf3f084cbb82b14f18",
+      "variant": 1
+    },
+    {
+      "version": "4.3.6",
+      "commit": "ac8105c304b84c77b7b72fbf4547e7ad977d44fc",
+      "controller_blob": "98f65895c0338614e1cee2bf3f084cbb82b14f18",
+      "variant": 1
+    },
+    {
+      "version": "4.3.7",
+      "commit": "0415c0c6f87d0093811f03c99d0e8cefe6945347",
+      "controller_blob": "8596b112f56ed92f7269d788cd7f2a4d4e4748fd",
+      "variant": 1
+    },
+    {
+      "version": "4.3.8",
+      "commit": "9392ce436db5e9ed4e5ce68d9fe1f279f0b89b9f",
+      "controller_blob": "8596b112f56ed92f7269d788cd7f2a4d4e4748fd",
+      "variant": 1
+    },
+    {
+      "version": "4.3.9",
+      "commit": "01519b5e77d2a1e577ebc0c4291611fc37df0d4a",
+      "controller_blob": "8596b112f56ed92f7269d788cd7f2a4d4e4748fd",
+      "variant": 1
+    },
+    {
+      "version": "4.4.0",
+      "commit": "b9164adb7ae933e81c278cd40d2c529848494e22",
+      "controller_blob": "46dc235281de29303f29b924e79bd47335d2fac5",
+      "variant": 1
+    },
+    {
+      "version": "4.4.1",
+      "commit": "4cb386af35bc81ff911c78a5b612857703f4af81",
+      "controller_blob": "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+      "variant": 1
+    },
+    {
+      "version": "4.4.2",
+      "commit": "ede7c8acbb79c1c6627fa03e8402b89f47711f70",
+      "controller_blob": "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+      "variant": 1
+    },
+    {
+      "version": "4.4.3",
+      "commit": "9ed9ffcaf22f281b426cf0ccc524218631bf9bf1",
+      "controller_blob": "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+      "variant": 1
+    },
+    {
+      "version": "4.4.3.1",
+      "commit": "6c546df70bbbb5602ddb91fbbd0e3762e75472c3",
+      "controller_blob": "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+      "variant": 1
+    },
+    {
+      "version": "4.4.4",
+      "commit": "4a56c3f5df344c4984900352a800deefb504ae67",
+      "controller_blob": "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+      "variant": 1
+    },
+    {
+      "version": "4.4.5",
+      "commit": "f9811ec3b0f727562c6fa5376e8a43ca8c8c8fa3",
+      "controller_blob": "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+      "variant": 1
+    },
+    {
+      "version": "4.5.0",
+      "commit": "480e3f02cae0ad7b2463e7e188867d747487c0bb",
+      "controller_blob": "72483e09d92c465ed797193bd8b822d0519e92be",
+      "variant": 1
+    },
+    {
+      "version": "4.5.1",
+      "commit": "927732f1900efcc7a6102c605c513e9f4b7f6454",
+      "controller_blob": "6ede337e5f088f049ebe9aaf6473c936823e2aff",
+      "variant": 1
+    },
+    {
+      "version": "4.5.2",
+      "commit": "97853f31f25bd427b7f821f16c8b1d7131842db8",
+      "controller_blob": "6080febeae322ea3a468711cea6c54fad3af14cf",
+      "variant": 1
+    },
+    {
+      "version": "4.5.3",
+      "commit": "04bd33e5b3754c7e070a9fa0cb5df294ac57b219",
+      "controller_blob": "6080febeae322ea3a468711cea6c54fad3af14cf",
+      "variant": 1
+    },
+    {
+      "version": "4.5.4",
+      "commit": "c8763f08da080cd9a9ea22caafff999ee54cbaa2",
+      "controller_blob": "6080febeae322ea3a468711cea6c54fad3af14cf",
+      "variant": 1
+    },
+    {
+      "version": "4.5.5",
+      "commit": "7d7097b024788814cf74b05ca6857d074467285e",
+      "controller_blob": "6080febeae322ea3a468711cea6c54fad3af14cf",
+      "variant": 1
+    },
+    {
+      "version": "4.6.0",
+      "commit": "7bc49423c7e6a69554a27b75fdc2f4ea7606ad84",
+      "controller_blob": "57799f9e4227fd14f66d5fda6c6bd756d1588fd0",
+      "variant": 2
+    },
+    {
+      "version": "4.6.1",
+      "commit": "92f810873a2ae2387ddcd82e657c7ba1741b0efe",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "variant": 2
+    },
+    {
+      "version": "4.6.2",
+      "commit": "1773b1ea05d60ccdb2c5185e48410267c5245632",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "variant": 2
+    },
+    {
+      "version": "4.6.3",
+      "commit": "cfa7a6db46e8376273ec9ae833cf637fe7670b4e",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "variant": 2
+    },
+    {
+      "version": "4.6.4",
+      "commit": "785320e7f6a5e228caf817b01dca69da0b83a012",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "variant": 2
+    },
+    {
+      "version": "4.6.5",
+      "commit": "5e81347933adec219dab27a503f8dc9c4a1c522d",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "variant": 2
+    },
+    {
+      "version": "4.6.6",
+      "commit": "c01265c4cffe98db2ee2fba651f7f254ca8afbec",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "variant": 2
+    },
+    {
+      "version": "4.6.7",
+      "commit": "839bc696d066aca34ebd994ee1673c4b2d5afd7b",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "variant": 2
+    },
+    {
+      "version": "5.0.0",
+      "commit": "cce295faeb27ebf9d57498ac5e35490c845b9d4f",
+      "controller_blob": "74272921be72db88ea4bbe5f9c7764862b160fc1",
+      "variant": 3
+    },
+    {
+      "version": "5.0.1",
+      "commit": "94136262a84293da0d8504724e7143df0d0baa12",
+      "controller_blob": "74272921be72db88ea4bbe5f9c7764862b160fc1",
+      "variant": 3
+    },
+    {
+      "version": "5.0.2",
+      "commit": "15b60912610d5a1e6712013079d3b2db4b78b85d",
+      "controller_blob": "74272921be72db88ea4bbe5f9c7764862b160fc1",
+      "variant": 3
+    },
+    {
+      "version": "5.0.3",
+      "commit": "0188e11dd7ece1ee8b6004145c4437d7455745d4",
+      "controller_blob": "74272921be72db88ea4bbe5f9c7764862b160fc1",
+      "variant": 3
+    },
+    {
+      "version": "5.0.4",
+      "commit": "100ee5dbe0eacfff30147ad1ee666d5c5eb35eb5",
+      "controller_blob": "0a0bc884c41c56c7692dfe2fb0796d606a399fe6",
+      "variant": 3
+    },
+    {
+      "version": "5.0.5",
+      "commit": "4b794a9930435a8c011601365667b9f7de9d1e64",
+      "controller_blob": "0a0bc884c41c56c7692dfe2fb0796d606a399fe6",
+      "variant": 3
+    },
+    {
+      "version": "5.1.0",
+      "commit": "da87be2b12893dfb769df8124afeb064f099dc71",
+      "controller_blob": "324bb89d6fbad27e72809d87099018d9ea8b2e1c",
+      "variant": 3
+    },
+    {
+      "version": "5.1.1",
+      "commit": "ea9f3800ce70ded6db66b2c9f0d2f0513399e969",
+      "controller_blob": "39e536867fd72613fe2ee502294cca770ad4ffee",
+      "variant": 3
+    },
+    {
+      "version": "5.1.2",
+      "commit": "202ff8a099cfc1ca9421e7d30944b3c58a4a47cd",
+      "controller_blob": "39e536867fd72613fe2ee502294cca770ad4ffee",
+      "variant": 3
+    },
+    {
+      "version": "5.1.3",
+      "commit": "6ede4e49ff1432ade8a75d37daf076b6000e2a57",
+      "controller_blob": "39e536867fd72613fe2ee502294cca770ad4ffee",
+      "variant": 3
+    },
+    {
+      "version": "5.1.4",
+      "commit": "33e5e772200b5e2f9d23af8870ce7436ec216faa",
+      "controller_blob": "39e536867fd72613fe2ee502294cca770ad4ffee",
+      "variant": 3
+    },
+    {
+      "version": "5.2.0",
+      "commit": "b2270f7f6fec1b10117564f642b961621ae0058a",
+      "controller_blob": "5a529eb6691696149d6c777fb226a23d6630c0cc",
+      "variant": 4
+    },
+    {
+      "version": "5.2.1",
+      "commit": "7e8db603f207fec1ee5dc192cacf44fed264452c",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "variant": 4
+    },
+    {
+      "version": "5.2.2",
+      "commit": "89aad1aad9fc7d819a28db3dc01f19c6b1f1be8c",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "variant": 4
+    },
+    {
+      "version": "5.2.3",
+      "commit": "0b63c3d17373f6132ea211c9dcd4241284ccdfaf",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "variant": 4
+    },
+    {
+      "version": "5.2.4",
+      "commit": "a1e4649cb8ae581925acc161dbab5cbc6584c542",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "variant": 4
+    },
+    {
+      "version": "5.3.0",
+      "commit": "9213075dd5f7b352208361c6a84c1c115efc898e",
+      "controller_blob": "e5c17d3e1ba754d3e09fc70e8845d3c68b0803cd",
+      "variant": 5
+    },
+    {
+      "version": "5.3.1",
+      "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+      "controller_blob": "3bcc486ea07d312c821071c89500e5f3070c2bcc",
+      "variant": 5
+    }
+  ],
+  "variants": [
+    {
+      "first_release": "4.1.0",
+      "speed": "QString::toInt; nonpositive converted to -1",
+      "ratio_default": null,
+      "seeding_time_default": null,
+      "inactive_time_default": null,
+      "share_limit_action_default": null,
+      "share_limits_mode_default": null,
+      "blobs": [
+        "e4bd35d786a1b7ebb76a357483e90424b4ef8143",
+        "2e991256f118fb94d1e24a22739c9dc37f58a91c",
+        "cdb5fd0045a203cff46f35f42bb45e5f321b4739",
+        "0b23e1e948c9436f2990e7fdfd1daa2167918a85",
+        "660bcab8cb05b718eb4663c74d900b6b21af0680",
+        "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+        "cd7535344c1a5c33e3c44db03c73ffb608a7d0d6",
+        "258039465a6ee33a9fc0ceb905e5adaa8a87daca",
+        "d5b92a57cff2f69c0be67a2c4f7a3b4b94f2cbb6",
+        "d969428b1fabdc9943f221b182c3e34ed876cd73",
+        "0ca427db36e2e4050de15ebbda553d8391efb139",
+        "5e93fb4b334facea3e0b80bfb79ba5a563d63e30",
+        "e8149dd5b0e8cf8d8de256ffb813aaed6617b30e"
+      ]
+    },
+    {
+      "first_release": "4.3.4",
+      "speed": "parseInt().value_or(-1); forwarded unchanged",
+      "ratio_default": "Torrent::USE_GLOBAL_RATIO",
+      "seeding_time_default": "Torrent::USE_GLOBAL_SEEDING_TIME",
+      "inactive_time_default": null,
+      "share_limit_action_default": null,
+      "share_limits_mode_default": null,
+      "blobs": [
+        "45edc13e194ae349585ca4bdb34289c730d5c417",
+        "98f65895c0338614e1cee2bf3f084cbb82b14f18",
+        "8596b112f56ed92f7269d788cd7f2a4d4e4748fd",
+        "46dc235281de29303f29b924e79bd47335d2fac5",
+        "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+        "72483e09d92c465ed797193bd8b822d0519e92be",
+        "6ede337e5f088f049ebe9aaf6473c936823e2aff",
+        "6080febeae322ea3a468711cea6c54fad3af14cf"
+      ]
+    },
+    {
+      "first_release": "4.6.0",
+      "speed": "parseInt().value_or(-1); forwarded unchanged",
+      "ratio_default": "Torrent::USE_GLOBAL_RATIO",
+      "seeding_time_default": "Torrent::USE_GLOBAL_SEEDING_TIME",
+      "inactive_time_default": "Torrent::USE_GLOBAL_INACTIVE_SEEDING_TIME",
+      "share_limit_action_default": null,
+      "share_limits_mode_default": null,
+      "blobs": [
+        "57799f9e4227fd14f66d5fda6c6bd756d1588fd0",
+        "4d20e2727422a567e96043c3c7956cc2e3eb6753"
+      ]
+    },
+    {
+      "first_release": "5.0.0",
+      "speed": "parseInt().value_or(-1); forwarded unchanged",
+      "ratio_default": "Torrent::USE_GLOBAL_RATIO",
+      "seeding_time_default": "Torrent::USE_GLOBAL_SEEDING_TIME",
+      "inactive_time_default": "Torrent::USE_GLOBAL_INACTIVE_SEEDING_TIME",
+      "share_limit_action_default": "ShareLimitAction::Default",
+      "share_limits_mode_default": null,
+      "blobs": [
+        "74272921be72db88ea4bbe5f9c7764862b160fc1",
+        "0a0bc884c41c56c7692dfe2fb0796d606a399fe6",
+        "324bb89d6fbad27e72809d87099018d9ea8b2e1c",
+        "39e536867fd72613fe2ee502294cca770ad4ffee"
+      ]
+    },
+    {
+      "first_release": "5.2.0",
+      "speed": "parseInt().value_or(-1); forwarded unchanged",
+      "ratio_default": "DEFAULT_RATIO_LIMIT",
+      "seeding_time_default": "DEFAULT_SEEDING_TIME_LIMIT",
+      "inactive_time_default": "DEFAULT_SEEDING_TIME_LIMIT",
+      "share_limit_action_default": "ShareLimitAction::Default",
+      "share_limits_mode_default": null,
+      "blobs": [
+        "5a529eb6691696149d6c777fb226a23d6630c0cc",
+        "752053b43c45e3039291eec2bf8ae0c278712f81"
+      ]
+    },
+    {
+      "first_release": "5.3.0",
+      "speed": "parseInt().value_or(-1); forwarded unchanged",
+      "ratio_default": "DEFAULT_RATIO_LIMIT",
+      "seeding_time_default": "DEFAULT_SEEDING_TIME_LIMIT",
+      "inactive_time_default": "DEFAULT_SEEDING_TIME_LIMIT",
+      "share_limit_action_default": "ShareLimitAction::Default",
+      "share_limits_mode_default": "ShareLimitsMode::Default",
+      "blobs": [
+        "e5c17d3e1ba754d3e09fc70e8845d3c68b0803cd",
+        "3bcc486ea07d312c821071c89500e5f3070c2bcc"
+      ]
+    }
+  ],
+  "source_lines": [
+    {
+      "blob": "e4bd35d786a1b7ebb76a357483e90424b4ef8143",
+      "lines": [
+        466,
+        467,
+        493,
+        494
+      ]
+    },
+    {
+      "blob": "2e991256f118fb94d1e24a22739c9dc37f58a91c",
+      "lines": [
+        468,
+        469,
+        495,
+        496
+      ]
+    },
+    {
+      "blob": "cdb5fd0045a203cff46f35f42bb45e5f321b4739",
+      "lines": [
+        468,
+        469,
+        495,
+        496
+      ]
+    },
+    {
+      "blob": "0b23e1e948c9436f2990e7fdfd1daa2167918a85",
+      "lines": [
+        468,
+        469,
+        495,
+        496
+      ]
+    },
+    {
+      "blob": "660bcab8cb05b718eb4663c74d900b6b21af0680",
+      "lines": [
+        470,
+        471,
+        497,
+        498
+      ]
+    },
+    {
+      "blob": "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+      "lines": [
+        540,
+        541,
+        568,
+        569
+      ]
+    },
+    {
+      "blob": "cd7535344c1a5c33e3c44db03c73ffb608a7d0d6",
+      "lines": [
+        550,
+        551,
+        578,
+        579
+      ]
+    },
+    {
+      "blob": "258039465a6ee33a9fc0ceb905e5adaa8a87daca",
+      "lines": [
+        550,
+        551,
+        578,
+        579
+      ]
+    },
+    {
+      "blob": "d5b92a57cff2f69c0be67a2c4f7a3b4b94f2cbb6",
+      "lines": [
+        550,
+        551,
+        578,
+        579
+      ]
+    },
+    {
+      "blob": "d969428b1fabdc9943f221b182c3e34ed876cd73",
+      "lines": [
+        552,
+        553,
+        580,
+        581
+      ]
+    },
+    {
+      "blob": "0ca427db36e2e4050de15ebbda553d8391efb139",
+      "lines": [
+        572,
+        573,
+        603,
+        604
+      ]
+    },
+    {
+      "blob": "5e93fb4b334facea3e0b80bfb79ba5a563d63e30",
+      "lines": [
+        614,
+        615,
+        651,
+        652
+      ]
+    },
+    {
+      "blob": "e8149dd5b0e8cf8d8de256ffb813aaed6617b30e",
+      "lines": [
+        612,
+        613,
+        649,
+        650
+      ]
+    },
+    {
+      "blob": "45edc13e194ae349585ca4bdb34289c730d5c417",
+      "lines": [
+        616,
+        617,
+        618,
+        619,
+        655,
+        656,
+        657,
+        658
+      ]
+    },
+    {
+      "blob": "98f65895c0338614e1cee2bf3f084cbb82b14f18",
+      "lines": [
+        645,
+        646,
+        647,
+        648,
+        684,
+        685,
+        686,
+        687
+      ]
+    },
+    {
+      "blob": "8596b112f56ed92f7269d788cd7f2a4d4e4748fd",
+      "lines": [
+        642,
+        643,
+        644,
+        645,
+        681,
+        682,
+        683,
+        684
+      ]
+    },
+    {
+      "blob": "46dc235281de29303f29b924e79bd47335d2fac5",
+      "lines": [
+        655,
+        656,
+        657,
+        658,
+        696,
+        697,
+        698,
+        699
+      ]
+    },
+    {
+      "blob": "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+      "lines": [
+        655,
+        656,
+        657,
+        658,
+        696,
+        697,
+        698,
+        699
+      ]
+    },
+    {
+      "blob": "72483e09d92c465ed797193bd8b822d0519e92be",
+      "lines": [
+        662,
+        663,
+        664,
+        665,
+        709,
+        710,
+        711,
+        712
+      ]
+    },
+    {
+      "blob": "6ede337e5f088f049ebe9aaf6473c936823e2aff",
+      "lines": [
+        671,
+        672,
+        673,
+        674,
+        718,
+        719,
+        720,
+        721
+      ]
+    },
+    {
+      "blob": "6080febeae322ea3a468711cea6c54fad3af14cf",
+      "lines": [
+        671,
+        672,
+        673,
+        674,
+        718,
+        719,
+        720,
+        721
+      ]
+    },
+    {
+      "blob": "57799f9e4227fd14f66d5fda6c6bd756d1588fd0",
+      "lines": [
+        672,
+        673,
+        674,
+        675,
+        676,
+        721,
+        722,
+        723,
+        724,
+        725
+      ]
+    },
+    {
+      "blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "lines": [
+        677,
+        678,
+        679,
+        680,
+        681,
+        726,
+        727,
+        728,
+        729,
+        730
+      ]
+    },
+    {
+      "blob": "74272921be72db88ea4bbe5f9c7764862b160fc1",
+      "lines": [
+        709,
+        710,
+        711,
+        712,
+        713,
+        714,
+        764,
+        765,
+        766,
+        767,
+        768,
+        769
+      ]
+    },
+    {
+      "blob": "0a0bc884c41c56c7692dfe2fb0796d606a399fe6",
+      "lines": [
+        709,
+        710,
+        711,
+        712,
+        713,
+        714,
+        764,
+        765,
+        766,
+        767,
+        768,
+        769
+      ]
+    },
+    {
+      "blob": "324bb89d6fbad27e72809d87099018d9ea8b2e1c",
+      "lines": [
+        827,
+        828,
+        829,
+        830,
+        831,
+        832,
+        865,
+        866,
+        867,
+        868,
+        869,
+        870
+      ]
+    },
+    {
+      "blob": "39e536867fd72613fe2ee502294cca770ad4ffee",
+      "lines": [
+        827,
+        828,
+        829,
+        830,
+        831,
+        832,
+        865,
+        866,
+        867,
+        868,
+        869,
+        870
+      ]
+    },
+    {
+      "blob": "5a529eb6691696149d6c777fb226a23d6630c0cc",
+      "lines": [
+        1088,
+        1089,
+        1090,
+        1091,
+        1092,
+        1093,
+        1150,
+        1151,
+        1152,
+        1153,
+        1154,
+        1155
+      ]
+    },
+    {
+      "blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "lines": [
+        1088,
+        1089,
+        1090,
+        1091,
+        1092,
+        1093,
+        1150,
+        1151,
+        1152,
+        1153,
+        1154,
+        1155
+      ]
+    },
+    {
+      "blob": "e5c17d3e1ba754d3e09fc70e8845d3c68b0803cd",
+      "lines": [
+        1155,
+        1156,
+        1157,
+        1158,
+        1159,
+        1160,
+        1161,
+        1218,
+        1219,
+        1222,
+        1223,
+        1224,
+        1225,
+        1226
+      ]
+    },
+    {
+      "blob": "3bcc486ea07d312c821071c89500e5f3070c2bcc",
+      "lines": [
+        1155,
+        1156,
+        1157,
+        1158,
+        1159,
+        1160,
+        1161,
+        1218,
+        1219,
+        1222,
+        1223,
+        1224,
+        1225,
+        1226
+      ]
+    }
+  ],
+  "findings": [
+    "4.1.0 through 4.3.3: toInt converts missing/malformed input to zero; controller maps all nonpositive speed limits to -1. Positive integers pass through.",
+    "4.3.4 onwards: parseInt fallback is -1, successful signed values are forwarded without the prior positive-only normalization. Ratio and seeding time are parsed with symbolic global defaults. This does not establish downstream behavior for zero or negative values.",
+    "4.6.0 adds inactiveSeedingTimeLimit with symbolic global inactive default.",
+    "5.0.0 introduces shareLimitAction in addAction; do not conflate this with availability of the separate setShareLimits action parameter.",
+    "5.2.0 changes the symbolic ratio and seeding time defaults to DEFAULT_*; numeric values and semantic inheritance must be checked against their definitions and downstream handling.",
+    "5.3.0 adds shareLimitsMode, forwarding mode and action into the nested shareLimits object."
+  ],
+  "policy": "Do not add implicit numeric overrides to the existing native add workflow solely because an endpoint accepts them. Extend capability and functional tests when implementing explicit overrides; keep omitted fields omitted.",
+  "pending": [
+    "parseInt/parseDouble helper behavior and enum parsing details",
+    "Exact numeric constant values, unit conversion, range handling, special values and enforcement through session/libtorrent",
+    "Metadata cache and asynchronous addition lifecycle",
+    "Live daemon verification"
+  ]
+}
