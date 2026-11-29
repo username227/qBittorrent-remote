@@ -417,6 +417,37 @@ class EvidenceTests(unittest.TestCase):
             self.assertIn((src["representative_version"], src["commit"], src["blob"]),
                           [(r["version"], r["commit"], r["session_blob"]) for r in rows])
 
+    def test_historical_category_path_helpers_complete_release_inventory(self):
+        session = json.loads((ROOT / "share-limit-session-review.json").read_text(encoding="utf-8"))
+        review = json.loads((ROOT / "torrent-add-category-path-review.json").read_text(encoding="utf-8"))
+        historical = review["historical_helpers"]
+        expected = [r for r in session["releases"] if tuple(map(int, r["version"].split("."))) < (4, 5, 0)]
+        rows = historical["releases"]
+        self.assertEqual(rows, [{"version": r["version"], "commit": r["commit"], "session_blob": r["blob"]}
+                                for r in expected])
+        self.assertEqual(historical["counts"], {"releases": 36, "session_blobs": 29, "helper_body_groups": 3})
+        self.assertEqual(review["total_coverage"], {"releases": 68, "session_blobs": 50, "helper_body_groups": 8})
+        sources = {r["blob"]: r for r in historical["sources"]}
+        self.assertEqual(len(sources), 29)
+        self.assertEqual(set(sources), {r["session_blob"] for r in rows})
+        self.assertEqual({r["group"] for r in sources.values()}, {0, 1, 2})
+        for row in rows:
+            v = tuple(map(int, row["version"].split(".")))
+            group = 0 if v < (4, 2, 0) else 1 if v < (4, 4, 0) else 2
+            src = sources[row["session_blob"]]
+            self.assertEqual(src["group"], group)
+            self.assertEqual(src["path"], "src/base/bittorrent/session.cpp")
+            self.assertEqual(len(src["method_lines"]), (3, 3, 4)[group])
+            self.assertEqual(src["method_lines"], sorted(set(src["method_lines"])))
+            self.assertTrue(all(line > 0 for line in src["method_lines"]))
+        for src in sources.values():
+            self.assertIn((src["representative_version"], src["commit"], src["blob"]),
+                          [(r["version"], r["commit"], r["session_blob"]) for r in rows])
+        self.assertEqual(len(set(sources) | {r["blob"] for r in review["sources"]}), 50)
+        self.assertEqual(rows + review["releases"],
+                         [{"version": r["version"], "commit": r["commit"], "session_blob": r["blob"]}
+                          for r in session["releases"]])
+
     def test_torrent_add_response_review_covers_release_lock(self):
         lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
         prior = json.loads((ROOT / "torrent-share-write-review.json").read_text(encoding="utf-8"))
