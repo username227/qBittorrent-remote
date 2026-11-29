@@ -1190,7 +1190,30 @@ public:
                             response = "Forbidden";
                         }
 
-                        if (m_modernResponses && code == 200 && fields.value(0) == "POST"
+                        if (path == "/api/v2/torrents/add" && hasCookie && !m_rejectCommands
+                            && m_addResponseCode != 0)
+                        {
+                            code = m_addResponseCode;
+                            response = m_addResponse;
+                        }
+                        else if (path == "/api/v2/torrents/add" && hasCookie && m_modernResponses
+                                 && code == 200 && response == "Ok.")
+                        {
+                            // The modern addition endpoint is an exception to
+                            // the general empty 204 mutation response.
+                            const QUrlQuery form(QString::fromUtf8(body));
+                            int count = body.count(QByteArrayLiteral("name=\"torrents\"; filename=\""));
+                            if (count == 0)
+                                count = form.queryItemValue(QStringLiteral("urls"), QUrl::FullyDecoded)
+                                    .split(QLatin1Char('\n'), Qt::SkipEmptyParts).size();
+                            QJsonArray ids;
+                            for (int i = 0; i < count; ++i)
+                                ids.append(QString::number(i + 1, 16).rightJustified(40, QLatin1Char('0')));
+                            response = QJsonDocument(QJsonObject{{"success_count", count},
+                                {"failure_count", 0}, {"pending_count", 0},
+                                {"added_torrent_ids", ids}}).toJson(QJsonDocument::Compact);
+                        }
+                        else if (m_modernResponses && code == 200 && fields.value(0) == "POST"
                             && response == "Ok.")
                         {
                             code = 204;
@@ -1302,6 +1325,8 @@ public:
         m_modernResponses = true;
         setReportedVersions(QStringLiteral("v5.3.0"), QStringLiteral("2.16.0"));
     }
+    void setAddResponse(int code, const QByteArray &body)
+    { m_addResponseCode = code; m_addResponse = body; }
     void setReportedVersions(const QString &qbtVersion, const QString &apiVersion)
     {
         m_reportedQbtVersion = qbtVersion.toUtf8();
@@ -1509,6 +1534,8 @@ private:
     int m_buildInfoRequests = 0;
     QByteArray m_reportedQbtVersion = QByteArrayLiteral("v5.1.4");
     QByteArray m_reportedApiVersion = QByteArrayLiteral("2.11.3");
+    int m_addResponseCode = 0;
+    QByteArray m_addResponse;
     int m_logouts = 0;
     bool m_demoTorrents = false;
     QJsonObject m_sidebarSnapshot;
@@ -12430,6 +12457,66 @@ private slots:
             prefs.reject();
             QCOMPARE(server->commandsFor("/api/v2/torrents/add"), 0);
         }
+    }
+
+    void torrentAdditionResponseContracts_data()
+    {
+        QTest::addColumn<int>("code");
+        QTest::addColumn<QByteArray>("body");
+        QTest::addColumn<bool>("accepted");
+        QTest::addColumn<bool>("cleanup");
+        QTest::addColumn<QString>("errorFragment");
+        const QByteArray id(40, 'a');
+        const auto result = [&id](int success, int failure, int pending) {
+            QJsonArray ids;
+            for (int i = 0; i < success; ++i) ids.append(QString::fromLatin1(id));
+            return QJsonDocument(QJsonObject{{"success_count", success}, {"failure_count", failure},
+                {"pending_count", pending}, {"added_torrent_ids", ids}}).toJson(QJsonDocument::Compact);
+        };
+        QTest::newRow("legacy-accepted") << 200 << QByteArray("Ok.") << true << true << QString();
+        QTest::newRow("legacy-rejected") << 200 << QByteArray("Fails.") << false << false << QString("No new torrents");
+        QTest::newRow("modern-all-accepted") << 200 << result(2, 0, 0) << true << true << QString();
+        QTest::newRow("modern-partial") << 200 << result(1, 1, 0) << false << false << QString("Partially accepted");
+        QTest::newRow("modern-pending") << 202 << result(1, 0, 1) << true << false << QString();
+        QTest::newRow("modern-all-pending") << 202 << result(0, 0, 2) << true << false << QString();
+        QTest::newRow("bad-count") << 200 << result(1, 0, 0) << false << false << QString("Unexpected");
+        QTest::newRow("wrong-status") << 200 << result(1, 0, 1) << false << false << QString("Unexpected");
+        QTest::newRow("malformed") << 200 << QByteArray("{}") << false << false << QString("Unexpected");
+        QTest::newRow("html") << 200 << QByteArray("<html>proxy</html>") << false << false << QString("Unexpected");
+        QTest::newRow("empty") << 204 << QByteArray() << false << false << QString("204");
+        QTest::newRow("conflict") << 409 << QByteArray() << false << false << QString("409");
+        QTest::newRow("bad-metadata") << 415 << QByteArray() << false << false << QString("415");
+    }
+
+    void torrentAdditionResponseContracts()
+    {
+        QFETCH(int, code);
+        QFETCH(QByteArray, body);
+        QFETCH(bool, accepted);
+        QFETCH(bool, cleanup);
+        QFETCH(QString, errorFragment);
+        DemoQbittorrentServer server(true);
+        if (body != "Ok." && body != "Fails.")
+            server.setReportedVersions("v5.3.1", "2.16.0");
+        server.setAddResponse(code, body);
+        QVERIFY(server.start());
+        Remote::RemoteSession session;
+        const Remote::ServerProfile profile{{}, "Response fixture", server.url(), "demo", false, false};
+        QSignalSpy connected(&session, &Remote::RemoteSession::connected);
+        QSignalSpy succeeded(&session, &Remote::RemoteSession::operationSucceeded);
+        QSignalSpy failed(&session, &Remote::RemoteSession::operationFailed);
+        session.connectToServer(profile, "demo-password");
+        QTRY_COMPARE_WITH_TIMEOUT(connected.count(), 1, 6000);
+        bool cleanupAuthorized = false;
+        session.addTorrentFiles({{"one.torrent", "metadata1"}, {"two.torrent", "metadata2"}},
+            {}, [&cleanupAuthorized]() { cleanupAuthorized = true; });
+        QTRY_COMPARE_WITH_TIMEOUT(succeeded.count() + failed.count(), 1, 6000);
+        QCOMPARE(succeeded.count(), accepted ? 1 : 0);
+        QCOMPARE(cleanupAuthorized, cleanup);
+        if (!accepted) QVERIFY(failed.at(0).at(1).toString().contains(errorFragment));
+        // Pending and failed responses must not stall the authenticated queue.
+        session.addTorrentTrackers(QString(40, QLatin1Char('b')), {"https://tracker.example/announce"});
+        QTRY_COMPARE_WITH_TIMEOUT(server.commandsFor("/api/v2/torrents/addTrackers"), 1, 6000);
     }
 
     void torrentFileUploadPreservesBinaryMetadata()

@@ -224,11 +224,11 @@ private:
                         const QString &description, bool checkAccepted = false,
                         std::function<void()> onAccepted = {},
                         std::function<void(const QString &)> onRejected = {},
-                        bool reportOperation = true);
+                        bool reportOperation = true, qsizetype additionCount = 0);
     void checkReply(QNetworkReply *reply,
                     const std::function<void(const QByteArray &)> &onSuccess,
                     const std::function<void(const QString &)> &onFailure = {},
-                    bool allowNoContent = false);
+                    bool allowNoContent = false, bool allowAccepted = false);
     void fail(const QString &reason);
 
     struct QueuedOperation
@@ -256,6 +256,7 @@ private:
         ArrayResult onJsonArray;
         BytesResult onBytes;
         bool reportOperation = true;
+        qsizetype additionCount = 0;
     };
 
     QNetworkAccessManager m_network;

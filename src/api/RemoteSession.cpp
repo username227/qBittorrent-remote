@@ -349,7 +349,7 @@ void RemoteSession::checkReply(
     QNetworkReply *reply,
     const std::function<void(const QByteArray &)> &onSuccess,
     const std::function<void(const QString &)> &onFailure,
-    bool allowNoContent)
+    bool allowNoContent, bool allowAccepted)
 {
     if (m_pendingReply != reply)
     {
@@ -420,7 +420,8 @@ void RemoteSession::checkReply(
             reject(tr("Cannot reach the server: %1").arg(errorText));
         return;
     }
-    if (status != 200 && !(allowNoContent && status == 204))
+    if (status != 200 && !(allowNoContent && status == 204)
+        && !(allowAccepted && status == 202))
     {
         reject(tr("Unexpected HTTP response: %1").arg(status));
         return;
@@ -575,7 +576,7 @@ void RemoteSession::queueOperation(const QString &endpoint, const QByteArray &bo
                                    const QString &description, bool checkAccepted,
                                    std::function<void()> onAccepted,
                                    std::function<void(const QString &)> onRejected,
-                                   bool reportOperation)
+                                   bool reportOperation, qsizetype additionCount)
 {
     if (!m_connected || !m_address)
     {
@@ -590,6 +591,7 @@ void RemoteSession::queueOperation(const QString &endpoint, const QByteArray &bo
     operation.onAccepted = std::move(onAccepted);
     operation.onRejected = std::move(onRejected);
     operation.reportOperation = reportOperation;
+    operation.additionCount = additionCount;
     m_operations.enqueue(std::move(operation));
     pumpOperations();
 }
@@ -1048,8 +1050,66 @@ void RemoteSession::pumpOperations()
         ? m_network.get(request) : m_network.post(request, operation.body);
     armReply(reply);
     connect(reply, &QNetworkReply::finished, this, [this, reply, operation]() {
-        checkReply(reply, [this, operation](const QByteArray &response) {
-            if (operation.exportRequest)
+        const int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+        checkReply(reply, [this, operation, status](const QByteArray &response) {
+            if (operation.additionCount > 0)
+            {
+                // Legacy Ok. is only aggregate acceptance; modern results
+                // account for each source, including asynchronous downloads.
+                // Neither is proof of a completed addition. Original-file
+                // deletion still requires independent synchronized identity.
+                const auto reject = [this, &operation](const QString &reason) {
+                    if (operation.reportOperation)
+                        emit operationFailed(operation.description, reason);
+                    if (operation.onRejected) operation.onRejected(reason);
+                };
+                const QByteArray body = response.trimmed();
+                if (status == 200 && body == QByteArrayLiteral("Ok."))
+                {
+                    if (operation.reportOperation)
+                        emit operationSucceeded(operation.description);
+                    if (operation.onAccepted) operation.onAccepted();
+                    return;
+                }
+                if (status == 200 && body == QByteArrayLiteral("Fails."))
+                {
+                    reject(tr("No new torrents were accepted. An existing torrent may still have received metadata or trackers."));
+                    return;
+                }
+
+                QJsonParseError error;
+                const auto json = QJsonDocument::fromJson(response, &error);
+                const auto object = json.object();
+                const int success = object.value(QStringLiteral("success_count")).toInt(-1);
+                const int failure = object.value(QStringLiteral("failure_count")).toInt(-1);
+                const int pending = object.value(QStringLiteral("pending_count")).toInt(-1);
+                const auto ids = object.value(QStringLiteral("added_torrent_ids"));
+                static const QRegularExpression canonicalID(QStringLiteral("^[0-9a-fA-F]{40}$"));
+                bool valid = error.error == QJsonParseError::NoError && json.isObject()
+                    && success >= 0 && failure >= 0 && pending >= 0
+                    && qint64(success) + failure + pending == operation.additionCount
+                    && (success > 0 || pending > 0)
+                    && ids.isArray() && ids.toArray().size() == success
+                    && ((status == 202) == (pending > 0));
+                for (const auto &id : ids.toArray())
+                    valid = valid && id.isString() && canonicalID.match(id.toString()).hasMatch();
+                if (!valid)
+                {
+                    reject(tr("Unexpected torrent addition response. Check the synchronized torrent list before retrying."));
+                    return;
+                }
+                if (failure > 0)
+                {
+                    reject(tr("Partially accepted: %1 accepted, %2 failed, %3 pending. Check the torrent list before retrying.")
+                        .arg(success).arg(failure).arg(pending));
+                    return;
+                }
+                if (operation.reportOperation)
+                    emit operationSucceeded(operation.description);
+                // Do not authorize post-add cleanup for still-pending work.
+                if (pending == 0 && operation.onAccepted) operation.onAccepted();
+            }
+            else if (operation.exportRequest)
             {
                 if (response.isEmpty() || response.size() > 32 * 1024 * 1024)
                 {
@@ -1193,8 +1253,18 @@ void RemoteSession::pumpOperations()
                 if (operation.onAccepted)
                     operation.onAccepted();
             }
-        }, [this, operation](const QString &reason) {
-            if (operation.detailsRequest)
+        }, [this, operation, status](const QString &reason) {
+            if (operation.additionCount > 0 && (status == 409 || status == 415 || status == 400))
+            {
+                const QString detail = status == 409
+                    ? tr("No new torrents were accepted (HTTP 409). An existing torrent may still have received metadata or trackers.")
+                    : status == 415
+                        ? tr("Invalid torrent metadata (HTTP 415). Earlier items may already have been submitted.")
+                        : tr("Invalid torrent addition parameters (HTTP 400). Earlier items may already have been submitted.");
+                if (operation.reportOperation) emit operationFailed(operation.description, detail);
+                if (operation.onRejected) operation.onRejected(detail);
+            }
+            else if (operation.detailsRequest)
             {
                 if (operation.detailGeneration == m_detailGeneration)
                 {
@@ -1220,7 +1290,9 @@ void RemoteSession::pumpOperations()
                 if (operation.onRejected)
                     operation.onRejected(reason);
             }
-        }, !operation.detailsRequest && !operation.exportRequest && !operation.jsonObjectRequest && !operation.jsonArrayRequest && !operation.bytesRequest);
+        }, operation.additionCount == 0 && !operation.detailsRequest && !operation.exportRequest
+            && !operation.jsonObjectRequest && !operation.jsonArrayRequest && !operation.bytesRequest,
+            operation.additionCount > 0);
         // Continue the queue even when an individual command was rejected.
         if (m_connected && !m_pendingReply)
             QTimer::singleShot(0, this, &RemoteSession::pumpOperations);
@@ -1998,7 +2070,7 @@ void RemoteSession::addTorrentUrls(const QString &urls, const AddTorrentOptions 
     queueOperation(QStringLiteral("api/v2/torrents/add"),
                    body,
                    QByteArrayLiteral("application/x-www-form-urlencoded"),
-                   tr("Add torrent links"), true);
+                   tr("Add torrent links"), true, {}, {}, true, checked.size());
 }
 
 void RemoteSession::addTorrentTrackers(const QString &hash, const QStringList &urls)
@@ -2536,7 +2608,8 @@ void RemoteSession::addTorrentFiles(const QList<TorrentUpload> &files,
     const bool reportOperation = !rejected;
     queueOperation(QStringLiteral("api/v2/torrents/add"), body,
                    QByteArrayLiteral("multipart/form-data; boundary=") + boundary,
-                   description, true, std::move(accepted), std::move(rejected), reportOperation);
+                   description, true, std::move(accepted), std::move(rejected), reportOperation,
+                   files.size());
 }
 
 bool RemoteSession::isConnected() const noexcept
