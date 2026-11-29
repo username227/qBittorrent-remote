@@ -206,6 +206,36 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(methods["totalSeedsCount"][1]["first_release"], "4.5.0")
         self.assertEqual(methods["activeTime"][1]["first_release"], "4.2.0")
 
+    def test_metadata_share_getter_review_covers_release_lock(self):
+        lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
+        review = json.loads((ROOT / "torrent-metadata-share-review.json").read_text(encoding="utf-8"))
+        rows = review["releases"]
+        self.assertEqual([(r["version"], r["commit"]) for r in rows],
+                         [(r["version"], r["commit"]) for r in lock["releases"]])
+        self.assertEqual(len({r["backend_blob"] for r in rows}), 44)
+        self.assertEqual(len({r["properties_blob"] for r in rows}), 31)
+        properties, methods = review["properties_variants"], review["methods"]
+        self.assertEqual(len(properties), 7)
+        seen = set()
+        for row in rows:
+            for key in ("backend_blob", "properties_blob"):
+                self.assertRegex(row[key], r"^[0-9a-f]{40}$")
+            i = row["properties_revision"]
+            self.assertTrue(0 <= i < len(properties))
+            if i not in seen:
+                self.assertEqual(properties[i]["first_release"], row["version"])
+            seen.add(i)
+            self.assertEqual(set(row["methods"]), set(methods))
+            for name, index in row["methods"].items():
+                if index is not None:
+                    self.assertTrue(0 <= index < len(methods[name]))
+        self.assertEqual(seen, set(range(len(properties))))
+        self.assertEqual(methods["hasMetadata"][1]["first_release"], "4.3.2")
+        self.assertEqual(methods["effectiveRatioLimit"][0]["first_release"], "5.2.0")
+        self.assertEqual(methods["effectiveShareLimits"][0]["first_release"], "5.3.0")
+        self.assertEqual(properties[4]["first_release"], "4.5.1")
+        self.assertEqual(properties[5]["first_release"], "5.0.0")
+
     def test_empty_4_1_0_live_evidence(self):
         evidence = json.loads((ROOT / "evidence/qbt-4.1.0-baseline.json").read_text(encoding="utf-8"))
         self.assertEqual(evidence["expected_daemon"], "4.1.0")

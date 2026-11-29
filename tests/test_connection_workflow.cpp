@@ -3368,6 +3368,22 @@ private slots:
         QCOMPARE(elapsed->text(), QString("—"));
         QCOMPARE(eta->text(), QString("—"));
         QCOMPARE(dl->text(), QString("—"));
+        const auto privacy = properties.findChild<QLabel *>("labelPrivateVal");
+        QVERIFY(privacy);
+        // Explicit null is authoritative even if the deprecated flag is false.
+        properties.displayDetails(hash, 0, QJsonObject{{"private", true}, {"is_private", false}});
+        QCOMPARE(privacy->text(), QString("Yes"));
+        properties.displayDetails(hash, 0, QJsonObject{{"private", QJsonValue(QJsonValue::Null)},
+            {"is_private", false}, {"has_metadata", false}, {"pieces_num", -1}});
+        QCOMPARE(privacy->text(), QString("—"));
+        properties.displayDetails(hash, 0, QJsonObject{{"is_private", false}, {"pieces_num", 4}});
+        QCOMPARE(privacy->text(), QString("No"));
+        properties.displayDetails(hash, 0, QJsonObject{{"is_private", false}, {"pieces_num", -1}});
+        QCOMPARE(privacy->text(), QString("—"));
+        properties.displayDetails(hash, 0, QJsonObject{{"is_private", true}, {"pieces_num", 4}});
+        QCOMPARE(privacy->text(), QString("Yes"));
+        properties.displayDetails(hash, 0, QJsonObject{});
+        QCOMPARE(privacy->text(), QString("—"));
     }
 
     void historicalLoginFailures()
