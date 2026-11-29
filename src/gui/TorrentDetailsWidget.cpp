@@ -1250,8 +1250,22 @@ void TorrentDetailsWidget::displayGeneral(const QJsonObject &p)
     setValue("labelAddedOnVal", dateText(p.value(QStringLiteral("addition_date")), m_dateFormat));
     setValue("labelCompletedOnVal", dateText(p.value(QStringLiteral("completion_date")), m_dateFormat));
     setValue("labelCreatedOnVal", dateText(p.value(QStringLiteral("creation_date")), m_dateFormat));
-    if (const auto v = p.value(QStringLiteral("is_private")); v.isBool())
-        setValue("labelPrivateVal", v.toBool() ? tr("Yes") : tr("No"));
+    // Modern privacy is nullable: the deprecated boolean can be false
+    // even when the torrent has no metadata. On older servers a valid
+    // piece count (or a positive private flag) establishes metadata.
+    QJsonValue privacy = p.value(QStringLiteral("private"));
+    const auto metadata = p.value(QStringLiteral("has_metadata"));
+    if (metadata.isBool() && !metadata.toBool())
+        privacy = QJsonValue(QJsonValue::Null);
+    else if (privacy.isUndefined())
+    {
+        const auto legacy = p.value(QStringLiteral("is_private"));
+        if (legacy.isBool() && (legacy.toBool() || metadata.toBool()
+            || p.value(QStringLiteral("pieces_num")).toInteger(-1) >= 0))
+            privacy = legacy;
+    }
+    setValue("labelPrivateVal", privacy.isBool()
+        ? (privacy.toBool() ? tr("Yes") : tr("No")) : QStringLiteral("—"));
     setValue("labelSavePathVal",
              p.value(QStringLiteral("save_path")).toString(
                  m_summary.value(QStringLiteral("save_path")).toString(QStringLiteral("—"))));

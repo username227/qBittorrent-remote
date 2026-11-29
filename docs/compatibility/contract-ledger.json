@@ -522,6 +522,42 @@
         "historicalTorrentNumericPresentation",
         "test_torrent_metric_backend_review_covers_release_lock"
       ]
+    },
+    {
+      "id": "torrent-metadata-share-getters",
+      "scope": "Selected metadata and configured/effective share-limit getters and properties assignments across 68 releases",
+      "status": "source-reviewed-partial",
+      "findings": "Recorded 44 backend blobs and 31 properties-controller blobs. General privacy presentation honors nullable canonical value, does not infer public from missing metadata or retain stale display. Version-aware protocol hash identity, transitive session/category defaults and mutation contracts remain pending.",
+      "evidence": [
+        {
+          "release": "4.5.1",
+          "path": "src/base/bittorrent/torrentinfo.cpp",
+          "blob": "e2b7533df2929c9412038d04af40e94d9f633ef7",
+          "commit": "927732f1900efcc7a6102c605c513e9f4b7f6454"
+        },
+        {
+          "release": "5.0.0",
+          "path": "src/base/bittorrent/torrentinfo.cpp",
+          "blob": "eecd9d33acdd457574c763f64dc0479311502",
+          "commit": "cce295faeb27ebf9d57498ac5e35490c845b9d4f"
+        },
+        {
+          "release": "4.3.4",
+          "path": "src/base/bittorrent/infohash.cpp",
+          "blob": "7651136820cac5f7d9c46fef2885ab9e0f8fadd5",
+          "commit": "f7e6b964931c305c4a341c75e4b32e4e7b1443ce"
+        },
+        {
+          "release": "5.3.1",
+          "path": "src/base/bittorrent/sharelimits.h",
+          "blob": "14b9f6b1e9490503339393afb03f1c4799531d8f",
+          "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0"
+        }
+      ],
+      "regression_tests": [
+        "historicalTorrentNumericPresentation",
+        "test_metadata_share_getter_review_covers_release_lock"
+      ]
     }
   ],
   "adjacent_status": [
