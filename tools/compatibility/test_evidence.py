@@ -645,6 +645,39 @@ class EvidenceTests(unittest.TestCase):
         self.assertNotEqual(rows[0]["category_options_blob"], rows[-1]["category_options_blob"])
         self.assertEqual(review["status"], "source-reviewed-partial")
 
+    def test_add_numeric_contract_covers_release_lock(self):
+        lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
+        prior = json.loads((ROOT / "torrent-add-parameter-review.json").read_text(encoding="utf-8"))
+        review = json.loads((ROOT / "torrent-add-numeric-review.json").read_text(encoding="utf-8"))
+        rows, variants = review["releases"], review["variants"]
+        self.assertEqual(review["status"], "source-reviewed-partial")
+        self.assertEqual([(r["version"], r["commit"]) for r in rows],
+                         [(r["version"], r["commit"]) for r in lock["releases"]])
+        self.assertEqual(len(rows), 68)
+        self.assertEqual([r["controller_blob"] for r in rows],
+                         [r["controller_blob"] for r in prior["releases"]])
+        blobs = [b for v in variants for b in v["blobs"]]
+        self.assertEqual(len(blobs), 31)
+        self.assertEqual(len(set(blobs)), 31)
+        self.assertEqual([v["first_release"] for v in variants],
+                         ["4.1.0", "4.3.4", "4.6.0", "5.0.0", "5.2.0", "5.3.0"])
+        self.assertEqual(review["counts"], {"releases": 68, "controller_blobs": 31, "profiles": 6})
+        self.assertEqual(set(blobs), {r["controller_blob"] for r in rows})
+        citations = {r["blob"]: r["lines"] for r in review["source_lines"]}
+        self.assertEqual(len(review["source_lines"]), 31)
+        self.assertEqual(set(citations), set(blobs))
+        for row in rows:
+            version = tuple(map(int, row["version"].split(".")))
+            variant = variants[row["variant"]]
+            self.assertIn(row["controller_blob"], variant["blobs"])
+            self.assertEqual(variant["ratio_default"] is not None, version >= (4, 3, 4))
+            self.assertEqual(variant["inactive_time_default"] is not None, version >= (4, 6, 0))
+            self.assertEqual(variant["share_limit_action_default"] is not None, version >= (5, 0, 0))
+            self.assertEqual(variant["share_limits_mode_default"] is not None, version >= (5, 3, 0))
+            lines = citations[row["controller_blob"]]
+            self.assertEqual(lines, sorted(set(lines)))
+            self.assertTrue(all(isinstance(n, int) and n > 0 for n in lines))
+
     def test_empty_4_1_0_live_evidence(self):
         evidence = json.loads((ROOT / "evidence/qbt-4.1.0-baseline.json").read_text(encoding="utf-8"))
         self.assertEqual(evidence["expected_daemon"], "4.1.0")
