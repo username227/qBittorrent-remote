@@ -290,6 +290,23 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(properties[4]["first_release"], "4.5.1")
         self.assertEqual(properties[5]["first_release"], "5.0.0")
 
+    def test_torrent_add_response_review_covers_release_lock(self):
+        lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
+        prior = json.loads((ROOT / "torrent-share-write-review.json").read_text(encoding="utf-8"))
+        review = json.loads((ROOT / "torrent-add-response-review.json").read_text(encoding="utf-8"))
+        rows = review["releases"]
+        self.assertEqual([(r["version"], r["commit"]) for r in rows],
+                         [(r["version"], r["commit"]) for r in lock["releases"]])
+        self.assertEqual([r["controller_blob"] for r in rows],
+                         [r["controller_blob"] for r in prior["releases"]])
+        self.assertEqual(review["counts"], {"releases": 68, "controller_blobs": 31,
+                                            "response_contracts": 2})
+        self.assertEqual(len({r["controller_blob"] for r in rows}), 31)
+        for r in rows:
+            version = tuple(map(int, r["version"].split(".")))
+            self.assertEqual(r["contract"], "legacy" if version < (5, 2, 0) else "structured")
+        self.assertEqual(review["status"], "source-reviewed-partial")
+
     def test_metadata_attachment_review_covers_release_lock(self):
         lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
         backend = json.loads((ROOT / "torrent-metadata-share-review.json").read_text(encoding="utf-8"))
