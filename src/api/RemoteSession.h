@@ -135,6 +135,8 @@ public:
     void requestProcessInfo(PreferencesResult received, PreferencesError failed);
     using ArrayResult = std::function<void(const QJsonArray &)>;
     void requestLog(bool peers, int lastKnownId, ArrayResult received, PreferencesError failed);
+    // Independent read: must not alter the selected details generation or tracker edit cache.
+    void requestTrackerHealth(const QString &hash, ArrayResult received, PreferencesError failed);
     void requestDirectoryContent(const QString &path, bool directories, ArrayResult received, PreferencesError failed);
     bool supportsPathFreeSpace() const noexcept { return m_connected && m_capabilities.pathFreeSpace(); }
     void requestPathFreeSpace(const QString &path, std::function<void(qint64)> received, PreferencesError failed);

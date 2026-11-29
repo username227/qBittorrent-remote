@@ -383,6 +383,7 @@ if(BUILD_TESTING)
         longTorrentNameUsesAvailableWidthWithoutWrapping
         nearCompleteTorrentNeverDisplaysFullProgress
         upstreamTorrentStateColorsSurviveStalledAndQueuedStates
+        trackerHealthReadsAreScopedAndPreserveIndividualErrors
     )
 
     add_remote_workflow_group(remote_torrent_addition_workflow 90

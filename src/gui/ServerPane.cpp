@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "gui/ServerPane.h"
+#include "api/RemoteSession.h"
+#include <QPointer>
 #include "gui/BytePresentation.h"
 #include "gui/RemoteRssDialog.h"
 #include "gui/RemoteExecutionLogWidget.h"
@@ -634,7 +636,10 @@ void ServerPane::clearQueueCapability()
 void ServerPane::applySync(const QJsonObject &payload)
 {
     if (payload.value(QStringLiteral("full_update")).toBool())
+    {
         m_serverState = {};
+        resetTrackerHealth();
+    }
 
     const QJsonObject changes = payload.value(QStringLiteral("server_state")).toObject();
     for (auto it = changes.constBegin(); it != changes.constEnd(); ++it)
@@ -672,18 +677,40 @@ void ServerPane::applySync(const QJsonObject &payload)
         m_tags.insert(value.toString());
     for (const QJsonValue &value : payload.value(QStringLiteral("tags_removed")).toArray())
         m_tags.remove(value.toString());
+    QSet<QString> changedTrackerMembership;
     const QJsonObject trackers = payload.value(QStringLiteral("trackers")).toObject();
     for (auto it = trackers.constBegin(); it != trackers.constEnd(); ++it)
     {
         QSet<QString> hashes;
         for (const QJsonValue &hash : it.value().toArray())
             hashes.insert(hash.toString());
+        const auto old = m_trackers.value(it.key());
+        changedTrackerMembership.unite(old - hashes);
+        changedTrackerMembership.unite(hashes - old);
         m_trackers.insert(it.key(), hashes);
     }
     for (const QJsonValue &value : payload.value(QStringLiteral("trackers_removed")).toArray())
-        m_trackers.remove(value.toString());
+        changedTrackerMembership.unite(m_trackers.take(value.toString()));
 
+    // Discard an in-flight observation if its torrent or relevant flags
+    // change before the reply. Unrelated sync updates never cancel it.
+    if (!m_trackerHealthPendingHash.isEmpty())
+    {
+        const auto patch = payload.value(QStringLiteral("torrents")).toObject()
+            .value(m_trackerHealthPendingHash).toObject();
+        const auto old = m_model->torrents().value(m_trackerHealthPendingHash);
+        bool invalidated = changedTrackerMembership.contains(m_trackerHealthPendingHash);
+        for (const auto &key : {QStringLiteral("has_tracker_error"),
+             QStringLiteral("has_other_announce_error"), QStringLiteral("tracker"),
+             QStringLiteral("trackers_count")})
+            invalidated |= patch.contains(key) && patch.value(key) != old.value(key);
+        for (const auto &removed : payload.value(QStringLiteral("torrents_removed")).toArray())
+            invalidated |= removed.toString() == m_trackerHealthPendingHash;
+        if (invalidated) ++m_trackerHealthGeneration;
+    }
     m_model->applySync(payload);
+    for (const auto &hash : changedTrackerMembership)
+        m_model->invalidateTrackerHealth(hash);
     m_sidebar->setGroupActionsEnabled(m_hasFullSync);
     m_sidebar->updateCounts(m_model->torrents(), m_categories, m_tags, m_trackers);
     static_cast<TorrentFilterProxyModel *>(m_proxy)->refresh();
@@ -698,6 +725,35 @@ void ServerPane::applySync(const QJsonObject &payload)
         else
             updateSelectedTorrent();
     }
+}
+
+void ServerPane::resetTrackerHealth()
+{
+    ++m_trackerHealthGeneration;
+    m_trackerHealthPendingHash.clear();
+    ++m_trackerHealthRequestSerial;
+    m_model->clearTrackerHealth();
+}
+
+void ServerPane::checkTrackerHealth(Remote::RemoteSession *session)
+{
+    if (!session || !session->isConnected() || !m_trackerHealthPendingHash.isEmpty()
+        || !m_nextTrackerHealthRequest.hasExpired()) return;
+    const QString hash = m_model->nextTrackerHealthCheck();
+    if (hash.isEmpty()) return;
+    m_trackerHealthPendingHash = hash;
+    m_nextTrackerHealthRequest = QDeadlineTimer(1000);
+    const auto generation = m_trackerHealthGeneration;
+    const auto serial = ++m_trackerHealthRequestSerial;
+    const QPointer<ServerPane> pane(this);
+    const auto finish = [pane, hash, generation, serial](const QJsonArray &rows) {
+        if (!pane || pane->m_trackerHealthRequestSerial != serial
+            || pane->m_trackerHealthPendingHash != hash) return;
+        pane->m_trackerHealthPendingHash.clear();
+        if (pane->m_trackerHealthGeneration == generation)
+            pane->m_model->setTrackerHealth(hash, rows);
+    };
+    session->requestTrackerHealth(hash, finish, [finish](const QString &) { finish({}); });
 }
 
 namespace
@@ -1309,6 +1365,8 @@ void ServerPane::refreshSelectedDetails()
 
 void ServerPane::displayTorrentDetails(const QString &hash, int tab, const QJsonValue &data)
 {
+    if (tab == 1 && data.isArray())
+        m_model->setTrackerHealth(hash, data.toArray());
     m_details->displayDetails(hash, tab, data);
 }
 

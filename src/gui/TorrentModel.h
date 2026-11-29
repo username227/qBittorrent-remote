@@ -3,6 +3,8 @@
 
 #include <QAbstractTableModel>
 #include <QHash>
+#include <QDeadlineTimer>
+#include <QJsonArray>
 #include <QJsonObject>
 #include <QStringList>
 
@@ -25,6 +27,11 @@ public:
     QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
 
     void applySync(const QJsonObject &payload);
+    // Announce flags mean ANY tracker error; red needs confirmed total failure.
+    QString nextTrackerHealthCheck() const;
+    void setTrackerHealth(const QString &hash, const QJsonArray &trackers);
+    void invalidateTrackerHealth(const QString &hash);
+    void clearTrackerHealth();
     void clear();
     void setHideZeroValues(bool enabled, int mode);
     void setUseStateColors(bool enabled);
@@ -37,6 +44,14 @@ public:
     bool hasFullSync() const noexcept { return m_hasFullSync; }
 
 private:
+    struct TrackerHealth
+    {
+        bool allFailed = false;
+        QDeadlineTimer nextCheck;
+        QDeadlineTimer expires;
+    };
+    void repaintTrackerHealth(const QString &hash);
+    QHash<QString, TrackerHealth> m_trackerHealth;
     QHash<QString, QJsonObject> m_torrents;
     QStringList m_hashes;
     bool m_hasFullSync = false;

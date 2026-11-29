@@ -2686,6 +2686,7 @@ void MainWindow::disconnectConnection(const std::shared_ptr<SessionContext> &con
     connection->pendingOriginalDeletions.clear();
     connection->incompleteCompletionTimes.clear();
     connection->pane->clearQueueCapability();
+    connection->pane->resetTrackerHealth();
     connection->pane->setEnabled(false);
     QObject::disconnect(session, nullptr, this, nullptr);
     QObject::disconnect(session, nullptr, connection->pane, nullptr);
@@ -3765,6 +3766,7 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
             }
             const auto previousNodes = connection->pane->serverState().value(QStringLiteral("dht_nodes"));
             connection->pane->applySync(payload);
+            connection->pane->checkTrackerHealth(connection->session);
             const auto nodes = connection->pane->serverState().value(QStringLiteral("dht_nodes"));
             // One authenticated read when DHT telemetry first appears, and
             // another if a zero/nonzero transition suggests an external

@@ -12661,9 +12661,8 @@ private slots:
         QCOMPARE(model.index(7, 0).data(Qt::ForegroundRole).value<QColor>(),
                  QColor(dark ? QStringLiteral("#a371f7") : QStringLiteral("#8250df")));
 
-        // Both server-reported announce error classes override the normal
-        // palette, but warnings alone and absent flags do not. Exercise the
-        // actual painter, text preference, and incremental recovery.
+        // Individual announce flags do not prove total failure. Verify
+        // aggregate tracker observations, actual painting and recovery.
         const QColor normal(dark ? "#a371f7" : "#8250df");
         const QColor red(dark ? "#f85149" : "#cf222e");
         const auto patch = [&](const QJsonObject &flags) {
@@ -12691,11 +12690,33 @@ private slots:
         patch(QJsonObject{{"has_tracker_warning", true}});
         QCOMPARE(name.data(Qt::ForegroundRole).value<QColor>(), normal);
         QCOMPARE(paint(), normalBar);
+        const auto tracker = [](const QString &url, int status) {
+            return QJsonObject{{"url", url}, {"status", status}};
+        };
+        const auto working = tracker("https://tracker-one.example/announce", 2);
+        const auto failed = tracker("https://tracker-two.example/announce", 4);
+        const auto pseudo = tracker("** [DHT] **", 0);
         patch(QJsonObject{{"has_tracker_error", true}});
+        QCOMPARE(name.data(Qt::ForegroundRole).value<QColor>(), normal);
+        QCOMPARE(paint(), normalBar);
+        model.setTrackerHealth(hash, {working, failed, pseudo});
+        QCOMPARE(paint(), normalBar);
+        model.setTrackerHealth(hash, {tracker("https://tracker-one.example/announce", 1), failed});
+        QCOMPARE(paint(), normalBar);
+        model.setTrackerHealth(hash, {tracker("https://tracker-one.example/announce", 3), failed});
+        QCOMPARE(paint(), normalBar);
+        model.setTrackerHealth(hash, {QJsonObject{{"url", "https://tracker-one.example/announce"}}, failed});
+        QCOMPARE(paint(), normalBar);
+        model.setTrackerHealth(hash, {});
+        QCOMPARE(paint(), normalBar);
+        model.setTrackerHealth(hash, {tracker("https://tracker-one.example/announce", 4), failed, pseudo});
         QCOMPARE(name.data(Qt::ForegroundRole).value<QColor>(), red);
         QCOMPARE(progress.data(TorrentModel::StateColorRole).value<QColor>(), red);
         const auto errorBar = paint();
         QVERIFY(errorBar != normalBar);
+        model.setTrackerHealth(hash, {tracker("https://tracker-one.example/announce", 5),
+            tracker("https://tracker-two.example/announce", 6)});
+        QCOMPARE(paint(), errorBar);
         model.setUseStateColors(false);
         QVERIFY(!name.data(Qt::ForegroundRole).isValid());
         QCOMPARE(paint(), errorBar);
@@ -12705,12 +12726,80 @@ private slots:
         QCOMPARE(name.data(Qt::ForegroundRole).value<QColor>(), red);
         delegate.setProgressFollowsStateColor(true);
         patch(QJsonObject{{"has_tracker_error", false}, {"has_other_announce_error", true}});
+        QCOMPARE(name.data(Qt::ForegroundRole).value<QColor>(), normal);
+        model.setTrackerHealth(hash, {failed, working});
+        QCOMPARE(paint(), normalBar);
+        model.setTrackerHealth(hash, {failed});
         QCOMPARE(name.data(Qt::ForegroundRole).value<QColor>(), red);
         QCOMPARE(paint(), errorBar);
+        model.setTrackerHealth(hash, {failed, working});
+        QCOMPARE(paint(), normalBar);
+        model.setTrackerHealth(hash, {failed});
+        model.invalidateTrackerHealth(hash);
+        QCOMPARE(paint(), normalBar);
+        model.setTrackerHealth(hash, {failed});
         patch(QJsonObject{{"has_other_announce_error", false}});
         QCOMPARE(name.data(Qt::ForegroundRole).value<QColor>(), normal);
         QCOMPARE(paint(), normalBar);
         QCOMPARE(name.siblingAtColumn(3).data(Qt::UserRole).toString(), QStringLiteral("stoppedUP"));
+    }
+
+    void trackerHealthReadsAreScopedAndPreserveIndividualErrors()
+    {
+        DemoQbittorrentServer server(true);
+        server.enableDetailsDemo();
+        server.enableStatefulTrackerEditingDemo();
+        const QString mixed(40, QLatin1Char('a'));
+        const QString failed(40, QLatin1Char('b'));
+        const QString healthy(40, QLatin1Char('c'));
+        const auto record = [](const QString &name, bool error) {
+            return QJsonObject{{"name", name}, {"state", "stalledUP"}, {"progress", 1.0},
+                               {"has_other_announce_error", error}};
+        };
+        server.setCompletionSnapshot({{"torrents", QJsonObject{
+            {mixed, record("Mixed", true)}, {failed, record("Failed", true)},
+            {healthy, record("Healthy", false)}}}});
+        const auto entry = [](const QString &url, int status) {
+            return QJsonObject{{"url", url}, {"status", status}, {"tier", 0}};
+        };
+        const auto first = entry("https://one.example/announce", 4);
+        const auto second = entry("https://two.example/announce", 2);
+        server.setTrackerEntries(mixed, {first, second});
+        server.setTrackerEntries(failed, {first, entry("https://two.example/announce", 4)});
+        QVERIFY(server.start());
+        QTemporaryDir temp;
+        QVERIFY(temp.isValid());
+        QSettings settings(temp.filePath("tracker-health.ini"), QSettings::IniFormat);
+        DemoCredentialVault vault;
+        MainWindow window(nullptr, &settings, &vault);
+        window.show();
+        openConnectDialog(window, server.url());
+        auto *pane = window.findChild<ServerPane *>();
+        QVERIFY(pane);
+        auto *model = pane->model();
+        QTRY_COMPARE_WITH_TIMEOUT(model->rowCount(), 3, 6000);
+        const auto color = [&](const QString &id) {
+            for (int row = 0; row < model->rowCount(); ++row)
+                if (model->hashForRow(row) == id)
+                    return model->index(row, 2).data(TorrentModel::StateColorRole).value<QColor>();
+            return QColor();
+        };
+        const bool dark = QApplication::palette().color(QPalette::Base).lightness() < 128;
+        const QColor normal(dark ? "#1f6feb" : "#0969da");
+        const QColor red(dark ? "#f85149" : "#cf222e");
+        QTRY_COMPARE_WITH_TIMEOUT(server.detailsFor("/api/v2/torrents/trackers?"), 2, 10000);
+        QTRY_COMPARE_WITH_TIMEOUT(color(failed), red, 6000);
+        QCOMPARE(color(mixed), normal);
+        QCOMPARE(color(healthy), normal);
+        QVERIFY(model->torrents().value(mixed).value("has_other_announce_error").toBool());
+        QVERIFY(model->torrents().value(failed).value("has_other_announce_error").toBool());
+        // An incremental change invalidates the old health observation.
+        server.setTrackerEntries(failed, {first, second});
+        server.queueCompletionPatch({{"torrents", QJsonObject{{failed,
+            QJsonObject{{"has_tracker_error", true}}}}}});
+        QTRY_COMPARE_WITH_TIMEOUT(color(failed), normal, 6000);
+        QTRY_COMPARE_WITH_TIMEOUT(server.detailsFor("/api/v2/torrents/trackers?"), 3, 10000);
+        QCOMPARE(color(failed), normal);
     }
 
     void externalFileOpenReusesExistingWindowAndWaitsForAuthentication()

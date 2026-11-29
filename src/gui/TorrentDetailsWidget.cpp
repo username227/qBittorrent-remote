@@ -170,6 +170,8 @@ QString trackerStatus(const QJsonObject &tracker, bool pseudo)
     case 2: return QObject::tr("Working");
     case 3: return QObject::tr("Updating...");
     case 4: return QObject::tr("Not working");
+    case 5: return QObject::tr("Tracker error");
+    case 6: return QObject::tr("Unreachable");
     default: return QObject::tr("Unknown");
     }
 }
