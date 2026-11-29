@@ -619,6 +619,20 @@
         "historicalTorrentShareLimitWrites",
         "test_torrent_share_setter_review_covers_release_lock"
       ]
+    },
+    {
+      "id": "share-limit-session-review",
+      "scope": "All 68 pinned session implementation files: global getters, category inheritance getters when present, share-limit enforcement processing, timer enable/disable methods, per-torrent checks and change notification. Timer initialization and global setters inspected at selected boundary releases, not claimed exhaustive. No live daemon execution.",
+      "status": "source-reviewed-partial",
+      "findings": "Daemon owns actual enforcement; no client-side simulation or automatic destructive requests. Actual ratio and time remain server-reported values, distinct from configured limits. Through 5.1.0 enforcement checks an upper bound on measured ratio/time in addition to the configured threshold. Do not infer limit reached from modern comparison rules on old servers. 5.2.x category inheritance is effective during enforcement but timer activation only considers global limits and configured torrent limits. With all globals unlimited and only category-inherited limits, periodic enforcement may remain disabled. Finish-event enforcement can still occur. This is a source-derived risk, not a live reproduction. 5.3.x uses effective limits in timer activation and refreshes on category changes. Selected timer initializations use 10 seconds, and 5.0+ boundary source also checks at torrent completion. Global setters normalize negative values to unlimited, not inheritance. 5.3+ uses combined global struct, with action/mode not allowed to inherit. The prior source review of setters and serializer effective fields remains distinct from these enforcement checks. No client behavior change is warranted for an upstream scheduling defect; do not implement a local fallback that pauses or removes remote torrents.",
+      "evidence": [
+        {
+          "path": "docs/compatibility/share-limit-session-review.json"
+        }
+      ],
+      "regression_tests": [
+        "test_share_limit_session_review_covers_release_lock"
+      ]
     }
   ],
   "adjacent_status": [

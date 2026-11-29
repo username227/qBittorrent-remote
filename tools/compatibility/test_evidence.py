@@ -253,6 +253,29 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(properties[4]["first_release"], "4.5.1")
         self.assertEqual(properties[5]["first_release"], "5.0.0")
 
+    def test_share_limit_session_review_covers_release_lock(self):
+        lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
+        review = json.loads((ROOT / "share-limit-session-review.json").read_text(encoding="utf-8"))
+        categories = json.loads((ROOT / "category-share-edit-review.json").read_text(encoding="utf-8"))
+        rows, groups = review["releases"], review["groups"]
+        self.assertEqual([(r["version"], r["commit"]) for r in rows],
+                         [(r["version"], r["commit"]) for r in lock["releases"]])
+        self.assertEqual(len(rows), 68)
+        self.assertEqual(len({r["blob"] for r in rows}), 50)
+        self.assertEqual(len(groups), 8)
+        self.assertEqual([g["first"] for g in groups],
+                         ["4.1.0", "4.2.0", "4.5.0", "4.6.0", "5.0.0",
+                          "5.1.1", "5.2.0", "5.3.0"])
+        for index, row in enumerate(rows):
+            self.assertRegex(row["blob"], r"^[0-9a-f]{40}$")
+            self.assertEqual(row["path"], "src/base/bittorrent/" +
+                             ("session.cpp" if index < 36 else "sessionimpl.cpp"))
+            group = next(i for i, g in enumerate(groups) if index < g["end"])
+            self.assertEqual(row["semantic_group"], group)
+        for row, category in zip(rows[-7:], categories["releases"]):
+            self.assertEqual(row["version"], category["version"])
+            self.assertEqual(row["blob"], category["session_blob"])
+
     def test_torrent_share_setter_review_covers_release_lock(self):
         lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
         review = json.loads((ROOT / "torrent-share-setter-review.json").read_text(encoding="utf-8"))
