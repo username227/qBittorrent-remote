@@ -5,6 +5,8 @@
 #include <QCoreApplication>
 #include <QRegularExpression>
 #include <QStringList>
+#include <cmath>
+#include <limits>
 
 namespace Remote
 {
@@ -126,6 +128,56 @@ ServerCapabilities::Status ServerCapabilities::status(Feature feature) const noe
         return sinceDaemon(5, 3, 0);
     }
     return Status::Unknown;
+}
+
+QStringList ServerCapabilities::torrentShareLimitFields() const
+{
+    if (!m_knownRelease || !hasWebApiV2())
+        return {};
+    QStringList fields{QStringLiteral("ratio_limit"), QStringLiteral("seeding_time_limit")};
+    if (sinceDaemon(4, 6, 0) == Status::Supported)
+        fields.append(QStringLiteral("inactive_seeding_time_limit"));
+    if (sinceDaemon(5, 2, 0) == Status::Supported)
+        fields.append(QStringLiteral("share_limit_action"));
+    if (sinceDaemon(5, 3, 0) == Status::Supported)
+        fields.append(QStringLiteral("share_limits_mode"));
+    return fields;
+}
+
+bool ServerCapabilities::validTorrentShareLimits(const QJsonObject &record) const
+{
+    const auto fields = torrentShareLimitFields();
+    if (fields.isEmpty())
+        return false;
+    for (const auto &field : fields)
+    {
+        const auto value = record.value(field);
+        if (field == QLatin1String("share_limit_action"))
+        {
+            if (!QStringList{QStringLiteral("Default"), QStringLiteral("Stop"),
+                    QStringLiteral("Remove"), QStringLiteral("RemoveWithContent"),
+                    QStringLiteral("EnableSuperSeeding")}.contains(value.toString()))
+                return false;
+        }
+        else if (field == QLatin1String("share_limits_mode"))
+        {
+            if (!QStringList{QStringLiteral("Default"), QStringLiteral("MatchAny"),
+                    QStringLiteral("MatchAll")}.contains(value.toString()))
+                return false;
+        }
+        else
+        {
+            if (!value.isDouble())
+                return false;
+            const double number = value.toDouble();
+            if (!std::isfinite(number) || (number < 0 && number != -1 && number != -2))
+                return false;
+            if (field != QLatin1String("ratio_limit")
+                && (number != std::floor(number) || number > std::numeric_limits<int>::max()))
+                return false;
+        }
+    }
+    return true;
 }
 
 QString ServerCapabilities::unavailableReason(Feature feature) const

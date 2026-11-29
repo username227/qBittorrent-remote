@@ -2,6 +2,8 @@
 #pragma once
 
 #include <QString>
+#include <QStringList>
+#include <QJsonObject>
 #include <QVersionNumber>
 
 namespace Remote
@@ -31,6 +33,9 @@ public:
     bool hasWebApiV2() const noexcept { return m_api.majorVersion() == 2; }
     bool legacyV1TorrentId() const noexcept
     { return sinceDaemon(4, 3, 4) == Status::Unsupported; }
+    // Configured fields required by the authenticated setShareLimits contract.
+    QStringList torrentShareLimitFields() const;
+    bool validTorrentShareLimits(const QJsonObject &record) const;
     Status status(Feature feature) const noexcept;
     TrackerEditSyntax trackerEditSyntax() const noexcept;
     QString unavailableReason(Feature feature) const;

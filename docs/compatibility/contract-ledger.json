@@ -589,6 +589,21 @@
         "historicalCategorySynchronization",
         "test_category_share_edit_review_covers_modern_release_lock"
       ]
+    },
+    {
+      "id": "torrent-share-write-review",
+      "scope": "All 68 locked release controllers through 31 verified distinct blobs; setShareLimitsAction body, required parameters, direct setter calls, correlated configured fields from the prior serializer inventory. Backend setters, bounds, timer enforcement, global/category inheritance and live server validation are separate.",
+      "status": "source-reviewed-partial",
+      "findings": "Four version-specific write parameter contracts; only send required configured fields, preserve independent per-torrent values, reject unknown or incomplete contracts. No inference from effective values. Backend setter and session enforcement audit pending.",
+      "evidence": [
+        {
+          "path": "docs/compatibility/torrent-share-write-review.json"
+        }
+      ],
+      "regression_tests": [
+        "historicalTorrentShareLimitWrites",
+        "test_torrent_share_write_review_covers_release_lock"
+      ]
     }
   ],
   "adjacent_status": [

@@ -3,6 +3,7 @@
 
 #include <QJsonObject>
 #include <QSet>
+#include <QStringList>
 #include <QWidget>
 #include <memory>
 
@@ -16,6 +17,7 @@ public:
     explicit RemoteTorrentShareLimitsWidget(QWidget *parent = nullptr);
     ~RemoteTorrentShareLimitsWidget() override;
     void load(const QJsonObject &torrent);
+    void setSupportedFields(const QStringList &fields);
     QJsonObject changes() const;
 private:
     std::unique_ptr<Ui::TorrentShareLimitsWidget> m_ui;
