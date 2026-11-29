@@ -39,6 +39,8 @@ public:
     bool hasLegacyGlobalShareLimitActions() const noexcept
     { return sinceDaemon(4, 2, 0) == Status::Unsupported; }
     // Existing Add Torrent overrides, selected independently per server.
+    // 4.1.0–4.1.4 accept paused/root_folder but do not publish their defaults.
+    Status addStartAndLayoutDefaults() const noexcept { return sinceDaemon(4, 1, 5); }
     Status addAutoTMM() const noexcept { return sinceDaemon(4, 1, 5); }
     Status addTagsAndContentLayout() const noexcept { return sinceDaemon(4, 3, 2); }
     Status addDownloadPath() const noexcept { return sinceDaemon(4, 4, 0); }

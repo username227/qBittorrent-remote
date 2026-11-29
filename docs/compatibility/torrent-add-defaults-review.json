@@ -1,0 +1,972 @@
+{
+  "schema": 1,
+  "status": "source-reviewed-partial",
+  "scope": "Direct app/preferences output fields for native Add Torrent defaults, every distinct App API controller blob; representative backend/controller behavior only, not full lifecycle coverage.",
+  "path": "src/webui/api/appcontroller.cpp",
+  "counts": {
+    "releases": 68,
+    "app_controller_blobs": 33,
+    "fields": 11
+  },
+  "fields": [
+    "start_paused_enabled",
+    "add_stopped_enabled",
+    "create_subfolder_enabled",
+    "torrent_content_layout",
+    "torrent_stop_condition",
+    "add_to_top_of_queue",
+    "auto_tmm_enabled",
+    "merge_trackers",
+    "save_path",
+    "temp_path_enabled",
+    "temp_path"
+  ],
+  "blobs": [
+    {
+      "blob": "694cd59bd7c17d419fa1180c5438856863a7ff0b",
+      "representative_version": "4.1.0",
+      "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+      "field_lines": {
+        "start_paused_enabled": null,
+        "add_stopped_enabled": null,
+        "create_subfolder_enabled": null,
+        "torrent_content_layout": null,
+        "torrent_stop_condition": null,
+        "add_to_top_of_queue": null,
+        "auto_tmm_enabled": null,
+        "merge_trackers": null,
+        "save_path": 87,
+        "temp_path_enabled": 88,
+        "temp_path": 89
+      }
+    },
+    {
+      "blob": "26775b2035b450ef0f39db077b3697d8571c4c5e",
+      "representative_version": "4.1.1",
+      "commit": "ea5a29018fba738223d0f1143ac97722e3ee9b5f",
+      "field_lines": {
+        "start_paused_enabled": null,
+        "add_stopped_enabled": null,
+        "create_subfolder_enabled": null,
+        "torrent_content_layout": null,
+        "torrent_stop_condition": null,
+        "add_to_top_of_queue": null,
+        "auto_tmm_enabled": null,
+        "merge_trackers": null,
+        "save_path": 87,
+        "temp_path_enabled": 88,
+        "temp_path": 89
+      }
+    },
+    {
+      "blob": "fad7bc23e060fe608ad7b0c0fa495f1c1054c4e9",
+      "representative_version": "4.1.3",
+      "commit": "a574c4a70a5a3293d2f6135952c301d930d23627",
+      "field_lines": {
+        "start_paused_enabled": null,
+        "add_stopped_enabled": null,
+        "create_subfolder_enabled": null,
+        "torrent_content_layout": null,
+        "torrent_stop_condition": null,
+        "add_to_top_of_queue": null,
+        "auto_tmm_enabled": null,
+        "merge_trackers": null,
+        "save_path": 87,
+        "temp_path_enabled": 88,
+        "temp_path": 89
+      }
+    },
+    {
+      "blob": "445a3dd4462700a1035667a6d34b3de60033bc85",
+      "representative_version": "4.1.4",
+      "commit": "0061b752001e2d5c60b88f736e46685a64ea6bb9",
+      "field_lines": {
+        "start_paused_enabled": null,
+        "add_stopped_enabled": null,
+        "create_subfolder_enabled": null,
+        "torrent_content_layout": null,
+        "torrent_stop_condition": null,
+        "add_to_top_of_queue": null,
+        "auto_tmm_enabled": null,
+        "merge_trackers": null,
+        "save_path": 87,
+        "temp_path_enabled": 88,
+        "temp_path": 89
+      }
+    },
+    {
+      "blob": "3616ced24fcecf88fcddf3be1d6765f252bc9e9a",
+      "representative_version": "4.1.9.1",
+      "commit": "eea38e7c9ecb1e1df5e889cb42fc93d3f79d429f",
+      "field_lines": {
+        "start_paused_enabled": 89,
+        "add_stopped_enabled": null,
+        "create_subfolder_enabled": 88,
+        "torrent_content_layout": null,
+        "torrent_stop_condition": null,
+        "add_to_top_of_queue": null,
+        "auto_tmm_enabled": 94,
+        "merge_trackers": null,
+        "save_path": 98,
+        "temp_path_enabled": 99,
+        "temp_path": 100
+      }
+    },
+    {
+      "blob": "a12c8519e2e55fab67f2be224c76d6fdb707d493",
+      "representative_version": "4.2.0",
+      "commit": "912b0767071f564646e9ced06a8382b0d67423b8",
+      "field_lines": {
+        "start_paused_enabled": 103,
+        "add_stopped_enabled": null,
+        "create_subfolder_enabled": 102,
+        "torrent_content_layout": null,
+        "torrent_stop_condition": null,
+        "add_to_top_of_queue": null,
+        "auto_tmm_enabled": 108,
+        "merge_trackers": null,
+        "save_path": 112,
+        "temp_path_enabled": 113,
+        "temp_path": 114
+      }
+    },
+    {
+      "blob": "04d3ae4a5cc09d2eb3095e3e87ce6504f4d7f988",
+      "representative_version": "4.2.1",
+      "commit": "118af03534e5ded6d3c8323b5dbeeff57b177193",
+      "field_lines": {
+        "start_paused_enabled": 103,
+        "add_stopped_enabled": null,
+        "create_subfolder_enabled": 102,
+        "torrent_content_layout": null,
+        "torrent_stop_condition": null,
+        "add_to_top_of_queue": null,
+        "auto_tmm_enabled": 108,
+        "merge_trackers": null,
+        "save_path": 112,
+        "temp_path_enabled": 113,
+        "temp_path": 114
+      }
+    },
+    {
+      "blob": "49f5c5a723a8c30207f743be0cfaa16d70c1a11f",
+      "representative_version": "4.2.2",
+      "commit": "3c17ad566c94a92b6beefae119db3da5cb26456e",
+      "field_lines": {
+        "start_paused_enabled": 103,
+        "add_stopped_enabled": null,
+        "create_subfolder_enabled": 102,
+        "torrent_content_layout": null,
+        "torrent_stop_condition": null,
+        "add_to_top_of_queue": null,
+        "auto_tmm_enabled": 108,
+        "merge_trackers": null,
+        "save_path": 112,
+        "temp_path_enabled": 113,
+        "temp_path": 114
+      }
+    },
+    {
+      "blob": "23495031dfa50d21413791ddfb9ed2b9693494d4",
+      "representative_version": "4.2.3",
+      "commit": "29e9594859151b774ee5f2f18a989a91d541b6f2",
+      "field_lines": {
+        "start_paused_enabled": 103,
+        "add_stopped_enabled": null,
+        "create_subfolder_enabled": 102,
+        "torrent_content_layout": null,
+        "torrent_stop_condition": null,
+        "add_to_top_of_queue": null,
+        "auto_tmm_enabled": 108,
+        "merge_trackers": null,
+        "save_path": 112,
+        "temp_path_enabled": 113,
+        "temp_path": 114
+      }
+    },
+    {
+      "blob": "c7136efea60cc559ba84971189ead5277be05d26",
+      "representative_version": "4.2.4",
+      "commit": "50f676c30507ece9fca6cc2bf61cf5fe79cf46c2",
+      "field_lines": {
+        "start_paused_enabled": 103,
+        "add_stopped_enabled": null,
+        "create_subfolder_enabled": 102,
+        "torrent_content_layout": null,
+        "torrent_stop_condition": null,
+        "add_to_top_of_queue": null,
+        "auto_tmm_enabled": 108,
+        "merge_trackers": null,
+        "save_path": 112,
+        "temp_path_enabled": 113,
+        "temp_path": 114
+      }
+    },
+    {
+      "blob": "83d61706e3f1d59da89b0b3773c68c6d5006eef6",
+      "representative_version": "4.2.5",
+      "commit": "2c65b796401f924d6889aadde958de3d2846bb4b",
+      "field_lines": {
+        "start_paused_enabled": 103,
+        "add_stopped_enabled": null,
+        "create_subfolder_enabled": 102,
+        "torrent_content_layout": null,
+        "torrent_stop_condition": null,
+        "add_to_top_of_queue": null,
+        "auto_tmm_enabled": 108,
+        "merge_trackers": null,
+        "save_path": 112,
+        "temp_path_enabled": 113,
+        "temp_path": 114
+      }
+    },
+    {
+      "blob": "5967d26d9c96d22697c373a43685dade22985eea",
+      "representative_version": "4.3.0.1",
+      "commit": "f09ee1b3986e51b9e0a63cefd361e9702a108a24",
+      "field_lines": {
+        "start_paused_enabled": 103,
+        "add_stopped_enabled": null,
+        "create_subfolder_enabled": 102,
+        "torrent_content_layout": null,
+        "torrent_stop_condition": null,
+        "add_to_top_of_queue": null,
+        "auto_tmm_enabled": 108,
+        "merge_trackers": null,
+        "save_path": 112,
+        "temp_path_enabled": 113,
+        "temp_path": 114
+      }
+    },
+    {
+      "blob": "c50d7ce2202451e8b155658b052ca9004bd2eae0",
+      "representative_version": "4.3.1",
+      "commit": "587688634561b17229a6f5951478cbdd5ae0c128",
+      "field_lines": {
+        "start_paused_enabled": 104,
+        "add_stopped_enabled": null,
+        "create_subfolder_enabled": 103,
+        "torrent_content_layout": null,
+        "torrent_stop_condition": null,
+        "add_to_top_of_queue": null,
+        "auto_tmm_enabled": 109,
+        "merge_trackers": null,
+        "save_path": 113,
+        "temp_path_enabled": 114,
+        "temp_path": 115
+      }
+    },
+    {
+      "blob": "17b6767deb8ba4edfb8b39eadacb223ebfc2e515",
+      "representative_version": "4.3.2",
+      "commit": "abb854a1e6309bec8ddbcccd7c550cd07c13c16e",
+      "field_lines": {
+        "start_paused_enabled": 105,
+        "add_stopped_enabled": null,
+        "create_subfolder_enabled": null,
+        "torrent_content_layout": 104,
+        "torrent_stop_condition": null,
+        "add_to_top_of_queue": null,
+        "auto_tmm_enabled": 110,
+        "merge_trackers": null,
+        "save_path": 114,
+        "temp_path_enabled": 115,
+        "temp_path": 116
+      }
+    },
+    {
+      "blob": "c0947d5621ff93225d45ac951b21616b95d8e8d7",
+      "representative_version": "4.3.3",
+      "commit": "da0b276d5fc4582f40e6fc8f17883083d2662316",
+      "field_lines": {
+        "start_paused_enabled": 106,
+        "add_stopped_enabled": null,
+        "create_subfolder_enabled": null,
+        "torrent_content_layout": 105,
+        "torrent_stop_condition": null,
+        "add_to_top_of_queue": null,
+        "auto_tmm_enabled": 111,
+        "merge_trackers": null,
+        "save_path": 115,
+        "temp_path_enabled": 116,
+        "temp_path": 117
+      }
+    },
+    {
+      "blob": "0f82313c97aad84c465935b239bb763e884ac6ed",
+      "representative_version": "4.3.4.1",
+      "commit": "332b173e080aa2deb2933eb848298fd98b71514b",
+      "field_lines": {
+        "start_paused_enabled": 106,
+        "add_stopped_enabled": null,
+        "create_subfolder_enabled": null,
+        "torrent_content_layout": 105,
+        "torrent_stop_condition": null,
+        "add_to_top_of_queue": null,
+        "auto_tmm_enabled": 111,
+        "merge_trackers": null,
+        "save_path": 115,
+        "temp_path_enabled": 116,
+        "temp_path": 117
+      }
+    },
+    {
+      "blob": "3a3c01b0473877f77c82e69fa9c2684170f8d48b",
+      "representative_version": "4.3.5",
+      "commit": "063844ed44bffd3fbf2ac2792590ba47bf3fb78e",
+      "field_lines": {
+        "start_paused_enabled": 106,
+        "add_stopped_enabled": null,
+        "create_subfolder_enabled": null,
+        "torrent_content_layout": 105,
+        "torrent_stop_condition": null,
+        "add_to_top_of_queue": null,
+        "auto_tmm_enabled": 111,
+        "merge_trackers": null,
+        "save_path": 115,
+        "temp_path_enabled": 116,
+        "temp_path": 117
+      }
+    },
+    {
+      "blob": "9866c2245735b036709546b34335cd8af1d1c9fc",
+      "representative_version": "4.3.7",
+      "commit": "0415c0c6f87d0093811f03c99d0e8cefe6945347",
+      "field_lines": {
+        "start_paused_enabled": 106,
+        "add_stopped_enabled": null,
+        "create_subfolder_enabled": null,
+        "torrent_content_layout": 105,
+        "torrent_stop_condition": null,
+        "add_to_top_of_queue": null,
+        "auto_tmm_enabled": 111,
+        "merge_trackers": null,
+        "save_path": 115,
+        "temp_path_enabled": 116,
+        "temp_path": 117
+      }
+    },
+    {
+      "blob": "9d1e5433c4acc5a452c2bde329220b32a23ca480",
+      "representative_version": "4.3.9",
+      "commit": "01519b5e77d2a1e577ebc0c4291611fc37df0d4a",
+      "field_lines": {
+        "start_paused_enabled": 106,
+        "add_stopped_enabled": null,
+        "create_subfolder_enabled": null,
+        "torrent_content_layout": 105,
+        "torrent_stop_condition": null,
+        "add_to_top_of_queue": null,
+        "auto_tmm_enabled": 111,
+        "merge_trackers": null,
+        "save_path": 115,
+        "temp_path_enabled": 116,
+        "temp_path": 117
+      }
+    },
+    {
+      "blob": "7bed599823eb1052e539924915bb70688c8be5ea",
+      "representative_version": "4.4.5",
+      "commit": "f9811ec3b0f727562c6fa5376e8a43ca8c8c8fa3",
+      "field_lines": {
+        "start_paused_enabled": 106,
+        "add_stopped_enabled": null,
+        "create_subfolder_enabled": null,
+        "torrent_content_layout": 105,
+        "torrent_stop_condition": null,
+        "add_to_top_of_queue": null,
+        "auto_tmm_enabled": 111,
+        "merge_trackers": null,
+        "save_path": 115,
+        "temp_path_enabled": 116,
+        "temp_path": 117
+      }
+    },
+    {
+      "blob": "0b82613c740900963ca2badc2073e052805e3478",
+      "representative_version": "4.5.0",
+      "commit": "480e3f02cae0ad7b2463e7e188867d747487c0bb",
+      "field_lines": {
+        "start_paused_enabled": 113,
+        "add_stopped_enabled": null,
+        "create_subfolder_enabled": null,
+        "torrent_content_layout": 112,
+        "torrent_stop_condition": 114,
+        "add_to_top_of_queue": null,
+        "auto_tmm_enabled": 119,
+        "merge_trackers": null,
+        "save_path": 123,
+        "temp_path_enabled": 124,
+        "temp_path": 125
+      }
+    },
+    {
+      "blob": "e0ddc7d5b3a7f8deee62f29963d42b18b39d1816",
+      "representative_version": "4.5.1",
+      "commit": "927732f1900efcc7a6102c605c513e9f4b7f6454",
+      "field_lines": {
+        "start_paused_enabled": 113,
+        "add_stopped_enabled": null,
+        "create_subfolder_enabled": null,
+        "torrent_content_layout": 112,
+        "torrent_stop_condition": 114,
+        "add_to_top_of_queue": null,
+        "auto_tmm_enabled": 119,
+        "merge_trackers": null,
+        "save_path": 123,
+        "temp_path_enabled": 124,
+        "temp_path": 125
+      }
+    },
+    {
+      "blob": "f7a723af83c70dfc47ba30e635f87d61db685664",
+      "representative_version": "4.5.5",
+      "commit": "7d7097b024788814cf74b05ca6857d074467285e",
+      "field_lines": {
+        "start_paused_enabled": 113,
+        "add_stopped_enabled": null,
+        "create_subfolder_enabled": null,
+        "torrent_content_layout": 112,
+        "torrent_stop_condition": 114,
+        "add_to_top_of_queue": null,
+        "auto_tmm_enabled": 119,
+        "merge_trackers": null,
+        "save_path": 123,
+        "temp_path_enabled": 124,
+        "temp_path": 125
+      }
+    },
+    {
+      "blob": "346e9a8d9afd7814ca5eb816f617a9d966e71c16",
+      "representative_version": "4.6.0",
+      "commit": "7bc49423c7e6a69554a27b75fdc2f4ea7606ad84",
+      "field_lines": {
+        "start_paused_enabled": 127,
+        "add_stopped_enabled": null,
+        "create_subfolder_enabled": null,
+        "torrent_content_layout": 125,
+        "torrent_stop_condition": 128,
+        "add_to_top_of_queue": 126,
+        "auto_tmm_enabled": 134,
+        "merge_trackers": 129,
+        "save_path": 139,
+        "temp_path_enabled": 140,
+        "temp_path": 141
+      }
+    },
+    {
+      "blob": "cb60f96e0b5affa6e0aa0bb8d13a3993407007ef",
+      "representative_version": "4.6.7",
+      "commit": "839bc696d066aca34ebd994ee1673c4b2d5afd7b",
+      "field_lines": {
+        "start_paused_enabled": 127,
+        "add_stopped_enabled": null,
+        "create_subfolder_enabled": null,
+        "torrent_content_layout": 125,
+        "torrent_stop_condition": 128,
+        "add_to_top_of_queue": 126,
+        "auto_tmm_enabled": 134,
+        "merge_trackers": 129,
+        "save_path": 139,
+        "temp_path_enabled": 140,
+        "temp_path": 141
+      }
+    },
+    {
+      "blob": "2d216ff9234efab72cceb543619df0a3a5450806",
+      "representative_version": "5.0.0",
+      "commit": "cce295faeb27ebf9d57498ac5e35490c845b9d4f",
+      "field_lines": {
+        "start_paused_enabled": null,
+        "add_stopped_enabled": 145,
+        "create_subfolder_enabled": null,
+        "torrent_content_layout": 143,
+        "torrent_stop_condition": 146,
+        "add_to_top_of_queue": 144,
+        "auto_tmm_enabled": 153,
+        "merge_trackers": 147,
+        "save_path": 158,
+        "temp_path_enabled": 159,
+        "temp_path": 160
+      }
+    },
+    {
+      "blob": "922754ee1f5ff8166ca6713c13dea091085a847a",
+      "representative_version": "5.0.5",
+      "commit": "4b794a9930435a8c011601365667b9f7de9d1e64",
+      "field_lines": {
+        "start_paused_enabled": null,
+        "add_stopped_enabled": 145,
+        "create_subfolder_enabled": null,
+        "torrent_content_layout": 143,
+        "torrent_stop_condition": 146,
+        "add_to_top_of_queue": 144,
+        "auto_tmm_enabled": 153,
+        "merge_trackers": 147,
+        "save_path": 158,
+        "temp_path_enabled": 159,
+        "temp_path": 160
+      }
+    },
+    {
+      "blob": "95bb6e0d01fec6135dbbd3fd2418fd3d3bb0e718",
+      "representative_version": "5.1.1",
+      "commit": "ea9f3800ce70ded6db66b2c9f0d2f0513399e969",
+      "field_lines": {
+        "start_paused_enabled": null,
+        "add_stopped_enabled": 157,
+        "create_subfolder_enabled": null,
+        "torrent_content_layout": 155,
+        "torrent_stop_condition": 158,
+        "add_to_top_of_queue": 156,
+        "auto_tmm_enabled": 165,
+        "merge_trackers": 159,
+        "save_path": 170,
+        "temp_path_enabled": 171,
+        "temp_path": 172
+      }
+    },
+    {
+      "blob": "a1fc0e1da06cd743ff2a0427866d2e95882c0b8f",
+      "representative_version": "5.1.2",
+      "commit": "202ff8a099cfc1ca9421e7d30944b3c58a4a47cd",
+      "field_lines": {
+        "start_paused_enabled": null,
+        "add_stopped_enabled": 157,
+        "create_subfolder_enabled": null,
+        "torrent_content_layout": 155,
+        "torrent_stop_condition": 158,
+        "add_to_top_of_queue": 156,
+        "auto_tmm_enabled": 165,
+        "merge_trackers": 159,
+        "save_path": 170,
+        "temp_path_enabled": 171,
+        "temp_path": 172
+      }
+    },
+    {
+      "blob": "6cc014d467269689afd17cf663d800235aa5fd87",
+      "representative_version": "5.1.4",
+      "commit": "33e5e772200b5e2f9d23af8870ce7436ec216faa",
+      "field_lines": {
+        "start_paused_enabled": null,
+        "add_stopped_enabled": 157,
+        "create_subfolder_enabled": null,
+        "torrent_content_layout": 155,
+        "torrent_stop_condition": 158,
+        "add_to_top_of_queue": 156,
+        "auto_tmm_enabled": 165,
+        "merge_trackers": 159,
+        "save_path": 170,
+        "temp_path_enabled": 171,
+        "temp_path": 172
+      }
+    },
+    {
+      "blob": "aadd9afbe9dc6d878a2d65c14b448b21db80b432",
+      "representative_version": "5.2.4",
+      "commit": "a1e4649cb8ae581925acc161dbab5cbc6584c542",
+      "field_lines": {
+        "start_paused_enabled": null,
+        "add_stopped_enabled": 174,
+        "create_subfolder_enabled": null,
+        "torrent_content_layout": 172,
+        "torrent_stop_condition": 175,
+        "add_to_top_of_queue": 173,
+        "auto_tmm_enabled": 182,
+        "merge_trackers": 176,
+        "save_path": 186,
+        "temp_path_enabled": 187,
+        "temp_path": 188
+      }
+    },
+    {
+      "blob": "3df8c2d57f8a6186573da02652506d966aa380b1",
+      "representative_version": "5.3.0",
+      "commit": "9213075dd5f7b352208361c6a84c1c115efc898e",
+      "field_lines": {
+        "start_paused_enabled": null,
+        "add_stopped_enabled": 179,
+        "create_subfolder_enabled": null,
+        "torrent_content_layout": 177,
+        "torrent_stop_condition": 180,
+        "add_to_top_of_queue": 178,
+        "auto_tmm_enabled": 187,
+        "merge_trackers": 181,
+        "save_path": 191,
+        "temp_path_enabled": 192,
+        "temp_path": 193
+      }
+    },
+    {
+      "blob": "a9e8c1eae009fdcccc7e5de6216c70e20c58e034",
+      "representative_version": "5.3.1",
+      "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+      "field_lines": {
+        "start_paused_enabled": null,
+        "add_stopped_enabled": 179,
+        "create_subfolder_enabled": null,
+        "torrent_content_layout": 177,
+        "torrent_stop_condition": 180,
+        "add_to_top_of_queue": 178,
+        "auto_tmm_enabled": 187,
+        "merge_trackers": 181,
+        "save_path": 191,
+        "temp_path_enabled": 192,
+        "temp_path": 193
+      }
+    }
+  ],
+  "releases": [
+    {
+      "version": "4.1.0",
+      "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+      "app_controller_blob": "694cd59bd7c17d419fa1180c5438856863a7ff0b"
+    },
+    {
+      "version": "4.1.1",
+      "commit": "ea5a29018fba738223d0f1143ac97722e3ee9b5f",
+      "app_controller_blob": "26775b2035b450ef0f39db077b3697d8571c4c5e"
+    },
+    {
+      "version": "4.1.2",
+      "commit": "d1ebbcb35d8833dabcb5130609f2d37dec1b4f66",
+      "app_controller_blob": "fad7bc23e060fe608ad7b0c0fa495f1c1054c4e9"
+    },
+    {
+      "version": "4.1.3",
+      "commit": "a574c4a70a5a3293d2f6135952c301d930d23627",
+      "app_controller_blob": "fad7bc23e060fe608ad7b0c0fa495f1c1054c4e9"
+    },
+    {
+      "version": "4.1.4",
+      "commit": "0061b752001e2d5c60b88f736e46685a64ea6bb9",
+      "app_controller_blob": "445a3dd4462700a1035667a6d34b3de60033bc85"
+    },
+    {
+      "version": "4.1.5",
+      "commit": "3f0e0a319a6f4833b238842744ed1f37104fcd4c",
+      "app_controller_blob": "3616ced24fcecf88fcddf3be1d6765f252bc9e9a"
+    },
+    {
+      "version": "4.1.6",
+      "commit": "ea7e47d11328f408ba435bafaf618b483851c651",
+      "app_controller_blob": "3616ced24fcecf88fcddf3be1d6765f252bc9e9a"
+    },
+    {
+      "version": "4.1.7",
+      "commit": "05a82afeb6c927bfc0cda4fe8fb25ecc3faecd86",
+      "app_controller_blob": "3616ced24fcecf88fcddf3be1d6765f252bc9e9a"
+    },
+    {
+      "version": "4.1.8",
+      "commit": "359b4649583564407628ebdac234a71c2f25e4dc",
+      "app_controller_blob": "3616ced24fcecf88fcddf3be1d6765f252bc9e9a"
+    },
+    {
+      "version": "4.1.9",
+      "commit": "7825d8627f8be4682167bbe091870edad9dc33b6",
+      "app_controller_blob": "3616ced24fcecf88fcddf3be1d6765f252bc9e9a"
+    },
+    {
+      "version": "4.1.9.1",
+      "commit": "eea38e7c9ecb1e1df5e889cb42fc93d3f79d429f",
+      "app_controller_blob": "3616ced24fcecf88fcddf3be1d6765f252bc9e9a"
+    },
+    {
+      "version": "4.2.0",
+      "commit": "912b0767071f564646e9ced06a8382b0d67423b8",
+      "app_controller_blob": "a12c8519e2e55fab67f2be224c76d6fdb707d493"
+    },
+    {
+      "version": "4.2.1",
+      "commit": "118af03534e5ded6d3c8323b5dbeeff57b177193",
+      "app_controller_blob": "04d3ae4a5cc09d2eb3095e3e87ce6504f4d7f988"
+    },
+    {
+      "version": "4.2.2",
+      "commit": "3c17ad566c94a92b6beefae119db3da5cb26456e",
+      "app_controller_blob": "49f5c5a723a8c30207f743be0cfaa16d70c1a11f"
+    },
+    {
+      "version": "4.2.3",
+      "commit": "29e9594859151b774ee5f2f18a989a91d541b6f2",
+      "app_controller_blob": "23495031dfa50d21413791ddfb9ed2b9693494d4"
+    },
+    {
+      "version": "4.2.4",
+      "commit": "50f676c30507ece9fca6cc2bf61cf5fe79cf46c2",
+      "app_controller_blob": "c7136efea60cc559ba84971189ead5277be05d26"
+    },
+    {
+      "version": "4.2.5",
+      "commit": "2c65b796401f924d6889aadde958de3d2846bb4b",
+      "app_controller_blob": "83d61706e3f1d59da89b0b3773c68c6d5006eef6"
+    },
+    {
+      "version": "4.3.0",
+      "commit": "b925cffddb386b2ca10e58fc9c55d99721cfa2ff",
+      "app_controller_blob": "5967d26d9c96d22697c373a43685dade22985eea"
+    },
+    {
+      "version": "4.3.0.1",
+      "commit": "f09ee1b3986e51b9e0a63cefd361e9702a108a24",
+      "app_controller_blob": "5967d26d9c96d22697c373a43685dade22985eea"
+    },
+    {
+      "version": "4.3.1",
+      "commit": "587688634561b17229a6f5951478cbdd5ae0c128",
+      "app_controller_blob": "c50d7ce2202451e8b155658b052ca9004bd2eae0"
+    },
+    {
+      "version": "4.3.2",
+      "commit": "abb854a1e6309bec8ddbcccd7c550cd07c13c16e",
+      "app_controller_blob": "17b6767deb8ba4edfb8b39eadacb223ebfc2e515"
+    },
+    {
+      "version": "4.3.3",
+      "commit": "da0b276d5fc4582f40e6fc8f17883083d2662316",
+      "app_controller_blob": "c0947d5621ff93225d45ac951b21616b95d8e8d7"
+    },
+    {
+      "version": "4.3.4",
+      "commit": "f7e6b964931c305c4a341c75e4b32e4e7b1443ce",
+      "app_controller_blob": "0f82313c97aad84c465935b239bb763e884ac6ed"
+    },
+    {
+      "version": "4.3.4.1",
+      "commit": "332b173e080aa2deb2933eb848298fd98b71514b",
+      "app_controller_blob": "0f82313c97aad84c465935b239bb763e884ac6ed"
+    },
+    {
+      "version": "4.3.5",
+      "commit": "063844ed44bffd3fbf2ac2792590ba47bf3fb78e",
+      "app_controller_blob": "3a3c01b0473877f77c82e69fa9c2684170f8d48b"
+    },
+    {
+      "version": "4.3.6",
+      "commit": "ac8105c304b84c77b7b72fbf4547e7ad977d44fc",
+      "app_controller_blob": "9866c2245735b036709546b34335cd8af1d1c9fc"
+    },
+    {
+      "version": "4.3.7",
+      "commit": "0415c0c6f87d0093811f03c99d0e8cefe6945347",
+      "app_controller_blob": "9866c2245735b036709546b34335cd8af1d1c9fc"
+    },
+    {
+      "version": "4.3.8",
+      "commit": "9392ce436db5e9ed4e5ce68d9fe1f279f0b89b9f",
+      "app_controller_blob": "9d1e5433c4acc5a452c2bde329220b32a23ca480"
+    },
+    {
+      "version": "4.3.9",
+      "commit": "01519b5e77d2a1e577ebc0c4291611fc37df0d4a",
+      "app_controller_blob": "9d1e5433c4acc5a452c2bde329220b32a23ca480"
+    },
+    {
+      "version": "4.4.0",
+      "commit": "b9164adb7ae933e81c278cd40d2c529848494e22",
+      "app_controller_blob": "7bed599823eb1052e539924915bb70688c8be5ea"
+    },
+    {
+      "version": "4.4.1",
+      "commit": "4cb386af35bc81ff911c78a5b612857703f4af81",
+      "app_controller_blob": "7bed599823eb1052e539924915bb70688c8be5ea"
+    },
+    {
+      "version": "4.4.2",
+      "commit": "ede7c8acbb79c1c6627fa03e8402b89f47711f70",
+      "app_controller_blob": "7bed599823eb1052e539924915bb70688c8be5ea"
+    },
+    {
+      "version": "4.4.3",
+      "commit": "9ed9ffcaf22f281b426cf0ccc524218631bf9bf1",
+      "app_controller_blob": "7bed599823eb1052e539924915bb70688c8be5ea"
+    },
+    {
+      "version": "4.4.3.1",
+      "commit": "6c546df70bbbb5602ddb91fbbd0e3762e75472c3",
+      "app_controller_blob": "7bed599823eb1052e539924915bb70688c8be5ea"
+    },
+    {
+      "version": "4.4.4",
+      "commit": "4a56c3f5df344c4984900352a800deefb504ae67",
+      "app_controller_blob": "7bed599823eb1052e539924915bb70688c8be5ea"
+    },
+    {
+      "version": "4.4.5",
+      "commit": "f9811ec3b0f727562c6fa5376e8a43ca8c8c8fa3",
+      "app_controller_blob": "7bed599823eb1052e539924915bb70688c8be5ea"
+    },
+    {
+      "version": "4.5.0",
+      "commit": "480e3f02cae0ad7b2463e7e188867d747487c0bb",
+      "app_controller_blob": "0b82613c740900963ca2badc2073e052805e3478"
+    },
+    {
+      "version": "4.5.1",
+      "commit": "927732f1900efcc7a6102c605c513e9f4b7f6454",
+      "app_controller_blob": "e0ddc7d5b3a7f8deee62f29963d42b18b39d1816"
+    },
+    {
+      "version": "4.5.2",
+      "commit": "97853f31f25bd427b7f821f16c8b1d7131842db8",
+      "app_controller_blob": "f7a723af83c70dfc47ba30e635f87d61db685664"
+    },
+    {
+      "version": "4.5.3",
+      "commit": "04bd33e5b3754c7e070a9fa0cb5df294ac57b219",
+      "app_controller_blob": "f7a723af83c70dfc47ba30e635f87d61db685664"
+    },
+    {
+      "version": "4.5.4",
+      "commit": "c8763f08da080cd9a9ea22caafff999ee54cbaa2",
+      "app_controller_blob": "f7a723af83c70dfc47ba30e635f87d61db685664"
+    },
+    {
+      "version": "4.5.5",
+      "commit": "7d7097b024788814cf74b05ca6857d074467285e",
+      "app_controller_blob": "f7a723af83c70dfc47ba30e635f87d61db685664"
+    },
+    {
+      "version": "4.6.0",
+      "commit": "7bc49423c7e6a69554a27b75fdc2f4ea7606ad84",
+      "app_controller_blob": "346e9a8d9afd7814ca5eb816f617a9d966e71c16"
+    },
+    {
+      "version": "4.6.1",
+      "commit": "92f810873a2ae2387ddcd82e657c7ba1741b0efe",
+      "app_controller_blob": "cb60f96e0b5affa6e0aa0bb8d13a3993407007ef"
+    },
+    {
+      "version": "4.6.2",
+      "commit": "1773b1ea05d60ccdb2c5185e48410267c5245632",
+      "app_controller_blob": "cb60f96e0b5affa6e0aa0bb8d13a3993407007ef"
+    },
+    {
+      "version": "4.6.3",
+      "commit": "cfa7a6db46e8376273ec9ae833cf637fe7670b4e",
+      "app_controller_blob": "cb60f96e0b5affa6e0aa0bb8d13a3993407007ef"
+    },
+    {
+      "version": "4.6.4",
+      "commit": "785320e7f6a5e228caf817b01dca69da0b83a012",
+      "app_controller_blob": "cb60f96e0b5affa6e0aa0bb8d13a3993407007ef"
+    },
+    {
+      "version": "4.6.5",
+      "commit": "5e81347933adec219dab27a503f8dc9c4a1c522d",
+      "app_controller_blob": "cb60f96e0b5affa6e0aa0bb8d13a3993407007ef"
+    },
+    {
+      "version": "4.6.6",
+      "commit": "c01265c4cffe98db2ee2fba651f7f254ca8afbec",
+      "app_controller_blob": "cb60f96e0b5affa6e0aa0bb8d13a3993407007ef"
+    },
+    {
+      "version": "4.6.7",
+      "commit": "839bc696d066aca34ebd994ee1673c4b2d5afd7b",
+      "app_controller_blob": "cb60f96e0b5affa6e0aa0bb8d13a3993407007ef"
+    },
+    {
+      "version": "5.0.0",
+      "commit": "cce295faeb27ebf9d57498ac5e35490c845b9d4f",
+      "app_controller_blob": "2d216ff9234efab72cceb543619df0a3a5450806"
+    },
+    {
+      "version": "5.0.1",
+      "commit": "94136262a84293da0d8504724e7143df0d0baa12",
+      "app_controller_blob": "922754ee1f5ff8166ca6713c13dea091085a847a"
+    },
+    {
+      "version": "5.0.2",
+      "commit": "15b60912610d5a1e6712013079d3b2db4b78b85d",
+      "app_controller_blob": "922754ee1f5ff8166ca6713c13dea091085a847a"
+    },
+    {
+      "version": "5.0.3",
+      "commit": "0188e11dd7ece1ee8b6004145c4437d7455745d4",
+      "app_controller_blob": "922754ee1f5ff8166ca6713c13dea091085a847a"
+    },
+    {
+      "version": "5.0.4",
+      "commit": "100ee5dbe0eacfff30147ad1ee666d5c5eb35eb5",
+      "app_controller_blob": "922754ee1f5ff8166ca6713c13dea091085a847a"
+    },
+    {
+      "version": "5.0.5",
+      "commit": "4b794a9930435a8c011601365667b9f7de9d1e64",
+      "app_controller_blob": "922754ee1f5ff8166ca6713c13dea091085a847a"
+    },
+    {
+      "version": "5.1.0",
+      "commit": "da87be2b12893dfb769df8124afeb064f099dc71",
+      "app_controller_blob": "95bb6e0d01fec6135dbbd3fd2418fd3d3bb0e718"
+    },
+    {
+      "version": "5.1.1",
+      "commit": "ea9f3800ce70ded6db66b2c9f0d2f0513399e969",
+      "app_controller_blob": "95bb6e0d01fec6135dbbd3fd2418fd3d3bb0e718"
+    },
+    {
+      "version": "5.1.2",
+      "commit": "202ff8a099cfc1ca9421e7d30944b3c58a4a47cd",
+      "app_controller_blob": "a1fc0e1da06cd743ff2a0427866d2e95882c0b8f"
+    },
+    {
+      "version": "5.1.3",
+      "commit": "6ede4e49ff1432ade8a75d37daf076b6000e2a57",
+      "app_controller_blob": "6cc014d467269689afd17cf663d800235aa5fd87"
+    },
+    {
+      "version": "5.1.4",
+      "commit": "33e5e772200b5e2f9d23af8870ce7436ec216faa",
+      "app_controller_blob": "6cc014d467269689afd17cf663d800235aa5fd87"
+    },
+    {
+      "version": "5.2.0",
+      "commit": "b2270f7f6fec1b10117564f642b961621ae0058a",
+      "app_controller_blob": "aadd9afbe9dc6d878a2d65c14b448b21db80b432"
+    },
+    {
+      "version": "5.2.1",
+      "commit": "7e8db603f207fec1ee5dc192cacf44fed264452c",
+      "app_controller_blob": "aadd9afbe9dc6d878a2d65c14b448b21db80b432"
+    },
+    {
+      "version": "5.2.2",
+      "commit": "89aad1aad9fc7d819a28db3dc01f19c6b1f1be8c",
+      "app_controller_blob": "aadd9afbe9dc6d878a2d65c14b448b21db80b432"
+    },
+    {
+      "version": "5.2.3",
+      "commit": "0b63c3d17373f6132ea211c9dcd4241284ccdfaf",
+      "app_controller_blob": "aadd9afbe9dc6d878a2d65c14b448b21db80b432"
+    },
+    {
+      "version": "5.2.4",
+      "commit": "a1e4649cb8ae581925acc161dbab5cbc6584c542",
+      "app_controller_blob": "aadd9afbe9dc6d878a2d65c14b448b21db80b432"
+    },
+    {
+      "version": "5.3.0",
+      "commit": "9213075dd5f7b352208361c6a84c1c115efc898e",
+      "app_controller_blob": "3df8c2d57f8a6186573da02652506d966aa380b1"
+    },
+    {
+      "version": "5.3.1",
+      "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+      "app_controller_blob": "a9e8c1eae009fdcccc7e5de6216c70e20c58e034"
+    }
+  ],
+  "findings": [
+    "4.1.0–4.1.4 accept paused and root_folder but do not expose start_paused_enabled or create_subfolder_enabled. Preserve daemon defaults by omitting both unless user explicitly overrides.",
+    "4.1.5 exposes legacy start/layout and automatic management defaults; 4.3.2 switches layout preference to torrent_content_layout; 4.5.0 exposes torrent_stop_condition; 4.6.0 exposes queue-top and merge_trackers; 5.0.0 renames the start preference to add_stopped_enabled.",
+    "save_path, temp_path and temp_path_enabled are exposed throughout the locked matrix.",
+    "Representative addAction reads tri-state or optional start/layout values; modern session backend resolves omitted values from daemon preferences. Pre-4.6 and modern destination derivation differ; do not infer behavioral equivalence from preference field names."
+  ],
+  "pending": [
+    "Complete backend semantic audit across all distinct session revisions, including Auto TMM and incomplete path semantics, missing/malformed modern preference handling, numeric limit parsing, SSL constants, metadata cache, search downloader and lifecycle.",
+    "Functional CI pending; live-daemon verification pending."
+  ]
+}

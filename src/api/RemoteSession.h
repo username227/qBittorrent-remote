@@ -61,6 +61,8 @@ struct AddTorrentOptions
     bool firstLastPiece = false;
     bool queueTop = false;
     bool seedMode = false;
+    // A native dialog can explicitly leave an unreported start preference to the daemon.
+    bool preserveStoppedDefault = false;
 };
 
 // Only .torrent metadata, never downloaded content or a local filesystem

@@ -13781,7 +13781,8 @@ private slots:
         QTest::addColumn<QString>("version");
         QTest::addColumn<QString>("api");
         QTest::addColumn<int>("generation");
-        QTest::newRow("4.1.0") << QString("v4.1.0") << QString("2.0") << 0;
+        QTest::newRow("4.1.0") << QString("v4.1.0") << QString("2.0.0") << 0;
+        QTest::newRow("4.1.4") << QString("v4.1.4") << QString("2.1.1") << 0;
         QTest::newRow("4.1.5") << QString("v4.1.5") << QString("2.1") << 1;
         QTest::newRow("4.3.2") << QString("v4.3.2") << QString("2.7") << 2;
         QTest::newRow("4.4.0") << QString("v4.4.0") << QString("2.8") << 3;
@@ -13798,10 +13799,14 @@ private slots:
         QFETCH(int, generation);
         DemoQbittorrentServer server(true);
         server.setReportedVersions(version, api);
-        server.setServerPreferences({{"start_paused_enabled", true},
-            {"add_stopped_enabled", false}, {"create_subfolder_enabled", false},
-            {"torrent_content_layout", "NoSubfolder"}, {"torrent_stop_condition", "None"},
-            {"add_to_top_of_queue", true}, {"auto_tmm_enabled", false}});
+        // 4.1.0–4.1.4 do not expose the start or layout preferences.
+        if (generation == 0)
+            server.setServerPreferences({{"save_path", "/downloads"}});
+        else
+            server.setServerPreferences({{"start_paused_enabled", true},
+                {"add_stopped_enabled", false}, {"create_subfolder_enabled", false},
+                {"torrent_content_layout", "NoSubfolder"}, {"torrent_stop_condition", "None"},
+                {"add_to_top_of_queue", true}, {"auto_tmm_enabled", false}});
         QVERIFY(server.start());
         Remote::RemoteSession session;
         const Remote::ServerProfile profile{{}, "Historical", server.url(), "demo", false, false};
@@ -13828,14 +13833,46 @@ private slots:
         auto *incomplete = dialog.findChild<QGroupBox *>("groupBoxDownloadPath");
         auto *stop = dialog.findChild<QComboBox *>("stopConditionComboBox");
         QVERIFY(start && queue && seed && tags && layout && tmm && incomplete && stop);
-        QCOMPARE(start->isChecked(), generation >= 6);
+        if (generation == 0)
+        {
+            QCOMPARE(start->checkState(), Qt::PartiallyChecked);
+            QVERIFY(start->isTristate() && start->isEnabled());
+            QCOMPARE(layout->currentIndex(), 3);
+            QCOMPARE(layout->count(), 4);
+            QVERIFY(layout->isEnabled());
+        }
+        else
+        {
+            QCOMPARE(start->isChecked(), generation >= 6);
+            QVERIFY(!start->isTristate());
+            QCOMPARE(layout->count(), 3);
+        }
         QCOMPARE(tmm->isEnabled(), generation >= 1);
         QCOMPARE(tags->isEnabled(), generation >= 2);
         QCOMPARE(incomplete->isEnabled(), generation >= 3);
         QCOMPARE(queue->isEnabled(), generation >= 5);
-        QCOMPARE(layout->currentIndex(), 2);
+        QCOMPARE(layout->currentIndex(), generation == 0 ? 3 : 2);
         const auto subfolder = layout->model()->index(1, 0);
         QCOMPARE(bool(layout->model()->flags(subfolder) & Qt::ItemIsEnabled), generation >= 2);
+        int earlierCommands = 0;
+        if (generation == 0)
+        {
+            const auto defaults = dialog.options();
+            QVERIFY(defaults.preserveStoppedDefault);
+            QVERIFY(defaults.contentLayout.isEmpty());
+            session.addTorrentUrls(dialog.links(), defaults);
+            QTRY_COMPARE_WITH_TIMEOUT(succeeded.count(), 1, 6000);
+            const QUrlQuery omitted(QString::fromUtf8(server.lastCommandBody("/api/v2/torrents/add")));
+            QVERIFY(!omitted.hasQueryItem("paused") && !omitted.hasQueryItem("stopped"));
+            QVERIFY(!omitted.hasQueryItem("root_folder") && !omitted.hasQueryItem("contentLayout"));
+            session.addTorrentFile("default.torrent", "metadata", defaults);
+            QTRY_COMPARE_WITH_TIMEOUT(succeeded.count(), 2, 6000);
+            const QByteArray defaultMultipart = server.lastCommandBody("/api/v2/torrents/add");
+            QVERIFY(!defaultMultipart.contains("name=\"paused\"") && !defaultMultipart.contains("name=\"stopped\""));
+            QVERIFY(!defaultMultipart.contains("name=\"root_folder\"") && !defaultMultipart.contains("name=\"contentLayout\""));
+            earlierCommands = 2;
+            layout->setCurrentIndex(2); // Explicitly remove the existing root.
+        }
         start->setChecked(true);
         QCOMPARE(stop->isEnabled(), generation >= 4);
         start->setChecked(false);
@@ -13843,13 +13880,14 @@ private slots:
         if (tags->isEnabled()) tags->setText("Music");
         auto options = dialog.options();
         QCOMPARE(options.stopped, true);
+        QVERIFY(!options.preserveStoppedDefault);
         if (generation >= 3)
         {
             options.useDownloadPath = true;
             options.downloadPath = "/incomplete";
         }
         session.addTorrentUrls(dialog.links(), options);
-        QTRY_COMPARE_WITH_TIMEOUT(succeeded.count(), 1, 6000);
+        QTRY_COMPARE_WITH_TIMEOUT(succeeded.count(), earlierCommands + 1, 6000);
         QUrlQuery wire(QString::fromUtf8(server.lastCommandBody("/api/v2/torrents/add")));
         const QString stoppedKey = generation >= 6 ? "stopped" : "paused";
         const QString seedKey = generation >= 7 ? "seedMode" : "skip_checking";
@@ -13865,7 +13903,7 @@ private slots:
         QCOMPARE(wire.queryItemValue(generation >= 2 ? "contentLayout" : "root_folder"),
                  generation >= 2 ? QString("NoSubfolder") : QString("false"));
         session.addTorrentFile("test.torrent", "metadata", options);
-        QTRY_COMPARE_WITH_TIMEOUT(succeeded.count(), 2, 6000);
+        QTRY_COMPARE_WITH_TIMEOUT(succeeded.count(), earlierCommands + 2, 6000);
         const QByteArray multipart = server.lastCommandBody("/api/v2/torrents/add");
         QVERIFY(multipart.contains("name=\"" + stoppedKey.toUtf8() + "\"\r\n\r\ntrue"));
         QVERIFY(multipart.contains("name=\"" + seedKey.toUtf8() + "\"\r\n\r\ntrue"));
@@ -13874,7 +13912,7 @@ private slots:
             options.tags = "Unsupported";
             session.addTorrentUrls(dialog.links(), options);
             QTRY_COMPARE_WITH_TIMEOUT(failed.count(), 1, 6000);
-            QCOMPARE(server.commandsFor("/api/v2/torrents/add"), 2);
+            QCOMPARE(server.commandsFor("/api/v2/torrents/add"), earlierCommands + 2);
         }
     }
 

@@ -321,6 +321,40 @@ class EvidenceTests(unittest.TestCase):
                                ("addToTopOfQueue", (4, 6, 0))]:
                 self.assertEqual(key in keys, v >= first)
 
+    def test_torrent_add_defaults_review_covers_release_lock(self):
+        lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
+        app = json.loads((ROOT / "app-session-review.json").read_text(encoding="utf-8"))
+        review = json.loads((ROOT / "torrent-add-defaults-review.json").read_text(encoding="utf-8"))
+        rows = review["releases"]
+        self.assertEqual([(r["version"], r["commit"]) for r in rows],
+                         [(r["version"], r["commit"]) for r in lock["releases"]])
+        self.assertEqual(rows, [{k: r[k] for k in ("version", "commit", "app_controller_blob")}
+                                for r in app["releases"]])
+        self.assertEqual(review["counts"], {"releases": 68, "app_controller_blobs": 33, "fields": 11})
+        blobs = {r["blob"]: r for r in review["blobs"]}
+        self.assertEqual(len(blobs), 33)
+        self.assertEqual(set(blobs), {r["app_controller_blob"] for r in rows})
+        for r in review["blobs"]:
+            self.assertIn((r["representative_version"], r["commit"], r["blob"]),
+                          [(x["version"], x["commit"], x["app_controller_blob"]) for x in rows])
+            self.assertEqual(set(r["field_lines"]), set(review["fields"]))
+            self.assertTrue(all(n is None or isinstance(n, int) and n > 0
+                                for n in r["field_lines"].values()))
+        for r in rows:
+            v = tuple(map(int, r["version"].split(".")))
+            present = {k for k, line in blobs[r["app_controller_blob"]]["field_lines"].items()
+                       if line is not None}
+            expected = {"save_path", "temp_path", "temp_path_enabled"}
+            if v >= (4, 1, 5):
+                expected.add("auto_tmm_enabled")
+                expected.add("start_paused_enabled" if v < (5, 0, 0) else "add_stopped_enabled")
+                expected.add("create_subfolder_enabled" if v < (4, 3, 2) else "torrent_content_layout")
+            if v >= (4, 5, 0):
+                expected.add("torrent_stop_condition")
+            if v >= (4, 6, 0):
+                expected.update({"add_to_top_of_queue", "merge_trackers"})
+            self.assertEqual(present, expected, r["version"])
+
     def test_torrent_add_response_review_covers_release_lock(self):
         lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
         prior = json.loads((ROOT / "torrent-share-write-review.json").read_text(encoding="utf-8"))
