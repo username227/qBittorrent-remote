@@ -1,0 +1,554 @@
+{
+  "schema": 1,
+  "status": "source-reviewed-partial",
+  "scope": "All 68 pinned session implementation files: global getters, category inheritance getters when present, share-limit enforcement processing, timer enable/disable methods, per-torrent checks and change notification. Timer initialization and global setters inspected at selected boundary releases, not claimed exhaustive. No live daemon execution.",
+  "counts": {
+    "releases": 68,
+    "session_blobs": 50,
+    "semantic_groups": 8
+  },
+  "releases": [
+    {
+      "version": "4.1.0",
+      "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "b8189d1266fcbd2ff90d2d000b1f9474715452a0",
+      "semantic_group": 0
+    },
+    {
+      "version": "4.1.1",
+      "commit": "ea5a29018fba738223d0f1143ac97722e3ee9b5f",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "d5b8cdd0ce49644cdc43a200d6dbfaaf2451a0da",
+      "semantic_group": 0
+    },
+    {
+      "version": "4.1.2",
+      "commit": "d1ebbcb35d8833dabcb5130609f2d37dec1b4f66",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "3d8d8040ae5a0287805e858478266b7dd6d67867",
+      "semantic_group": 0
+    },
+    {
+      "version": "4.1.3",
+      "commit": "a574c4a70a5a3293d2f6135952c301d930d23627",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "441c0e5760e4d74ed95ce6bcb7c24e96821c83a4",
+      "semantic_group": 0
+    },
+    {
+      "version": "4.1.4",
+      "commit": "0061b752001e2d5c60b88f736e46685a64ea6bb9",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "d3f00b02b616bef8dd4f4000bdcf057d0b2ac7a5",
+      "semantic_group": 0
+    },
+    {
+      "version": "4.1.5",
+      "commit": "3f0e0a319a6f4833b238842744ed1f37104fcd4c",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "08ef4ec604e5c73d8a683774343c7a628d765c93",
+      "semantic_group": 0
+    },
+    {
+      "version": "4.1.6",
+      "commit": "ea7e47d11328f408ba435bafaf618b483851c651",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "2594d9b3c5d5cf2d3c1b0ca8f791d6301f177e66",
+      "semantic_group": 0
+    },
+    {
+      "version": "4.1.7",
+      "commit": "05a82afeb6c927bfc0cda4fe8fb25ecc3faecd86",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "3c2367150495516825a7d5c8db65fd4affa13cae",
+      "semantic_group": 0
+    },
+    {
+      "version": "4.1.8",
+      "commit": "359b4649583564407628ebdac234a71c2f25e4dc",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "3c2367150495516825a7d5c8db65fd4affa13cae",
+      "semantic_group": 0
+    },
+    {
+      "version": "4.1.9",
+      "commit": "7825d8627f8be4682167bbe091870edad9dc33b6",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "9bc5125ef7aeebd17cd52d97fe4c581ff307ff39",
+      "semantic_group": 0
+    },
+    {
+      "version": "4.1.9.1",
+      "commit": "eea38e7c9ecb1e1df5e889cb42fc93d3f79d429f",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "9bc5125ef7aeebd17cd52d97fe4c581ff307ff39",
+      "semantic_group": 0
+    },
+    {
+      "version": "4.2.0",
+      "commit": "912b0767071f564646e9ced06a8382b0d67423b8",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "1c4e854de919987b2843920ed2c44d99f996eb89",
+      "semantic_group": 1
+    },
+    {
+      "version": "4.2.1",
+      "commit": "118af03534e5ded6d3c8323b5dbeeff57b177193",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "a4cf15107b6c16158f7cdc1fc0548b4fd1a60a6a",
+      "semantic_group": 1
+    },
+    {
+      "version": "4.2.2",
+      "commit": "3c17ad566c94a92b6beefae119db3da5cb26456e",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "0115c232c5383f28c34eeff8a0241faba70a9d7b",
+      "semantic_group": 1
+    },
+    {
+      "version": "4.2.3",
+      "commit": "29e9594859151b774ee5f2f18a989a91d541b6f2",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "3b31b97e08e88da7ab91907b8599ed00d3a6debf",
+      "semantic_group": 1
+    },
+    {
+      "version": "4.2.4",
+      "commit": "50f676c30507ece9fca6cc2bf61cf5fe79cf46c2",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "9995f649d50cdd88e3ec3043aa00742021b3d528",
+      "semantic_group": 1
+    },
+    {
+      "version": "4.2.5",
+      "commit": "2c65b796401f924d6889aadde958de3d2846bb4b",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "1a3aaa33287f3c5b06961c8cc63581c548bde800",
+      "semantic_group": 1
+    },
+    {
+      "version": "4.3.0",
+      "commit": "b925cffddb386b2ca10e58fc9c55d99721cfa2ff",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "6c44bb8aa0b7a34fee506ac4dfcfcd5b35305d78",
+      "semantic_group": 1
+    },
+    {
+      "version": "4.3.0.1",
+      "commit": "f09ee1b3986e51b9e0a63cefd361e9702a108a24",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "6c44bb8aa0b7a34fee506ac4dfcfcd5b35305d78",
+      "semantic_group": 1
+    },
+    {
+      "version": "4.3.1",
+      "commit": "587688634561b17229a6f5951478cbdd5ae0c128",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "81c61df5df688ec1f9176fce45bf7441a01cef0d",
+      "semantic_group": 1
+    },
+    {
+      "version": "4.3.2",
+      "commit": "abb854a1e6309bec8ddbcccd7c550cd07c13c16e",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "dec17fafc5adeff0e16c287738a9ac9682ada49e",
+      "semantic_group": 1
+    },
+    {
+      "version": "4.3.3",
+      "commit": "da0b276d5fc4582f40e6fc8f17883083d2662316",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "087c0d34c92a0fbc393671070c9a1ed7f5f8092d",
+      "semantic_group": 1
+    },
+    {
+      "version": "4.3.4",
+      "commit": "f7e6b964931c305c4a341c75e4b32e4e7b1443ce",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "99439a36050b272f7ee16f852ab6a3e7aec6cd3f",
+      "semantic_group": 1
+    },
+    {
+      "version": "4.3.4.1",
+      "commit": "332b173e080aa2deb2933eb848298fd98b71514b",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "99439a36050b272f7ee16f852ab6a3e7aec6cd3f",
+      "semantic_group": 1
+    },
+    {
+      "version": "4.3.5",
+      "commit": "063844ed44bffd3fbf2ac2792590ba47bf3fb78e",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "99439a36050b272f7ee16f852ab6a3e7aec6cd3f",
+      "semantic_group": 1
+    },
+    {
+      "version": "4.3.6",
+      "commit": "ac8105c304b84c77b7b72fbf4547e7ad977d44fc",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "bd804bddf4e0f08fba3c7b9ce08597dc6adeafdf",
+      "semantic_group": 1
+    },
+    {
+      "version": "4.3.7",
+      "commit": "0415c0c6f87d0093811f03c99d0e8cefe6945347",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "4cce40e92d52d9d700c48d9e5ea5fdb59192b76d",
+      "semantic_group": 1
+    },
+    {
+      "version": "4.3.8",
+      "commit": "9392ce436db5e9ed4e5ce68d9fe1f279f0b89b9f",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "19aad6868007748bd86894b8b192f587af0994d6",
+      "semantic_group": 1
+    },
+    {
+      "version": "4.3.9",
+      "commit": "01519b5e77d2a1e577ebc0c4291611fc37df0d4a",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "19aad6868007748bd86894b8b192f587af0994d6",
+      "semantic_group": 1
+    },
+    {
+      "version": "4.4.0",
+      "commit": "b9164adb7ae933e81c278cd40d2c529848494e22",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "20adfecb985c17fa424c5fb92d0a18f70332998e",
+      "semantic_group": 1
+    },
+    {
+      "version": "4.4.1",
+      "commit": "4cb386af35bc81ff911c78a5b612857703f4af81",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "eaf18588fa113b92fc67d8499c76f8a30e41d155",
+      "semantic_group": 1
+    },
+    {
+      "version": "4.4.2",
+      "commit": "ede7c8acbb79c1c6627fa03e8402b89f47711f70",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "d3cfcab3f7ff7c54c49327725c34723b59d3018d",
+      "semantic_group": 1
+    },
+    {
+      "version": "4.4.3",
+      "commit": "9ed9ffcaf22f281b426cf0ccc524218631bf9bf1",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "6aa665fcc95dd12e529a1cd52b1406e6556bc5a5",
+      "semantic_group": 1
+    },
+    {
+      "version": "4.4.3.1",
+      "commit": "6c546df70bbbb5602ddb91fbbd0e3762e75472c3",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "6aa665fcc95dd12e529a1cd52b1406e6556bc5a5",
+      "semantic_group": 1
+    },
+    {
+      "version": "4.4.4",
+      "commit": "4a56c3f5df344c4984900352a800deefb504ae67",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "ece6f6ee8c12a614c5eaac85f7af2e9cff148d89",
+      "semantic_group": 1
+    },
+    {
+      "version": "4.4.5",
+      "commit": "f9811ec3b0f727562c6fa5376e8a43ca8c8c8fa3",
+      "path": "src/base/bittorrent/session.cpp",
+      "blob": "c19d68348c978cb4b612f043c6dd43bbd50dd901",
+      "semantic_group": 1
+    },
+    {
+      "version": "4.5.0",
+      "commit": "480e3f02cae0ad7b2463e7e188867d747487c0bb",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "9a5b3f44363208e7991e7327b6afcaf7a81fd7af",
+      "semantic_group": 2
+    },
+    {
+      "version": "4.5.1",
+      "commit": "927732f1900efcc7a6102c605c513e9f4b7f6454",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "25a8adfa57451ac5c3900d48b572ae0140033207",
+      "semantic_group": 2
+    },
+    {
+      "version": "4.5.2",
+      "commit": "97853f31f25bd427b7f821f16c8b1d7131842db8",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "59a1eec9d28a59f52d402f3419853a0b433132ac",
+      "semantic_group": 2
+    },
+    {
+      "version": "4.5.3",
+      "commit": "04bd33e5b3754c7e070a9fa0cb5df294ac57b219",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "944322d9063727eedde3d775e8aa8d6208717ddb",
+      "semantic_group": 2
+    },
+    {
+      "version": "4.5.4",
+      "commit": "c8763f08da080cd9a9ea22caafff999ee54cbaa2",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "944322d9063727eedde3d775e8aa8d6208717ddb",
+      "semantic_group": 2
+    },
+    {
+      "version": "4.5.5",
+      "commit": "7d7097b024788814cf74b05ca6857d074467285e",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "6680ff95ada774285346df8ca663ac833b60bb10",
+      "semantic_group": 2
+    },
+    {
+      "version": "4.6.0",
+      "commit": "7bc49423c7e6a69554a27b75fdc2f4ea7606ad84",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "aeaa546985c47759d085a194593a9b6ae2eff22c",
+      "semantic_group": 3
+    },
+    {
+      "version": "4.6.1",
+      "commit": "92f810873a2ae2387ddcd82e657c7ba1741b0efe",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "e1011777c0573d8bd71e461534db944d5c173455",
+      "semantic_group": 3
+    },
+    {
+      "version": "4.6.2",
+      "commit": "1773b1ea05d60ccdb2c5185e48410267c5245632",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "725ad773580e7ed1573169d5d28092a815b5df84",
+      "semantic_group": 3
+    },
+    {
+      "version": "4.6.3",
+      "commit": "cfa7a6db46e8376273ec9ae833cf637fe7670b4e",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "730738dd24e2854fb84c0e9efb54a9b04e2ecd0a",
+      "semantic_group": 3
+    },
+    {
+      "version": "4.6.4",
+      "commit": "785320e7f6a5e228caf817b01dca69da0b83a012",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "7ef150c0acbe05fc891ddee2ca563b3b989e3fb3",
+      "semantic_group": 3
+    },
+    {
+      "version": "4.6.5",
+      "commit": "5e81347933adec219dab27a503f8dc9c4a1c522d",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "7ef150c0acbe05fc891ddee2ca563b3b989e3fb3",
+      "semantic_group": 3
+    },
+    {
+      "version": "4.6.6",
+      "commit": "c01265c4cffe98db2ee2fba651f7f254ca8afbec",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "7ef150c0acbe05fc891ddee2ca563b3b989e3fb3",
+      "semantic_group": 3
+    },
+    {
+      "version": "4.6.7",
+      "commit": "839bc696d066aca34ebd994ee1673c4b2d5afd7b",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "7ef150c0acbe05fc891ddee2ca563b3b989e3fb3",
+      "semantic_group": 3
+    },
+    {
+      "version": "5.0.0",
+      "commit": "cce295faeb27ebf9d57498ac5e35490c845b9d4f",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "17c704442871aefd83b1f2110985c92fead1f438",
+      "semantic_group": 4
+    },
+    {
+      "version": "5.0.1",
+      "commit": "94136262a84293da0d8504724e7143df0d0baa12",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "492bfac3b0421cae61e84c1188fe80fd00a7ce6a",
+      "semantic_group": 4
+    },
+    {
+      "version": "5.0.2",
+      "commit": "15b60912610d5a1e6712013079d3b2db4b78b85d",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "295b6434b94a39a1b9f47aa7064d0321edee64f8",
+      "semantic_group": 4
+    },
+    {
+      "version": "5.0.3",
+      "commit": "0188e11dd7ece1ee8b6004145c4437d7455745d4",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "edd6cc69607b4c582e0c1bafced78f7b4c8dd1f1",
+      "semantic_group": 4
+    },
+    {
+      "version": "5.0.4",
+      "commit": "100ee5dbe0eacfff30147ad1ee666d5c5eb35eb5",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "edd6cc69607b4c582e0c1bafced78f7b4c8dd1f1",
+      "semantic_group": 4
+    },
+    {
+      "version": "5.0.5",
+      "commit": "4b794a9930435a8c011601365667b9f7de9d1e64",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "edd6cc69607b4c582e0c1bafced78f7b4c8dd1f1",
+      "semantic_group": 4
+    },
+    {
+      "version": "5.1.0",
+      "commit": "da87be2b12893dfb769df8124afeb064f099dc71",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "4dee5a91142ffdb08f5b0e871fd0a41a65439159",
+      "semantic_group": 4
+    },
+    {
+      "version": "5.1.1",
+      "commit": "ea9f3800ce70ded6db66b2c9f0d2f0513399e969",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "da1419f49a19c3aab38723979c08f0400bf5b7ad",
+      "semantic_group": 5
+    },
+    {
+      "version": "5.1.2",
+      "commit": "202ff8a099cfc1ca9421e7d30944b3c58a4a47cd",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "da1419f49a19c3aab38723979c08f0400bf5b7ad",
+      "semantic_group": 5
+    },
+    {
+      "version": "5.1.3",
+      "commit": "6ede4e49ff1432ade8a75d37daf076b6000e2a57",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "b18c4ee8b7eea3976099e55c8d8b00db2cedd1c4",
+      "semantic_group": 5
+    },
+    {
+      "version": "5.1.4",
+      "commit": "33e5e772200b5e2f9d23af8870ce7436ec216faa",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "b18c4ee8b7eea3976099e55c8d8b00db2cedd1c4",
+      "semantic_group": 5
+    },
+    {
+      "version": "5.2.0",
+      "commit": "b2270f7f6fec1b10117564f642b961621ae0058a",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "ef91d04ef372a1e31b764aad2c275ed8db31d122",
+      "semantic_group": 6
+    },
+    {
+      "version": "5.2.1",
+      "commit": "7e8db603f207fec1ee5dc192cacf44fed264452c",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "ef91d04ef372a1e31b764aad2c275ed8db31d122",
+      "semantic_group": 6
+    },
+    {
+      "version": "5.2.2",
+      "commit": "89aad1aad9fc7d819a28db3dc01f19c6b1f1be8c",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "5f3f101fd1ba7fb0082c0755d4b67fa67e562031",
+      "semantic_group": 6
+    },
+    {
+      "version": "5.2.3",
+      "commit": "0b63c3d17373f6132ea211c9dcd4241284ccdfaf",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "5f3f101fd1ba7fb0082c0755d4b67fa67e562031",
+      "semantic_group": 6
+    },
+    {
+      "version": "5.2.4",
+      "commit": "a1e4649cb8ae581925acc161dbab5cbc6584c542",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "5f3f101fd1ba7fb0082c0755d4b67fa67e562031",
+      "semantic_group": 6
+    },
+    {
+      "version": "5.3.0",
+      "commit": "9213075dd5f7b352208361c6a84c1c115efc898e",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "ca5551ab1f06e25c53a38ae3d45138739f8d8101",
+      "semantic_group": 7
+    },
+    {
+      "version": "5.3.1",
+      "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "blob": "a203687302e0d7816193929ff5ae8982294f0e19",
+      "semantic_group": 7
+    }
+  ],
+  "groups": [
+    {
+      "first": "4.1.0",
+      "end": 11,
+      "description": "Ratio and seedingTime()/60. Seed-only; forced excluded; global default fallback; pause/remove; upper bounds on measured values; timer enabled by explicit configured torrent limit or global limit."
+    },
+    {
+      "first": "4.2.0",
+      "end": 36,
+      "description": "Adds removal with content and super seeding actions. Same two measurements and timer policy; seed-only, forced excluded."
+    },
+    {
+      "first": "4.5.0",
+      "end": 42,
+      "description": "Uses finishedTime()/60 rather than seedingTime()/60; otherwise same limit categories, action and timer policy."
+    },
+    {
+      "first": "4.6.0",
+      "end": 50,
+      "description": "Finished rather than seed-only; adds inactivity timeSinceActivity()/60, global or torrent configured limit; upper bounds on measurements; timer tracks all three configured limits."
+    },
+    {
+      "first": "5.0.0",
+      "end": 57,
+      "description": "Per-torrent processor; internal per-torrent action falls back to global; stop terminology; still upper bounds on measurements and any-match."
+    },
+    {
+      "first": "5.1.1",
+      "end": 61,
+      "description": "Drops upper measurement checks. Global fallback; any-match; same configured limit timer policy."
+    },
+    {
+      "first": "5.2.0",
+      "end": 66,
+      "description": "Effective per-torrent limits and action include category inheritance. Timer still tests configured torrent limits, not effective values; category-only limits may not start periodic enforcement."
+    },
+    {
+      "first": "5.3.0",
+      "end": 68,
+      "description": "Effective ShareLimits struct with fieldwise parent/global inheritance, MatchAny or MatchAll, skip when all limits disabled. Timer scans effective limits; category options/assignment change triggers update."
+    }
+  ],
+  "selected_timer_initialization_and_global_setter_review": [
+    "4.1.0",
+    "4.2.0",
+    "4.5.0",
+    "4.6.0",
+    "5.0.0",
+    "5.1.1",
+    "5.2.0",
+    "5.2.2",
+    "5.3.0",
+    "5.3.1"
+  ],
+  "findings": [
+    "Daemon owns actual enforcement; no client-side simulation or automatic destructive requests. Actual ratio and time remain server-reported values, distinct from configured limits.",
+    "Through 5.1.0 enforcement checks an upper bound on measured ratio/time in addition to the configured threshold. Do not infer limit reached from modern comparison rules on old servers.",
+    "5.2.x category inheritance is effective during enforcement but timer activation only considers global limits and configured torrent limits. With all globals unlimited and only category-inherited limits, periodic enforcement may remain disabled. Finish-event enforcement can still occur. This is a source-derived risk, not a live reproduction. 5.3.x uses effective limits in timer activation and refreshes on category changes.",
+    "Selected timer initializations use 10 seconds, and 5.0+ boundary source also checks at torrent completion. Global setters normalize negative values to unlimited, not inheritance. 5.3+ uses combined global struct, with action/mode not allowed to inherit.",
+    "The prior source review of setters and serializer effective fields remains distinct from these enforcement checks. No client behavior change is warranted for an upstream scheduling defect; do not implement a local fallback that pauses or removes remote torrents."
+  ],
+  "pending": [
+    "Full per-release timer initialization and global setter body inventory beyond the selected boundaries.",
+    "Live verification of category-only periodic enforcement on 5.2.x and corrected 5.3.x.",
+    "Magnet decoding and duplicate detection."
+  ]
+}
