@@ -17,6 +17,12 @@
 
 namespace
 {
+bool hasAnnounceError(const QJsonObject &record)
+{
+    return record.value(QStringLiteral("has_tracker_error")).toBool()
+        || record.value(QStringLiteral("has_other_announce_error")).toBool();
+}
+
 const QStringList &columnNames()
 {
     static const QStringList names {
@@ -204,12 +210,13 @@ QVariant TorrentModel::data(const QModelIndex &index, int role) const
         // Color::Primer in color.h), not the desktop's ordinary Text color.
         // In particular, stalled seeding must stay BLUE, not become black
         // on light themes; stalled downloads remain GREEN.
-        // Remote-client divergence: surface the same server-reported errors
-        // as the Tracker error and Other error sidebar filters. Do not infer
-        // errors from missing tracker data, warnings, or an idle torrent.
+        // Sidebar flags describe individual announce problems, not total
+        // connectivity. Only verified failure of every real tracker makes
+        // the whole torrent red; actual torrent errors remain independent.
+        const auto health = m_trackerHealth.constFind(m_hashes.at(index.row()));
         if (state == QLatin1String("error") || state == QLatin1String("missingFiles")
-            || record.value(QStringLiteral("has_tracker_error")).toBool()
-            || record.value(QStringLiteral("has_other_announce_error")).toBool())
+            || (hasAnnounceError(record) && health != m_trackerHealth.constEnd()
+                && health->allFailed && !health->expires.hasExpired()))
             return QColor(dark ? QStringLiteral("#f85149") : QStringLiteral("#cf222e"));
         if (state == QLatin1String("downloading") || state == QLatin1String("forcedDL")
             || state == QLatin1String("metaDL") || state == QLatin1String("forcedMetaDL")
@@ -340,6 +347,7 @@ void TorrentModel::applySync(const QJsonObject &payload)
         beginResetModel();
         m_hashes.clear();
         m_torrents.clear();
+        m_trackerHealth.clear();
         m_hasFullSync = true;
         for (auto it = patches.constBegin(); it != patches.constEnd(); ++it)
         {
@@ -365,6 +373,7 @@ void TorrentModel::applySync(const QJsonObject &payload)
         beginRemoveRows({}, row, row);
         m_hashes.removeAt(row);
         m_torrents.remove(hash);
+        m_trackerHealth.remove(hash);
         endRemoveRows();
     }
 
@@ -382,6 +391,14 @@ void TorrentModel::applySync(const QJsonObject &payload)
         for (auto change = changes.constBegin(); change != changes.constEnd(); ++change)
             record.insert(change.key(), change.value());
 
+        // Any transition in the error classes or tracker identity invalidates
+        // the previous endpoint observation, even if another error persists.
+        const auto previous = m_torrents.value(hash);
+        for (const auto &key : {QStringLiteral("has_tracker_error"),
+             QStringLiteral("has_other_announce_error"), QStringLiteral("tracker"),
+             QStringLiteral("trackers_count")})
+            if (previous.value(key) != record.value(key))
+                m_trackerHealth.remove(hash);
         m_torrents.insert(hash, record);
         if (row < 0)
         {
@@ -397,6 +414,80 @@ void TorrentModel::applySync(const QJsonObject &payload)
                                Qt::ForegroundRole, StateColorRole});
         }
     }
+    // Expired red observations must repaint even when sync contains no changes.
+    for (auto it = m_trackerHealth.begin(); it != m_trackerHealth.end(); ++it)
+        if (it->allFailed && it->expires.hasExpired())
+        {
+            it->allFailed = false;
+            repaintTrackerHealth(it.key());
+        }
+}
+
+void TorrentModel::repaintTrackerHealth(const QString &hash)
+{
+    const int row = m_hashes.indexOf(hash);
+    if (row >= 0)
+        emit dataChanged(index(row, 0), index(row, columnCount() - 1),
+                         {Qt::ForegroundRole, StateColorRole});
+}
+
+QString TorrentModel::nextTrackerHealthCheck() const
+{
+    QString candidate;
+    qint64 oldest = 0;
+    for (const auto &hash : m_hashes)
+    {
+        if (!hasAnnounceError(m_torrents.value(hash))) continue;
+        const auto it = m_trackerHealth.constFind(hash);
+        if (it == m_trackerHealth.constEnd()) return hash;
+        if (it->nextCheck.hasExpired()
+            && (candidate.isEmpty() || it->nextCheck.deadline() < oldest))
+        {
+            candidate = hash;
+            oldest = it->nextCheck.deadline();
+        }
+    }
+    return candidate;
+}
+
+void TorrentModel::setTrackerHealth(const QString &hash, const QJsonArray &trackers)
+{
+    if (!m_torrents.contains(hash) || !hasAnnounceError(m_torrents.value(hash))) return;
+    bool anyFailure = false;
+    bool allFailed = true;
+    for (const auto &entry : trackers)
+    {
+        const auto record = entry.toObject();
+        const auto url = record.value(QStringLiteral("url")).toString();
+        if (url == QLatin1String("** [DHT] **") || url == QLatin1String("** [PeX] **")
+            || url == QLatin1String("** [LSD] **")) continue;
+        if (url.isEmpty() || !record.value(QStringLiteral("status")).isDouble()
+            || record.value(QStringLiteral("updating")).toBool())
+        {
+            allFailed = false;
+            continue;
+        }
+        const int status = record.value(QStringLiteral("status")).toInt(-1);
+        if (status == 0) continue; // Disabled, not an announce candidate.
+        if (status == 4 || status == 5 || status == 6) anyFailure = true;
+        else allFailed = false; // Working, not contacted, updating, unknown.
+    }
+    m_trackerHealth.insert(hash, {allFailed && anyFailure, QDeadlineTimer(45000), QDeadlineTimer(90000)});
+    repaintTrackerHealth(hash);
+}
+
+void TorrentModel::invalidateTrackerHealth(const QString &hash)
+{
+    if (m_trackerHealth.remove(hash)) repaintTrackerHealth(hash);
+}
+
+void TorrentModel::clearTrackerHealth()
+{
+    if (m_trackerHealth.isEmpty()) return;
+    m_trackerHealth.clear();
+    if (!m_hashes.isEmpty())
+        emit dataChanged(index(0, 0), index(m_hashes.size() - 1, columnCount() - 1),
+                         {Qt::ForegroundRole, StateColorRole});
 }
 
 void TorrentModel::setHideZeroValues(bool enabled, int mode)
@@ -459,6 +550,7 @@ void TorrentModel::clear()
     m_hasFullSync = false;
     m_hashes.clear();
     m_torrents.clear();
+    m_trackerHealth.clear();
     endResetModel();
 }
 

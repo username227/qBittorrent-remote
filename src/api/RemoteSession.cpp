@@ -740,6 +740,26 @@ void RemoteSession::requestLog(bool peers, int lastKnownId, ArrayResult received
     pumpOperations();
 }
 
+void RemoteSession::requestTrackerHealth(const QString &hash, ArrayResult received, PreferencesError rejected)
+{
+    static const QRegularExpression validHash(QStringLiteral("^(?:[a-fA-F0-9]{40}|[a-fA-F0-9]{64})$"));
+    if (!m_connected || !m_address || !validHash.match(hash).hasMatch())
+    {
+        if (rejected) rejected(tr("Tracker status is not available."));
+        return;
+    }
+    QueuedOperation request;
+    request.endpoint = QStringLiteral("api/v2/torrents/trackers?hash=")
+        + QString::fromLatin1(QUrl::toPercentEncoding(hash));
+    request.description = tr("Read tracker health");
+    request.jsonArrayRequest = true;
+    request.reportOperation = false;
+    request.onJsonArray = std::move(received);
+    request.onRejected = std::move(rejected);
+    m_operations.enqueue(std::move(request));
+    pumpOperations();
+}
+
 void RemoteSession::requestDirectoryContent(const QString &path, bool directories, ArrayResult received, PreferencesError rejected)
 {
     if (!m_connected || !m_address || path.isEmpty() || path.contains(QChar::Null))

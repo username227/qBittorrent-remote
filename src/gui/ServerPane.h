@@ -9,6 +9,7 @@
 #include <QHash>
 #include <QSet>
 #include <QTimer>
+#include <QDeadlineTimer>
 #include <QWidget>
 
 class QSettings;
@@ -64,6 +65,8 @@ public:
     void showLog();
     void showTransfers();
     void applySync(const QJsonObject &payload);
+    void checkTrackerHealth(Remote::RemoteSession *session);
+    void resetTrackerHealth();
     QString downloadRateText() const;
     QString uploadRateText() const;
     QString freeSpaceText() const;
@@ -158,6 +161,10 @@ private:
     PropTabBar *m_detailTabs = nullptr;
     bool m_speedGraphsEnabled = true;
     QTimer m_detailsRefresh;
+    QDeadlineTimer m_nextTrackerHealthRequest{0};
+    QString m_trackerHealthPendingHash;
+    quint64 m_trackerHealthGeneration = 0;
+    quint64 m_trackerHealthRequestSerial = 0;
     QSplitter *m_outerSplitter = nullptr;
     QSplitter *m_detailsSplitter = nullptr;
     QByteArray m_expandedDetailsState;
