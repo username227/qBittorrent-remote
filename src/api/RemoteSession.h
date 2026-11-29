@@ -54,8 +54,8 @@ struct AddTorrentOptions
     QString stopCondition; // Empty when the server does not advertise support.
     bool useServerDefaults = false;
     bool autoTMM = false;
-    bool useDownloadPath = false;
-    bool disableDownloadPath = false; // Explicitly use final save path for cross-server seeding.
+    bool useDownloadPath = false; // True with an empty path enables the daemon-resolved default.
+    bool disableDownloadPath = false; // Explicitly disable; both false preserve the daemon preference.
     bool stopped = false;
     bool sequential = false;
     bool firstLastPiece = false;

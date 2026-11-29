@@ -13916,6 +13916,109 @@ private slots:
         }
     }
 
+    void nativeAddIncompletePathDefaults_data()
+    {
+        QTest::addColumn<QString>("version");
+        QTest::addColumn<QString>("api");
+        QTest::addColumn<int>("preference"); // -1 missing, -2 malformed, 0 disabled, 1 enabled.
+        QTest::addColumn<bool>("supported");
+        QTest::newRow("4.3.9-no-override") << QString("v4.3.9") << QString("2.8.2") << 1 << false;
+        QTest::newRow("4.4.0-enabled") << QString("v4.4.0") << QString("2.8.4") << 1 << true;
+        QTest::newRow("4.5.5-disabled") << QString("v4.5.5") << QString("2.8.19") << 0 << true;
+        QTest::newRow("4.6.0-enabled") << QString("v4.6.0") << QString("2.9.2") << 1 << true;
+        QTest::newRow("5.3.1-enabled") << QString("v5.3.1") << QString("2.16.2") << 1 << true;
+        QTest::newRow("5.3.1-missing") << QString("v5.3.1") << QString("2.16.2") << -1 << true;
+        QTest::newRow("5.3.1-malformed") << QString("v5.3.1") << QString("2.16.2") << -2 << true;
+    }
+
+    void nativeAddIncompletePathDefaults()
+    {
+        QFETCH(QString, version);
+        QFETCH(QString, api);
+        QFETCH(int, preference);
+        QFETCH(bool, supported);
+        DemoQbittorrentServer server(true);
+        server.setReportedVersions(version, api);
+        QJsonObject prefs{{"auto_tmm_enabled", false}, {"save_path", "/downloads"},
+                          {"temp_path", "/global/incomplete"}};
+        if (preference >= 0)
+            prefs.insert("temp_path_enabled", preference == 1);
+        else if (preference == -2)
+            prefs.insert("temp_path_enabled", QStringLiteral("true"));
+        server.setServerPreferences(prefs);
+        QVERIFY(server.start());
+        Remote::RemoteSession session;
+        const Remote::ServerProfile profile{"paths", "Paths", server.url(), "demo", false, false};
+        QSignalSpy connected(&session, &Remote::RemoteSession::connected);
+        QSignalSpy succeeded(&session, &Remote::RemoteSession::operationSucceeded);
+        session.connectToServer(profile, "demo-password");
+        QTRY_COMPARE_WITH_TIMEOUT(connected.count(), 1, 6000);
+        QTemporaryDir temp;
+        QVERIFY(temp.isValid());
+        QSettings settings(temp.filePath("settings.ini"), QSettings::IniFormat);
+        const QString magnet = "magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567";
+        RemoteAddTorrentDialog dialog(settings, profile, RemoteAddTorrentDialog::Source::Links,
+            magnet, {}, {}, nullptr, {}, {}, {}, [&session](const QString &) { return &session; });
+        dialog.show();
+        auto *box = dialog.findChild<QDialogButtonBox *>("buttonBox");
+        auto *group = dialog.findChild<QGroupBox *>("groupBoxDownloadPath");
+        auto *path = dialog.findChild<QComboBox *>("remoteIncompletePath");
+        auto *tmm = dialog.findChild<QComboBox *>("comboTMM");
+        auto *category = dialog.findChild<QComboBox *>("categoryComboBox");
+        QVERIFY(box && group && path && tmm && category);
+        QTRY_VERIFY_WITH_TIMEOUT(box->button(QDialogButtonBox::Ok)->isEnabled(), 6000);
+        QCOMPARE(group->isEnabled(), supported);
+        QCOMPARE(group->isChecked(), supported && preference == 1);
+        QVERIFY(path->currentText().isEmpty()); // Never freeze the global path over category resolution.
+        category->setEditText("Music");
+        int commands = 0;
+        const auto exercise = [&](const Remote::AddTorrentOptions &options,
+                                  const QString &expectedUse, const QString &expectedPath) {
+            session.addTorrentUrls(magnet, options);
+            ++commands;
+            QTRY_COMPARE_WITH_TIMEOUT(succeeded.count(), commands, 6000);
+            const QUrlQuery form(QString::fromUtf8(server.lastCommandBody("/api/v2/torrents/add")));
+            QCOMPARE(form.hasQueryItem("useDownloadPath"), !expectedUse.isEmpty());
+            QCOMPARE(form.queryItemValue("useDownloadPath"), expectedUse);
+            QCOMPARE(form.hasQueryItem("downloadPath"), !expectedPath.isEmpty());
+            QCOMPARE(form.queryItemValue("downloadPath"), expectedPath);
+            session.addTorrentFile("test.torrent", "metadata", options);
+            ++commands;
+            QTRY_COMPARE_WITH_TIMEOUT(succeeded.count(), commands, 6000);
+            const QByteArray multipart = server.lastCommandBody("/api/v2/torrents/add");
+            QCOMPARE(multipart.contains("name=\"useDownloadPath\""), !expectedUse.isEmpty());
+            if (!expectedUse.isEmpty())
+                QVERIFY(multipart.contains("name=\"useDownloadPath\"\r\n\r\n" + expectedUse.toUtf8() + "\r\n"));
+            QCOMPARE(multipart.contains("name=\"downloadPath\""), !expectedPath.isEmpty());
+            if (!expectedPath.isEmpty())
+                QVERIFY(multipart.contains("name=\"downloadPath\"\r\n\r\n" + expectedPath.toUtf8() + "\r\n"));
+        };
+        const QString initial = !supported || preference < 0 ? QString()
+            : preference == 1 ? QStringLiteral("true") : QStringLiteral("false");
+        exercise(dialog.options(), initial, {});
+        if (supported)
+        {
+            group->setChecked(true);
+            exercise(dialog.options(), "true", {});
+            path->setEditText("/custom/incomplete");
+            exercise(dialog.options(), "true", "/custom/incomplete");
+            group->setChecked(false);
+            exercise(dialog.options(), "false", {});
+            group->setChecked(true);
+            tmm->setCurrentIndex(1);
+            QVERIFY(!group->isEnabled());
+            exercise(dialog.options(), {}, {});
+            tmm->setCurrentIndex(0);
+            path->setEditText({});
+            box->button(QDialogButtonBox::Ok)->click();
+            QCOMPARE(dialog.result(), int(QDialog::Accepted));
+        }
+        Remote::AddTorrentOptions defaults;
+        defaults.useServerDefaults = true;
+        exercise(defaults, {}, {});
+        QCOMPARE(server.commandsFor("/api/v2/torrents/add"), commands);
+    }
+
     void nativeAddTorrentOptionsUseAuthenticatedServerApi()
     {
         DemoQbittorrentServer server(true);

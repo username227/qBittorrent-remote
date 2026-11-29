@@ -98,6 +98,9 @@ private:
     std::function<Remote::RemoteSession *(const QString &)> m_sessionForServer;
     quint64 m_defaultsGeneration = 0;
     bool m_defaultsLoading = false;
+    // A checked/unchecked choice is explicit once a valid server default
+    // was received or the user toggled the group. Otherwise omit the override.
+    bool m_downloadPathChoiceKnown = false;
     bool m_explicitlyCancelled = false;
     bool m_stopConditionSupported = false;
     // Explicit capability snapshot for standalone dialog use. Authenticated
