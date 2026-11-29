@@ -1,0 +1,517 @@
+{
+  "schema": 1,
+  "status": "source-reviewed-partial",
+  "scope": "Direct category/suggested path helper bodies on every distinct session source blob from 4.5.0 onward, where category-aware manual paths become relevant; representative modern native dialog precedence. Does not claim transitive category mutation or filesystem lifecycle equivalence.",
+  "counts": {
+    "releases": 32,
+    "session_blobs": 21,
+    "helper_body_groups": 5
+  },
+  "releases": [
+    {
+      "version": "4.5.0",
+      "commit": "480e3f02cae0ad7b2463e7e188867d747487c0bb",
+      "session_blob": "9a5b3f44363208e7991e7327b6afcaf7a81fd7af"
+    },
+    {
+      "version": "4.5.1",
+      "commit": "927732f1900efcc7a6102c605c513e9f4b7f6454",
+      "session_blob": "25a8adfa57451ac5c3900d48b572ae0140033207"
+    },
+    {
+      "version": "4.5.2",
+      "commit": "97853f31f25bd427b7f821f16c8b1d7131842db8",
+      "session_blob": "59a1eec9d28a59f52d402f3419853a0b433132ac"
+    },
+    {
+      "version": "4.5.3",
+      "commit": "04bd33e5b3754c7e070a9fa0cb5df294ac57b219",
+      "session_blob": "944322d9063727eedde3d775e8aa8d6208717ddb"
+    },
+    {
+      "version": "4.5.4",
+      "commit": "c8763f08da080cd9a9ea22caafff999ee54cbaa2",
+      "session_blob": "944322d9063727eedde3d775e8aa8d6208717ddb"
+    },
+    {
+      "version": "4.5.5",
+      "commit": "7d7097b024788814cf74b05ca6857d074467285e",
+      "session_blob": "6680ff95ada774285346df8ca663ac833b60bb10"
+    },
+    {
+      "version": "4.6.0",
+      "commit": "7bc49423c7e6a69554a27b75fdc2f4ea7606ad84",
+      "session_blob": "aeaa546985c47759d085a194593a9b6ae2eff22c"
+    },
+    {
+      "version": "4.6.1",
+      "commit": "92f810873a2ae2387ddcd82e657c7ba1741b0efe",
+      "session_blob": "e1011777c0573d8bd71e461534db944d5c173455"
+    },
+    {
+      "version": "4.6.2",
+      "commit": "1773b1ea05d60ccdb2c5185e48410267c5245632",
+      "session_blob": "725ad773580e7ed1573169d5d28092a815b5df84"
+    },
+    {
+      "version": "4.6.3",
+      "commit": "cfa7a6db46e8376273ec9ae833cf637fe7670b4e",
+      "session_blob": "730738dd24e2854fb84c0e9efb54a9b04e2ecd0a"
+    },
+    {
+      "version": "4.6.4",
+      "commit": "785320e7f6a5e228caf817b01dca69da0b83a012",
+      "session_blob": "7ef150c0acbe05fc891ddee2ca563b3b989e3fb3"
+    },
+    {
+      "version": "4.6.5",
+      "commit": "5e81347933adec219dab27a503f8dc9c4a1c522d",
+      "session_blob": "7ef150c0acbe05fc891ddee2ca563b3b989e3fb3"
+    },
+    {
+      "version": "4.6.6",
+      "commit": "c01265c4cffe98db2ee2fba651f7f254ca8afbec",
+      "session_blob": "7ef150c0acbe05fc891ddee2ca563b3b989e3fb3"
+    },
+    {
+      "version": "4.6.7",
+      "commit": "839bc696d066aca34ebd994ee1673c4b2d5afd7b",
+      "session_blob": "7ef150c0acbe05fc891ddee2ca563b3b989e3fb3"
+    },
+    {
+      "version": "5.0.0",
+      "commit": "cce295faeb27ebf9d57498ac5e35490c845b9d4f",
+      "session_blob": "17c704442871aefd83b1f2110985c92fead1f438"
+    },
+    {
+      "version": "5.0.1",
+      "commit": "94136262a84293da0d8504724e7143df0d0baa12",
+      "session_blob": "492bfac3b0421cae61e84c1188fe80fd00a7ce6a"
+    },
+    {
+      "version": "5.0.2",
+      "commit": "15b60912610d5a1e6712013079d3b2db4b78b85d",
+      "session_blob": "295b6434b94a39a1b9f47aa7064d0321edee64f8"
+    },
+    {
+      "version": "5.0.3",
+      "commit": "0188e11dd7ece1ee8b6004145c4437d7455745d4",
+      "session_blob": "edd6cc69607b4c582e0c1bafced78f7b4c8dd1f1"
+    },
+    {
+      "version": "5.0.4",
+      "commit": "100ee5dbe0eacfff30147ad1ee666d5c5eb35eb5",
+      "session_blob": "edd6cc69607b4c582e0c1bafced78f7b4c8dd1f1"
+    },
+    {
+      "version": "5.0.5",
+      "commit": "4b794a9930435a8c011601365667b9f7de9d1e64",
+      "session_blob": "edd6cc69607b4c582e0c1bafced78f7b4c8dd1f1"
+    },
+    {
+      "version": "5.1.0",
+      "commit": "da87be2b12893dfb769df8124afeb064f099dc71",
+      "session_blob": "4dee5a91142ffdb08f5b0e871fd0a41a65439159"
+    },
+    {
+      "version": "5.1.1",
+      "commit": "ea9f3800ce70ded6db66b2c9f0d2f0513399e969",
+      "session_blob": "da1419f49a19c3aab38723979c08f0400bf5b7ad"
+    },
+    {
+      "version": "5.1.2",
+      "commit": "202ff8a099cfc1ca9421e7d30944b3c58a4a47cd",
+      "session_blob": "da1419f49a19c3aab38723979c08f0400bf5b7ad"
+    },
+    {
+      "version": "5.1.3",
+      "commit": "6ede4e49ff1432ade8a75d37daf076b6000e2a57",
+      "session_blob": "b18c4ee8b7eea3976099e55c8d8b00db2cedd1c4"
+    },
+    {
+      "version": "5.1.4",
+      "commit": "33e5e772200b5e2f9d23af8870ce7436ec216faa",
+      "session_blob": "b18c4ee8b7eea3976099e55c8d8b00db2cedd1c4"
+    },
+    {
+      "version": "5.2.0",
+      "commit": "b2270f7f6fec1b10117564f642b961621ae0058a",
+      "session_blob": "ef91d04ef372a1e31b764aad2c275ed8db31d122"
+    },
+    {
+      "version": "5.2.1",
+      "commit": "7e8db603f207fec1ee5dc192cacf44fed264452c",
+      "session_blob": "ef91d04ef372a1e31b764aad2c275ed8db31d122"
+    },
+    {
+      "version": "5.2.2",
+      "commit": "89aad1aad9fc7d819a28db3dc01f19c6b1f1be8c",
+      "session_blob": "5f3f101fd1ba7fb0082c0755d4b67fa67e562031"
+    },
+    {
+      "version": "5.2.3",
+      "commit": "0b63c3d17373f6132ea211c9dcd4241284ccdfaf",
+      "session_blob": "5f3f101fd1ba7fb0082c0755d4b67fa67e562031"
+    },
+    {
+      "version": "5.2.4",
+      "commit": "a1e4649cb8ae581925acc161dbab5cbc6584c542",
+      "session_blob": "5f3f101fd1ba7fb0082c0755d4b67fa67e562031"
+    },
+    {
+      "version": "5.3.0",
+      "commit": "9213075dd5f7b352208361c6a84c1c115efc898e",
+      "session_blob": "ca5551ab1f06e25c53a38ae3d45138739f8d8101"
+    },
+    {
+      "version": "5.3.1",
+      "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+      "session_blob": "a203687302e0d7816193929ff5ae8982294f0e19"
+    }
+  ],
+  "sources": [
+    {
+      "blob": "9a5b3f44363208e7991e7327b6afcaf7a81fd7af",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "representative_version": "4.5.0",
+      "commit": "480e3f02cae0ad7b2463e7e188867d747487c0bb",
+      "method_lines": [
+        746,
+        759
+      ],
+      "group": 0
+    },
+    {
+      "blob": "25a8adfa57451ac5c3900d48b572ae0140033207",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "representative_version": "4.5.1",
+      "commit": "927732f1900efcc7a6102c605c513e9f4b7f6454",
+      "method_lines": [
+        743,
+        756
+      ],
+      "group": 0
+    },
+    {
+      "blob": "59a1eec9d28a59f52d402f3419853a0b433132ac",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "representative_version": "4.5.2",
+      "commit": "97853f31f25bd427b7f821f16c8b1d7131842db8",
+      "method_lines": [
+        743,
+        756
+      ],
+      "group": 0
+    },
+    {
+      "blob": "944322d9063727eedde3d775e8aa8d6208717ddb",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "representative_version": "4.5.4",
+      "commit": "c8763f08da080cd9a9ea22caafff999ee54cbaa2",
+      "method_lines": [
+        743,
+        756
+      ],
+      "group": 0
+    },
+    {
+      "blob": "6680ff95ada774285346df8ca663ac833b60bb10",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "representative_version": "4.5.5",
+      "commit": "7d7097b024788814cf74b05ca6857d074467285e",
+      "method_lines": [
+        743,
+        756
+      ],
+      "group": 0
+    },
+    {
+      "blob": "aeaa546985c47759d085a194593a9b6ae2eff22c",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "representative_version": "4.6.0",
+      "commit": "7bc49423c7e6a69554a27b75fdc2f4ea7606ad84",
+      "method_lines": [
+        786,
+        799,
+        952,
+        959
+      ],
+      "group": 1
+    },
+    {
+      "blob": "e1011777c0573d8bd71e461534db944d5c173455",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "representative_version": "4.6.1",
+      "commit": "92f810873a2ae2387ddcd82e657c7ba1741b0efe",
+      "method_lines": [
+        786,
+        799,
+        952,
+        959
+      ],
+      "group": 1
+    },
+    {
+      "blob": "725ad773580e7ed1573169d5d28092a815b5df84",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "representative_version": "4.6.2",
+      "commit": "1773b1ea05d60ccdb2c5185e48410267c5245632",
+      "method_lines": [
+        786,
+        799,
+        952,
+        959
+      ],
+      "group": 1
+    },
+    {
+      "blob": "730738dd24e2854fb84c0e9efb54a9b04e2ecd0a",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "representative_version": "4.6.3",
+      "commit": "cfa7a6db46e8376273ec9ae833cf637fe7670b4e",
+      "method_lines": [
+        786,
+        799,
+        952,
+        959
+      ],
+      "group": 1
+    },
+    {
+      "blob": "7ef150c0acbe05fc891ddee2ca563b3b989e3fb3",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "representative_version": "4.6.7",
+      "commit": "839bc696d066aca34ebd994ee1673c4b2d5afd7b",
+      "method_lines": [
+        786,
+        799,
+        952,
+        959
+      ],
+      "group": 1
+    },
+    {
+      "blob": "17c704442871aefd83b1f2110985c92fead1f438",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "representative_version": "5.0.0",
+      "commit": "cce295faeb27ebf9d57498ac5e35490c845b9d4f",
+      "method_lines": [
+        844,
+        849,
+        873,
+        878,
+        907,
+        1053,
+        1060
+      ],
+      "group": 2
+    },
+    {
+      "blob": "492bfac3b0421cae61e84c1188fe80fd00a7ce6a",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "representative_version": "5.0.1",
+      "commit": "94136262a84293da0d8504724e7143df0d0baa12",
+      "method_lines": [
+        844,
+        849,
+        873,
+        878,
+        907,
+        1053,
+        1060
+      ],
+      "group": 2
+    },
+    {
+      "blob": "295b6434b94a39a1b9f47aa7064d0321edee64f8",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "representative_version": "5.0.2",
+      "commit": "15b60912610d5a1e6712013079d3b2db4b78b85d",
+      "method_lines": [
+        844,
+        849,
+        873,
+        878,
+        907,
+        1053,
+        1060
+      ],
+      "group": 2
+    },
+    {
+      "blob": "edd6cc69607b4c582e0c1bafced78f7b4c8dd1f1",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "representative_version": "5.0.5",
+      "commit": "4b794a9930435a8c011601365667b9f7de9d1e64",
+      "method_lines": [
+        845,
+        850,
+        874,
+        879,
+        908,
+        1054,
+        1061
+      ],
+      "group": 2
+    },
+    {
+      "blob": "4dee5a91142ffdb08f5b0e871fd0a41a65439159",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "representative_version": "5.1.0",
+      "commit": "da87be2b12893dfb769df8124afeb064f099dc71",
+      "method_lines": [
+        865,
+        870,
+        894,
+        899,
+        928,
+        1076,
+        1083
+      ],
+      "group": 2
+    },
+    {
+      "blob": "da1419f49a19c3aab38723979c08f0400bf5b7ad",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "representative_version": "5.1.2",
+      "commit": "202ff8a099cfc1ca9421e7d30944b3c58a4a47cd",
+      "method_lines": [
+        867,
+        872,
+        896,
+        901,
+        930,
+        1078,
+        1085
+      ],
+      "group": 2
+    },
+    {
+      "blob": "b18c4ee8b7eea3976099e55c8d8b00db2cedd1c4",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "representative_version": "5.1.4",
+      "commit": "33e5e772200b5e2f9d23af8870ce7436ec216faa",
+      "method_lines": [
+        867,
+        872,
+        896,
+        901,
+        930,
+        1078,
+        1085
+      ],
+      "group": 2
+    },
+    {
+      "blob": "ef91d04ef372a1e31b764aad2c275ed8db31d122",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "representative_version": "5.2.1",
+      "commit": "7e8db603f207fec1ee5dc192cacf44fed264452c",
+      "method_lines": [
+        923,
+        928,
+        945,
+        950,
+        1034,
+        1152,
+        1159
+      ],
+      "group": 3
+    },
+    {
+      "blob": "5f3f101fd1ba7fb0082c0755d4b67fa67e562031",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "representative_version": "5.2.4",
+      "commit": "a1e4649cb8ae581925acc161dbab5cbc6584c542",
+      "method_lines": [
+        923,
+        928,
+        945,
+        950,
+        1034,
+        1152,
+        1159
+      ],
+      "group": 3
+    },
+    {
+      "blob": "ca5551ab1f06e25c53a38ae3d45138739f8d8101",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "representative_version": "5.3.0",
+      "commit": "9213075dd5f7b352208361c6a84c1c115efc898e",
+      "method_lines": [
+        1040,
+        1045,
+        1065,
+        1070,
+        1131,
+        1250,
+        1257
+      ],
+      "group": 4
+    },
+    {
+      "blob": "a203687302e0d7816193929ff5ae8982294f0e19",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "representative_version": "5.3.1",
+      "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+      "method_lines": [
+        1044,
+        1049,
+        1069,
+        1074,
+        1135,
+        1254,
+        1261
+      ],
+      "group": 4
+    }
+  ],
+  "groups": [
+    {
+      "id": 0,
+      "scope": "4.5.x",
+      "finding": "Global base path, category explicit absolute path or relative/implicit path. Incomplete path option defaults to global enable and path, disabled returns empty."
+    },
+    {
+      "id": 1,
+      "scope": "4.6.x",
+      "finding": "Same category helpers plus suggested paths; use category paths for Auto TMM or manual category mode; suggested incomplete path falls back to global when category path empty."
+    },
+    {
+      "id": 2,
+      "scope": "5.0.x–5.1.x",
+      "finding": "Parent save/download path recursion conditional on subcategories enabled; omitted category incomplete option inherits from parent, root uses global enable."
+    },
+    {
+      "id": 3,
+      "scope": "5.2.x",
+      "finding": "Direct helper bodies remove subcategories-enabled branch and resolve through parent category unconditionally."
+    },
+    {
+      "id": 4,
+      "scope": "5.3.x",
+      "finding": "Implicit path uses sanitized final subcategory component; empty subcategory name handled explicitly; suggested helpers unchanged."
+    }
+  ],
+  "native_dialog_evidence": {
+    "version": "5.3.1",
+    "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+    "path": "src/gui/addnewtorrentdialog.cpp",
+    "blob": "3d99b3879a3fd64fc2dcd81ab52a8b7bec8adc63",
+    "lines": [
+      "320-331",
+      "428-463",
+      "610-684"
+    ],
+    "finding": "Management mode chosen from explicit input or daemon preference, not remembered path. Manual mode applies explicit/remembered paths; automatic clears both path overrides and download-path enable override."
+  },
+  "client_policy": [
+    "If auto_tmm_enabled is missing or malformed on an authenticated supported server, expose Server default rather than manufacture Manual; omit autoTMM and both path overrides while selected. Explicit Manual/Automatic remains available.",
+    "Remembered and history directory entries are already server-visible; do not map them again. Actual typed local paths continue to use selected server mapping. Automatic/default modes never submit remembered paths. Switching servers still clears destination drafts.",
+    "No client-side reconstruction of category path helpers; defer to server."
+  ],
+  "pending": [
+    "Pre-4.5 category helper audit, deeper parent/category configuration and path lifecycle; malformed start/layout/queue preferences; metadata/stop-condition/seed-mode lifecycle and numeric parsing. CI and live daemon verification pending."
+  ]
+}
