@@ -1423,13 +1423,20 @@ void RemotePreferencesDialog::bindBitTorrentSeedingLimits()
     // Native dropdown order differs from the API enum: the two last
     // entries are reversed. Never bind this as a plain index.
     auto *action = m_ui->comboRatioLimitAct;
-    const QList<int> actions{0, 1, 3, 2};
+    const bool legacyActions = m_remoteSession && m_remoteSession->isConnected()
+        && m_remoteSession->capabilities().hasLegacyGlobalShareLimitActions();
+    const QList<int> actions = legacyActions ? QList<int>{0, 1} : QList<int>{0, 1, 3, 2};
+    if (legacyActions)
+    {
+        action->removeItem(3);
+        action->removeItem(2);
+    }
     bindRemoteField(RemoteField{
         QStringLiteral("max_ratio_act"), action,
         [action, actions]() { return QJsonValue(actions.value(action->currentIndex(), -1)); },
         [action, actions](const QJsonValue &v) { action->setCurrentIndex(actions.indexOf(v.toInt())); },
-        [](const QJsonValue &v) {
-            return v.isDouble() && v.toDouble() == v.toInt() && v.toInt() >= 0 && v.toInt() <= 3;
+        [actions](const QJsonValue &v) {
+            return v.isDouble() && v.toDouble() == v.toInt() && actions.contains(v.toInt());
         },
         [this]() {
             return (remoteFieldAvailable(seedingRatio.value) && m_ui->checkMaxRatio->isChecked())

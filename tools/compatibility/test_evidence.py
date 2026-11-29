@@ -272,6 +272,20 @@ class EvidenceTests(unittest.TestCase):
                              ("session.cpp" if index < 36 else "sessionimpl.cpp"))
             group = next(i for i, g in enumerate(groups) if index < g["end"])
             self.assertEqual(row["semantic_group"], group)
+        setters = review["global_setter_timer_groups"]
+        self.assertEqual([g["first_release"] for g in setters],
+                         ["4.1.0", "4.2.0", "4.5.0", "4.6.0", "5.0.0",
+                          "5.1.1", "5.2.0", "5.3.0"])
+        self.assertEqual({b for g in setters for b in g["session_blobs"]},
+                         {r["blob"] for r in rows})
+        for row in rows:
+            group = setters[row["global_setter_timer_group"]]
+            self.assertIn(row["blob"], group["session_blobs"])
+            self.assertEqual(group["interval_ms"], 10000)
+            self.assertEqual(group["completion_processing"],
+                             tuple(map(int, row["version"].split("."))) >= (5, 0, 0))
+        self.assertEqual([e["actions"] for e in review["global_action_boundary_evidence"]],
+                         [[0, 1], [0, 1], [0, 1, 3, 2]])
         for row, category in zip(rows[-7:], categories["releases"]):
             self.assertEqual(row["version"], category["version"])
             self.assertEqual(row["blob"], category["session_blob"])

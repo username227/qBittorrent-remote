@@ -622,16 +622,17 @@
     },
     {
       "id": "share-limit-session-review",
-      "scope": "All 68 pinned session implementation files: global getters, category inheritance getters when present, share-limit enforcement processing, timer enable/disable methods, per-torrent checks and change notification. Timer initialization and global setters inspected at selected boundary releases, not claimed exhaustive. No live daemon execution.",
+      "scope": "All 68 pinned session implementation files through 50 distinct blobs: global getters and setters, category inheritance getters, enforcement processing, timer initialization interval and activation, per-torrent checks and change notification. Completion processing call sites reviewed from 5.0.0 onward. No live daemon execution.",
       "status": "source-reviewed-partial",
-      "findings": "Daemon owns actual enforcement; no client-side simulation or automatic destructive requests. Actual ratio and time remain server-reported values, distinct from configured limits. Through 5.1.0 enforcement checks an upper bound on measured ratio/time in addition to the configured threshold. Do not infer limit reached from modern comparison rules on old servers. 5.2.x category inheritance is effective during enforcement but timer activation only considers global limits and configured torrent limits. With all globals unlimited and only category-inherited limits, periodic enforcement may remain disabled. Finish-event enforcement can still occur. This is a source-derived risk, not a live reproduction. 5.3.x uses effective limits in timer activation and refreshes on category changes. Selected timer initializations use 10 seconds, and 5.0+ boundary source also checks at torrent completion. Global setters normalize negative values to unlimited, not inheritance. 5.3+ uses combined global struct, with action/mode not allowed to inherit. The prior source review of setters and serializer effective fields remains distinct from these enforcement checks. No client behavior change is warranted for an upstream scheduling defect; do not implement a local fallback that pauses or removes remote torrents.",
+      "findings": "Daemon owns actual enforcement; no client-side simulation or automatic destructive requests. Actual ratio and time remain server-reported values, distinct from configured limits. Through 5.1.0 enforcement checks an upper bound on measured ratio/time in addition to the configured threshold. Do not infer limit reached from modern comparison rules on old servers. 5.2.x category inheritance is effective during enforcement but timer activation only considers global limits and configured torrent limits. With all globals unlimited and only category-inherited limits, periodic enforcement may remain disabled. Finish-event enforcement can still occur. This is a source-derived risk, not a live reproduction. 5.3.x uses effective limits in timer activation and refreshes on category changes. All locked releases initialize the timer to 10 seconds; 5.0.0 onward also calls the processor on completion. Global setters normalize negative values to unlimited, not inheritance, and do not impose the old per-torrent upper clamps. 5.3+ uses a combined global struct, with action/mode not allowed to inherit. The prior source review of setters and serializer effective fields remains distinct from these enforcement checks. No client behavior change is warranted for an upstream scheduling defect; do not implement a local fallback that pauses or removes remote torrents. 4.1.x enforcement implements pause and remove only. Sending action 2 or 3 via max_ratio_act can be stored by the unchecked Web API enum cast but does not implement the requested action. The client now restricts the global action selector and rejects invalid action writes for known 4.1.x releases.",
       "evidence": [
         {
           "path": "docs/compatibility/share-limit-session-review.json"
         }
       ],
       "regression_tests": [
-        "test_share_limit_session_review_covers_release_lock"
+        "test_share_limit_session_review_covers_release_lock",
+        "historicalTorrentShareLimitWrites"
       ]
     }
   ],

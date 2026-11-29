@@ -2027,6 +2027,11 @@ private slots:
         DemoQbittorrentServer server(true);
         server.setReportedVersions("v" + version, api);
         server.enableRemoteContentAndOptionsDemo();
+        if (version == "4.1.0")
+            server.setServerPreferences(QJsonObject{
+                {"max_ratio_enabled", false}, {"max_ratio", -1},
+                {"max_seeding_time_enabled", true}, {"max_seeding_time", 60},
+                {"max_ratio_act", 0}});
         QVERIFY(server.start());
         Remote::RemoteSession session;
         Remote::ServerProfile profile;
@@ -2036,6 +2041,29 @@ private slots:
         QSignalSpy connected(&session, &Remote::RemoteSession::connected);
         session.connectToServer(profile, "demo-password");
         QTRY_COMPARE_WITH_TIMEOUT(connected.count(), 1, 6000);
+        if (version == "4.1.0")
+        {
+            QTemporaryDir temp;
+            QVERIFY(temp.isValid());
+            QSettings settings(temp.filePath("prefs.ini"), QSettings::IniFormat);
+            RemotePreferencesDialog prefs(settings, {}, nullptr, &session);
+            prefs.show();
+            auto *sections = prefs.findChild<QListWidget *>("preferencesSections");
+            auto *action = prefs.findChild<QComboBox *>("comboRatioLimitAct");
+            QVERIFY(sections && action);
+            sections->setCurrentRow(5);
+            QTRY_VERIFY_WITH_TIMEOUT(action->isEnabled(), 6000);
+            QCOMPARE(action->count(), 2);
+            QCOMPARE(action->currentIndex(), 0);
+            prefs.reject();
+            const QByteArray preferenceRoute("/api/v2/app/setPreferences");
+            int rejected = 0;
+            for (int unsupported : {2, 3})
+                session.setPreferences(QJsonObject{{"max_ratio_act", unsupported}}, {},
+                    [&rejected](const QString &) { ++rejected; });
+            QCOMPARE(rejected, 2);
+            QCOMPARE(server.commandsFor(preferenceRoute), 0);
+        }
         const QString first(40, QLatin1Char('a')), second(40, QLatin1Char('b'));
         const auto historicalRecord = [fields](QJsonObject record) {
             if (fields < 5) record.remove("share_limits_mode");
