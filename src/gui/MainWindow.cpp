@@ -301,6 +301,10 @@ TorrentIdentity magnetIdentity(const QString &links)
 QString existingHash(const TorrentModel &model, const QStringList &candidateHashes)
 {
     if (candidateHashes.isEmpty()) return {};
+    const bool needsV1 = std::any_of(candidateHashes.cbegin(), candidateHashes.cend(),
+        [](const QString &hash) { return hash.size() == 40; });
+    const bool needsV2 = std::any_of(candidateHashes.cbegin(), candidateHashes.cend(),
+        [](const QString &hash) { return hash.size() == 64; });
     QString matchedId;
     for (auto it = model.torrents().cbegin(); it != model.torrents().cend(); ++it)
     {
@@ -308,9 +312,15 @@ QString existingHash(const TorrentModel &model, const QStringList &candidateHash
         // can be a truncated v2 hash rather than the SHA-1 protocol hash.
         const QString v1 = model.protocolHash(it.key(), false);
         const QString v2 = model.protocolHash(it.key(), true);
-        if ((!v1.isEmpty() && candidateHashes.contains(v1, Qt::CaseInsensitive))
-            || (!v2.isEmpty() && candidateHashes.contains(v2, Qt::CaseInsensitive)))
+        const bool matchV1 = !v1.isEmpty() && candidateHashes.contains(v1, Qt::CaseInsensitive);
+        const bool matchV2 = !v2.isEmpty() && candidateHashes.contains(v2, Qt::CaseInsensitive);
+        if (matchV1 || matchV2)
         {
+            // Upstream's best/alternate-ID selection varies by release
+            // and libtorrent build. A partial hybrid match is insufficient
+            // to authorize a client-side tracker write or file deletion.
+            if (needsV1 && needsV2 && !(matchV1 && matchV2))
+                return {};
             if (!matchedId.isEmpty())
                 return {}; // Ambiguous: leave resolution to the daemon.
             matchedId = it.key();

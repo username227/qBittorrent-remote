@@ -13286,6 +13286,9 @@ private slots:
         QTest::newRow("conflicting-magnet-topics") << QString("conflict") << true;
         QTest::newRow("malformed-magnet-topic") << QString("malformed") << true;
         QTest::newRow("uppercase-magnet-topic-key") << QString("uppercase") << true;
+        QTest::newRow("hybrid-both-hashes-match") << QString("hybrid-match") << true;
+        QTest::newRow("hybrid-v2-conflicts") << QString("hybrid-conflict") << true;
+        QTest::newRow("hybrid-v2-unavailable") << QString("hybrid-missing") << true;
     }
 
     void duplicateTorrentOffersTrackerMergeThroughNativeGui()
@@ -13309,6 +13312,8 @@ private slots:
             record.insert("infohash_v1", parsed.infoHashV1);
         else if (identityCase == "different")
             record.insert("infohash_v1", QString(40, QLatin1Char('b')));
+        if (identityCase == "hybrid-match" || identityCase == "hybrid-conflict")
+            record.insert("infohash_v2", QString(64, QLatin1Char('d')));
         server.setCompletionSnapshot({{"torrents", QJsonObject{{id, record}}}});
 
         QTemporaryDir temp;
@@ -13372,13 +13377,17 @@ private slots:
         QString magnet = QStringLiteral("magnet:?xt=urn:btih:%1&tr=%2")
             .arg(parsed.infoHashV1, QString::fromLatin1(QUrl::toPercentEncoding(QString::fromLatin1(tracker))));
         const bool ambiguous = identityCase == "conflict" || identityCase == "malformed"
-            || identityCase == "uppercase";
+            || identityCase == "uppercase" || identityCase == "hybrid-conflict"
+            || identityCase == "hybrid-missing";
         if (identityCase == "conflict")
             magnet += QStringLiteral("&xt=urn:btih:") + QString(40, QLatin1Char('c'));
         else if (identityCase == "malformed")
             magnet += QStringLiteral("&xt=urn:btih:invalid");
         else if (identityCase == "uppercase")
             magnet.replace(QStringLiteral("?xt="), QStringLiteral("?XT="));
+        else if (identityCase.startsWith(QStringLiteral("hybrid-")))
+            magnet += QStringLiteral("&xt=urn:btmh:1220")
+                + QString(64, identityCase == "hybrid-conflict" ? QLatin1Char('e') : QLatin1Char('d'));
         QMimeData mime;
         mime.setText(magnet);
         QDragEnterEvent enter(QPoint(10, 10), Qt::CopyAction, &mime, Qt::LeftButton, Qt::NoModifier);
