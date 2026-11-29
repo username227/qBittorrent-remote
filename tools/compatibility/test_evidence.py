@@ -206,6 +206,23 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(methods["totalSeedsCount"][1]["first_release"], "4.5.0")
         self.assertEqual(methods["activeTime"][1]["first_release"], "4.2.0")
 
+    def test_torrent_identity_review_covers_release_lock(self):
+        lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
+        review = json.loads((ROOT / "torrent-identity-review.json").read_text(encoding="utf-8"))
+        rows, variants = review["releases"], review["variants"]
+        self.assertEqual([(r["version"], r["commit"]) for r in rows],
+                         [(r["version"], r["commit"]) for r in lock["releases"]])
+        self.assertEqual(len(variants), 11)
+        self.assertEqual(len({v["blob"] for v in variants}), 11)
+        for row in rows:
+            i = row["header_revision"]
+            self.assertTrue(0 <= i < len(variants))
+            self.assertRegex(variants[i]["blob"], r"^[0-9a-f]{40}$")
+        self.assertEqual([r["version"] for r in rows if r["identity"] == "legacy-v1-id"][-1], "4.3.3")
+        self.assertEqual([r["version"] for r in rows if r["identity"] == "build-dependent-id"],
+                         ["4.3.4", "4.3.4.1", "4.3.5", "4.3.6", "4.3.7", "4.3.8", "4.3.9"])
+        self.assertEqual([r["version"] for r in rows if r["identity"] == "explicit-protocol-fields"][0], "4.4.0")
+
     def test_metadata_share_getter_review_covers_release_lock(self):
         lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
         review = json.loads((ROOT / "torrent-metadata-share-review.json").read_text(encoding="utf-8"))

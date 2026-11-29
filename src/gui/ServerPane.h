@@ -84,6 +84,7 @@ public:
     void refreshSelectedDetails();
     void finishContentRename(const QString &hash, const QString &oldPath, bool success, const QString &reason);
     bool contentBatchSelectionValid(const QString &hash, quint64 generation) const;
+    void setLegacyV1TorrentId(bool legacy);
     void setTrackerUrlEditingSupported(bool supported, const QString &reason = {});
     void setTrackerTierEditingSupported(bool supported, const QString &reason = {});
     void setSelectedTrackerReannounceSupported(bool supported, const QString &reason = {});

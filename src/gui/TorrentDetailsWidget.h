@@ -32,6 +32,7 @@ public:
     bool wantsPieceAvailability() const;
     void setSelection(const QString &hash, const QJsonObject &summary = {});
     void setDateFormat(const QString &pattern);
+    void setLegacyV1TorrentId(bool legacy);
     void refreshBytePresentation();
     void displayDetails(const QString &hash, int tab, const QJsonValue &data);
     void displayError(const QString &hash, int tab, const QString &reason);
@@ -67,6 +68,7 @@ signals:
 
 private:
     void displayGeneral(const QJsonObject &properties);
+    void updateInfoHashes();
     void updateCommentEditor();
     void editComment();
     void displayTrackers(const QJsonArray &trackers);
@@ -140,6 +142,7 @@ private:
     QString m_commentEditingReason;
     bool m_commentKnown = false;
     QString m_pendingCommentHash;
+    bool m_legacyV1TorrentId = false;
     QJsonObject m_summary;
     QJsonObject m_lastGeneral;
     QString m_dateFormat;

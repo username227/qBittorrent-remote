@@ -28,6 +28,8 @@ public:
     const QString &apiVersion() const noexcept { return m_apiText; }
     bool hasKnownRelease() const noexcept { return m_knownRelease; }
     bool hasWebApiV2() const noexcept { return m_api.majorVersion() == 2; }
+    bool legacyV1TorrentId() const noexcept
+    { return sinceDaemon(4, 3, 4) == Status::Unsupported; }
     Status status(Feature feature) const noexcept;
     TrackerEditSyntax trackerEditSyntax() const noexcept;
     QString unavailableReason(Feature feature) const;

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "gui/TorrentDetailsWidget.h"
+#include "api/TorrentInfoHash.h"
 #include "gui/BytePresentation.h"
 #include "gui/DatePresentation.h"
 #include "gui/MappedContentTreeWidget.h"
@@ -1165,12 +1166,32 @@ void TorrentDetailsWidget::setSelection(const QString &hash, const QJsonObject &
     const double progress = summary.value(QStringLiteral("progress")).toDouble();
     m_progressBar->setValue(ProgressDisplay::roundedValue(progress, 1000));
     setValue("labelProgressVal", ProgressDisplay::percent(progress));
-    setValue("labelInfohash1Val",
-             summary.value(QStringLiteral("infohash_v1")).toString(hash));
-    setValue("labelInfohash2Val",
-             summary.value(QStringLiteral("infohash_v2")).toString(QStringLiteral("—")));
+    updateInfoHashes();
     setValue("labelSavePathVal",
              summary.value(QStringLiteral("save_path")).toString(QStringLiteral("—")));
+}
+
+void TorrentDetailsWidget::setLegacyV1TorrentId(bool legacy)
+{
+    m_legacyV1TorrentId = legacy;
+    updateInfoHashes();
+}
+
+void TorrentDetailsWidget::updateInfoHashes()
+{
+    QJsonObject record = m_summary;
+    // The authenticated properties response can supply hashes missing from
+    // the list. Explicit null/empty fields are authoritative, not IDs.
+    for (const auto &key : {QStringLiteral("infohash_v1"), QStringLiteral("infohash_v2")})
+        if (!record.contains(key) && m_lastGeneral.contains(key))
+            record.insert(key, m_lastGeneral.value(key));
+    for (const bool v2 : {false, true})
+    {
+        const QString value = m_hash.isEmpty() ? QString() :
+            Remote::protocolInfoHash(record, m_hash, m_legacyV1TorrentId, v2);
+        setValue(v2 ? "labelInfohash2Val" : "labelInfohash1Val",
+                 value.isEmpty() ? QStringLiteral("—") : value);
+    }
 }
 
 bool TorrentDetailsWidget::wantsPieceAvailability() const
@@ -1220,6 +1241,7 @@ void TorrentDetailsWidget::setDateFormat(const QString &pattern)
 void TorrentDetailsWidget::displayGeneral(const QJsonObject &p)
 {
     m_lastGeneral = p;
+    updateInfoHashes();
     setValue("labelElapsedVal", durationText(p.value(QStringLiteral("time_elapsed"))));
     setValue("labelETAVal", durationText(p.value(QStringLiteral("eta")), true));
     setValue("labelConnectionsVal", numberText(p.value(QStringLiteral("nb_connections"))));

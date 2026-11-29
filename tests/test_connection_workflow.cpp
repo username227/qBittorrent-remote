@@ -3386,6 +3386,102 @@ private slots:
         QCOMPARE(privacy->text(), QString("—"));
     }
 
+    void historicalTorrentIdentityPresentation_data()
+    {
+        QTest::addColumn<QString>("version");
+        QTest::addColumn<QString>("api");
+        QTest::addColumn<bool>("legacy");
+        QTest::newRow("4.1.0") << QString("4.1.0") << QString("2.0") << true;
+        QTest::newRow("4.3.3") << QString("4.3.3") << QString("2.7.0") << true;
+        QTest::newRow("4.3.4") << QString("4.3.4") << QString("2.8.1") << false;
+        QTest::newRow("4.4.0") << QString("4.4.0") << QString("2.8.4") << false;
+        QTest::newRow("5.3.1") << QString("5.3.1") << QString("2.16.2") << false;
+        QTest::newRow("unknown") << QString("9.9.9") << QString("2.16.2") << false;
+    }
+
+    void historicalTorrentIdentityPresentation()
+    {
+        QFETCH(QString, version);
+        QFETCH(QString, api);
+        QFETCH(bool, legacy);
+        DemoQbittorrentServer server(true);
+        const bool modern = version == "5.3.1" || version == "9.9.9";
+        server.setHistoricalConnectionProfile(version, api, modern, version == "4.1.0");
+        const QString id(40, QLatin1Char('a'));
+        const QString v1(40, QLatin1Char('b'));
+        const QString v2(64, QLatin1Char('c'));
+        QJsonObject record{{"name", "Identity fixture"}, {"state", "downloading"}};
+        server.setCompletionSnapshot({{"torrents", QJsonObject{{id, record}}}});
+        QVERIFY(server.start());
+        QTemporaryDir temp;
+        QVERIFY(temp.isValid());
+        QSettings settings(temp.filePath("identity.ini"), QSettings::IniFormat);
+        DemoCredentialVault vault;
+        MainWindow window(nullptr, &settings, &vault);
+        window.show();
+        openConnectDialog(window, server.url());
+        auto *pane = window.findChild<ServerPane *>();
+        QVERIFY(pane);
+        auto *table = pane->table();
+        QVERIFY(table);
+        QTRY_COMPARE_WITH_TIMEOUT(table->model()->rowCount(), 1, 6000);
+        const auto cell = [table](int col) { return table->model()->index(0, col).data().toString(); };
+        const QString missing = QStringLiteral("—");
+        QCOMPARE(cell(32), legacy ? id : missing);
+        QCOMPARE(cell(33), missing);
+        QCOMPARE(pane->model()->protocolHash(id, false), legacy ? id : QString());
+        QCOMPARE(pane->model()->hashForRow(0), id);
+        // Check the actual context menu: the canonical ID remains copyable,
+        // but an unverified protocol hash does not.
+        table->selectRow(0);
+        bool checked = false;
+        QTimer watchdog;
+        watchdog.setSingleShot(true);
+        connect(&watchdog, &QTimer::timeout, &window, [] {
+            if (auto *popup = QApplication::activePopupWidget()) popup->close();
+        });
+        watchdog.start(5000);
+        QTimer::singleShot(0, &window, [&] {
+            auto *menu = qobject_cast<QMenu *>(QApplication::activePopupWidget());
+            if (!menu) return;
+            const auto close = qScopeGuard([menu] { menu->close(); });
+            auto *copyV1 = menu->findChild<QAction *>("torrentCopyHashV1");
+            auto *copyV2 = menu->findChild<QAction *>("torrentCopyHashV2");
+            auto *copyId = menu->findChild<QAction *>("torrentCopyId");
+            QVERIFY(copyV1 && copyV2 && copyId);
+            QCOMPARE(copyV1->isEnabled(), legacy);
+            QVERIFY(!copyV2->isEnabled());
+            QVERIFY(copyId->isEnabled());
+            checked = true;
+        });
+        QVERIFY(QMetaObject::invokeMethod(table, "customContextMenuRequested", Qt::DirectConnection,
+            Q_ARG(QPoint, table->visualRect(table->model()->index(0, 0)).center())));
+        QVERIFY(checked);
+        server.queueCompletionPatch({{"torrents", QJsonObject{{id, QJsonObject{
+            {"infohash_v1", ""}, {"infohash_v2", v2}}}}}});
+        QTRY_COMPARE_WITH_TIMEOUT(cell(33), v2, 6000);
+        QCOMPARE(cell(32), missing);
+        QCOMPARE(pane->model()->protocolHash(id, false), QString());
+        QCOMPARE(pane->model()->hashForRow(0), id);
+        TorrentDetailsWidget properties;
+        properties.setLegacyV1TorrentId(legacy);
+        properties.setSelection(id, record);
+        properties.showTab(0);
+        const auto one = properties.findChild<QLabel *>("labelInfohash1Val");
+        const auto two = properties.findChild<QLabel *>("labelInfohash2Val");
+        QVERIFY(one && two);
+        QCOMPARE(one->text(), legacy ? id : missing);
+        QCOMPARE(two->text(), missing);
+        properties.displayDetails(id, 0, QJsonObject{{"infohash_v1", v1}, {"infohash_v2", v2}});
+        QCOMPARE(one->text(), v1);
+        QCOMPARE(two->text(), v2);
+        properties.setSelection(id, QJsonObject{{"infohash_v1", QJsonValue(QJsonValue::Null)}, {"infohash_v2", "bad"}});
+        QCOMPARE(one->text(), missing);
+        QCOMPARE(two->text(), missing);
+        properties.setSelection(QString(40, QLatin1Char('d')), QJsonObject{});
+        QCOMPARE(two->text(), missing);
+    }
+
     void historicalLoginFailures()
     {
         for (const bool modern : {false, true})
