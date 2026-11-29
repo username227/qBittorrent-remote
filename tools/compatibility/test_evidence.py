@@ -206,6 +206,43 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(methods["totalSeedsCount"][1]["first_release"], "4.5.0")
         self.assertEqual(methods["activeTime"][1]["first_release"], "4.2.0")
 
+    def test_magnet_parser_review_covers_release_lock(self):
+        lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
+        review = json.loads((ROOT / "magnet-parser-review.json").read_text(encoding="utf-8"))
+        rows, variants = review["releases"], review["variants"]
+        self.assertEqual([(r["version"], r["commit"]) for r in rows],
+                         [(r["version"], r["commit"]) for r in lock["releases"]])
+        self.assertEqual(review["counts"], {"releases": 68, "wrapper_blobs": 18})
+        self.assertEqual(len(variants), 18)
+        self.assertEqual(len({r["blob"] for r in rows}), 18)
+        self.assertEqual([v for group in variants for v in group["releases"]],
+                         [r["version"] for r in rows])
+        for r in rows:
+            v = variants[r["variant"]]
+            self.assertIn(r["version"], v["releases"])
+            self.assertEqual((r["path"], r["blob"]), (v["path"], v["blob"]))
+            self.assertRegex(r["blob"], r"^[0-9a-f]{40}$")
+            version = tuple(map(int, r["version"].split(".")))
+            self.assertEqual(v["bc_link_conversion"], version < (4, 2, 0))
+            self.assertTrue(v["bare_v1"])
+            self.assertEqual(v["bare_v2_conversion"], version >= (4, 4, 0))
+            self.assertEqual(v["hash_storage"], "v1-only" if version < (4, 3, 4)
+                             else "libtorrent-build-dependent")
+            self.assertEqual(v["path"], "src/base/bittorrent/" +
+                             ("magneturi.cpp" if version < (5, 0, 0) else "torrentdescriptor.cpp"))
+            self.assertEqual(v["tracker_tiers"], "not-explicitly-preserved" if version < (4, 5, 0)
+                             else "unchecked-index" if (5, 0, 0) <= version < (5, 2, 3)
+                             else "guarded-last-tier")
+            self.assertEqual(v["tracker_filter"], "scheme-host-with-rtc-build-option"
+                             if version >= (5, 3, 0) else "not-in-parser-wrapper")
+        for v in variants:
+            first = next(r for r in rows if r["version"] == v["first_release"])
+            self.assertEqual(first["commit"], v["first_commit"])
+        self.assertEqual(len(review["libtorrent_evidence"]), 3)
+        for item in review["libtorrent_evidence"]:
+            self.assertRegex(item["blob"], r"^[0-9a-f]{40}$")
+        self.assertEqual(review["status"], "source-reviewed-partial")
+
     def test_torrent_identity_review_covers_release_lock(self):
         lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
         review = json.loads((ROOT / "torrent-identity-review.json").read_text(encoding="utf-8"))
