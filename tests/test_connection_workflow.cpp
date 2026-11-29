@@ -13198,10 +13198,17 @@ private slots:
         QCOMPARE(server.commandsFor("/api/v2/torrents/renameFile"), 0);
     }
 
+    void userCanSelectSevenTorrentFilesAndUploadOneAuthenticatedBatch_data()
+    {
+        QTest::addColumn<bool>("attachMetadata");
+        QTest::newRow("seven-new-files") << false;
+        QTest::newRow("one-existing-magnet-needs-metadata") << true;
+    }
+
     void userCanSelectSevenTorrentFilesAndUploadOneAuthenticatedBatch()
     {
+        QFETCH(bool, attachMetadata);
         DemoQbittorrentServer server(true);
-        QVERIFY(server.start());
         QTemporaryDir temp;
         QVERIFY(temp.isValid());
 
@@ -13226,7 +13233,15 @@ private slots:
             output.close();
             fileNames.append(name);
             metadata.append(encoded);
+            if (attachMetadata && i == 1)
+            {
+                const QString id(40, QLatin1Char('a'));
+                server.setCompletionSnapshot({{"torrents", QJsonObject{{id, QJsonObject{
+                    {"name", "Existing magnet"}, {"state", "stalledDL"},
+                    {"infohash_v1", parsed.infoHashV1}, {"has_metadata", false}}}}}});
+            }
         }
+        QVERIFY(server.start());
 
         QSettings settings(temp.filePath(QStringLiteral("settings.ini")),
                            QSettings::IniFormat);
@@ -13238,6 +13253,13 @@ private slots:
         QAction *add = window.findChild<QAction *>(QStringLiteral("actionOpen"));
         QVERIFY(add);
         QTRY_VERIFY_WITH_TIMEOUT(add->isEnabled(), 6000);
+        if (attachMetadata)
+        {
+            auto *table = window.findChild<QTableView *>(QStringLiteral("torrentList"));
+            QVERIFY(table && table->model());
+            QTRY_COMPARE_WITH_TIMEOUT(table->model()->rowCount(), 1, 6000);
+            QCOMPARE(table->model()->index(0, 0).data().toString(), QStringLiteral("Existing magnet"));
+        }
 
         const bool native = QApplication::testAttribute(Qt::AA_DontUseNativeDialogs);
         QApplication::setAttribute(Qt::AA_DontUseNativeDialogs, true);
@@ -13289,6 +13311,9 @@ private slots:
         QTest::newRow("hybrid-both-hashes-match") << QString("hybrid-match") << true;
         QTest::newRow("hybrid-v2-conflicts") << QString("hybrid-conflict") << true;
         QTest::newRow("hybrid-v2-unavailable") << QString("hybrid-missing") << true;
+        QTest::newRow("file-attaches-explicitly-missing-metadata") << QString("metadata-false") << true;
+        QTest::newRow("file-attaches-metadata-download-state") << QString("metadata-state") << true;
+        QTest::newRow("explicit-metadata-present-overrides-state") << QString("metadata-true") << true;
     }
 
     void duplicateTorrentOffersTrackerMergeThroughNativeGui()
@@ -13314,6 +13339,16 @@ private slots:
             record.insert("infohash_v1", QString(40, QLatin1Char('b')));
         if (identityCase == "hybrid-match" || identityCase == "hybrid-conflict")
             record.insert("infohash_v2", QString(64, QLatin1Char('d')));
+        const bool attachMetadata = identityCase == "metadata-false" || identityCase == "metadata-state";
+        if (identityCase == "metadata-false")
+            record.insert("has_metadata", false);
+        else if (identityCase == "metadata-state")
+            record.insert("state", QStringLiteral("metaDL"));
+        else if (identityCase == "metadata-true")
+        {
+            record.insert("state", QStringLiteral("metaDL"));
+            record.insert("has_metadata", true);
+        }
         server.setCompletionSnapshot({{"torrents", QJsonObject{{id, record}}}});
 
         QTemporaryDir temp;
@@ -13357,7 +13392,14 @@ private slots:
 
         QCOMPARE(interaction.chosenFiles, 1);
         QCOMPARE(interaction.addDialogs, 1);
-        QCOMPARE(interaction.mergePrompts, duplicate ? 1 : 0);
+        QCOMPARE(interaction.mergePrompts, duplicate && !attachMetadata ? 1 : 0);
+        if (attachMetadata)
+        {
+            QTRY_COMPARE_WITH_TIMEOUT(server.commandsFor("/api/v2/torrents/add"), 1, 6000);
+            QVERIFY(server.lastCommandBody("/api/v2/torrents/add").contains(metadata));
+            QCOMPARE(server.commandsFor("/api/v2/torrents/addTrackers"), 0);
+            return; // Metadata-only attachment is a file-specific workflow.
+        }
         if (duplicate)
         {
             QTRY_COMPARE_WITH_TIMEOUT(server.commandsFor("/api/v2/torrents/addTrackers"), 1, 6000);

@@ -290,6 +290,42 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(properties[4]["first_release"], "4.5.1")
         self.assertEqual(properties[5]["first_release"], "5.0.0")
 
+    def test_metadata_attachment_review_covers_release_lock(self):
+        lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
+        backend = json.loads((ROOT / "torrent-metadata-share-review.json").read_text(encoding="utf-8"))
+        session = json.loads((ROOT / "share-limit-session-review.json").read_text(encoding="utf-8"))
+        serializer = json.loads((ROOT / "torrent-serializer-review.json").read_text(encoding="utf-8"))
+        review = json.loads((ROOT / "metadata-attachment-review.json").read_text(encoding="utf-8"))
+        rows, groups = review["releases"], review["groups"]
+        self.assertEqual([(r["version"], r["commit"]) for r in rows],
+                         [(r["version"], r["commit"]) for r in lock["releases"]])
+        self.assertEqual([(r["backend_path"], r["backend_blob"]) for r in rows],
+                         [(r["backend_path"], r["backend_blob"]) for r in backend["releases"]])
+        self.assertEqual([(r["session_path"], r["session_blob"]) for r in rows],
+                         [(r["path"], r["blob"]) for r in session["releases"]])
+        self.assertEqual(review["counts"], {"releases": 68, "backend_blobs": 44,
+                                            "attachment_groups": 7, "alternate_id_session_blobs": 21})
+        self.assertEqual(len({r["backend_blob"] for r in rows}), 44)
+        self.assertEqual([v for g in groups for v in g["releases"]],
+                         [r["version"] for r in rows])
+        first_field = next(r["version"] for r in serializer["releases"]
+                           if "has_metadata" in r["added"])
+        self.assertEqual(first_field, "5.0.0")
+        for r in rows:
+            g = groups[r["group"]]
+            self.assertIn(r["version"], g["releases"])
+            self.assertIn(r["backend_blob"], g["backend_blobs"])
+            version = tuple(map(int, r["version"].split(".")))
+            self.assertEqual(g["attachment"], "absent" if version < (4, 5, 0)
+                             else "synchronous-bool" if version < (4, 6, 0)
+                             else "asynchronous-void")
+            self.assertEqual(r["has_metadata_field"], version >= (5, 0, 0))
+        alt = [r for r in rows if tuple(map(int, r["version"].split("."))) >= (4, 5, 0)]
+        self.assertEqual(len({r["session_blob"] for r in alt}), 21)
+        self.assertEqual([v for g in review["alternate_id_groups"] for v in g["releases"]],
+                         [r["version"] for r in alt])
+        self.assertEqual(review["status"], "source-reviewed-partial")
+
     def test_session_duplicate_review_covers_release_lock(self):
         lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
         prior = json.loads((ROOT / "share-limit-session-review.json").read_text(encoding="utf-8"))

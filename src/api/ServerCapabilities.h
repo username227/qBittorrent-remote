@@ -38,6 +38,8 @@ public:
     bool validTorrentShareLimits(const QJsonObject &record) const;
     bool hasLegacyGlobalShareLimitActions() const noexcept
     { return sinceDaemon(4, 2, 0) == Status::Unsupported; }
+    Status duplicateMetadataAttachment() const noexcept
+    { return sinceDaemon(4, 5, 0); }
     bool hasLegacyShareLimitBounds() const noexcept
     { return sinceDaemon(5, 1, 1) == Status::Unsupported; }
     static constexpr double LegacyRatioMaximum = 9999.0;

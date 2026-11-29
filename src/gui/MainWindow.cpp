@@ -329,6 +329,23 @@ QString existingHash(const TorrentModel &model, const QStringList &candidateHash
     return matchedId;
 }
 
+// A duplicate .torrent file can supply metadata to an existing magnet
+// starting with qBittorrent 4.5.0. The remote session must perform that
+// operation; addTrackers alone cannot attach metadata.
+bool needsMetadataAttachment(const QJsonObject &record,
+                             const Remote::ServerCapabilities &capabilities)
+{
+    if (capabilities.duplicateMetadataAttachment() == Remote::ServerCapabilities::Status::Unsupported)
+        return false;
+    const QJsonValue hasMetadata = record.value(QStringLiteral("has_metadata"));
+    if (hasMetadata.isBool())
+        return !hasMetadata.toBool();
+    // has_metadata is not serialized before 5.0.0. Only use positive
+    // evidence of a metadata download, never guess from size or progress.
+    const QString state = record.value(QStringLiteral("state")).toString();
+    return state == QLatin1String("metaDL") || state == QLatin1String("forcedMetaDL");
+}
+
 bool knownAbsentForDeletion(const TorrentModel &model, const QStringList &hashes)
 {
     if (hashes.isEmpty() || !model.hasFullSync())
@@ -1447,7 +1464,11 @@ void MainWindow::setupActions()
                 if (!metadata.infoHashV2.isEmpty()) identity.hashes.append(metadata.infoHashV2);
                 identity.trackers = metadata.trackers;
                 identity.isPrivate = metadata.isPrivate;
-                if (offerTrackerMerge(target, identity, confirm, mergeDefault))
+                const QString existing = existingHash(*target->pane->model(), identity.hashes);
+                const bool attachMetadata = !existing.isEmpty()
+                    && needsMetadataAttachment(target->pane->model()->torrents().value(existing),
+                                               target->session->capabilities());
+                if (!attachMetadata && offerTrackerMerge(target, identity, confirm, mergeDefault))
                     return;
             }
             submit(uploads, originals);
@@ -1478,7 +1499,10 @@ void MainWindow::setupActions()
             TorrentIdentity identity;
             if (!metadata.infoHashV1.isEmpty()) identity.hashes.append(metadata.infoHashV1);
             if (!metadata.infoHashV2.isEmpty()) identity.hashes.append(metadata.infoHashV2);
-            bool duplicate = !existingHash(*target->pane->model(), identity.hashes).isEmpty();
+            const QString existing = existingHash(*target->pane->model(), identity.hashes);
+            bool duplicate = !existing.isEmpty()
+                && !needsMetadataAttachment(target->pane->model()->torrents().value(existing),
+                                            target->session->capabilities());
             for (const QString &hash : identity.hashes)
                 duplicate = duplicate || hashesSeen.contains(hash);
             if (duplicate)
