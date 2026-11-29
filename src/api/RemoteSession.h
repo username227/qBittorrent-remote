@@ -65,6 +65,7 @@ struct AddTorrentOptions
     bool preserveStoppedDefault = false;
     // No management preference was read; destination overrides require an explicit mode.
     bool preserveAutoTMMDefault = false;
+    bool preserveQueueTopDefault = false; // Unreported queue position preference.
 };
 
 // Only .torrent metadata, never downloaded content or a local filesystem

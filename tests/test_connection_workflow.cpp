@@ -13921,6 +13921,133 @@ private slots:
         }
     }
 
+    void nativeAddUnreadableDefaults_data()
+    {
+        QTest::addColumn<QString>("version");
+        QTest::addColumn<QString>("api");
+        QTest::addColumn<bool>("malformed");
+        QTest::addColumn<bool>("modernLayout");
+        QTest::addColumn<bool>("stopSupported");
+        QTest::addColumn<bool>("queueSupported");
+        QTest::addColumn<bool>("modernStart");
+        QTest::newRow("4.1.5-missing") << QString("v4.1.5") << QString("2.2.0") << false << false << false << false << false;
+        QTest::newRow("4.3.2-malformed") << QString("v4.3.2") << QString("2.7.0") << true << true << false << false << false;
+        QTest::newRow("4.5.0-missing") << QString("v4.5.0") << QString("2.8.18") << false << true << true << false << false;
+        QTest::newRow("4.6.0-malformed") << QString("v4.6.0") << QString("2.9.2") << true << true << true << true << false;
+        QTest::newRow("5.3.1-missing") << QString("v5.3.1") << QString("2.16.2") << false << true << true << true << true;
+        QTest::newRow("5.3.1-malformed") << QString("v5.3.1") << QString("2.16.2") << true << true << true << true << true;
+    }
+
+    void nativeAddUnreadableDefaults()
+    {
+        QFETCH(QString, version);
+        QFETCH(QString, api);
+        QFETCH(bool, malformed);
+        QFETCH(bool, modernLayout);
+        QFETCH(bool, stopSupported);
+        QFETCH(bool, queueSupported);
+        QFETCH(bool, modernStart);
+        DemoQbittorrentServer server(true);
+        server.setReportedVersions(version, api);
+        QJsonObject prefs{{"auto_tmm_enabled", false}};
+        if (malformed)
+        {
+            prefs.insert("start_paused_enabled", QStringLiteral("false"));
+            prefs.insert("add_stopped_enabled", 0);
+            prefs.insert("create_subfolder_enabled", QStringLiteral("true"));
+            prefs.insert("torrent_content_layout", QStringLiteral("Invalid"));
+            prefs.insert("add_to_top_of_queue", QStringLiteral("false"));
+            prefs.insert("torrent_stop_condition", QStringLiteral("Invalid"));
+        }
+        server.setServerPreferences(prefs);
+        QVERIFY(server.start());
+        Remote::RemoteSession session;
+        Remote::ServerProfile profile{"unreadable", "Unreadable defaults", server.url(), "demo", false, false};
+        QSignalSpy connected(&session, &Remote::RemoteSession::connected);
+        QSignalSpy succeeded(&session, &Remote::RemoteSession::operationSucceeded);
+        session.connectToServer(profile, "demo-password");
+        QTRY_COMPARE_WITH_TIMEOUT(connected.count(), 1, 6000);
+        QTemporaryDir temp;
+        QVERIFY(temp.isValid());
+        QSettings settings(temp.filePath("settings.ini"), QSettings::IniFormat);
+        const QString magnet = "magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567";
+        RemoteAddTorrentDialog dialog(settings, profile, RemoteAddTorrentDialog::Source::Links,
+            magnet, {}, {}, nullptr, {}, {}, {}, [&session](const QString &) { return &session; });
+        dialog.show();
+        auto *box = dialog.findChild<QDialogButtonBox *>("buttonBox");
+        auto *start = dialog.findChild<QCheckBox *>("startTorrentCheckBox");
+        auto *queue = dialog.findChild<QCheckBox *>("addToQueueTopCheckBox");
+        auto *layout = dialog.findChild<QComboBox *>("contentLayoutComboBox");
+        auto *stop = dialog.findChild<QComboBox *>("stopConditionComboBox");
+        QVERIFY(box && start && queue && layout && stop);
+        QTRY_VERIFY_WITH_TIMEOUT(box->button(QDialogButtonBox::Ok)->isEnabled(), 6000);
+        QCOMPARE(start->checkState(), Qt::PartiallyChecked);
+        QVERIFY(start->isEnabled() && start->isTristate());
+        QCOMPARE(layout->currentIndex(), 3);
+        QVERIFY(layout->isEnabled());
+        QCOMPARE(queue->isEnabled(), queueSupported);
+        QCOMPARE(queue->checkState(), queueSupported ? Qt::PartiallyChecked : Qt::Unchecked);
+        QVERIFY(!stop->isEnabled());
+        int commands = 0;
+        const QString startKey = modernStart ? QStringLiteral("stopped") : QStringLiteral("paused");
+        const QString layoutKey = modernLayout ? QStringLiteral("contentLayout") : QStringLiteral("root_folder");
+        const auto exercise = [&](const QString &startValue, const QString &layoutValue,
+                                  const QString &queueValue, const QString &stopValue) {
+            const auto options = dialog.options();
+            const QList<QPair<QString, QString>> expected{
+                {startKey, startValue}, {layoutKey, layoutValue},
+                {"addToTopOfQueue", queueValue}, {"stopCondition", stopValue}};
+            session.addTorrentUrls(magnet, options);
+            ++commands;
+            QTRY_COMPARE_WITH_TIMEOUT(succeeded.count(), commands, 6000);
+            const QUrlQuery form(QString::fromUtf8(server.lastCommandBody("/api/v2/torrents/add")));
+            for (const auto &item : expected)
+            {
+                QCOMPARE(form.hasQueryItem(item.first), !item.second.isEmpty());
+                QCOMPARE(form.queryItemValue(item.first), item.second);
+            }
+            session.addTorrentFile("test.torrent", "metadata", options);
+            ++commands;
+            QTRY_COMPARE_WITH_TIMEOUT(succeeded.count(), commands, 6000);
+            const QByteArray multipart = server.lastCommandBody("/api/v2/torrents/add");
+            for (const auto &item : expected)
+            {
+                const QByteArray name = "name=\"" + item.first.toUtf8() + "\"";
+                QCOMPARE(multipart.contains(name), !item.second.isEmpty());
+                if (!item.second.isEmpty())
+                    QVERIFY(multipart.contains(name + "\r\n\r\n" + item.second.toUtf8() + "\r\n"));
+            }
+        };
+        exercise({}, {}, {}, {});
+        start->setCheckState(Qt::Checked);
+        QCOMPARE(stop->isEnabled(), stopSupported);
+        layout->setCurrentIndex(2);
+        if (queueSupported) queue->setCheckState(Qt::Unchecked);
+        // A known parameter remains usable even when its default is missing.
+        if (stopSupported)
+        {
+            const int index = stop->findData(QStringLiteral("FilesChecked"));
+            QVERIFY(index >= 0);
+            stop->setCurrentIndex(index);
+        }
+        exercise("false", modernLayout ? QString("NoSubfolder") : QString("false"),
+                 queueSupported ? QString("false") : QString(),
+                 stopSupported ? QString("FilesChecked") : QString());
+        start->setCheckState(Qt::Unchecked);
+        QVERIFY(!stop->isEnabled());
+        layout->setCurrentIndex(0);
+        if (queueSupported) queue->setCheckState(Qt::Checked);
+        exercise("true", modernLayout ? QString("Original") : QString("true"),
+                 queueSupported ? QString("true") : QString(),
+                 stopSupported ? QString("FilesChecked") : QString());
+        start->setCheckState(Qt::PartiallyChecked);
+        layout->setCurrentIndex(3);
+        if (queueSupported) queue->setCheckState(Qt::PartiallyChecked);
+        if (stopSupported) stop->setCurrentIndex(stop->count() - 1);
+        exercise({}, {}, {}, {});
+        QCOMPARE(server.commandsFor("/api/v2/torrents/add"), commands);
+    }
+
     void nativeAddManagementDefaults_data()
     {
         QTest::addColumn<QString>("version");
