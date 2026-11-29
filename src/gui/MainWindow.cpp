@@ -250,28 +250,35 @@ TorrentIdentity magnetIdentity(const QString &links)
     const QUrlQuery query(url);
     static const QRegularExpression hex40(QStringLiteral("^[0-9a-fA-F]{40}$"));
     static const QRegularExpression hex64(QStringLiteral("^[0-9a-fA-F]{64}$"));
+    QString v1Hash, v2Hash;
     for (const auto &part : query.queryItems(QUrl::FullyDecoded))
     {
-        if (part.first == QLatin1String("xt"))
+        if (part.first.compare(QLatin1String("xt"), Qt::CaseInsensitive) == 0)
         {
+            // Historical parsers do not all accept case-insensitive keys.
+            if (part.first != QLatin1String("xt")) return {};
             const QString xt = part.second;
-            if (xt.startsWith(QLatin1String("urn:btih:"), Qt::CaseInsensitive))
+            // libtorrent generations differ in handling repeated xt keys.
+            // Never merge trackers based on one of several conflicting
+            // same-protocol hashes, or on a partially decoded identity.
+            if (xt.startsWith(QLatin1String("urn:btih:")))
             {
-                const QString hash = xt.mid(9);
-                if (hex40.match(hash).hasMatch())
-                    result.hashes.append(hash.toLower());
-                else
-                {
-                    const QString decoded = base32Btih(hash);
-                    if (!decoded.isEmpty()) result.hashes.append(decoded);
-                }
+                const QString raw = xt.mid(9);
+                const QString hash = hex40.match(raw).hasMatch()
+                    ? raw.toLower() : base32Btih(raw);
+                if (hash.isEmpty() || (!v1Hash.isEmpty() && v1Hash != hash))
+                    return {};
+                v1Hash = hash;
             }
-            else if (xt.startsWith(QLatin1String("urn:btmh:1220"), Qt::CaseInsensitive))
+            else if (xt.startsWith(QLatin1String("urn:btmh:1220")))
             {
-                const QString hash = xt.mid(13);
-                if (hex64.match(hash).hasMatch())
-                    result.hashes.append(hash.toLower());
+                const QString hash = xt.mid(13).toLower();
+                if (!hex64.match(hash).hasMatch() || (!v2Hash.isEmpty() && v2Hash != hash))
+                    return {};
+                v2Hash = hash;
             }
+            else
+                return {}; // Let the daemon interpret unsupported exact topics.
         }
         else if (part.first == QLatin1String("tr") && result.trackers.size() < 256)
         {
@@ -286,6 +293,8 @@ TorrentIdentity magnetIdentity(const QString &links)
                 result.trackers.append(part.second);
         }
     }
+    if (!v1Hash.isEmpty()) result.hashes.append(v1Hash);
+    if (!v2Hash.isEmpty()) result.hashes.append(v2Hash);
     return result;
 }
 

@@ -13217,6 +13217,9 @@ private slots:
         QTest::newRow("explicit-hash-different-id") << QString("explicit") << true;
         QTest::newRow("opaque-id-without-protocol-hash") << QString("opaque") << false;
         QTest::newRow("opaque-id-with-different-protocol-hash") << QString("different") << false;
+        QTest::newRow("conflicting-magnet-topics") << QString("conflict") << true;
+        QTest::newRow("malformed-magnet-topic") << QString("malformed") << true;
+        QTest::newRow("uppercase-magnet-topic-key") << QString("uppercase") << true;
     }
 
     void duplicateTorrentOffersTrackerMergeThroughNativeGui()
@@ -13300,8 +13303,16 @@ private slots:
         }
 
         // Exercise magnet addition through the same visible transfer view.
-        const QString magnet = QStringLiteral("magnet:?xt=urn:btih:%1&tr=%2")
+        QString magnet = QStringLiteral("magnet:?xt=urn:btih:%1&tr=%2")
             .arg(parsed.infoHashV1, QString::fromLatin1(QUrl::toPercentEncoding(QString::fromLatin1(tracker))));
+        const bool ambiguous = identityCase == "conflict" || identityCase == "malformed"
+            || identityCase == "uppercase";
+        if (identityCase == "conflict")
+            magnet += QStringLiteral("&xt=urn:btih:") + QString(40, QLatin1Char('c'));
+        else if (identityCase == "malformed")
+            magnet += QStringLiteral("&xt=urn:btih:invalid");
+        else if (identityCase == "uppercase")
+            magnet.replace(QStringLiteral("?xt="), QStringLiteral("?XT="));
         QMimeData mime;
         mime.setText(magnet);
         QDragEnterEvent enter(QPoint(10, 10), Qt::CopyAction, &mime, Qt::LeftButton, Qt::NoModifier);
@@ -13316,8 +13327,9 @@ private slots:
         QApplication::instance()->removeEventFilter(&magnetInteraction);
         QVERIFY(drop.isAccepted());
         QCOMPARE(magnetInteraction.addDialogs, 1);
-        QCOMPARE(magnetInteraction.mergePrompts, duplicate ? 1 : 0);
-        if (duplicate)
+        const bool magnetDuplicate = duplicate && !ambiguous;
+        QCOMPARE(magnetInteraction.mergePrompts, magnetDuplicate ? 1 : 0);
+        if (magnetDuplicate)
         {
             QTRY_COMPARE_WITH_TIMEOUT(server.commandsFor("/api/v2/torrents/addTrackers"), 2, 6000);
             QCOMPARE(QUrlQuery(QString::fromUtf8(server.lastCommandBody("/api/v2/torrents/addTrackers")))
@@ -13326,8 +13338,11 @@ private slots:
         }
         else
         {
-            QTRY_COMPARE_WITH_TIMEOUT(server.commandsFor("/api/v2/torrents/add"), 2, 6000);
-            QCOMPARE(server.commandsFor("/api/v2/torrents/addTrackers"), 0);
+            QTRY_COMPARE_WITH_TIMEOUT(server.commandsFor("/api/v2/torrents/add"), duplicate ? 1 : 2, 6000);
+            QCOMPARE(server.commandsFor("/api/v2/torrents/addTrackers"), duplicate ? 1 : 0);
+            QCOMPARE(QUrlQuery(QString::fromUtf8(server.lastCommandBody("/api/v2/torrents/add")))
+                         .queryItemValue(QStringLiteral("urls"), QUrl::FullyDecoded),
+                     QUrl(magnet, QUrl::StrictMode).toString(QUrl::FullyEncoded));
         }
     }
 

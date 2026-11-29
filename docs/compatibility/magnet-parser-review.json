@@ -1,0 +1,859 @@
+{
+  "schema": 1,
+  "status": "source-reviewed-partial",
+  "scope": "All 68 pinned qBittorrent parser-wrapper source revisions; inspect normalization, hash storage, error handling, tracker tier extraction and tracker filtering. Selected libtorrent parser implementations inspected separately; actual build/version mapping, session duplicate semantics and live behavior remain pending.",
+  "counts": {
+    "releases": 68,
+    "wrapper_blobs": 18
+  },
+  "releases": [
+    {
+      "version": "4.1.0",
+      "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+      "variant": 0,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "a3a7c832544383c86ad0551308e6c00ca2850da0"
+    },
+    {
+      "version": "4.1.1",
+      "commit": "ea5a29018fba738223d0f1143ac97722e3ee9b5f",
+      "variant": 0,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "a3a7c832544383c86ad0551308e6c00ca2850da0"
+    },
+    {
+      "version": "4.1.2",
+      "commit": "d1ebbcb35d8833dabcb5130609f2d37dec1b4f66",
+      "variant": 1,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "0c37eb1393ecb85e5f4af13cad2704c96b627314"
+    },
+    {
+      "version": "4.1.3",
+      "commit": "a574c4a70a5a3293d2f6135952c301d930d23627",
+      "variant": 1,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "0c37eb1393ecb85e5f4af13cad2704c96b627314"
+    },
+    {
+      "version": "4.1.4",
+      "commit": "0061b752001e2d5c60b88f736e46685a64ea6bb9",
+      "variant": 1,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "0c37eb1393ecb85e5f4af13cad2704c96b627314"
+    },
+    {
+      "version": "4.1.5",
+      "commit": "3f0e0a319a6f4833b238842744ed1f37104fcd4c",
+      "variant": 2,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "a1b76bfd5570ab87b517dad32ed2dd78ae1be946"
+    },
+    {
+      "version": "4.1.6",
+      "commit": "ea7e47d11328f408ba435bafaf618b483851c651",
+      "variant": 2,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "a1b76bfd5570ab87b517dad32ed2dd78ae1be946"
+    },
+    {
+      "version": "4.1.7",
+      "commit": "05a82afeb6c927bfc0cda4fe8fb25ecc3faecd86",
+      "variant": 2,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "a1b76bfd5570ab87b517dad32ed2dd78ae1be946"
+    },
+    {
+      "version": "4.1.8",
+      "commit": "359b4649583564407628ebdac234a71c2f25e4dc",
+      "variant": 2,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "a1b76bfd5570ab87b517dad32ed2dd78ae1be946"
+    },
+    {
+      "version": "4.1.9",
+      "commit": "7825d8627f8be4682167bbe091870edad9dc33b6",
+      "variant": 2,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "a1b76bfd5570ab87b517dad32ed2dd78ae1be946"
+    },
+    {
+      "version": "4.1.9.1",
+      "commit": "eea38e7c9ecb1e1df5e889cb42fc93d3f79d429f",
+      "variant": 2,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "a1b76bfd5570ab87b517dad32ed2dd78ae1be946"
+    },
+    {
+      "version": "4.2.0",
+      "commit": "912b0767071f564646e9ced06a8382b0d67423b8",
+      "variant": 3,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "9cb79e4c03deb9ee9c3755d41965e385c75ec310"
+    },
+    {
+      "version": "4.2.1",
+      "commit": "118af03534e5ded6d3c8323b5dbeeff57b177193",
+      "variant": 3,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "9cb79e4c03deb9ee9c3755d41965e385c75ec310"
+    },
+    {
+      "version": "4.2.2",
+      "commit": "3c17ad566c94a92b6beefae119db3da5cb26456e",
+      "variant": 3,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "9cb79e4c03deb9ee9c3755d41965e385c75ec310"
+    },
+    {
+      "version": "4.2.3",
+      "commit": "29e9594859151b774ee5f2f18a989a91d541b6f2",
+      "variant": 3,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "9cb79e4c03deb9ee9c3755d41965e385c75ec310"
+    },
+    {
+      "version": "4.2.4",
+      "commit": "50f676c30507ece9fca6cc2bf61cf5fe79cf46c2",
+      "variant": 3,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "9cb79e4c03deb9ee9c3755d41965e385c75ec310"
+    },
+    {
+      "version": "4.2.5",
+      "commit": "2c65b796401f924d6889aadde958de3d2846bb4b",
+      "variant": 3,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "9cb79e4c03deb9ee9c3755d41965e385c75ec310"
+    },
+    {
+      "version": "4.3.0",
+      "commit": "b925cffddb386b2ca10e58fc9c55d99721cfa2ff",
+      "variant": 3,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "9cb79e4c03deb9ee9c3755d41965e385c75ec310"
+    },
+    {
+      "version": "4.3.0.1",
+      "commit": "f09ee1b3986e51b9e0a63cefd361e9702a108a24",
+      "variant": 3,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "9cb79e4c03deb9ee9c3755d41965e385c75ec310"
+    },
+    {
+      "version": "4.3.1",
+      "commit": "587688634561b17229a6f5951478cbdd5ae0c128",
+      "variant": 4,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "4800cb41a13834cc7e611f8ec1fd6a867673b9f3"
+    },
+    {
+      "version": "4.3.2",
+      "commit": "abb854a1e6309bec8ddbcccd7c550cd07c13c16e",
+      "variant": 4,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "4800cb41a13834cc7e611f8ec1fd6a867673b9f3"
+    },
+    {
+      "version": "4.3.3",
+      "commit": "da0b276d5fc4582f40e6fc8f17883083d2662316",
+      "variant": 4,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "4800cb41a13834cc7e611f8ec1fd6a867673b9f3"
+    },
+    {
+      "version": "4.3.4",
+      "commit": "f7e6b964931c305c4a341c75e4b32e4e7b1443ce",
+      "variant": 5,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "b6f9e11d70032c73ad9276fb4a8abb86e06e2026"
+    },
+    {
+      "version": "4.3.4.1",
+      "commit": "332b173e080aa2deb2933eb848298fd98b71514b",
+      "variant": 5,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "b6f9e11d70032c73ad9276fb4a8abb86e06e2026"
+    },
+    {
+      "version": "4.3.5",
+      "commit": "063844ed44bffd3fbf2ac2792590ba47bf3fb78e",
+      "variant": 5,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "b6f9e11d70032c73ad9276fb4a8abb86e06e2026"
+    },
+    {
+      "version": "4.3.6",
+      "commit": "ac8105c304b84c77b7b72fbf4547e7ad977d44fc",
+      "variant": 6,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "cf755e1a70d524feafb73400c52c5b15d45b0a30"
+    },
+    {
+      "version": "4.3.7",
+      "commit": "0415c0c6f87d0093811f03c99d0e8cefe6945347",
+      "variant": 7,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "ef8f7b812cc2fa13f0692ec501da1a27a8d91c52"
+    },
+    {
+      "version": "4.3.8",
+      "commit": "9392ce436db5e9ed4e5ce68d9fe1f279f0b89b9f",
+      "variant": 7,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "ef8f7b812cc2fa13f0692ec501da1a27a8d91c52"
+    },
+    {
+      "version": "4.3.9",
+      "commit": "01519b5e77d2a1e577ebc0c4291611fc37df0d4a",
+      "variant": 7,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "ef8f7b812cc2fa13f0692ec501da1a27a8d91c52"
+    },
+    {
+      "version": "4.4.0",
+      "commit": "b9164adb7ae933e81c278cd40d2c529848494e22",
+      "variant": 8,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "3ad47786e71258ea0f014b359273e0c4c29190bc"
+    },
+    {
+      "version": "4.4.1",
+      "commit": "4cb386af35bc81ff911c78a5b612857703f4af81",
+      "variant": 8,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "3ad47786e71258ea0f014b359273e0c4c29190bc"
+    },
+    {
+      "version": "4.4.2",
+      "commit": "ede7c8acbb79c1c6627fa03e8402b89f47711f70",
+      "variant": 8,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "3ad47786e71258ea0f014b359273e0c4c29190bc"
+    },
+    {
+      "version": "4.4.3",
+      "commit": "9ed9ffcaf22f281b426cf0ccc524218631bf9bf1",
+      "variant": 8,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "3ad47786e71258ea0f014b359273e0c4c29190bc"
+    },
+    {
+      "version": "4.4.3.1",
+      "commit": "6c546df70bbbb5602ddb91fbbd0e3762e75472c3",
+      "variant": 8,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "3ad47786e71258ea0f014b359273e0c4c29190bc"
+    },
+    {
+      "version": "4.4.4",
+      "commit": "4a56c3f5df344c4984900352a800deefb504ae67",
+      "variant": 8,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "3ad47786e71258ea0f014b359273e0c4c29190bc"
+    },
+    {
+      "version": "4.4.5",
+      "commit": "f9811ec3b0f727562c6fa5376e8a43ca8c8c8fa3",
+      "variant": 8,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "3ad47786e71258ea0f014b359273e0c4c29190bc"
+    },
+    {
+      "version": "4.5.0",
+      "commit": "480e3f02cae0ad7b2463e7e188867d747487c0bb",
+      "variant": 9,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "dba8bb3922b5999a2acf7416c895b9a74a7ef795"
+    },
+    {
+      "version": "4.5.1",
+      "commit": "927732f1900efcc7a6102c605c513e9f4b7f6454",
+      "variant": 9,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "dba8bb3922b5999a2acf7416c895b9a74a7ef795"
+    },
+    {
+      "version": "4.5.2",
+      "commit": "97853f31f25bd427b7f821f16c8b1d7131842db8",
+      "variant": 9,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "dba8bb3922b5999a2acf7416c895b9a74a7ef795"
+    },
+    {
+      "version": "4.5.3",
+      "commit": "04bd33e5b3754c7e070a9fa0cb5df294ac57b219",
+      "variant": 9,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "dba8bb3922b5999a2acf7416c895b9a74a7ef795"
+    },
+    {
+      "version": "4.5.4",
+      "commit": "c8763f08da080cd9a9ea22caafff999ee54cbaa2",
+      "variant": 9,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "dba8bb3922b5999a2acf7416c895b9a74a7ef795"
+    },
+    {
+      "version": "4.5.5",
+      "commit": "7d7097b024788814cf74b05ca6857d074467285e",
+      "variant": 9,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "dba8bb3922b5999a2acf7416c895b9a74a7ef795"
+    },
+    {
+      "version": "4.6.0",
+      "commit": "7bc49423c7e6a69554a27b75fdc2f4ea7606ad84",
+      "variant": 10,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "b70bbdf7847c6e0ad2519393a4af373e8c870a07"
+    },
+    {
+      "version": "4.6.1",
+      "commit": "92f810873a2ae2387ddcd82e657c7ba1741b0efe",
+      "variant": 10,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "b70bbdf7847c6e0ad2519393a4af373e8c870a07"
+    },
+    {
+      "version": "4.6.2",
+      "commit": "1773b1ea05d60ccdb2c5185e48410267c5245632",
+      "variant": 10,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "b70bbdf7847c6e0ad2519393a4af373e8c870a07"
+    },
+    {
+      "version": "4.6.3",
+      "commit": "cfa7a6db46e8376273ec9ae833cf637fe7670b4e",
+      "variant": 10,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "b70bbdf7847c6e0ad2519393a4af373e8c870a07"
+    },
+    {
+      "version": "4.6.4",
+      "commit": "785320e7f6a5e228caf817b01dca69da0b83a012",
+      "variant": 10,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "b70bbdf7847c6e0ad2519393a4af373e8c870a07"
+    },
+    {
+      "version": "4.6.5",
+      "commit": "5e81347933adec219dab27a503f8dc9c4a1c522d",
+      "variant": 10,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "b70bbdf7847c6e0ad2519393a4af373e8c870a07"
+    },
+    {
+      "version": "4.6.6",
+      "commit": "c01265c4cffe98db2ee2fba651f7f254ca8afbec",
+      "variant": 10,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "b70bbdf7847c6e0ad2519393a4af373e8c870a07"
+    },
+    {
+      "version": "4.6.7",
+      "commit": "839bc696d066aca34ebd994ee1673c4b2d5afd7b",
+      "variant": 10,
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "b70bbdf7847c6e0ad2519393a4af373e8c870a07"
+    },
+    {
+      "version": "5.0.0",
+      "commit": "cce295faeb27ebf9d57498ac5e35490c845b9d4f",
+      "variant": 11,
+      "path": "src/base/bittorrent/torrentdescriptor.cpp",
+      "blob": "bc5a4619a90e51a35bd72965ed5d327b6ecc1314"
+    },
+    {
+      "version": "5.0.1",
+      "commit": "94136262a84293da0d8504724e7143df0d0baa12",
+      "variant": 11,
+      "path": "src/base/bittorrent/torrentdescriptor.cpp",
+      "blob": "bc5a4619a90e51a35bd72965ed5d327b6ecc1314"
+    },
+    {
+      "version": "5.0.2",
+      "commit": "15b60912610d5a1e6712013079d3b2db4b78b85d",
+      "variant": 11,
+      "path": "src/base/bittorrent/torrentdescriptor.cpp",
+      "blob": "bc5a4619a90e51a35bd72965ed5d327b6ecc1314"
+    },
+    {
+      "version": "5.0.3",
+      "commit": "0188e11dd7ece1ee8b6004145c4437d7455745d4",
+      "variant": 12,
+      "path": "src/base/bittorrent/torrentdescriptor.cpp",
+      "blob": "072cf3e8da5deec763094f2b8187ae4018ce2708"
+    },
+    {
+      "version": "5.0.4",
+      "commit": "100ee5dbe0eacfff30147ad1ee666d5c5eb35eb5",
+      "variant": 12,
+      "path": "src/base/bittorrent/torrentdescriptor.cpp",
+      "blob": "072cf3e8da5deec763094f2b8187ae4018ce2708"
+    },
+    {
+      "version": "5.0.5",
+      "commit": "4b794a9930435a8c011601365667b9f7de9d1e64",
+      "variant": 12,
+      "path": "src/base/bittorrent/torrentdescriptor.cpp",
+      "blob": "072cf3e8da5deec763094f2b8187ae4018ce2708"
+    },
+    {
+      "version": "5.1.0",
+      "commit": "da87be2b12893dfb769df8124afeb064f099dc71",
+      "variant": 13,
+      "path": "src/base/bittorrent/torrentdescriptor.cpp",
+      "blob": "437c6557ca945e87a3381d0c7d1ddc81cdec27d7"
+    },
+    {
+      "version": "5.1.1",
+      "commit": "ea9f3800ce70ded6db66b2c9f0d2f0513399e969",
+      "variant": 13,
+      "path": "src/base/bittorrent/torrentdescriptor.cpp",
+      "blob": "437c6557ca945e87a3381d0c7d1ddc81cdec27d7"
+    },
+    {
+      "version": "5.1.2",
+      "commit": "202ff8a099cfc1ca9421e7d30944b3c58a4a47cd",
+      "variant": 13,
+      "path": "src/base/bittorrent/torrentdescriptor.cpp",
+      "blob": "437c6557ca945e87a3381d0c7d1ddc81cdec27d7"
+    },
+    {
+      "version": "5.1.3",
+      "commit": "6ede4e49ff1432ade8a75d37daf076b6000e2a57",
+      "variant": 13,
+      "path": "src/base/bittorrent/torrentdescriptor.cpp",
+      "blob": "437c6557ca945e87a3381d0c7d1ddc81cdec27d7"
+    },
+    {
+      "version": "5.1.4",
+      "commit": "33e5e772200b5e2f9d23af8870ce7436ec216faa",
+      "variant": 13,
+      "path": "src/base/bittorrent/torrentdescriptor.cpp",
+      "blob": "437c6557ca945e87a3381d0c7d1ddc81cdec27d7"
+    },
+    {
+      "version": "5.2.0",
+      "commit": "b2270f7f6fec1b10117564f642b961621ae0058a",
+      "variant": 14,
+      "path": "src/base/bittorrent/torrentdescriptor.cpp",
+      "blob": "a79fa75d7c803aef72ed15ac7304b5f8226efadc"
+    },
+    {
+      "version": "5.2.1",
+      "commit": "7e8db603f207fec1ee5dc192cacf44fed264452c",
+      "variant": 14,
+      "path": "src/base/bittorrent/torrentdescriptor.cpp",
+      "blob": "a79fa75d7c803aef72ed15ac7304b5f8226efadc"
+    },
+    {
+      "version": "5.2.2",
+      "commit": "89aad1aad9fc7d819a28db3dc01f19c6b1f1be8c",
+      "variant": 14,
+      "path": "src/base/bittorrent/torrentdescriptor.cpp",
+      "blob": "a79fa75d7c803aef72ed15ac7304b5f8226efadc"
+    },
+    {
+      "version": "5.2.3",
+      "commit": "0b63c3d17373f6132ea211c9dcd4241284ccdfaf",
+      "variant": 15,
+      "path": "src/base/bittorrent/torrentdescriptor.cpp",
+      "blob": "efd7bc2a714199fc3457fc89d79ceceaf1451c46"
+    },
+    {
+      "version": "5.2.4",
+      "commit": "a1e4649cb8ae581925acc161dbab5cbc6584c542",
+      "variant": 15,
+      "path": "src/base/bittorrent/torrentdescriptor.cpp",
+      "blob": "efd7bc2a714199fc3457fc89d79ceceaf1451c46"
+    },
+    {
+      "version": "5.3.0",
+      "commit": "9213075dd5f7b352208361c6a84c1c115efc898e",
+      "variant": 16,
+      "path": "src/base/bittorrent/torrentdescriptor.cpp",
+      "blob": "7efe50d44590340b7145ca62d49c28704dd09326"
+    },
+    {
+      "version": "5.3.1",
+      "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+      "variant": 17,
+      "path": "src/base/bittorrent/torrentdescriptor.cpp",
+      "blob": "5fc63ad1547d1efc766fc79469a47eeb98b70737"
+    }
+  ],
+  "variants": [
+    {
+      "first_release": "4.1.0",
+      "first_commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "a3a7c832544383c86ad0551308e6c00ca2850da0",
+      "bc_link_conversion": true,
+      "bare_v1": true,
+      "bare_v2_conversion": false,
+      "hash_storage": "v1-only",
+      "parse_error": "error-code",
+      "tracker_tiers": "not-explicitly-preserved",
+      "tracker_filter": "not-in-parser-wrapper",
+      "releases": [
+        "4.1.0",
+        "4.1.1"
+      ]
+    },
+    {
+      "first_release": "4.1.2",
+      "first_commit": "d1ebbcb35d8833dabcb5130609f2d37dec1b4f66",
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "0c37eb1393ecb85e5f4af13cad2704c96b627314",
+      "bc_link_conversion": true,
+      "bare_v1": true,
+      "bare_v2_conversion": false,
+      "hash_storage": "v1-only",
+      "parse_error": "error-code",
+      "tracker_tiers": "not-explicitly-preserved",
+      "tracker_filter": "not-in-parser-wrapper",
+      "releases": [
+        "4.1.2",
+        "4.1.3",
+        "4.1.4"
+      ]
+    },
+    {
+      "first_release": "4.1.5",
+      "first_commit": "3f0e0a319a6f4833b238842744ed1f37104fcd4c",
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "a1b76bfd5570ab87b517dad32ed2dd78ae1be946",
+      "bc_link_conversion": true,
+      "bare_v1": true,
+      "bare_v2_conversion": false,
+      "hash_storage": "v1-only",
+      "parse_error": "error-code",
+      "tracker_tiers": "not-explicitly-preserved",
+      "tracker_filter": "not-in-parser-wrapper",
+      "releases": [
+        "4.1.5",
+        "4.1.6",
+        "4.1.7",
+        "4.1.8",
+        "4.1.9",
+        "4.1.9.1"
+      ]
+    },
+    {
+      "first_release": "4.2.0",
+      "first_commit": "912b0767071f564646e9ced06a8382b0d67423b8",
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "9cb79e4c03deb9ee9c3755d41965e385c75ec310",
+      "bc_link_conversion": false,
+      "bare_v1": true,
+      "bare_v2_conversion": false,
+      "hash_storage": "v1-only",
+      "parse_error": "error-code",
+      "tracker_tiers": "not-explicitly-preserved",
+      "tracker_filter": "not-in-parser-wrapper",
+      "releases": [
+        "4.2.0",
+        "4.2.1",
+        "4.2.2",
+        "4.2.3",
+        "4.2.4",
+        "4.2.5",
+        "4.3.0",
+        "4.3.0.1"
+      ]
+    },
+    {
+      "first_release": "4.3.1",
+      "first_commit": "587688634561b17229a6f5951478cbdd5ae0c128",
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "4800cb41a13834cc7e611f8ec1fd6a867673b9f3",
+      "bc_link_conversion": false,
+      "bare_v1": true,
+      "bare_v2_conversion": false,
+      "hash_storage": "v1-only",
+      "parse_error": "error-code",
+      "tracker_tiers": "not-explicitly-preserved",
+      "tracker_filter": "not-in-parser-wrapper",
+      "releases": [
+        "4.3.1",
+        "4.3.2",
+        "4.3.3"
+      ]
+    },
+    {
+      "first_release": "4.3.4",
+      "first_commit": "f7e6b964931c305c4a341c75e4b32e4e7b1443ce",
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "b6f9e11d70032c73ad9276fb4a8abb86e06e2026",
+      "bc_link_conversion": false,
+      "bare_v1": true,
+      "bare_v2_conversion": false,
+      "hash_storage": "libtorrent-build-dependent",
+      "parse_error": "error-code",
+      "tracker_tiers": "not-explicitly-preserved",
+      "tracker_filter": "not-in-parser-wrapper",
+      "releases": [
+        "4.3.4",
+        "4.3.4.1",
+        "4.3.5"
+      ]
+    },
+    {
+      "first_release": "4.3.6",
+      "first_commit": "ac8105c304b84c77b7b72fbf4547e7ad977d44fc",
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "cf755e1a70d524feafb73400c52c5b15d45b0a30",
+      "bc_link_conversion": false,
+      "bare_v1": true,
+      "bare_v2_conversion": false,
+      "hash_storage": "libtorrent-build-dependent",
+      "parse_error": "error-code",
+      "tracker_tiers": "not-explicitly-preserved",
+      "tracker_filter": "not-in-parser-wrapper",
+      "releases": [
+        "4.3.6"
+      ]
+    },
+    {
+      "first_release": "4.3.7",
+      "first_commit": "0415c0c6f87d0093811f03c99d0e8cefe6945347",
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "ef8f7b812cc2fa13f0692ec501da1a27a8d91c52",
+      "bc_link_conversion": false,
+      "bare_v1": true,
+      "bare_v2_conversion": false,
+      "hash_storage": "libtorrent-build-dependent",
+      "parse_error": "error-code",
+      "tracker_tiers": "not-explicitly-preserved",
+      "tracker_filter": "not-in-parser-wrapper",
+      "releases": [
+        "4.3.7",
+        "4.3.8",
+        "4.3.9"
+      ]
+    },
+    {
+      "first_release": "4.4.0",
+      "first_commit": "b9164adb7ae933e81c278cd40d2c529848494e22",
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "3ad47786e71258ea0f014b359273e0c4c29190bc",
+      "bc_link_conversion": false,
+      "bare_v1": true,
+      "bare_v2_conversion": true,
+      "hash_storage": "libtorrent-build-dependent",
+      "parse_error": "error-code",
+      "tracker_tiers": "not-explicitly-preserved",
+      "tracker_filter": "not-in-parser-wrapper",
+      "releases": [
+        "4.4.0",
+        "4.4.1",
+        "4.4.2",
+        "4.4.3",
+        "4.4.3.1",
+        "4.4.4",
+        "4.4.5"
+      ]
+    },
+    {
+      "first_release": "4.5.0",
+      "first_commit": "480e3f02cae0ad7b2463e7e188867d747487c0bb",
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "dba8bb3922b5999a2acf7416c895b9a74a7ef795",
+      "bc_link_conversion": false,
+      "bare_v1": true,
+      "bare_v2_conversion": true,
+      "hash_storage": "libtorrent-build-dependent",
+      "parse_error": "error-code",
+      "tracker_tiers": "guarded-last-tier",
+      "tracker_filter": "not-in-parser-wrapper",
+      "releases": [
+        "4.5.0",
+        "4.5.1",
+        "4.5.2",
+        "4.5.3",
+        "4.5.4",
+        "4.5.5"
+      ]
+    },
+    {
+      "first_release": "4.6.0",
+      "first_commit": "7bc49423c7e6a69554a27b75fdc2f4ea7606ad84",
+      "path": "src/base/bittorrent/magneturi.cpp",
+      "blob": "b70bbdf7847c6e0ad2519393a4af373e8c870a07",
+      "bc_link_conversion": false,
+      "bare_v1": true,
+      "bare_v2_conversion": true,
+      "hash_storage": "libtorrent-build-dependent",
+      "parse_error": "error-code",
+      "tracker_tiers": "guarded-last-tier",
+      "tracker_filter": "not-in-parser-wrapper",
+      "releases": [
+        "4.6.0",
+        "4.6.1",
+        "4.6.2",
+        "4.6.3",
+        "4.6.4",
+        "4.6.5",
+        "4.6.6",
+        "4.6.7"
+      ]
+    },
+    {
+      "first_release": "5.0.0",
+      "first_commit": "cce295faeb27ebf9d57498ac5e35490c845b9d4f",
+      "path": "src/base/bittorrent/torrentdescriptor.cpp",
+      "blob": "bc5a4619a90e51a35bd72965ed5d327b6ecc1314",
+      "bc_link_conversion": false,
+      "bare_v1": true,
+      "bare_v2_conversion": true,
+      "hash_storage": "libtorrent-build-dependent",
+      "parse_error": "expected-error",
+      "tracker_tiers": "unchecked-index",
+      "tracker_filter": "not-in-parser-wrapper",
+      "releases": [
+        "5.0.0",
+        "5.0.1",
+        "5.0.2"
+      ]
+    },
+    {
+      "first_release": "5.0.3",
+      "first_commit": "0188e11dd7ece1ee8b6004145c4437d7455745d4",
+      "path": "src/base/bittorrent/torrentdescriptor.cpp",
+      "blob": "072cf3e8da5deec763094f2b8187ae4018ce2708",
+      "bc_link_conversion": false,
+      "bare_v1": true,
+      "bare_v2_conversion": true,
+      "hash_storage": "libtorrent-build-dependent",
+      "parse_error": "expected-error",
+      "tracker_tiers": "unchecked-index",
+      "tracker_filter": "not-in-parser-wrapper",
+      "releases": [
+        "5.0.3",
+        "5.0.4",
+        "5.0.5"
+      ]
+    },
+    {
+      "first_release": "5.1.0",
+      "first_commit": "da87be2b12893dfb769df8124afeb064f099dc71",
+      "path": "src/base/bittorrent/torrentdescriptor.cpp",
+      "blob": "437c6557ca945e87a3381d0c7d1ddc81cdec27d7",
+      "bc_link_conversion": false,
+      "bare_v1": true,
+      "bare_v2_conversion": true,
+      "hash_storage": "libtorrent-build-dependent",
+      "parse_error": "expected-error",
+      "tracker_tiers": "unchecked-index",
+      "tracker_filter": "not-in-parser-wrapper",
+      "releases": [
+        "5.1.0",
+        "5.1.1",
+        "5.1.2",
+        "5.1.3",
+        "5.1.4"
+      ]
+    },
+    {
+      "first_release": "5.2.0",
+      "first_commit": "b2270f7f6fec1b10117564f642b961621ae0058a",
+      "path": "src/base/bittorrent/torrentdescriptor.cpp",
+      "blob": "a79fa75d7c803aef72ed15ac7304b5f8226efadc",
+      "bc_link_conversion": false,
+      "bare_v1": true,
+      "bare_v2_conversion": true,
+      "hash_storage": "libtorrent-build-dependent",
+      "parse_error": "expected-error",
+      "tracker_tiers": "unchecked-index",
+      "tracker_filter": "not-in-parser-wrapper",
+      "releases": [
+        "5.2.0",
+        "5.2.1",
+        "5.2.2"
+      ]
+    },
+    {
+      "first_release": "5.2.3",
+      "first_commit": "0b63c3d17373f6132ea211c9dcd4241284ccdfaf",
+      "path": "src/base/bittorrent/torrentdescriptor.cpp",
+      "blob": "efd7bc2a714199fc3457fc89d79ceceaf1451c46",
+      "bc_link_conversion": false,
+      "bare_v1": true,
+      "bare_v2_conversion": true,
+      "hash_storage": "libtorrent-build-dependent",
+      "parse_error": "expected-error",
+      "tracker_tiers": "guarded-last-tier",
+      "tracker_filter": "not-in-parser-wrapper",
+      "releases": [
+        "5.2.3",
+        "5.2.4"
+      ]
+    },
+    {
+      "first_release": "5.3.0",
+      "first_commit": "9213075dd5f7b352208361c6a84c1c115efc898e",
+      "path": "src/base/bittorrent/torrentdescriptor.cpp",
+      "blob": "7efe50d44590340b7145ca62d49c28704dd09326",
+      "bc_link_conversion": false,
+      "bare_v1": true,
+      "bare_v2_conversion": true,
+      "hash_storage": "libtorrent-build-dependent",
+      "parse_error": "expected-error",
+      "tracker_tiers": "guarded-last-tier",
+      "tracker_filter": "scheme-host-with-rtc-build-option",
+      "releases": [
+        "5.3.0"
+      ]
+    },
+    {
+      "first_release": "5.3.1",
+      "first_commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+      "path": "src/base/bittorrent/torrentdescriptor.cpp",
+      "blob": "5fc63ad1547d1efc766fc79469a47eeb98b70737",
+      "bc_link_conversion": false,
+      "bare_v1": true,
+      "bare_v2_conversion": true,
+      "hash_storage": "libtorrent-build-dependent",
+      "parse_error": "expected-error",
+      "tracker_tiers": "guarded-last-tier",
+      "tracker_filter": "scheme-host-with-rtc-build-option",
+      "releases": [
+        "5.3.1"
+      ]
+    }
+  ],
+  "libtorrent_evidence": [
+    {
+      "ref": "libtorrent-1_1_7",
+      "path": "src/magnet_uri.cpp",
+      "blob": "a6f4d1db91b37ae7460dd917eb5a20ba116cbde2",
+      "finding": "parse_magnet_uri obtains a single xt with url_has_argument; v1-only parsing."
+    },
+    {
+      "ref": "v1.2.19",
+      "path": "src/magnet_uri.cpp",
+      "blob": "a118cdb514da01324db2fe883993ed0204c64e0d",
+      "finding": "Loop assigns v1 info_hash for each recognized btih; later same-protocol values overwrite earlier ones; non-btih xt skipped."
+    },
+    {
+      "ref": "v2.0.11",
+      "path": "src/magnet_uri.cpp",
+      "blob": "40029b3cf14d0a78a7f29a421807ce577f943442",
+      "finding": "Loop assigns v1 and v2 independently; repeated same-protocol xt overwrites earlier value; btmh requires 1220 and 64 hex-character length; malformed lengths abort."
+    }
+  ],
+  "findings": [
+    "4.1.x converts bc://bt/ and bare hex/base32 v1 before delegating to libtorrent; bc conversion removed in 4.2.0.",
+    "4.3.4 selects info_hashes on libtorrent 2, info_hash otherwise. Bare v2 normalization begins in 4.4.0, not proof of v2 acceptance on libtorrent 1.x.",
+    "4.5.0 preserves tracker tiers with last-tier fallback; 5.0.0 replaces MagnetUri with TorrentDescriptor and indexes tracker_tiers without length check; 5.2.3 restores guarded fallback. 5.3.0 filters unsupported trackers in parse and preserves source; ws/wss acceptance depends on RTC build option.",
+    "Native wrapper syntax support does not establish Web API input support. Bare-hash/legacy bc input expansion and full metadata workflow are not implemented here.",
+    "Client duplicate preflight declines conflicting same-protocol xt, unknown or malformed xt, and noncanonical exact-topic keys or URN prefixes; exact repeated hashes can be deduplicated. Full original input remains unchanged for daemon resolution. One valid v1 and one valid v2 may still be considered as hybrid candidates; session-side matching requires separate audit."
+  ],
+  "pending": [
+    "Complete session findTorrent/addTorrent duplicate and merge semantics across all 50 distinct session implementations.",
+    "Audit libtorrent build-dependent parsing beyond the selected revisions, hybrid identity matching and complete API add contract.",
+    "Real-daemon validation; no local BitTorrent engine or parser dependency added."
+  ]
+}
