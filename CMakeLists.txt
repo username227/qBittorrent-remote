@@ -380,6 +380,7 @@ if(BUILD_TESTING)
         historicalTorrentStatePresentation
         historicalTorrentNumericPresentation
         historicalTorrentIdentityPresentation
+        longTorrentNameUsesAvailableWidthWithoutWrapping
         nearCompleteTorrentNeverDisplaysFullProgress
         upstreamTorrentStateColorsSurviveStalledAndQueuedStates
     )
