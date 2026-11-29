@@ -84,6 +84,23 @@ void RemoteTorrentShareLimitsWidget::load(const QJsonObject &torrent)
     m_changed.clear();
 }
 
+void RemoteTorrentShareLimitsWidget::setSupportedFields(const QStringList &fields)
+{
+    const auto limit = [&fields](QComboBox *box, QAbstractSpinBox *spin, const QString &key) {
+        const bool supported = fields.contains(key);
+        box->setEnabled(supported);
+        spin->setEnabled(supported && box->currentIndex() == 2);
+    };
+    limit(m_ui->comboBoxRatioMode, m_ui->spinBoxRatioValue, QStringLiteral("ratio_limit"));
+    limit(m_ui->comboBoxSeedingTimeMode, m_ui->spinBoxSeedingTimeValue, QStringLiteral("seeding_time_limit"));
+    limit(m_ui->comboBoxInactiveSeedingTimeMode, m_ui->spinBoxInactiveSeedingTimeValue,
+        QStringLiteral("inactive_seeding_time_limit"));
+    m_ui->comboBoxMode->setEnabled(fields.contains(QStringLiteral("share_limits_mode")));
+    m_ui->comboBoxAction->setEnabled(fields.contains(QStringLiteral("share_limit_action")));
+    setToolTip(fields.isEmpty() ? tr("The server's share limit contract is unknown, or required settings are unavailable.")
+                                : tr("Only share limits supported by this server can be edited."));
+}
+
 QJsonObject RemoteTorrentShareLimitsWidget::changes() const
 {
     QJsonObject result;
@@ -92,14 +109,17 @@ QJsonObject RemoteTorrentShareLimitsWidget::changes() const
              : mode->currentIndex() == 1 ? -1.0 : configured;
     };
     if (m_changed.contains(QStringLiteral("ratio_limit"))
+        && m_ui->comboBoxRatioMode->isEnabled()
         && m_ui->comboBoxRatioMode->currentIndex() >= 0)
         result.insert(QStringLiteral("ratio_limit"), number(m_ui->comboBoxRatioMode,
             m_ui->spinBoxRatioValue->value()));
     if (m_changed.contains(QStringLiteral("seeding_time_limit"))
+        && m_ui->comboBoxSeedingTimeMode->isEnabled()
         && m_ui->comboBoxSeedingTimeMode->currentIndex() >= 0)
         result.insert(QStringLiteral("seeding_time_limit"), static_cast<int>(
             number(m_ui->comboBoxSeedingTimeMode, m_ui->spinBoxSeedingTimeValue->value())));
     if (m_changed.contains(QStringLiteral("inactive_seeding_time_limit"))
+        && m_ui->comboBoxInactiveSeedingTimeMode->isEnabled()
         && m_ui->comboBoxInactiveSeedingTimeMode->currentIndex() >= 0)
         result.insert(QStringLiteral("inactive_seeding_time_limit"), static_cast<int>(
             number(m_ui->comboBoxInactiveSeedingTimeMode,
@@ -107,7 +127,7 @@ QJsonObject RemoteTorrentShareLimitsWidget::changes() const
     for (const auto &field : {
         qMakePair(m_ui->comboBoxMode, QStringLiteral("share_limits_mode")),
         qMakePair(m_ui->comboBoxAction, QStringLiteral("share_limit_action"))})
-        if (m_changed.contains(field.second) && field.first->currentIndex() >= 0)
+        if (m_changed.contains(field.second) && field.first->isEnabled() && field.first->currentIndex() >= 0)
             result.insert(field.second, field.first->currentData().toString());
     return result;
 }

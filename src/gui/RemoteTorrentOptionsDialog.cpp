@@ -161,13 +161,21 @@ RemoteTorrentOptionsDialog::RemoteTorrentOptionsDialog(
     speed(m_ui->spinDownloadLimit, m_ui->sliderDownloadLimit, QStringLiteral("dl_limit"),
           QStringLiteral("down"));
 
-    QJsonObject shared = first;
-    for (const QString &key : {QStringLiteral("ratio_limit"),
-        QStringLiteral("seeding_time_limit"), QStringLiteral("inactive_seeding_time_limit"),
-        QStringLiteral("share_limits_mode"), QStringLiteral("share_limit_action")})
-        if (!allSame(key))
-            shared.remove(key);
+    // A share-limit write replaces all fields required by this server's
+    // contract. Never fabricate missing configured values or copy effective
+    // max_ratio into ratio_limit. Validate every selected torrent independently.
+    QStringList supported;
+    if (m_session && std::all_of(m_torrents.cbegin(), m_torrents.cend(),
+        [this](const auto &torrent) {
+            return m_session->capabilities().validTorrentShareLimits(torrent.second);
+        }))
+        supported = m_session->capabilities().torrentShareLimitFields();
+    QJsonObject shared;
+    for (const auto &key : supported)
+        if (allSame(key))
+            shared.insert(key, first.value(key));
     m_ui->torrentShareLimitsWidget->load(shared);
+    m_ui->torrentShareLimitsWidget->setSupportedFields(supported);
 }
 
 RemoteTorrentOptionsDialog::~RemoteTorrentOptionsDialog() = default;

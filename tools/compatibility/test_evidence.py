@@ -253,6 +253,30 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(properties[4]["first_release"], "4.5.1")
         self.assertEqual(properties[5]["first_release"], "5.0.0")
 
+    def test_torrent_share_write_review_covers_release_lock(self):
+        lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
+        review = json.loads((ROOT / "torrent-share-write-review.json").read_text(encoding="utf-8"))
+        previous = json.loads((ROOT / "torrent-metadata-share-review.json").read_text(encoding="utf-8"))
+        serializer = json.loads((ROOT / "torrent-serializer-review.json").read_text(encoding="utf-8"))
+        rows, variants = review["releases"], review["variants"]
+        self.assertEqual([(r["version"], r["commit"]) for r in rows],
+                         [(r["version"], r["commit"]) for r in lock["releases"]])
+        self.assertEqual(len(rows), 68)
+        blobs = [blob for variant in variants for blob in variant["blobs"]]
+        self.assertEqual(len(blobs), 31)
+        self.assertEqual(len(set(blobs)), 31)
+        self.assertEqual(len(variants), 8)
+        self.assertEqual(len({tuple(v["required_params"]) for v in variants}), 4)
+        for row, prior, serialized in zip(rows, previous["releases"], serializer["releases"]):
+            self.assertEqual(row["controller_blob"], prior["properties_blob"])
+            self.assertEqual(row["serializer_revision"], serialized["revision"])
+            self.assertIn(row["controller_blob"], variants[row["variant"]]["blobs"])
+        boundaries = {v["first_release"]: v["configured_fields"] for v in variants}
+        self.assertEqual(boundaries["4.1.0"], ["ratio_limit", "seeding_time_limit"])
+        self.assertEqual(boundaries["4.6.0"][-1], "inactive_seeding_time_limit")
+        self.assertEqual(boundaries["5.2.0"][-1], "share_limit_action")
+        self.assertEqual(boundaries["5.3.0"][-1], "share_limits_mode")
+
     def test_category_share_edit_review_covers_modern_release_lock(self):
         lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
         review = json.loads((ROOT / "category-share-edit-review.json").read_text(encoding="utf-8"))

@@ -1059,12 +1059,15 @@ public:
                                             form.queryItemValue(QStringLiteral("ratioLimit")).toDouble());
                                         state.insert(QStringLiteral("seeding_time_limit"),
                                             form.queryItemValue(QStringLiteral("seedingTimeLimit")).toInt());
-                                        state.insert(QStringLiteral("inactive_seeding_time_limit"),
-                                            form.queryItemValue(QStringLiteral("inactiveSeedingTimeLimit")).toInt());
-                                        state.insert(QStringLiteral("share_limits_mode"),
-                                            form.queryItemValue(QStringLiteral("shareLimitsMode")));
-                                        state.insert(QStringLiteral("share_limit_action"),
-                                            form.queryItemValue(QStringLiteral("shareLimitAction")));
+                                        if (form.hasQueryItem(QStringLiteral("inactiveSeedingTimeLimit")))
+                                            state.insert(QStringLiteral("inactive_seeding_time_limit"),
+                                                form.queryItemValue(QStringLiteral("inactiveSeedingTimeLimit")).toInt());
+                                        if (form.hasQueryItem(QStringLiteral("shareLimitsMode")))
+                                            state.insert(QStringLiteral("share_limits_mode"),
+                                                form.queryItemValue(QStringLiteral("shareLimitsMode")));
+                                        if (form.hasQueryItem(QStringLiteral("shareLimitAction")))
+                                            state.insert(QStringLiteral("share_limit_action"),
+                                                form.queryItemValue(QStringLiteral("shareLimitAction")));
                                     }
                                     m_optionStates.insert(hash, state);
                                 }
@@ -2000,6 +2003,105 @@ private slots:
         const auto empty = Caps{};
         QCOMPARE(empty.status(Feature::CommentEditing), Status::Unknown);
         QVERIFY(!empty.unavailableReason(Feature::CommentEditing).isEmpty());
+    }
+
+    void historicalTorrentShareLimitWrites_data()
+    {
+        QTest::addColumn<QString>("version");
+        QTest::addColumn<QString>("api");
+        QTest::addColumn<int>("fields");
+        QTest::newRow("4.1.0") << QString("4.1.0") << QString("2.0") << 2;
+        QTest::newRow("4.6.0") << QString("4.6.0") << QString("2.9.3") << 3;
+        QTest::newRow("5.2.0") << QString("5.2.0") << QString("2.15.1") << 4;
+        QTest::newRow("5.3.1") << QString("5.3.1") << QString("2.16.2") << 5;
+        QTest::newRow("unknown") << QString("9.9.9") << QString("2.99.0") << 0;
+    }
+
+    void historicalTorrentShareLimitWrites()
+    {
+        QFETCH(QString, version);
+        QFETCH(QString, api);
+        QFETCH(int, fields);
+        DemoQbittorrentServer server(true);
+        server.setReportedVersions("v" + version, api);
+        server.enableRemoteContentAndOptionsDemo();
+        QVERIFY(server.start());
+        Remote::RemoteSession session;
+        Remote::ServerProfile profile;
+        profile.url = server.url();
+        profile.username = "demo";
+        profile.name = "Share limits";
+        QSignalSpy connected(&session, &Remote::RemoteSession::connected);
+        session.connectToServer(profile, "demo-password");
+        QTRY_COMPARE_WITH_TIMEOUT(connected.count(), 1, 6000);
+        const QString first(40, QLatin1Char('a')), second(40, QLatin1Char('b'));
+        const auto historicalRecord = [fields](QJsonObject record) {
+            if (fields < 5) record.remove("share_limits_mode");
+            if (fields < 4) record.remove("share_limit_action");
+            if (fields < 3) record.remove("inactive_seeding_time_limit");
+            return record;
+        };
+        const auto a = historicalRecord(server.optionState(first));
+        const auto b = historicalRecord(server.optionState(second));
+        const QByteArray route("/api/v2/torrents/setShareLimits");
+        {
+            RemoteTorrentOptionsDialog dialog(&session, {{first, a}, {second, b}},
+                {}, {}, [] { return true; });
+            dialog.show();
+            auto *ratio = dialog.findChild<QComboBox *>("comboBoxRatioMode");
+            auto *time = dialog.findChild<QComboBox *>("comboBoxSeedingTimeMode");
+            auto *value = dialog.findChild<QSpinBox *>("spinBoxSeedingTimeValue");
+            auto *inactive = dialog.findChild<QComboBox *>("comboBoxInactiveSeedingTimeMode");
+            auto *action = dialog.findChild<QComboBox *>("comboBoxAction");
+            auto *mode = dialog.findChild<QComboBox *>("comboBoxMode");
+            auto *buttons = dialog.findChild<QDialogButtonBox *>("buttonBox");
+            QVERIFY(ratio && time && value && inactive && action && mode && buttons);
+            QCOMPARE(ratio->isEnabled(), fields >= 2);
+            QCOMPARE(time->isEnabled(), fields >= 2);
+            QCOMPARE(inactive->isEnabled(), fields >= 3);
+            QCOMPARE(action->isEnabled(), fields >= 4);
+            QCOMPARE(mode->isEnabled(), fields >= 5);
+            if (fields)
+            {
+                QCOMPARE(ratio->currentIndex(), -1); // Mixed configured ratios.
+                time->setCurrentIndex(2);
+                value->setValue(25);
+            }
+            buttons->button(QDialogButtonBox::Ok)->click();
+        }
+        if (fields)
+        {
+            QTRY_COMPARE_WITH_TIMEOUT(server.optionState(first).value("seeding_time_limit").toInt(), 25, 6000);
+            QTRY_COMPARE_WITH_TIMEOUT(server.optionState(second).value("seeding_time_limit").toInt(), 25, 6000);
+            QCOMPARE(server.optionState(first).value("ratio_limit"), a.value("ratio_limit"));
+            QCOMPARE(server.optionState(second).value("ratio_limit"), b.value("ratio_limit"));
+            const QUrlQuery form(QString::fromUtf8(server.lastCommandBody(route)));
+            QCOMPARE(form.hasQueryItem("inactiveSeedingTimeLimit"), fields >= 3);
+            QCOMPARE(form.hasQueryItem("shareLimitAction"), fields >= 4);
+            QCOMPARE(form.hasQueryItem("shareLimitsMode"), fields >= 5);
+        }
+        const int prior = fields ? 2 : 0;
+        QCOMPARE(server.commandsFor(route), prior);
+        // Missing configured values cannot be replaced with the effective limit.
+        auto incomplete = a;
+        incomplete.remove("ratio_limit");
+        incomplete.insert("max_ratio", 2.0);
+        {
+            RemoteTorrentOptionsDialog dialog(&session, {{first, incomplete}},
+                {}, {}, [] { return true; });
+            dialog.show();
+            auto *ratio = dialog.findChild<QComboBox *>("comboBoxRatioMode");
+            QVERIFY(ratio && !ratio->isEnabled());
+            dialog.reject();
+        }
+        QSignalSpy errors(&session, &Remote::RemoteSession::operationFailed);
+        session.setTorrentShareLimits(first, incomplete);
+        QCOMPARE(errors.count(), 1);
+        auto malformed = a;
+        malformed.insert("seeding_time_limit", 1.5);
+        session.setTorrentShareLimits(first, malformed);
+        QCOMPARE(errors.count(), 2);
+        QCOMPARE(server.commandsFor(route), prior);
     }
 
     void mixedHistoricalCapabilityDispatch()

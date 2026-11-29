@@ -1691,47 +1691,28 @@ void RemoteSession::setTorrentShareLimits(const QString &hash, const QJsonObject
 {
     static const QRegularExpression hashPattern(
         QStringLiteral("^(?:[a-fA-F0-9]{40}|[a-fA-F0-9]{64})$"));
-    const QStringList fields {
-        QStringLiteral("ratio_limit"), QStringLiteral("seeding_time_limit"),
-        QStringLiteral("inactive_seeding_time_limit"),
-        QStringLiteral("share_limits_mode"), QStringLiteral("share_limit_action")
-    };
-    if (!hashPattern.match(hash).hasMatch()
-        || std::any_of(fields.cbegin(), fields.cend(), [&share](const QString &key) {
-            return !share.contains(key);
-        }))
+    if (!hashPattern.match(hash).hasMatch() || !m_capabilities.validTorrentShareLimits(share))
     {
         emit operationFailed(tr("Set torrent share limits"),
-                             tr("The server has not supplied all share limit settings."));
+            tr("The server's share limit contract is unknown, or required configured settings are missing or invalid."));
         return;
     }
-    for (int i = 0; i != 3; ++i)
-        if (!share.value(fields.at(i)).isDouble())
-        {
-            emit operationFailed(tr("Set torrent share limits"), tr("Invalid share limit."));
-            return;
-        }
-    const QString mode = share.value(QStringLiteral("share_limits_mode")).toString();
-    const QString action = share.value(QStringLiteral("share_limit_action")).toString();
-    if (!QStringList{QStringLiteral("Default"), QStringLiteral("MatchAny"),
-                     QStringLiteral("MatchAll")}.contains(mode)
-        || !QStringList{QStringLiteral("Default"), QStringLiteral("Stop"),
-                        QStringLiteral("Remove"), QStringLiteral("RemoveWithContent"),
-                        QStringLiteral("EnableSuperSeeding")}.contains(action))
-    {
-        emit operationFailed(tr("Set torrent share limits"), tr("Invalid share limit mode."));
-        return;
-    }
+    const auto fields = m_capabilities.torrentShareLimitFields();
     QUrlQuery form;
     form.addQueryItem(QStringLiteral("hashes"), hash);
     form.addQueryItem(QStringLiteral("ratioLimit"),
         QString::number(share.value(QStringLiteral("ratio_limit")).toDouble(), 'g', 14));
     form.addQueryItem(QStringLiteral("seedingTimeLimit"),
         QString::number(share.value(QStringLiteral("seeding_time_limit")).toInt()));
-    form.addQueryItem(QStringLiteral("inactiveSeedingTimeLimit"),
-        QString::number(share.value(QStringLiteral("inactive_seeding_time_limit")).toInt()));
-    form.addQueryItem(QStringLiteral("shareLimitsMode"), mode);
-    form.addQueryItem(QStringLiteral("shareLimitAction"), action);
+    if (fields.contains(QStringLiteral("inactive_seeding_time_limit")))
+        form.addQueryItem(QStringLiteral("inactiveSeedingTimeLimit"),
+            QString::number(share.value(QStringLiteral("inactive_seeding_time_limit")).toInt()));
+    if (fields.contains(QStringLiteral("share_limit_action")))
+        form.addQueryItem(QStringLiteral("shareLimitAction"),
+            share.value(QStringLiteral("share_limit_action")).toString());
+    if (fields.contains(QStringLiteral("share_limits_mode")))
+        form.addQueryItem(QStringLiteral("shareLimitsMode"),
+            share.value(QStringLiteral("share_limits_mode")).toString());
     queueOperation(QStringLiteral("api/v2/torrents/setShareLimits"),
         form.toString(QUrl::FullyEncoded).toUtf8(),
         QByteArrayLiteral("application/x-www-form-urlencoded"),
