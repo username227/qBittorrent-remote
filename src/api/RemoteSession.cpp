@@ -1978,45 +1978,92 @@ void RemoteSession::renameTorrent(const QString &hash, const QString &name)
 
 namespace
 {
-void appendAddOptions(QUrlQuery &form, const AddTorrentOptions &options)
+QString appendAddOptions(QUrlQuery &form, const AddTorrentOptions &options,
+                         const ServerCapabilities &caps)
 {
+    using Status = ServerCapabilities::Status;
+    const auto unsupported = [](const QString &name) {
+        return RemoteSession::tr("The selected server cannot confirm support for the requested addition option: %1.").arg(name);
+    };
     // When the desktop options dialog is skipped, omit every override.
     if (options.useServerDefaults)
-        return;
-    // Explicit remote paths only. Empty means let the server choose.
-    form.addQueryItem(QStringLiteral("autoTMM"), options.autoTMM
-        ? QStringLiteral("true") : QStringLiteral("false"));
+        return {};
+    const auto addBool = [&form](const char *key, bool value) {
+        form.addQueryItem(QLatin1String(key), value ? QStringLiteral("true") : QStringLiteral("false"));
+    };
+    if (options.autoTMM && caps.addAutoTMM() != Status::Supported)
+        return unsupported(RemoteSession::tr("Automatic Torrent Management"));
+    if (!options.tags.isEmpty() && caps.addTagsAndContentLayout() != Status::Supported)
+        return unsupported(RemoteSession::tr("Tags"));
+    if (!options.autoTMM && (options.useDownloadPath || options.disableDownloadPath)
+        && caps.addDownloadPath() != Status::Supported)
+        return unsupported(RemoteSession::tr("Incomplete-download path"));
+    if (options.queueTop && caps.addQueueTop() != Status::Supported)
+        return unsupported(RemoteSession::tr("Add to top of queue"));
+    if (!options.stopCondition.isEmpty() && options.stopCondition != QLatin1String("None")
+        && caps.addStopCondition() != Status::Supported)
+        return unsupported(RemoteSession::tr("Stop condition"));
+    if (options.stopped && caps.addStoppedSyntax() == Status::Unknown)
+        return unsupported(RemoteSession::tr("Add stopped"));
+    if (options.seedMode && caps.addSeedModeSyntax() == Status::Unknown)
+        return unsupported(RemoteSession::tr("Seed mode"));
+    if (options.contentLayout == QLatin1String("Subfolder")
+        && caps.addTagsAndContentLayout() != Status::Supported)
+        return unsupported(RemoteSession::tr("Force subfolder"));
+    if (options.contentLayout == QLatin1String("NoSubfolder")
+        && caps.addTagsAndContentLayout() == Status::Unknown)
+        return unsupported(RemoteSession::tr("No subfolder"));
+
+    if (caps.addAutoTMM() == Status::Supported)
+        addBool("autoTMM", options.autoTMM);
     if (!options.savePath.isEmpty() && !options.autoTMM)
         form.addQueryItem(QStringLiteral("savepath"), options.savePath);
-    if (options.useDownloadPath && !options.downloadPath.isEmpty() && !options.autoTMM)
+    if (caps.addDownloadPath() == Status::Supported && !options.autoTMM)
     {
-        form.addQueryItem(QStringLiteral("useDownloadPath"), QStringLiteral("true"));
-        form.addQueryItem(QStringLiteral("downloadPath"), options.downloadPath);
+        if (options.disableDownloadPath)
+            addBool("useDownloadPath", false);
+        else if (options.useDownloadPath && !options.downloadPath.isEmpty())
+        {
+            addBool("useDownloadPath", true);
+            form.addQueryItem(QStringLiteral("downloadPath"), options.downloadPath);
+        }
     }
-    if (options.disableDownloadPath && !options.autoTMM)
-        form.addQueryItem(QStringLiteral("useDownloadPath"), QStringLiteral("false"));
     if (!options.category.isEmpty())
         form.addQueryItem(QStringLiteral("category"), options.category);
     if (!options.tags.isEmpty())
         form.addQueryItem(QStringLiteral("tags"), options.tags);
-    form.addQueryItem(QStringLiteral("stopped"), options.stopped
-        ? QStringLiteral("true") : QStringLiteral("false"));
+    if (caps.addStoppedSyntax() != Status::Unknown)
+        addBool(caps.addStoppedSyntax() == Status::Supported ? "stopped" : "paused", options.stopped);
     if (options.sequential)
-        form.addQueryItem(QStringLiteral("sequentialDownload"), QStringLiteral("true"));
+        addBool("sequentialDownload", true);
     if (options.firstLastPiece)
-        form.addQueryItem(QStringLiteral("firstLastPiecePrio"), QStringLiteral("true"));
-    form.addQueryItem(QStringLiteral("addToTopOfQueue"), options.queueTop
-        ? QStringLiteral("true") : QStringLiteral("false"));
-    if (options.stopCondition == QLatin1String("None")
-        || options.stopCondition == QLatin1String("MetadataReceived")
-        || options.stopCondition == QLatin1String("FilesChecked"))
+        addBool("firstLastPiecePrio", true);
+    if (caps.addQueueTop() == Status::Supported)
+        addBool("addToTopOfQueue", options.queueTop);
+    if (caps.addStopCondition() == Status::Supported
+        && (options.stopCondition == QLatin1String("None")
+            || options.stopCondition == QLatin1String("MetadataReceived")
+            || options.stopCondition == QLatin1String("FilesChecked")))
         form.addQueryItem(QStringLiteral("stopCondition"), options.stopCondition);
     if (options.seedMode)
-        form.addQueryItem(QStringLiteral("seedMode"), QStringLiteral("true"));
-    if (options.contentLayout == QLatin1String("Original")
-        || options.contentLayout == QLatin1String("Subfolder")
-        || options.contentLayout == QLatin1String("NoSubfolder"))
-        form.addQueryItem(QStringLiteral("contentLayout"), options.contentLayout);
+        addBool(caps.addSeedModeSyntax() == Status::Supported ? "seedMode" : "skip_checking", true);
+    if (caps.addTagsAndContentLayout() == Status::Supported)
+    {
+        if (options.contentLayout == QLatin1String("Original")
+            || options.contentLayout == QLatin1String("Subfolder")
+            || options.contentLayout == QLatin1String("NoSubfolder"))
+            form.addQueryItem(QStringLiteral("contentLayout"), options.contentLayout);
+    }
+    else if (caps.addTagsAndContentLayout() == Status::Unsupported)
+    {
+        // Historical root_folder retains or strips an existing root.
+        // It cannot force a new folder for a single-file torrent.
+        if (options.contentLayout == QLatin1String("Original"))
+            addBool("root_folder", true);
+        else if (options.contentLayout == QLatin1String("NoSubfolder"))
+            addBool("root_folder", false);
+    }
+    return {};
 }
 
 void appendMultipartField(QByteArray &body, const QByteArray &boundary,
@@ -2064,7 +2111,12 @@ void RemoteSession::addTorrentUrls(const QString &urls, const AddTorrentOptions 
         return;
     }
     QUrlQuery form;
-    appendAddOptions(form, options);
+    const QString optionError = appendAddOptions(form, options, m_capabilities);
+    if (!optionError.isEmpty())
+    {
+        emit operationFailed(tr("Add torrent links"), optionError);
+        return;
+    }
     QByteArray body = QByteArrayLiteral("urls=") + QUrl::toPercentEncoding(checked.join(QLatin1Char('\n')));
     if (!form.isEmpty()) body += '&' + form.toString(QUrl::FullyEncoded).toUtf8();
     queueOperation(QStringLiteral("api/v2/torrents/add"),
@@ -2567,7 +2619,13 @@ void RemoteSession::addTorrentFiles(const QList<TorrentUpload> &files,
     body.reserve(static_cast<qsizetype>(total + 8192 + files.size() * 384));
 
     QUrlQuery fields;
-    appendAddOptions(fields, options);
+    const QString optionError = appendAddOptions(fields, options, m_capabilities);
+    if (!optionError.isEmpty())
+    {
+        if (rejected) rejected(optionError);
+        else emit operationFailed(description, optionError);
+        return;
+    }
     for (const auto &field : fields.queryItems(QUrl::FullyDecoded))
         appendMultipartField(body, boundary, field.first.toLatin1(), field.second);
 

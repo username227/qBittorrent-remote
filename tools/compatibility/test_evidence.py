@@ -290,6 +290,37 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(properties[4]["first_release"], "4.5.1")
         self.assertEqual(properties[5]["first_release"], "5.0.0")
 
+    def test_torrent_add_parameter_review_covers_release_lock(self):
+        prior = json.loads((ROOT / "torrent-share-write-review.json").read_text(encoding="utf-8"))
+        review = json.loads((ROOT / "torrent-add-parameter-review.json").read_text(encoding="utf-8"))
+        rows, variants = review["releases"], review["variants"]
+        self.assertEqual([(r["version"], r["commit"], r["controller_blob"]) for r in rows],
+                         [(r["version"], r["commit"], r["controller_blob"]) for r in prior["releases"]])
+        self.assertEqual(review["counts"], {"releases": 68, "controller_blobs": 31, "parameter_sets": 11})
+        self.assertEqual(len(variants), 11)
+        self.assertEqual([v for g in variants for v in g["releases"]], [r["version"] for r in rows])
+        keys = set()
+        for g in variants:
+            keys.difference_update(g["removed"])
+            keys.update(g["added"])
+            self.assertEqual(set(g["keys"]), keys)
+        for r in rows:
+            g = variants[r["variant"]]
+            self.assertIn(r["version"], g["releases"])
+            self.assertIn(r["controller_blob"], g["controller_blobs"])
+            v = tuple(map(int, r["version"].split(".")))
+            keys = set(g["keys"])
+            self.assertEqual("paused" in keys, v < (5, 0, 0))
+            self.assertEqual("stopped" in keys, v >= (5, 0, 0))
+            self.assertEqual("skip_checking" in keys, v < (5, 3, 0))
+            self.assertEqual("seedMode" in keys, v >= (5, 3, 0))
+            self.assertEqual("root_folder" in keys, v < (4, 3, 2))
+            self.assertEqual("contentLayout" in keys, v >= (4, 3, 2))
+            for key, first in [("autoTMM", (4, 1, 5)), ("tags", (4, 3, 2)),
+                               ("downloadPath", (4, 4, 0)), ("stopCondition", (4, 5, 0)),
+                               ("addToTopOfQueue", (4, 6, 0))]:
+                self.assertEqual(key in keys, v >= first)
+
     def test_torrent_add_response_review_covers_release_lock(self):
         lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
         prior = json.loads((ROOT / "torrent-share-write-review.json").read_text(encoding="utf-8"))
