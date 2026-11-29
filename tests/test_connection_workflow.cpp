@@ -10013,6 +10013,72 @@ private slots:
         QCOMPARE(server.commandsFor("/api/v2/app/setPreferences"), 0);
     }
 
+    void longTorrentNameUsesAvailableWidthWithoutWrapping()
+    {
+        DemoQbittorrentServer server(true);
+        const QString id(40, QLatin1Char('a'));
+        const QString prefix = QStringLiteral("Beethoven-");
+        const QString name = prefix + QStringLiteral(
+            "Symphonies.No.1-9.2000.1080i.AVC.BluRay.Remux.DTS.HD.MA.5.1.Flac.2.0")
+            + QString(100, QLatin1Char('M'));
+        server.setCompletionSnapshot({{"torrents", QJsonObject{{id, QJsonObject{
+            {"name", name}, {"state", "stalledUP"}, {"progress", 1.0}}}}}});
+        QVERIFY(server.start());
+        QTemporaryDir temp;
+        QVERIFY(temp.isValid());
+        QSettings settings(temp.filePath("elision.ini"), QSettings::IniFormat);
+        DemoCredentialVault vault;
+        MainWindow window(nullptr, &settings, &vault);
+        window.resize(1100, 700);
+        window.show();
+        openConnectDialog(window, server.url());
+        auto *table = window.findChild<QTableView *>("torrentList");
+        QVERIFY(table && table->model());
+        QTRY_COMPARE_WITH_TIMEOUT(table->model()->rowCount(), 1, 6000);
+        const auto cell = [&]() { return table->model()->index(0, 0); };
+        QCOMPARE(cell().data().toString(), name);
+        QCOMPARE(cell().data(Qt::ToolTipRole).toString(), name);
+        QVERIFY(!table->wordWrap());
+        QCOMPARE(table->textElideMode(), Qt::ElideRight);
+
+        // Render the real selected row at a user-resized column width.
+        // Compare only the area beyond a short prefix + ellipsis. The
+        // long title must paint there, unlike the short title, without
+        // relying on platform-specific colors, fonts or exact glyph pixels.
+        table->horizontalScrollBar()->setValue(0);
+        const int offset = table->fontMetrics().horizontalAdvance(prefix + QStringLiteral("..."))
+            + qMax(24, table->iconSize().width()) + 24;
+        const int width = offset + 180;
+        table->setColumnWidth(0, width);
+        table->selectRow(0);
+        QCoreApplication::processEvents();
+        const QRect rect = table->visualRect(cell()).intersected(table->viewport()->rect());
+        QVERIFY(rect.width() > offset + 60);
+        const QRect tail = rect.adjusted(offset, 0, -12, 0);
+        const QImage longImage = table->viewport()->grab(tail).toImage();
+        QVERIFY(!longImage.isNull());
+
+        // The authenticated incremental update leaves the same selected
+        // row and state in place, changing only its name.
+        server.queueCompletionPatch({{"torrents", QJsonObject{{id, QJsonObject{
+            {"name", prefix}}}}}});
+        QTRY_COMPARE_WITH_TIMEOUT(cell().data().toString(), prefix, 6000);
+        QVERIFY(table->selectionModel()->isRowSelected(0, QModelIndex()));
+        QCoreApplication::processEvents();
+        const QImage shortImage = table->viewport()->grab(tail).toImage();
+        QCOMPARE(longImage.size(), shortImage.size());
+        QVERIFY2(longImage != shortImage, "Long name must paint beyond the first hyphenated segment.");
+        QCOMPARE(table->columnWidth(0), width);
+
+        // A narrower user-resized column still retains the full name
+        // in the model and tooltip; elision is strictly visual.
+        table->setColumnWidth(0, offset);
+        server.queueCompletionPatch({{"torrents", QJsonObject{{id, QJsonObject{
+            {"name", name}}}}}});
+        QTRY_COMPARE_WITH_TIMEOUT(cell().data().toString(), name, 6000);
+        QCOMPARE(cell().data(Qt::ToolTipRole).toString(), name);
+    }
+
     void nearCompleteTorrentNeverDisplaysFullProgress()
     {
         DemoQbittorrentServer server(true);

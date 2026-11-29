@@ -348,6 +348,11 @@ ServerPane::ServerPane(QWidget *parent) : QWidget(parent)
             [combined]() { combined->refresh(); });
     m_table->setModel(m_proxy);
     m_table->setItemDelegate(new TransferListDelegate(m_table));
+    // QTableView wraps words by default, unlike the native transfer
+    // QTreeView. Fixed-height rows then elide at the first wrap boundary
+    // (e.g. "Beethoven-...") even if most of the cell is still empty.
+    m_table->setWordWrap(false);
+    m_table->setTextElideMode(Qt::ElideRight);
     m_table->setAlternatingRowColors(true);
     m_table->setShowGrid(false);
     m_table->setSelectionBehavior(QAbstractItemView::SelectRows);
