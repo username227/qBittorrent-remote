@@ -988,6 +988,41 @@ class EvidenceTests(unittest.TestCase):
                 self.assertGreater(start, 0)
                 self.assertGreater(end, start)
 
+    def test_metadata_downloader_ownership_matches_locked_modern_releases(self):
+        prior = json.loads((ROOT / "torrent-metadata-cache-lifetime-review.json").read_text(encoding="utf-8"))
+        review = json.loads((ROOT / "torrent-metadata-downloader-review.json").read_text(encoding="utf-8"))
+        rows = review["releases"]
+        expected = prior["releases"]
+        self.assertEqual(len(rows), len(expected))
+        self.assertEqual([{k: r[k] for k in e} for r, e in zip(rows, expected)], expected)
+        counts = review["counts"]
+        self.assertEqual(counts, {"releases": 7, "controller_blobs": 4,
+                                  "manager_blobs": 3, "manager_header_blobs": 3,
+                                  "handler_blobs": 3, "search_manager_blobs": 3,
+                                  "search_handler_blobs": 1})
+        for kind, entries in review["sources"].items():
+            self.assertEqual(len(entries), counts[kind + "_blobs"])
+            self.assertEqual({s["blob"] for s in entries},
+                             {r[kind + "_blob"] for r in rows})
+            for source in entries:
+                self.assertRegex(source["blob"], r"^[0-9a-f]{40}$")
+        for source in review["sources"]["manager_header"]:
+            self.assertFalse(source["returns_handler"])
+            self.assertLess(source["context_overload"][0], source["context_connect"])
+            self.assertLess(source["context_connect"], source["context_overload"][1])
+        for source in review["sources"]["handler"]:
+            self.assertLess(source["constructor"][0], source["manager_parent"])
+            self.assertLess(source["manager_parent"], source["constructor"][1])
+            self.assertLess(source["cancel_start"], source["finish"][0])
+        for source in review["sources"]["controller"]:
+            self.assertFalse(source["explicit_metadata_cancel"])
+            for name in ("search_add", "search_metadata", "http_metadata"):
+                start, end = source[name]
+                self.assertGreater(start, 0)
+                self.assertGreater(end, start)
+            self.assertLess(source["http_metadata"][1], source["http_completion"])
+            self.assertLess(source["search_metadata"][1], source["search_completion"])
+
     def test_empty_4_1_0_live_evidence(self):
         evidence = json.loads((ROOT / "evidence/qbt-4.1.0-baseline.json").read_text(encoding="utf-8"))
         self.assertEqual(evidence["expected_daemon"], "4.1.0")
