@@ -1061,6 +1061,49 @@ class EvidenceTests(unittest.TestCase):
             self.assertEqual(len({s["methods"][name][2] for s in sessions.values()}), 1)
         self.assertEqual(len({s["methods"]["addTorrent_impl"][2] for s in sessions.values()}), 3)
 
+    def test_metadata_download_failures_match_locked_modern_releases(self):
+        prior = json.loads((ROOT / "torrent-metadata-downloader-review.json").read_text(encoding="utf-8"))
+        lifecycle = json.loads((ROOT / "torrent-metadata-add-lifecycle-review.json").read_text(encoding="utf-8"))
+        review = json.loads((ROOT / "torrent-metadata-download-failure-review.json").read_text(encoding="utf-8"))
+        rows = review["releases"]
+        expected = prior["releases"]
+        self.assertEqual(len(rows), 7)
+        self.assertEqual([{k: r[k] for k in e} for r, e in zip(rows, expected)], expected)
+        self.assertEqual([r["add_manager_blob"] for r in rows],
+                         [r["manager_blob"] for r in lifecycle["releases"] if r["manager_blob"]])
+        self.assertEqual(review["counts"], {"releases": 7, "handler_blobs": 3,
+                         "manager_blobs": 3, "manager_header_blobs": 3, "search_handler_blobs": 1,
+                         "search_header_blobs": 1, "python_script_blobs": 2, "python_helper_blobs": 2,
+                         "io_blobs": 2, "controller_blobs": 4, "add_manager_blobs": 3})
+        sources = {}
+        for kind, entries in review["sources"].items():
+            self.assertEqual(len(entries), review["counts"][kind + "_blobs"])
+            sources[kind] = {s["blob"]: s for s in entries}
+            self.assertEqual(set(sources[kind]), {r[kind + "_blob"] for r in rows})
+            for source in entries:
+                self.assertRegex(source["blob"], r"^[0-9a-f]{40}$")
+        previous = {s["blob"]: s for s in prior["sources"]["controller"]}
+        for row in rows:
+            version = tuple(map(int, row["version"].split(".")))
+            handler = sources["handler"][row["handler_blob"]]
+            controller = sources["controller"][row["controller_blob"]]
+            header = sources["manager_header"][row["manager_header_blob"]]
+            python = sources["python_helper"][row["python_helper_blob"]]
+            add = sources["add_manager"][row["add_manager_blob"]]
+            self.assertEqual(handler["max_redirects"], 20)
+            self.assertEqual(bool(handler["scheme_guard"]), version >= (5, 2, 1))
+            self.assertEqual(bool(handler["downgrade_guard"]), version >= (5, 3, 0))
+            self.assertEqual(bool(header["insecure_redirect_default_line"]), version >= (5, 3, 0))
+            self.assertEqual(controller["invalid_file_cache"], version >= (5, 3, 0))
+            self.assertEqual(python["context_managed_response"], version >= (5, 3, 0))
+            self.assertEqual(add["pending_source_guard"], version >= (5, 2, 4))
+            self.assertFalse(sources["search_handler"][row["search_handler_blob"]]["error_occurred_connection"])
+            for key in ("http_completion", "search_completion"):
+                start, end = controller[key]
+                self.assertEqual(start, previous[controller["blob"]][key])
+                self.assertGreater(end, start)
+            self.assertEqual(controller["search_add"], previous[controller["blob"]]["search_add"])
+
     def test_empty_4_1_0_live_evidence(self):
         evidence = json.loads((ROOT / "evidence/qbt-4.1.0-baseline.json").read_text(encoding="utf-8"))
         self.assertEqual(evidence["expected_daemon"], "4.1.0")
