@@ -1,0 +1,325 @@
+{
+  "schema": 1,
+  "status": "source-reviewed-partial",
+  "scope": "All seven locked releases with public metadata preflight (5.2.0–5.3.1); four daemon session blobs and four torrent controller blobs. Direct session method bodies compared, including ordinary addition and hybrid conflicts; earlier native-only metadata implementations remain indexed in the preceding lifecycle review, not fully body-audited here. Libtorrent alert ordering and live concurrency are not established.",
+  "counts": {
+    "releases": 7,
+    "session_blobs": 4,
+    "controller_blobs": 4
+  },
+  "releases": [
+    {
+      "version": "5.2.0",
+      "commit": "b2270f7f6fec1b10117564f642b961621ae0058a",
+      "session_blob": "ef91d04ef372a1e31b764aad2c275ed8db31d122",
+      "controller_blob": "5a529eb6691696149d6c777fb226a23d6630c0cc",
+      "manager_blob": "bce47d6ab615fb5892375bcc8ccc8bf00dc5f8c2"
+    },
+    {
+      "version": "5.2.1",
+      "commit": "7e8db603f207fec1ee5dc192cacf44fed264452c",
+      "session_blob": "ef91d04ef372a1e31b764aad2c275ed8db31d122",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "manager_blob": "bce47d6ab615fb5892375bcc8ccc8bf00dc5f8c2"
+    },
+    {
+      "version": "5.2.2",
+      "commit": "89aad1aad9fc7d819a28db3dc01f19c6b1f1be8c",
+      "session_blob": "5f3f101fd1ba7fb0082c0755d4b67fa67e562031",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "manager_blob": "bce47d6ab615fb5892375bcc8ccc8bf00dc5f8c2"
+    },
+    {
+      "version": "5.2.3",
+      "commit": "0b63c3d17373f6132ea211c9dcd4241284ccdfaf",
+      "session_blob": "5f3f101fd1ba7fb0082c0755d4b67fa67e562031",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "manager_blob": "bce47d6ab615fb5892375bcc8ccc8bf00dc5f8c2"
+    },
+    {
+      "version": "5.2.4",
+      "commit": "a1e4649cb8ae581925acc161dbab5cbc6584c542",
+      "session_blob": "5f3f101fd1ba7fb0082c0755d4b67fa67e562031",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "manager_blob": "c4e69dd07ac28a28352ca93f2b1aeeda36ad784c"
+    },
+    {
+      "version": "5.3.0",
+      "commit": "9213075dd5f7b352208361c6a84c1c115efc898e",
+      "session_blob": "ca5551ab1f06e25c53a38ae3d45138739f8d8101",
+      "controller_blob": "e5c17d3e1ba754d3e09fc70e8845d3c68b0803cd",
+      "manager_blob": "c9668dcde9a4ea6d260d2f8bd3c292ad4c85025c"
+    },
+    {
+      "version": "5.3.1",
+      "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+      "session_blob": "a203687302e0d7816193929ff5ae8982294f0e19",
+      "controller_blob": "3bcc486ea07d312c821071c89500e5f3070c2bcc",
+      "manager_blob": "c9668dcde9a4ea6d260d2f8bd3c292ad4c85025c"
+    }
+  ],
+  "session_path": "src/base/bittorrent/sessionimpl.cpp",
+  "controller_path": "src/webui/api/torrentscontroller.cpp",
+  "fingerprint_note": "FNV-1a-style 32-bit fingerprint of exact method text joined with LF, excluding trailing newline; grouping aid only. Six named direct metadata methods were compared for exact text equality across the four session blobs. Ordinary add body has three groups.",
+  "session_sources": [
+    {
+      "blob": "ef91d04ef372a1e31b764aad2c275ed8db31d122",
+      "methods": {
+        "cancelDownloadMetadata": [
+          2553,
+          2578,
+          "0f4aee7c"
+        ],
+        "downloadMetadata": [
+          3088,
+          3178,
+          "8450900c"
+        ],
+        "addTorrent_impl": [
+          2720,
+          2998,
+          "70851cf6"
+        ],
+        "handleAddTorrentAlert": [
+          5791,
+          5799,
+          "dfe52887"
+        ],
+        "handleMetadataReceivedAlert": [
+          5999,
+          6041,
+          "2c01c451"
+        ],
+        "isKnownTorrent": [
+          5219,
+          5230,
+          "26b25922"
+        ],
+        "handleTorrentConflictAlert": [
+          6395,
+          6440,
+          "5202f0bb"
+        ]
+      },
+      "add_cancel": [
+        2775,
+        2777
+      ],
+      "duplicate_signal": "addTorrentFailed"
+    },
+    {
+      "blob": "5f3f101fd1ba7fb0082c0755d4b67fa67e562031",
+      "methods": {
+        "cancelDownloadMetadata": [
+          2558,
+          2583,
+          "0f4aee7c"
+        ],
+        "downloadMetadata": [
+          3092,
+          3182,
+          "8450900c"
+        ],
+        "addTorrent_impl": [
+          2725,
+          3002,
+          "ab93094d"
+        ],
+        "handleAddTorrentAlert": [
+          5786,
+          5794,
+          "dfe52887"
+        ],
+        "handleMetadataReceivedAlert": [
+          5994,
+          6036,
+          "2c01c451"
+        ],
+        "isKnownTorrent": [
+          5214,
+          5225,
+          "26b25922"
+        ],
+        "handleTorrentConflictAlert": [
+          6390,
+          6435,
+          "5202f0bb"
+        ]
+      },
+      "add_cancel": [
+        2780,
+        2782
+      ],
+      "duplicate_signal": "addTorrentFailed"
+    },
+    {
+      "blob": "ca5551ab1f06e25c53a38ae3d45138739f8d8101",
+      "methods": {
+        "cancelDownloadMetadata": [
+          2723,
+          2748,
+          "0f4aee7c"
+        ],
+        "downloadMetadata": [
+          3267,
+          3357,
+          "8450900c"
+        ],
+        "addTorrent_impl": [
+          2887,
+          3177,
+          "a3f2801b"
+        ],
+        "handleAddTorrentAlert": [
+          6117,
+          6125,
+          "dfe52887"
+        ],
+        "handleMetadataReceivedAlert": [
+          6337,
+          6379,
+          "2c01c451"
+        ],
+        "isKnownTorrent": [
+          5440,
+          5451,
+          "26b25922"
+        ],
+        "handleTorrentConflictAlert": [
+          6791,
+          6836,
+          "5202f0bb"
+        ]
+      },
+      "add_cancel": [
+        2942,
+        2944
+      ],
+      "duplicate_signal": "duplicateTorrentDetected"
+    },
+    {
+      "blob": "a203687302e0d7816193929ff5ae8982294f0e19",
+      "methods": {
+        "cancelDownloadMetadata": [
+          2727,
+          2752,
+          "0f4aee7c"
+        ],
+        "downloadMetadata": [
+          3271,
+          3361,
+          "8450900c"
+        ],
+        "addTorrent_impl": [
+          2891,
+          3181,
+          "a3f2801b"
+        ],
+        "handleAddTorrentAlert": [
+          6123,
+          6131,
+          "dfe52887"
+        ],
+        "handleMetadataReceivedAlert": [
+          6343,
+          6385,
+          "2c01c451"
+        ],
+        "isKnownTorrent": [
+          5444,
+          5455,
+          "26b25922"
+        ],
+        "handleTorrentConflictAlert": [
+          6797,
+          6842,
+          "5202f0bb"
+        ]
+      },
+      "add_cancel": [
+        2946,
+        2948
+      ],
+      "duplicate_signal": "duplicateTorrentDetected"
+    }
+  ],
+  "controller_sources": [
+    {
+      "blob": "5a529eb6691696149d6c777fb226a23d6630c0cc",
+      "fetch": [
+        2167,
+        2249
+      ],
+      "completion": [
+        2336,
+        2354
+      ],
+      "cache": [
+        2393,
+        2404
+      ]
+    },
+    {
+      "blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "fetch": [
+        2167,
+        2249
+      ],
+      "completion": [
+        2336,
+        2354
+      ],
+      "cache": [
+        2393,
+        2404
+      ]
+    },
+    {
+      "blob": "e5c17d3e1ba754d3e09fc70e8845d3c68b0803cd",
+      "fetch": [
+        2270,
+        2357
+      ],
+      "completion": [
+        2492,
+        2510
+      ],
+      "cache": [
+        2551,
+        2562
+      ]
+    },
+    {
+      "blob": "3bcc486ea07d312c821071c89500e5f3070c2bcc",
+      "fetch": [
+        2270,
+        2357
+      ],
+      "completion": [
+        2492,
+        2510
+      ],
+      "cache": [
+        2551,
+        2562
+      ]
+    }
+  ],
+  "findings": [
+    "All four session bodies for downloadMetadata, cancelDownloadMetadata, isKnownTorrent, handleAddTorrentAlert, handleMetadataReceivedAlert and handleTorrentConflictAlert are text-identical. downloadMetadata rejects already-known IDs, schedules a forced upload-mode native torrent in a temporary path, inserts an initially invalid handle, and queues an add-alert callback. isKnownTorrent checks the shared metadata map (including v1 alternate for a known hybrid) and existing transfer lookup. The add alert dispatch takes the first queued callback.",
+    "Cancellation erases the matching map entry before checking handle validity; if the handle is not yet valid it returns true without removing a native torrent. The later add callback sets the handle only if the key still exists, with no cleanup branch for an absent key. A cancel-before-add-alert sequence therefore has a source-level risk of untracked native work; the exact libtorrent scheduling/cleanup outcome is not verified. A subsequent request for the same ID could also interact with the prior callback because lookup is by identity, not request generation. Do not claim these as reproduced races.",
+    "Metadata-received handling first dispatches to an existing normal torrent (including hybrid v1 lookup under libtorrent 2). Otherwise it erases matching shared metadata entries by primary and alternate identity; only if an entry was found does it remove the native handle with delete_files and emit metadataDownloaded. This is not a per-WebSession completion event.",
+    "All four controllers return HTTP async for an already-known torrent without inserting a new controller-local descriptor in that branch. The magnet-redirect helper likewise inserts a descriptor only if it starts a new daemon metadata retrieval; the shared completion signal updates only an existing matching primary or v1 cache entry, not an absent entry. Thus a second authenticated session can observe pending work without acquiring a cache entry that the eventual signal will fill. A later fetch may start fresh work if the hidden torrent has been removed, or return existing transfer metadata if available; no guarantee of shared preview readiness.",
+    "Ordinary addition checks existing transfers before canceling hidden metadata retrieval for primary and, for a hybrid, alternate identity. Existing metadata can be attached before duplicate rejection; merging is gated by preference and private-torrent checks. 5.2 emits addTorrentFailed for duplicate cases while 5.3 emits duplicateTorrentDetected. A normal add from a separate session can therefore affect an in-flight preload; it is not a dialog-scoped reservation.",
+    "The conflict handler distinguishes normal v1/v2 transfers from hidden metadata work. If a v2 transfer exists it removes an existing v1 transfer or cancels v1 metadata retrieval and schedules metadata attachment; if only v1 exists it cancels v2 metadata and schedules attachment; if neither exists it cancels both. It emits metadataDownloaded when at least one of the original transfer pointers is absent. Hybrid v1/v2 alias rekeying and actual event order must not be inferred from a single response."
+  ],
+  "client_policy": [
+    "Keep a bounded, session-generation-scoped preflight. An async reply is not cache ownership, completion or proof that a different session will receive a usable descriptor. Never share readiness between server sessions.",
+    "On timeout or closed dialog stop local polling only; do not delete a torrent or send a speculative cancellation. Stable public cancellation remains absent. Reconcile any uncertain add against the selected server and do not auto-retry a mutation.",
+    "Require originating-session cached metadata evidence and exact file identity/order before submitting chosen priorities; handle existing transfers and hybrid identity separately. If acquisition is required again, preserve selection only after validating file list and identity."
+  ],
+  "pending": [
+    "Live two-session same-magnet, cancel-before-alert, normal add during preflight and hybrid-conflict tests on isolated daemons, both libtorrent families as applicable; native alert ordering, identity helpers and earlier native-only historical body review remain separate.",
+    "Python process-start and temporary-file lifecycle, HTTP redirect/error/retry semantics, remaining API families and final live compatibility matrix."
+  ]
+}

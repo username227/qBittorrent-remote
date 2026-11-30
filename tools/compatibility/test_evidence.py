@@ -1023,6 +1023,44 @@ class EvidenceTests(unittest.TestCase):
             self.assertLess(source["http_metadata"][1], source["http_completion"])
             self.assertLess(source["search_metadata"][1], source["search_completion"])
 
+    def test_metadata_concurrency_matches_locked_modern_releases(self):
+        prior = json.loads((ROOT / "torrent-metadata-add-lifecycle-review.json").read_text(encoding="utf-8"))
+        review = json.loads((ROOT / "torrent-metadata-concurrency-review.json").read_text(encoding="utf-8"))
+        expected = [r for r in prior["releases"] if r["manager_blob"]]
+        self.assertEqual(review["releases"], expected)
+        self.assertEqual(review["counts"], {"releases": 7, "session_blobs": 4, "controller_blobs": 4})
+        sessions = {s["blob"]: s for s in review["session_sources"]}
+        controllers = {s["blob"]: s for s in review["controller_sources"]}
+        self.assertEqual(len(review["session_sources"]), 4)
+        self.assertEqual(len(review["controller_sources"]), 4)
+        self.assertEqual(set(sessions), {r["session_blob"] for r in expected})
+        self.assertEqual(set(controllers), {r["controller_blob"] for r in expected})
+        prior_sessions = {s["blob"]: s for s in prior["session_sources"]}
+        prior_controllers = {s["blob"]: s for s in prior["controller_sources"]}
+        shared = {"cancelDownloadMetadata", "downloadMetadata", "handleAddTorrentAlert",
+                  "handleMetadataReceivedAlert", "isKnownTorrent", "handleTorrentConflictAlert"}
+        for row in expected:
+            session = sessions[row["session_blob"]]
+            controller = controllers[row["controller_blob"]]
+            self.assertEqual(set(session["methods"]), shared | {"addTorrent_impl"})
+            for name, (start, end, fingerprint) in session["methods"].items():
+                self.assertGreater(start, 0)
+                self.assertGreater(end, start)
+                self.assertRegex(fingerprint, r"^[0-9a-f]{8}$")
+                if name in prior_sessions[session["blob"]]["methods"]:
+                    self.assertEqual(start, prior_sessions[session["blob"]]["methods"][name])
+            start, end, _ = session["methods"]["addTorrent_impl"]
+            first, last = session["add_cancel"]
+            self.assertTrue(start < first < last < end)
+            self.assertEqual(session["duplicate_signal"], "duplicateTorrentDetected"
+                             if row["version"].startswith("5.3.") else "addTorrentFailed")
+            for key, name in (("fetch", "fetchMetadataAction"),
+                              ("completion", "onMetadataDownloaded"), ("cache", "cacheMagnetURI")):
+                self.assertEqual(controller[key], prior_controllers[controller["blob"]]["methods"][name][:2])
+        for name in shared:
+            self.assertEqual(len({s["methods"][name][2] for s in sessions.values()}), 1)
+        self.assertEqual(len({s["methods"]["addTorrent_impl"][2] for s in sessions.values()}), 3)
+
     def test_empty_4_1_0_live_evidence(self):
         evidence = json.loads((ROOT / "evidence/qbt-4.1.0-baseline.json").read_text(encoding="utf-8"))
         self.assertEqual(evidence["expected_daemon"], "4.1.0")
