@@ -36,6 +36,16 @@
         "BUILD_TESTING": "ON",
         "QBT_REMOTE_REQUIRE_KEYCHAIN": "ON"
       }
+    },
+    {
+      "name": "audit",
+      "displayName": "Offline compatibility evidence (no native build)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/audit",
+      "cacheVariables": {
+        "QBT_REMOTE_AUDIT_ONLY": "ON",
+        "BUILD_TESTING": "ON"
+      }
     }
   ],
   "buildPresets": [
@@ -81,6 +91,16 @@
       },
       "execution": {
         "jobs": 4
+      }
+    },
+    {
+      "name": "audit",
+      "configurePreset": "audit",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "jobs": 3
       }
     }
   ]

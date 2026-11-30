@@ -1,5 +1,17 @@
 cmake_minimum_required(VERSION 3.21)
 
+# Audit evidence tests do not need a compiler, Qt or application binaries.
+option(QBT_REMOTE_AUDIT_ONLY "Configure only offline compatibility tooling tests" OFF)
+if(QBT_REMOTE_AUDIT_ONLY)
+    project(qBittorrentRemoteAudit LANGUAGES NONE)
+    include(CTest)
+    if(NOT BUILD_TESTING)
+        message(FATAL_ERROR "Audit-only configuration requires BUILD_TESTING")
+    endif()
+    include(cmake/CompatibilityTests.cmake)
+    return()
+endif()
+
 project(qBittorrentRemote VERSION 0.1.0 LANGUAGES CXX)
 
 # CMake is the sole build definition; CTest is the sole test runner.
@@ -251,13 +263,7 @@ endif()
 
 if(BUILD_TESTING)
     find_package(Qt6 6.6 REQUIRED COMPONENTS Test)
-    find_package(Python3 REQUIRED COMPONENTS Interpreter)
-    add_test(NAME compatibility_inventory_primitives
-        COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tools/compatibility/test_inventory.py")
-    add_test(NAME compatibility_inventory_evidence
-        COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tools/compatibility/test_evidence.py")
-    set_tests_properties(compatibility_inventory_primitives compatibility_inventory_evidence
-        PROPERTIES LABELS "compatibility;tooling" TIMEOUT 30)
+    include(cmake/CompatibilityTests.cmake)
 
 
     # Tests exercise user-visible workflows, not implementation units

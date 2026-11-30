@@ -30,15 +30,37 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
-      - name: Locate runner Git for build identity
+      - name: Set up native Windows Python for offline tests
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Locate runner Git for classification, tests and build identity
         shell: pwsh
         run: |
           $git = (Get-Command git.exe -CommandType Application | Select-Object -First 1).Source
           if (-not $git) { throw 'Runner Git is unavailable' }
           "QBT_REMOTE_GIT_EXECUTABLE=$git" >> $env:GITHUB_ENV
 
+      - name: Classify exact checkout changes
+        id: scope
+        shell: pwsh
+        run: python .github/scripts/ci_scope.py
+
+      - name: Configure offline compatibility tests
+        shell: pwsh
+        run: cmake --preset audit
+
+      - name: Exercise offline compatibility tests through CTest
+        shell: pwsh
+        run: ctest --preset audit --no-tests=error
+
       - name: Install MSYS2 UCRT64 toolchain
+        if: steps.scope.outputs.audit_only != 'true'
+        id: toolchain
         uses: msys2/setup-msys2@v2
         with:
           msystem: UCRT64
@@ -61,6 +83,7 @@ jobs:
             mingw-w64-ucrt-x86_64-nsis
 
       - name: Restore compiler cache
+        if: steps.scope.outputs.audit_only != 'true'
         uses: actions/cache@v4
         with:
           path: ${{ github.workspace }}/.ccache
@@ -73,6 +96,7 @@ jobs:
             windows-ucrt64-ccache-v1-
 
       - name: Build, CTest, stage and package installer
+        if: steps.scope.outputs.audit_only != 'true'
         shell: msys2 {0}
         env:
           CMAKE_CXX_COMPILER_LAUNCHER: ccache
@@ -83,11 +107,12 @@ jobs:
           bash packaging/windows/build-installer.sh
 
       - name: Compiler cache statistics
-        if: always()
+        if: always() && steps.scope.outputs.audit_only != 'true' && steps.toolchain.outcome == 'success'
         shell: msys2 {0}
         run: ccache --show-stats
 
       - name: Exercise real installer scopes and upgrades
+        if: steps.scope.outputs.audit_only != 'true'
         timeout-minutes: 6
         shell: pwsh
         run: |
@@ -96,6 +121,7 @@ jobs:
           & packaging/windows/test-installer.ps1 -Installer $installer.FullName
 
       - name: Upload installer EXE
+        if: steps.scope.outputs.audit_only != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: qBittorrent-Remote-Windows-x64-Setup
