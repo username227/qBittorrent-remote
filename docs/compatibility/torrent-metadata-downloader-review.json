@@ -1,0 +1,352 @@
+{
+  "schema": 1,
+  "status": "source-reviewed-partial",
+  "scope": "All seven locked metadata-capable releases. Tree identities verified for five downloader source paths; direct ownership, callback connection, completion and cancellation entry points examined in all distinct blobs for those paths and all four metadata controller blobs. Only selected methods, not a full network, Python engine, or daemon session cancellation audit.",
+  "paths": {
+    "manager": "src/base/net/downloadmanager.cpp",
+    "manager_header": "src/base/net/downloadmanager.h",
+    "handler": "src/base/net/downloadhandlerimpl.cpp",
+    "search_manager": "src/base/search/searchpluginmanager.cpp",
+    "search_handler": "src/base/search/searchdownloadhandler.cpp"
+  },
+  "releases": [
+    {
+      "version": "5.2.0",
+      "commit": "b2270f7f6fec1b10117564f642b961621ae0058a",
+      "controller_blob": "5a529eb6691696149d6c777fb226a23d6630c0cc",
+      "webapplication_blob": "3eacee634168ca0bff3a731d1d5f78156d51e123",
+      "controller_header_blob": "d3ef62a9dda9a2d421b12c293caadea86b458486",
+      "websession_blob": null,
+      "manager_blob": "56461bf56916ebde0775d1d74a602f29ed246e26",
+      "manager_header_blob": "8f74c2f9d135fe0fde6e6d0d6b8df3ed484219e4",
+      "handler_blob": "abc796d37d41b787e187c037bd7db3e37413a0f2",
+      "search_manager_blob": "c616815215c9e3361f7ca7b15b4484aad989d05d",
+      "search_handler_blob": "9aa28170232c7c8bcc221b7856a766b0f0ffb547"
+    },
+    {
+      "version": "5.2.1",
+      "commit": "7e8db603f207fec1ee5dc192cacf44fed264452c",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "webapplication_blob": "3eacee634168ca0bff3a731d1d5f78156d51e123",
+      "controller_header_blob": "d3ef62a9dda9a2d421b12c293caadea86b458486",
+      "websession_blob": null,
+      "manager_blob": "56461bf56916ebde0775d1d74a602f29ed246e26",
+      "manager_header_blob": "8f74c2f9d135fe0fde6e6d0d6b8df3ed484219e4",
+      "handler_blob": "6eb29ebe7134c570f8f1b5f064e1aaef02d2df79",
+      "search_manager_blob": "c616815215c9e3361f7ca7b15b4484aad989d05d",
+      "search_handler_blob": "9aa28170232c7c8bcc221b7856a766b0f0ffb547"
+    },
+    {
+      "version": "5.2.2",
+      "commit": "89aad1aad9fc7d819a28db3dc01f19c6b1f1be8c",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "webapplication_blob": "91d9c80fd1c8615e690c6888434c742579a541a9",
+      "controller_header_blob": "d3ef62a9dda9a2d421b12c293caadea86b458486",
+      "websession_blob": null,
+      "manager_blob": "56461bf56916ebde0775d1d74a602f29ed246e26",
+      "manager_header_blob": "8f74c2f9d135fe0fde6e6d0d6b8df3ed484219e4",
+      "handler_blob": "6eb29ebe7134c570f8f1b5f064e1aaef02d2df79",
+      "search_manager_blob": "c616815215c9e3361f7ca7b15b4484aad989d05d",
+      "search_handler_blob": "9aa28170232c7c8bcc221b7856a766b0f0ffb547"
+    },
+    {
+      "version": "5.2.3",
+      "commit": "0b63c3d17373f6132ea211c9dcd4241284ccdfaf",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "webapplication_blob": "91d9c80fd1c8615e690c6888434c742579a541a9",
+      "controller_header_blob": "d3ef62a9dda9a2d421b12c293caadea86b458486",
+      "websession_blob": null,
+      "manager_blob": "56461bf56916ebde0775d1d74a602f29ed246e26",
+      "manager_header_blob": "8f74c2f9d135fe0fde6e6d0d6b8df3ed484219e4",
+      "handler_blob": "6eb29ebe7134c570f8f1b5f064e1aaef02d2df79",
+      "search_manager_blob": "afc4b2e51f0d1896678342a1450ccf3f5f14ce52",
+      "search_handler_blob": "9aa28170232c7c8bcc221b7856a766b0f0ffb547"
+    },
+    {
+      "version": "5.2.4",
+      "commit": "a1e4649cb8ae581925acc161dbab5cbc6584c542",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "webapplication_blob": "91d9c80fd1c8615e690c6888434c742579a541a9",
+      "controller_header_blob": "d3ef62a9dda9a2d421b12c293caadea86b458486",
+      "websession_blob": null,
+      "manager_blob": "56461bf56916ebde0775d1d74a602f29ed246e26",
+      "manager_header_blob": "8f74c2f9d135fe0fde6e6d0d6b8df3ed484219e4",
+      "handler_blob": "6eb29ebe7134c570f8f1b5f064e1aaef02d2df79",
+      "search_manager_blob": "afc4b2e51f0d1896678342a1450ccf3f5f14ce52",
+      "search_handler_blob": "9aa28170232c7c8bcc221b7856a766b0f0ffb547"
+    },
+    {
+      "version": "5.3.0",
+      "commit": "9213075dd5f7b352208361c6a84c1c115efc898e",
+      "controller_blob": "e5c17d3e1ba754d3e09fc70e8845d3c68b0803cd",
+      "webapplication_blob": "98920e59808b7fba9aad682f3fc730ef37e28838",
+      "controller_header_blob": "4eb102e89ff93de90a7fd93e94c88ea35dff3658",
+      "websession_blob": "463df7483729a8304c8b23c44b8b115f42f44249",
+      "manager_blob": "a5bd09f27e1b0ee3453f0890f5c2622c069300e9",
+      "manager_header_blob": "a2bfeb4f96f4c2fc5de7a55037b069d32370cccb",
+      "handler_blob": "7384a1ac66e152eb3e624c7fe36221a0dc152d7c",
+      "search_manager_blob": "7c2d17c20547b3e1f53f5f10ec81d04c7d6648d7",
+      "search_handler_blob": "9aa28170232c7c8bcc221b7856a766b0f0ffb547"
+    },
+    {
+      "version": "5.3.1",
+      "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+      "controller_blob": "3bcc486ea07d312c821071c89500e5f3070c2bcc",
+      "webapplication_blob": "98920e59808b7fba9aad682f3fc730ef37e28838",
+      "controller_header_blob": "4eb102e89ff93de90a7fd93e94c88ea35dff3658",
+      "websession_blob": "463df7483729a8304c8b23c44b8b115f42f44249",
+      "manager_blob": "cf48915ae5c13d220aa032c23918891dd3d32376",
+      "manager_header_blob": "e69275d9c8b8687b93f7662f619b0b39828b9ddb",
+      "handler_blob": "7384a1ac66e152eb3e624c7fe36221a0dc152d7c",
+      "search_manager_blob": "7c2d17c20547b3e1f53f5f10ec81d04c7d6648d7",
+      "search_handler_blob": "9aa28170232c7c8bcc221b7856a766b0f0ffb547"
+    }
+  ],
+  "counts": {
+    "releases": 7,
+    "controller_blobs": 4,
+    "manager_blobs": 3,
+    "manager_header_blobs": 3,
+    "handler_blobs": 3,
+    "search_manager_blobs": 3,
+    "search_handler_blobs": 1
+  },
+  "sources": {
+    "manager": [
+      {
+        "blob": "56461bf56916ebde0775d1d74a602f29ed246e26",
+        "download": 190,
+        "handler_creation": 196,
+        "completion_connection": 197,
+        "queue_removal": 203,
+        "delete_later": 206
+      },
+      {
+        "blob": "a5bd09f27e1b0ee3453f0890f5c2622c069300e9",
+        "download": 190,
+        "handler_creation": 196,
+        "completion_connection": 197,
+        "queue_removal": 203,
+        "delete_later": 206
+      },
+      {
+        "blob": "cf48915ae5c13d220aa032c23918891dd3d32376",
+        "download": 191,
+        "handler_creation": 197,
+        "completion_connection": 198,
+        "queue_removal": 204,
+        "delete_later": 207
+      }
+    ],
+    "manager_header": [
+      {
+        "blob": "8f74c2f9d135fe0fde6e6d0d6b8df3ed484219e4",
+        "context_overload": [
+          174,
+          178
+        ],
+        "returns_handler": false,
+        "context_connect": 177
+      },
+      {
+        "blob": "a2bfeb4f96f4c2fc5de7a55037b069d32370cccb",
+        "context_overload": [
+          182,
+          186
+        ],
+        "returns_handler": false,
+        "context_connect": 185
+      },
+      {
+        "blob": "e69275d9c8b8687b93f7662f619b0b39828b9ddb",
+        "context_overload": [
+          183,
+          187
+        ],
+        "returns_handler": false,
+        "context_connect": 186
+      }
+    ],
+    "handler": [
+      {
+        "blob": "abc796d37d41b787e187c037bd7db3e37413a0f2",
+        "constructor": [
+          51,
+          60
+        ],
+        "manager_parent": 53,
+        "cancel_start": 62,
+        "finish": [
+          249,
+          253
+        ]
+      },
+      {
+        "blob": "6eb29ebe7134c570f8f1b5f064e1aaef02d2df79",
+        "constructor": [
+          51,
+          60
+        ],
+        "manager_parent": 53,
+        "cancel_start": 62,
+        "finish": [
+          258,
+          262
+        ]
+      },
+      {
+        "blob": "7384a1ac66e152eb3e624c7fe36221a0dc152d7c",
+        "constructor": [
+          51,
+          60
+        ],
+        "manager_parent": 53,
+        "cancel_start": 62,
+        "finish": [
+          266,
+          270
+        ]
+      }
+    ],
+    "search_manager": [
+      {
+        "blob": "c616815215c9e3361f7ca7b15b4484aad989d05d",
+        "download_torrent": [
+          354,
+          357
+        ],
+        "handler_creation": 356
+      },
+      {
+        "blob": "afc4b2e51f0d1896678342a1450ccf3f5f14ce52",
+        "download_torrent": [
+          354,
+          357
+        ],
+        "handler_creation": 356
+      },
+      {
+        "blob": "7c2d17c20547b3e1f53f5f10ec81d04c7d6648d7",
+        "download_torrent": [
+          383,
+          386
+        ],
+        "handler_creation": 385
+      }
+    ],
+    "search_handler": [
+      {
+        "blob": "9aa28170232c7c8bcc221b7856a766b0f0ffb547",
+        "constructor": [
+          41,
+          64
+        ],
+        "manager_parent": 42,
+        "process_parent": 46,
+        "process_finished_connection": [
+          52,
+          53
+        ],
+        "process_start": 63,
+        "completion": [
+          66,
+          86
+        ],
+        "completion_signal": 85
+      }
+    ],
+    "controller": [
+      {
+        "blob": "5a529eb6691696149d6c777fb226a23d6630c0cc",
+        "search_add": [
+          1207,
+          1213
+        ],
+        "search_metadata": [
+          2224,
+          2230
+        ],
+        "http_metadata": [
+          2235,
+          2236
+        ],
+        "http_completion": 2307,
+        "search_completion": 2356,
+        "metadata_signal": 557,
+        "explicit_metadata_cancel": false
+      },
+      {
+        "blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+        "search_add": [
+          1207,
+          1213
+        ],
+        "search_metadata": [
+          2224,
+          2230
+        ],
+        "http_metadata": [
+          2235,
+          2236
+        ],
+        "http_completion": 2307,
+        "search_completion": 2356,
+        "metadata_signal": 557,
+        "explicit_metadata_cancel": false
+      },
+      {
+        "blob": "e5c17d3e1ba754d3e09fc70e8845d3c68b0803cd",
+        "search_add": [
+          1279,
+          1285
+        ],
+        "search_metadata": [
+          2332,
+          2338
+        ],
+        "http_metadata": [
+          2343,
+          2344
+        ],
+        "http_completion": 2463,
+        "search_completion": 2512,
+        "metadata_signal": 624,
+        "explicit_metadata_cancel": false
+      },
+      {
+        "blob": "3bcc486ea07d312c821071c89500e5f3070c2bcc",
+        "search_add": [
+          1279,
+          1285
+        ],
+        "search_metadata": [
+          2332,
+          2338
+        ],
+        "http_metadata": [
+          2343,
+          2344
+        ],
+        "http_completion": 2463,
+        "search_completion": 2512,
+        "metadata_signal": 624,
+        "explicit_metadata_cancel": false
+      }
+    ]
+  },
+  "findings": [
+    "The ordinary HTTP downloader creates a manager-owned DownloadHandlerImpl; its reply is handler-owned in the representative modern implementation. The context overload returns void and connects completion to the caller context. Manager completion independently removes canceled queued requests and schedules handler deletion. The metadata controller uses this overload and does not retain a cancel handle. The underlying handler exposes cancellation, but no metadata Web API call invokes it.",
+    "SearchPluginManager creates a manager-owned SearchDownloadHandler. The shared handler implementation owns its QProcess, starts the Python downloader and emits completion from QProcess::finished. The controller connects both metadata and add callbacks with itself as QObject context, while the separate self-context deleteLater connection remains independent of that controller. Controller teardown is therefore not equivalent to terminating a search downloader process. Python start-failure cleanup and temp-file disposal are not established by this review.",
+    "Using ordinary QObject lifetime semantics, destroying the controller disconnects its context-bound callback. An HTTP or plugin download may continue without delivering metadata to that session. In the plugin-mediated add branch the callback actually hands off the result to AddTorrentManager, so destruction before callback delivery can prevent the handoff. Direct ordinary addition instead hands off to AddTorrentManager immediately in the inspected 5.3.1 representative body. No guarantee that a prior HTTP acceptance means the torrent exists, or that session loss means addition failed.",
+    "The four controllers use equivalent callback ownership patterns; no explicit cancellation endpoint exists in these releases. Metadata completion removes pending URL bookkeeping in the controller. A repeated source request after controller replacement is a new request, not a reliable continuation of the old one. Daemon-wide magnet metadata activity may be shared independently of the URL downloader."
+  ],
+  "client_policy": [
+    "Bind preflight requests and late responses to the server/session/dialog generation. Stop local polling on close and discard stale replies; don't describe that as remote cancellation.",
+    "After uncertain add completion, reconcile against selected server synchronization and known identity before offering a retry; never automatically retry a potentially accepted mutation or silently drop file priorities.",
+    "Treat a missing or expired metadata cache as requiring explicit reacquisition and file/identity revalidation. Keep a bounded wait and clear pending UI state on session replacement. No runtime changes in this checkpoint."
+  ],
+  "pending": [
+    "Review full historical daemon-side downloadMetadata/cancelDownloadMetadata and alert callback interaction, shared ownership and duplicate races; upstream development cancellation endpoint is outside the locked stable release scope.",
+    "Review Python process-start failures, temporary-file lifecycle, HTTP redirects/error retry behavior and live controller teardown tests. No observed daemon reproduction in this checkpoint."
+  ]
+}
