@@ -18,16 +18,29 @@ jobs:
     container: archlinux:latest
     timeout-minutes: 25
     steps:
-      - name: Install Arch development dependencies
-        run: |
-          pacman -Syu --noconfirm --needed git cmake ninja gcc python pkgconf qt6-base qt6-svg qt6-multimedia openssl desktop-file-utils glib2
+      - name: Install offline audit dependencies
+        run: pacman -Syu --noconfirm --needed git cmake ninja python
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Classify exact checkout changes
+        id: scope
+        run: python .github/scripts/ci_scope.py
+      - name: Configure offline compatibility tests
+        run: cmake --preset audit
+      - name: Exercise offline compatibility tests through CTest
+        run: ctest --preset audit --no-tests=error
+      - name: Install remaining Arch development dependencies
+        if: steps.scope.outputs.audit_only != 'true'
+        run: pacman -S --noconfirm --needed gcc pkgconf qt6-base qt6-svg qt6-multimedia openssl desktop-file-utils glib2
       - name: Configure and compile native Linux app
+        if: steps.scope.outputs.audit_only != 'true'
         run: |
           cmake --preset dev
           cmake --build --preset dev
       - name: Exercise functional Qt workflows through CTest
+        if: steps.scope.outputs.audit_only != 'true'
         env:
           QT_QPA_PLATFORM: offscreen
         run: ctest --preset dev --output-on-failure
