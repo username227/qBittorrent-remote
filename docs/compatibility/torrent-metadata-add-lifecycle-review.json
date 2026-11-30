@@ -1,0 +1,1826 @@
+{
+  "schema": 1,
+  "status": "source-reviewed-partial",
+  "scope": "All locked session sources: lifecycle method and metadata mutation/signal line inventory with representative body review. All locked torrent controller blobs: direct metadata endpoint/cache presence, all eight endpoint/helper bodies grouped for four supporting blobs. All seven 5.2+ releases: AddTorrentManager method/signal inventory and representative body review. Not a full transitive daemon, HTTP status, serialization, or runtime audit.",
+  "counts": {
+    "releases": 68,
+    "session_blobs": 50,
+    "controller_blobs": 31,
+    "metadata_controller_blobs": 4,
+    "manager_blobs": 3
+  },
+  "releases": [
+    {
+      "version": "4.1.0",
+      "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+      "session_blob": "b8189d1266fcbd2ff90d2d000b1f9474715452a0",
+      "controller_blob": "e4bd35d786a1b7ebb76a357483e90424b4ef8143",
+      "manager_blob": null
+    },
+    {
+      "version": "4.1.1",
+      "commit": "ea5a29018fba738223d0f1143ac97722e3ee9b5f",
+      "session_blob": "d5b8cdd0ce49644cdc43a200d6dbfaaf2451a0da",
+      "controller_blob": "2e991256f118fb94d1e24a22739c9dc37f58a91c",
+      "manager_blob": null
+    },
+    {
+      "version": "4.1.2",
+      "commit": "d1ebbcb35d8833dabcb5130609f2d37dec1b4f66",
+      "session_blob": "3d8d8040ae5a0287805e858478266b7dd6d67867",
+      "controller_blob": "cdb5fd0045a203cff46f35f42bb45e5f321b4739",
+      "manager_blob": null
+    },
+    {
+      "version": "4.1.3",
+      "commit": "a574c4a70a5a3293d2f6135952c301d930d23627",
+      "session_blob": "441c0e5760e4d74ed95ce6bcb7c24e96821c83a4",
+      "controller_blob": "0b23e1e948c9436f2990e7fdfd1daa2167918a85",
+      "manager_blob": null
+    },
+    {
+      "version": "4.1.4",
+      "commit": "0061b752001e2d5c60b88f736e46685a64ea6bb9",
+      "session_blob": "d3f00b02b616bef8dd4f4000bdcf057d0b2ac7a5",
+      "controller_blob": "660bcab8cb05b718eb4663c74d900b6b21af0680",
+      "manager_blob": null
+    },
+    {
+      "version": "4.1.5",
+      "commit": "3f0e0a319a6f4833b238842744ed1f37104fcd4c",
+      "session_blob": "08ef4ec604e5c73d8a683774343c7a628d765c93",
+      "controller_blob": "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+      "manager_blob": null
+    },
+    {
+      "version": "4.1.6",
+      "commit": "ea7e47d11328f408ba435bafaf618b483851c651",
+      "session_blob": "2594d9b3c5d5cf2d3c1b0ca8f791d6301f177e66",
+      "controller_blob": "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+      "manager_blob": null
+    },
+    {
+      "version": "4.1.7",
+      "commit": "05a82afeb6c927bfc0cda4fe8fb25ecc3faecd86",
+      "session_blob": "3c2367150495516825a7d5c8db65fd4affa13cae",
+      "controller_blob": "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+      "manager_blob": null
+    },
+    {
+      "version": "4.1.8",
+      "commit": "359b4649583564407628ebdac234a71c2f25e4dc",
+      "session_blob": "3c2367150495516825a7d5c8db65fd4affa13cae",
+      "controller_blob": "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+      "manager_blob": null
+    },
+    {
+      "version": "4.1.9",
+      "commit": "7825d8627f8be4682167bbe091870edad9dc33b6",
+      "session_blob": "9bc5125ef7aeebd17cd52d97fe4c581ff307ff39",
+      "controller_blob": "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+      "manager_blob": null
+    },
+    {
+      "version": "4.1.9.1",
+      "commit": "eea38e7c9ecb1e1df5e889cb42fc93d3f79d429f",
+      "session_blob": "9bc5125ef7aeebd17cd52d97fe4c581ff307ff39",
+      "controller_blob": "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+      "manager_blob": null
+    },
+    {
+      "version": "4.2.0",
+      "commit": "912b0767071f564646e9ced06a8382b0d67423b8",
+      "session_blob": "1c4e854de919987b2843920ed2c44d99f996eb89",
+      "controller_blob": "cd7535344c1a5c33e3c44db03c73ffb608a7d0d6",
+      "manager_blob": null
+    },
+    {
+      "version": "4.2.1",
+      "commit": "118af03534e5ded6d3c8323b5dbeeff57b177193",
+      "session_blob": "a4cf15107b6c16158f7cdc1fc0548b4fd1a60a6a",
+      "controller_blob": "258039465a6ee33a9fc0ceb905e5adaa8a87daca",
+      "manager_blob": null
+    },
+    {
+      "version": "4.2.2",
+      "commit": "3c17ad566c94a92b6beefae119db3da5cb26456e",
+      "session_blob": "0115c232c5383f28c34eeff8a0241faba70a9d7b",
+      "controller_blob": "d5b92a57cff2f69c0be67a2c4f7a3b4b94f2cbb6",
+      "manager_blob": null
+    },
+    {
+      "version": "4.2.3",
+      "commit": "29e9594859151b774ee5f2f18a989a91d541b6f2",
+      "session_blob": "3b31b97e08e88da7ab91907b8599ed00d3a6debf",
+      "controller_blob": "d5b92a57cff2f69c0be67a2c4f7a3b4b94f2cbb6",
+      "manager_blob": null
+    },
+    {
+      "version": "4.2.4",
+      "commit": "50f676c30507ece9fca6cc2bf61cf5fe79cf46c2",
+      "session_blob": "9995f649d50cdd88e3ec3043aa00742021b3d528",
+      "controller_blob": "d5b92a57cff2f69c0be67a2c4f7a3b4b94f2cbb6",
+      "manager_blob": null
+    },
+    {
+      "version": "4.2.5",
+      "commit": "2c65b796401f924d6889aadde958de3d2846bb4b",
+      "session_blob": "1a3aaa33287f3c5b06961c8cc63581c548bde800",
+      "controller_blob": "d5b92a57cff2f69c0be67a2c4f7a3b4b94f2cbb6",
+      "manager_blob": null
+    },
+    {
+      "version": "4.3.0",
+      "commit": "b925cffddb386b2ca10e58fc9c55d99721cfa2ff",
+      "session_blob": "6c44bb8aa0b7a34fee506ac4dfcfcd5b35305d78",
+      "controller_blob": "d969428b1fabdc9943f221b182c3e34ed876cd73",
+      "manager_blob": null
+    },
+    {
+      "version": "4.3.0.1",
+      "commit": "f09ee1b3986e51b9e0a63cefd361e9702a108a24",
+      "session_blob": "6c44bb8aa0b7a34fee506ac4dfcfcd5b35305d78",
+      "controller_blob": "d969428b1fabdc9943f221b182c3e34ed876cd73",
+      "manager_blob": null
+    },
+    {
+      "version": "4.3.1",
+      "commit": "587688634561b17229a6f5951478cbdd5ae0c128",
+      "session_blob": "81c61df5df688ec1f9176fce45bf7441a01cef0d",
+      "controller_blob": "0ca427db36e2e4050de15ebbda553d8391efb139",
+      "manager_blob": null
+    },
+    {
+      "version": "4.3.2",
+      "commit": "abb854a1e6309bec8ddbcccd7c550cd07c13c16e",
+      "session_blob": "dec17fafc5adeff0e16c287738a9ac9682ada49e",
+      "controller_blob": "5e93fb4b334facea3e0b80bfb79ba5a563d63e30",
+      "manager_blob": null
+    },
+    {
+      "version": "4.3.3",
+      "commit": "da0b276d5fc4582f40e6fc8f17883083d2662316",
+      "session_blob": "087c0d34c92a0fbc393671070c9a1ed7f5f8092d",
+      "controller_blob": "e8149dd5b0e8cf8d8de256ffb813aaed6617b30e",
+      "manager_blob": null
+    },
+    {
+      "version": "4.3.4",
+      "commit": "f7e6b964931c305c4a341c75e4b32e4e7b1443ce",
+      "session_blob": "99439a36050b272f7ee16f852ab6a3e7aec6cd3f",
+      "controller_blob": "45edc13e194ae349585ca4bdb34289c730d5c417",
+      "manager_blob": null
+    },
+    {
+      "version": "4.3.4.1",
+      "commit": "332b173e080aa2deb2933eb848298fd98b71514b",
+      "session_blob": "99439a36050b272f7ee16f852ab6a3e7aec6cd3f",
+      "controller_blob": "45edc13e194ae349585ca4bdb34289c730d5c417",
+      "manager_blob": null
+    },
+    {
+      "version": "4.3.5",
+      "commit": "063844ed44bffd3fbf2ac2792590ba47bf3fb78e",
+      "session_blob": "99439a36050b272f7ee16f852ab6a3e7aec6cd3f",
+      "controller_blob": "98f65895c0338614e1cee2bf3f084cbb82b14f18",
+      "manager_blob": null
+    },
+    {
+      "version": "4.3.6",
+      "commit": "ac8105c304b84c77b7b72fbf4547e7ad977d44fc",
+      "session_blob": "bd804bddf4e0f08fba3c7b9ce08597dc6adeafdf",
+      "controller_blob": "98f65895c0338614e1cee2bf3f084cbb82b14f18",
+      "manager_blob": null
+    },
+    {
+      "version": "4.3.7",
+      "commit": "0415c0c6f87d0093811f03c99d0e8cefe6945347",
+      "session_blob": "4cce40e92d52d9d700c48d9e5ea5fdb59192b76d",
+      "controller_blob": "8596b112f56ed92f7269d788cd7f2a4d4e4748fd",
+      "manager_blob": null
+    },
+    {
+      "version": "4.3.8",
+      "commit": "9392ce436db5e9ed4e5ce68d9fe1f279f0b89b9f",
+      "session_blob": "19aad6868007748bd86894b8b192f587af0994d6",
+      "controller_blob": "8596b112f56ed92f7269d788cd7f2a4d4e4748fd",
+      "manager_blob": null
+    },
+    {
+      "version": "4.3.9",
+      "commit": "01519b5e77d2a1e577ebc0c4291611fc37df0d4a",
+      "session_blob": "19aad6868007748bd86894b8b192f587af0994d6",
+      "controller_blob": "8596b112f56ed92f7269d788cd7f2a4d4e4748fd",
+      "manager_blob": null
+    },
+    {
+      "version": "4.4.0",
+      "commit": "b9164adb7ae933e81c278cd40d2c529848494e22",
+      "session_blob": "20adfecb985c17fa424c5fb92d0a18f70332998e",
+      "controller_blob": "46dc235281de29303f29b924e79bd47335d2fac5",
+      "manager_blob": null
+    },
+    {
+      "version": "4.4.1",
+      "commit": "4cb386af35bc81ff911c78a5b612857703f4af81",
+      "session_blob": "eaf18588fa113b92fc67d8499c76f8a30e41d155",
+      "controller_blob": "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+      "manager_blob": null
+    },
+    {
+      "version": "4.4.2",
+      "commit": "ede7c8acbb79c1c6627fa03e8402b89f47711f70",
+      "session_blob": "d3cfcab3f7ff7c54c49327725c34723b59d3018d",
+      "controller_blob": "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+      "manager_blob": null
+    },
+    {
+      "version": "4.4.3",
+      "commit": "9ed9ffcaf22f281b426cf0ccc524218631bf9bf1",
+      "session_blob": "6aa665fcc95dd12e529a1cd52b1406e6556bc5a5",
+      "controller_blob": "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+      "manager_blob": null
+    },
+    {
+      "version": "4.4.3.1",
+      "commit": "6c546df70bbbb5602ddb91fbbd0e3762e75472c3",
+      "session_blob": "6aa665fcc95dd12e529a1cd52b1406e6556bc5a5",
+      "controller_blob": "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+      "manager_blob": null
+    },
+    {
+      "version": "4.4.4",
+      "commit": "4a56c3f5df344c4984900352a800deefb504ae67",
+      "session_blob": "ece6f6ee8c12a614c5eaac85f7af2e9cff148d89",
+      "controller_blob": "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+      "manager_blob": null
+    },
+    {
+      "version": "4.4.5",
+      "commit": "f9811ec3b0f727562c6fa5376e8a43ca8c8c8fa3",
+      "session_blob": "c19d68348c978cb4b612f043c6dd43bbd50dd901",
+      "controller_blob": "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+      "manager_blob": null
+    },
+    {
+      "version": "4.5.0",
+      "commit": "480e3f02cae0ad7b2463e7e188867d747487c0bb",
+      "session_blob": "9a5b3f44363208e7991e7327b6afcaf7a81fd7af",
+      "controller_blob": "72483e09d92c465ed797193bd8b822d0519e92be",
+      "manager_blob": null
+    },
+    {
+      "version": "4.5.1",
+      "commit": "927732f1900efcc7a6102c605c513e9f4b7f6454",
+      "session_blob": "25a8adfa57451ac5c3900d48b572ae0140033207",
+      "controller_blob": "6ede337e5f088f049ebe9aaf6473c936823e2aff",
+      "manager_blob": null
+    },
+    {
+      "version": "4.5.2",
+      "commit": "97853f31f25bd427b7f821f16c8b1d7131842db8",
+      "session_blob": "59a1eec9d28a59f52d402f3419853a0b433132ac",
+      "controller_blob": "6080febeae322ea3a468711cea6c54fad3af14cf",
+      "manager_blob": null
+    },
+    {
+      "version": "4.5.3",
+      "commit": "04bd33e5b3754c7e070a9fa0cb5df294ac57b219",
+      "session_blob": "944322d9063727eedde3d775e8aa8d6208717ddb",
+      "controller_blob": "6080febeae322ea3a468711cea6c54fad3af14cf",
+      "manager_blob": null
+    },
+    {
+      "version": "4.5.4",
+      "commit": "c8763f08da080cd9a9ea22caafff999ee54cbaa2",
+      "session_blob": "944322d9063727eedde3d775e8aa8d6208717ddb",
+      "controller_blob": "6080febeae322ea3a468711cea6c54fad3af14cf",
+      "manager_blob": null
+    },
+    {
+      "version": "4.5.5",
+      "commit": "7d7097b024788814cf74b05ca6857d074467285e",
+      "session_blob": "6680ff95ada774285346df8ca663ac833b60bb10",
+      "controller_blob": "6080febeae322ea3a468711cea6c54fad3af14cf",
+      "manager_blob": null
+    },
+    {
+      "version": "4.6.0",
+      "commit": "7bc49423c7e6a69554a27b75fdc2f4ea7606ad84",
+      "session_blob": "aeaa546985c47759d085a194593a9b6ae2eff22c",
+      "controller_blob": "57799f9e4227fd14f66d5fda6c6bd756d1588fd0",
+      "manager_blob": null
+    },
+    {
+      "version": "4.6.1",
+      "commit": "92f810873a2ae2387ddcd82e657c7ba1741b0efe",
+      "session_blob": "e1011777c0573d8bd71e461534db944d5c173455",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "manager_blob": null
+    },
+    {
+      "version": "4.6.2",
+      "commit": "1773b1ea05d60ccdb2c5185e48410267c5245632",
+      "session_blob": "725ad773580e7ed1573169d5d28092a815b5df84",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "manager_blob": null
+    },
+    {
+      "version": "4.6.3",
+      "commit": "cfa7a6db46e8376273ec9ae833cf637fe7670b4e",
+      "session_blob": "730738dd24e2854fb84c0e9efb54a9b04e2ecd0a",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "manager_blob": null
+    },
+    {
+      "version": "4.6.4",
+      "commit": "785320e7f6a5e228caf817b01dca69da0b83a012",
+      "session_blob": "7ef150c0acbe05fc891ddee2ca563b3b989e3fb3",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "manager_blob": null
+    },
+    {
+      "version": "4.6.5",
+      "commit": "5e81347933adec219dab27a503f8dc9c4a1c522d",
+      "session_blob": "7ef150c0acbe05fc891ddee2ca563b3b989e3fb3",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "manager_blob": null
+    },
+    {
+      "version": "4.6.6",
+      "commit": "c01265c4cffe98db2ee2fba651f7f254ca8afbec",
+      "session_blob": "7ef150c0acbe05fc891ddee2ca563b3b989e3fb3",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "manager_blob": null
+    },
+    {
+      "version": "4.6.7",
+      "commit": "839bc696d066aca34ebd994ee1673c4b2d5afd7b",
+      "session_blob": "7ef150c0acbe05fc891ddee2ca563b3b989e3fb3",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "manager_blob": null
+    },
+    {
+      "version": "5.0.0",
+      "commit": "cce295faeb27ebf9d57498ac5e35490c845b9d4f",
+      "session_blob": "17c704442871aefd83b1f2110985c92fead1f438",
+      "controller_blob": "74272921be72db88ea4bbe5f9c7764862b160fc1",
+      "manager_blob": null
+    },
+    {
+      "version": "5.0.1",
+      "commit": "94136262a84293da0d8504724e7143df0d0baa12",
+      "session_blob": "492bfac3b0421cae61e84c1188fe80fd00a7ce6a",
+      "controller_blob": "74272921be72db88ea4bbe5f9c7764862b160fc1",
+      "manager_blob": null
+    },
+    {
+      "version": "5.0.2",
+      "commit": "15b60912610d5a1e6712013079d3b2db4b78b85d",
+      "session_blob": "295b6434b94a39a1b9f47aa7064d0321edee64f8",
+      "controller_blob": "74272921be72db88ea4bbe5f9c7764862b160fc1",
+      "manager_blob": null
+    },
+    {
+      "version": "5.0.3",
+      "commit": "0188e11dd7ece1ee8b6004145c4437d7455745d4",
+      "session_blob": "edd6cc69607b4c582e0c1bafced78f7b4c8dd1f1",
+      "controller_blob": "74272921be72db88ea4bbe5f9c7764862b160fc1",
+      "manager_blob": null
+    },
+    {
+      "version": "5.0.4",
+      "commit": "100ee5dbe0eacfff30147ad1ee666d5c5eb35eb5",
+      "session_blob": "edd6cc69607b4c582e0c1bafced78f7b4c8dd1f1",
+      "controller_blob": "0a0bc884c41c56c7692dfe2fb0796d606a399fe6",
+      "manager_blob": null
+    },
+    {
+      "version": "5.0.5",
+      "commit": "4b794a9930435a8c011601365667b9f7de9d1e64",
+      "session_blob": "edd6cc69607b4c582e0c1bafced78f7b4c8dd1f1",
+      "controller_blob": "0a0bc884c41c56c7692dfe2fb0796d606a399fe6",
+      "manager_blob": null
+    },
+    {
+      "version": "5.1.0",
+      "commit": "da87be2b12893dfb769df8124afeb064f099dc71",
+      "session_blob": "4dee5a91142ffdb08f5b0e871fd0a41a65439159",
+      "controller_blob": "324bb89d6fbad27e72809d87099018d9ea8b2e1c",
+      "manager_blob": null
+    },
+    {
+      "version": "5.1.1",
+      "commit": "ea9f3800ce70ded6db66b2c9f0d2f0513399e969",
+      "session_blob": "da1419f49a19c3aab38723979c08f0400bf5b7ad",
+      "controller_blob": "39e536867fd72613fe2ee502294cca770ad4ffee",
+      "manager_blob": null
+    },
+    {
+      "version": "5.1.2",
+      "commit": "202ff8a099cfc1ca9421e7d30944b3c58a4a47cd",
+      "session_blob": "da1419f49a19c3aab38723979c08f0400bf5b7ad",
+      "controller_blob": "39e536867fd72613fe2ee502294cca770ad4ffee",
+      "manager_blob": null
+    },
+    {
+      "version": "5.1.3",
+      "commit": "6ede4e49ff1432ade8a75d37daf076b6000e2a57",
+      "session_blob": "b18c4ee8b7eea3976099e55c8d8b00db2cedd1c4",
+      "controller_blob": "39e536867fd72613fe2ee502294cca770ad4ffee",
+      "manager_blob": null
+    },
+    {
+      "version": "5.1.4",
+      "commit": "33e5e772200b5e2f9d23af8870ce7436ec216faa",
+      "session_blob": "b18c4ee8b7eea3976099e55c8d8b00db2cedd1c4",
+      "controller_blob": "39e536867fd72613fe2ee502294cca770ad4ffee",
+      "manager_blob": null
+    },
+    {
+      "version": "5.2.0",
+      "commit": "b2270f7f6fec1b10117564f642b961621ae0058a",
+      "session_blob": "ef91d04ef372a1e31b764aad2c275ed8db31d122",
+      "controller_blob": "5a529eb6691696149d6c777fb226a23d6630c0cc",
+      "manager_blob": "bce47d6ab615fb5892375bcc8ccc8bf00dc5f8c2"
+    },
+    {
+      "version": "5.2.1",
+      "commit": "7e8db603f207fec1ee5dc192cacf44fed264452c",
+      "session_blob": "ef91d04ef372a1e31b764aad2c275ed8db31d122",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "manager_blob": "bce47d6ab615fb5892375bcc8ccc8bf00dc5f8c2"
+    },
+    {
+      "version": "5.2.2",
+      "commit": "89aad1aad9fc7d819a28db3dc01f19c6b1f1be8c",
+      "session_blob": "5f3f101fd1ba7fb0082c0755d4b67fa67e562031",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "manager_blob": "bce47d6ab615fb5892375bcc8ccc8bf00dc5f8c2"
+    },
+    {
+      "version": "5.2.3",
+      "commit": "0b63c3d17373f6132ea211c9dcd4241284ccdfaf",
+      "session_blob": "5f3f101fd1ba7fb0082c0755d4b67fa67e562031",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "manager_blob": "bce47d6ab615fb5892375bcc8ccc8bf00dc5f8c2"
+    },
+    {
+      "version": "5.2.4",
+      "commit": "a1e4649cb8ae581925acc161dbab5cbc6584c542",
+      "session_blob": "5f3f101fd1ba7fb0082c0755d4b67fa67e562031",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "manager_blob": "c4e69dd07ac28a28352ca93f2b1aeeda36ad784c"
+    },
+    {
+      "version": "5.3.0",
+      "commit": "9213075dd5f7b352208361c6a84c1c115efc898e",
+      "session_blob": "ca5551ab1f06e25c53a38ae3d45138739f8d8101",
+      "controller_blob": "e5c17d3e1ba754d3e09fc70e8845d3c68b0803cd",
+      "manager_blob": "c9668dcde9a4ea6d260d2f8bd3c292ad4c85025c"
+    },
+    {
+      "version": "5.3.1",
+      "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+      "session_blob": "a203687302e0d7816193929ff5ae8982294f0e19",
+      "controller_blob": "3bcc486ea07d312c821071c89500e5f3070c2bcc",
+      "manager_blob": "c9668dcde9a4ea6d260d2f8bd3c292ad4c85025c"
+    }
+  ],
+  "session_sources": [
+    {
+      "blob": "b8189d1266fcbd2ff90d2d000b1f9474715452a0",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+      "representative_version": "4.1.0",
+      "methods": {
+        "cancelLoadMetadata": 1947,
+        "addTorrent_impl": 2102,
+        "loadMetadata": 2255,
+        "handleAddTorrentAlert": 4103,
+        "handleMetadataReceivedAlert": 4154
+      },
+      "metadata_tracking_insert_line": 2300,
+      "metadata_signal_line": 4119,
+      "tracking_profile": "metadata-map"
+    },
+    {
+      "blob": "d5b8cdd0ce49644cdc43a200d6dbfaaf2451a0da",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "ea5a29018fba738223d0f1143ac97722e3ee9b5f",
+      "representative_version": "4.1.1",
+      "methods": {
+        "cancelLoadMetadata": 1952,
+        "addTorrent_impl": 2108,
+        "loadMetadata": 2275,
+        "handleAddTorrentAlert": 4123,
+        "handleMetadataReceivedAlert": 4174
+      },
+      "metadata_tracking_insert_line": 2320,
+      "metadata_signal_line": 4139,
+      "tracking_profile": "metadata-map"
+    },
+    {
+      "blob": "3d8d8040ae5a0287805e858478266b7dd6d67867",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "d1ebbcb35d8833dabcb5130609f2d37dec1b4f66",
+      "representative_version": "4.1.2",
+      "methods": {
+        "cancelLoadMetadata": 1962,
+        "addTorrent_impl": 2119,
+        "loadMetadata": 2279,
+        "handleAddTorrentAlert": 4160,
+        "handleMetadataReceivedAlert": 4211
+      },
+      "metadata_tracking_insert_line": 2324,
+      "metadata_signal_line": 4176,
+      "tracking_profile": "metadata-map"
+    },
+    {
+      "blob": "441c0e5760e4d74ed95ce6bcb7c24e96821c83a4",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "a574c4a70a5a3293d2f6135952c301d930d23627",
+      "representative_version": "4.1.3",
+      "methods": {
+        "cancelLoadMetadata": 1954,
+        "addTorrent_impl": 2119,
+        "loadMetadata": 2279,
+        "handleAddTorrentAlert": 4175,
+        "handleMetadataReceivedAlert": 4226
+      },
+      "metadata_tracking_insert_line": 2324,
+      "metadata_signal_line": 4191,
+      "tracking_profile": "metadata-map"
+    },
+    {
+      "blob": "d3f00b02b616bef8dd4f4000bdcf057d0b2ac7a5",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "0061b752001e2d5c60b88f736e46685a64ea6bb9",
+      "representative_version": "4.1.4",
+      "methods": {
+        "cancelLoadMetadata": 1958,
+        "addTorrent_impl": 2123,
+        "loadMetadata": 2291,
+        "handleAddTorrentAlert": 4187,
+        "handleMetadataReceivedAlert": 4238
+      },
+      "metadata_tracking_insert_line": 2336,
+      "metadata_signal_line": 4203,
+      "tracking_profile": "metadata-map"
+    },
+    {
+      "blob": "08ef4ec604e5c73d8a683774343c7a628d765c93",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "3f0e0a319a6f4833b238842744ed1f37104fcd4c",
+      "representative_version": "4.1.5",
+      "methods": {
+        "cancelLoadMetadata": 1964,
+        "addTorrent_impl": 2129,
+        "loadMetadata": 2297,
+        "handleAddTorrentAlert": 4268,
+        "handleMetadataReceivedAlert": 4319
+      },
+      "metadata_tracking_insert_line": 2342,
+      "metadata_signal_line": 4284,
+      "tracking_profile": "metadata-map"
+    },
+    {
+      "blob": "2594d9b3c5d5cf2d3c1b0ca8f791d6301f177e66",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "ea7e47d11328f408ba435bafaf618b483851c651",
+      "representative_version": "4.1.6",
+      "methods": {
+        "cancelLoadMetadata": 1964,
+        "addTorrent_impl": 2129,
+        "loadMetadata": 2297,
+        "handleAddTorrentAlert": 4268,
+        "handleMetadataReceivedAlert": 4319
+      },
+      "metadata_tracking_insert_line": 2342,
+      "metadata_signal_line": 4284,
+      "tracking_profile": "metadata-map"
+    },
+    {
+      "blob": "3c2367150495516825a7d5c8db65fd4affa13cae",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "359b4649583564407628ebdac234a71c2f25e4dc",
+      "representative_version": "4.1.8",
+      "methods": {
+        "cancelLoadMetadata": 1964,
+        "addTorrent_impl": 2135,
+        "loadMetadata": 2311,
+        "handleAddTorrentAlert": 4285,
+        "handleMetadataReceivedAlert": 4341
+      },
+      "metadata_tracking_insert_line": 2356,
+      "metadata_signal_line": 4301,
+      "tracking_profile": "metadata-map"
+    },
+    {
+      "blob": "9bc5125ef7aeebd17cd52d97fe4c581ff307ff39",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "eea38e7c9ecb1e1df5e889cb42fc93d3f79d429f",
+      "representative_version": "4.1.9.1",
+      "methods": {
+        "cancelLoadMetadata": 1964,
+        "addTorrent_impl": 2135,
+        "loadMetadata": 2311,
+        "handleAddTorrentAlert": 4285,
+        "handleMetadataReceivedAlert": 4341
+      },
+      "metadata_tracking_insert_line": 2356,
+      "metadata_signal_line": 4301,
+      "tracking_profile": "metadata-map"
+    },
+    {
+      "blob": "1c4e854de919987b2843920ed2c44d99f996eb89",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "912b0767071f564646e9ced06a8382b0d67423b8",
+      "representative_version": "4.2.0",
+      "methods": {
+        "cancelLoadMetadata": 1804,
+        "addTorrent_impl": 1969,
+        "loadMetadata": 2201,
+        "handleAddTorrentAlert": 4184,
+        "handleMetadataReceivedAlert": 4252
+      },
+      "metadata_tracking_insert_line": 2256,
+      "metadata_signal_line": 4203,
+      "tracking_profile": "metadata-map"
+    },
+    {
+      "blob": "a4cf15107b6c16158f7cdc1fc0548b4fd1a60a6a",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "118af03534e5ded6d3c8323b5dbeeff57b177193",
+      "representative_version": "4.2.1",
+      "methods": {
+        "cancelLoadMetadata": 1811,
+        "addTorrent_impl": 1976,
+        "loadMetadata": 2315,
+        "handleAddTorrentAlert": 4301,
+        "handleMetadataReceivedAlert": 4369
+      },
+      "metadata_tracking_insert_line": 2370,
+      "metadata_signal_line": 4320,
+      "tracking_profile": "metadata-map"
+    },
+    {
+      "blob": "0115c232c5383f28c34eeff8a0241faba70a9d7b",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "3c17ad566c94a92b6beefae119db3da5cb26456e",
+      "representative_version": "4.2.2",
+      "methods": {
+        "cancelLoadMetadata": 1834,
+        "addTorrent_impl": 1999,
+        "loadMetadata": 2392,
+        "handleAddTorrentAlert": 4500,
+        "handleMetadataReceivedAlert": 4568
+      },
+      "metadata_tracking_insert_line": 2447,
+      "metadata_signal_line": 4519,
+      "tracking_profile": "metadata-map"
+    },
+    {
+      "blob": "3b31b97e08e88da7ab91907b8599ed00d3a6debf",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "29e9594859151b774ee5f2f18a989a91d541b6f2",
+      "representative_version": "4.2.3",
+      "methods": {
+        "cancelLoadMetadata": 1900,
+        "addTorrent_impl": 2065,
+        "loadMetadata": 2452,
+        "handleAddTorrentAlert": 4578,
+        "handleMetadataReceivedAlert": 4646
+      },
+      "metadata_tracking_insert_line": 2507,
+      "metadata_signal_line": 4597,
+      "tracking_profile": "metadata-map"
+    },
+    {
+      "blob": "9995f649d50cdd88e3ec3043aa00742021b3d528",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "50f676c30507ece9fca6cc2bf61cf5fe79cf46c2",
+      "representative_version": "4.2.4",
+      "methods": {
+        "cancelLoadMetadata": 1894,
+        "addTorrent_impl": 2064,
+        "loadMetadata": 2451,
+        "handleAddTorrentAlert": 4565,
+        "handleMetadataReceivedAlert": 4633
+      },
+      "metadata_tracking_insert_line": 2506,
+      "metadata_signal_line": 4584,
+      "tracking_profile": "metadata-map"
+    },
+    {
+      "blob": "1a3aaa33287f3c5b06961c8cc63581c548bde800",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "2c65b796401f924d6889aadde958de3d2846bb4b",
+      "representative_version": "4.2.5",
+      "methods": {
+        "cancelLoadMetadata": 1897,
+        "addTorrent_impl": 2067,
+        "loadMetadata": 2454,
+        "handleAddTorrentAlert": 4568,
+        "handleMetadataReceivedAlert": 4636
+      },
+      "metadata_tracking_insert_line": 2509,
+      "metadata_signal_line": 4587,
+      "tracking_profile": "metadata-map"
+    },
+    {
+      "blob": "6c44bb8aa0b7a34fee506ac4dfcfcd5b35305d78",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "f09ee1b3986e51b9e0a63cefd361e9702a108a24",
+      "representative_version": "4.3.0.1",
+      "methods": {
+        "cancelLoadMetadata": 1802,
+        "addTorrent_impl": 2020,
+        "loadMetadata": 2169,
+        "handleAddTorrentAlert": 4422,
+        "handleMetadataReceivedAlert": 4484
+      },
+      "metadata_tracking_insert_line": 2219,
+      "metadata_signal_line": 4497,
+      "tracking_profile": "loaded-id-set"
+    },
+    {
+      "blob": "81c61df5df688ec1f9176fce45bf7441a01cef0d",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "587688634561b17229a6f5951478cbdd5ae0c128",
+      "representative_version": "4.3.1",
+      "methods": {
+        "cancelLoadMetadata": 1895,
+        "addTorrent_impl": 2124,
+        "loadMetadata": 2281,
+        "handleAddTorrentAlert": 4656,
+        "handleMetadataReceivedAlert": 4724
+      },
+      "metadata_tracking_insert_line": 2331,
+      "metadata_signal_line": 4738,
+      "tracking_profile": "loaded-id-set"
+    },
+    {
+      "blob": "dec17fafc5adeff0e16c287738a9ac9682ada49e",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "abb854a1e6309bec8ddbcccd7c550cd07c13c16e",
+      "representative_version": "4.3.2",
+      "methods": {
+        "cancelDownloadMetadata": 1877,
+        "addTorrent_impl": 2091,
+        "downloadMetadata": 2244,
+        "handleAddTorrentAlert": 4632,
+        "handleMetadataReceivedAlert": 4700
+      },
+      "metadata_tracking_insert_line": 2294,
+      "metadata_signal_line": 4714,
+      "tracking_profile": "downloaded-id-set"
+    },
+    {
+      "blob": "087c0d34c92a0fbc393671070c9a1ed7f5f8092d",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "da0b276d5fc4582f40e6fc8f17883083d2662316",
+      "representative_version": "4.3.3",
+      "methods": {
+        "cancelDownloadMetadata": 1876,
+        "addTorrent_impl": 2084,
+        "downloadMetadata": 2239,
+        "handleAddTorrentAlert": 4627,
+        "handleMetadataReceivedAlert": 4695
+      },
+      "metadata_tracking_insert_line": 2289,
+      "metadata_signal_line": 4709,
+      "tracking_profile": "downloaded-id-set"
+    },
+    {
+      "blob": "99439a36050b272f7ee16f852ab6a3e7aec6cd3f",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "063844ed44bffd3fbf2ac2792590ba47bf3fb78e",
+      "representative_version": "4.3.5",
+      "methods": {
+        "cancelDownloadMetadata": 1880,
+        "addTorrent_impl": 2111,
+        "downloadMetadata": 2264,
+        "handleAddTorrentAlert": 4628,
+        "handleMetadataReceivedAlert": 4710
+      },
+      "metadata_tracking_insert_line": 2314,
+      "metadata_signal_line": 4729,
+      "tracking_profile": "downloaded-id-set"
+    },
+    {
+      "blob": "bd804bddf4e0f08fba3c7b9ce08597dc6adeafdf",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "ac8105c304b84c77b7b72fbf4547e7ad977d44fc",
+      "representative_version": "4.3.6",
+      "methods": {
+        "cancelDownloadMetadata": 1878,
+        "addTorrent_impl": 2116,
+        "downloadMetadata": 2269,
+        "handleAddTorrentAlert": 4633,
+        "handleMetadataReceivedAlert": 4715
+      },
+      "metadata_tracking_insert_line": 2319,
+      "metadata_signal_line": 4734,
+      "tracking_profile": "downloaded-id-set"
+    },
+    {
+      "blob": "4cce40e92d52d9d700c48d9e5ea5fdb59192b76d",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "0415c0c6f87d0093811f03c99d0e8cefe6945347",
+      "representative_version": "4.3.7",
+      "methods": {
+        "cancelDownloadMetadata": 1878,
+        "addTorrent_impl": 2116,
+        "downloadMetadata": 2269,
+        "handleAddTorrentAlert": 4633,
+        "handleMetadataReceivedAlert": 4715
+      },
+      "metadata_tracking_insert_line": 2319,
+      "metadata_signal_line": 4734,
+      "tracking_profile": "downloaded-id-set"
+    },
+    {
+      "blob": "19aad6868007748bd86894b8b192f587af0994d6",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "01519b5e77d2a1e577ebc0c4291611fc37df0d4a",
+      "representative_version": "4.3.9",
+      "methods": {
+        "cancelDownloadMetadata": 1881,
+        "addTorrent_impl": 2119,
+        "downloadMetadata": 2272,
+        "handleAddTorrentAlert": 4649,
+        "handleMetadataReceivedAlert": 4731
+      },
+      "metadata_tracking_insert_line": 2322,
+      "metadata_signal_line": 4750,
+      "tracking_profile": "downloaded-id-set"
+    },
+    {
+      "blob": "20adfecb985c17fa424c5fb92d0a18f70332998e",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "b9164adb7ae933e81c278cd40d2c529848494e22",
+      "representative_version": "4.4.0",
+      "methods": {
+        "cancelDownloadMetadata": 1850,
+        "addTorrent_impl": 2094,
+        "downloadMetadata": 2283,
+        "handleAddTorrentAlert": 4646,
+        "handleMetadataReceivedAlert": 4736
+      },
+      "metadata_tracking_insert_line": 2333,
+      "metadata_signal_line": 4755,
+      "tracking_profile": "downloaded-id-set"
+    },
+    {
+      "blob": "eaf18588fa113b92fc67d8499c76f8a30e41d155",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "4cb386af35bc81ff911c78a5b612857703f4af81",
+      "representative_version": "4.4.1",
+      "methods": {
+        "cancelDownloadMetadata": 1864,
+        "addTorrent_impl": 2108,
+        "downloadMetadata": 2297,
+        "handleAddTorrentAlert": 4770,
+        "handleMetadataReceivedAlert": 4860
+      },
+      "metadata_tracking_insert_line": 2347,
+      "metadata_signal_line": 4879,
+      "tracking_profile": "downloaded-id-set"
+    },
+    {
+      "blob": "d3cfcab3f7ff7c54c49327725c34723b59d3018d",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "ede7c8acbb79c1c6627fa03e8402b89f47711f70",
+      "representative_version": "4.4.2",
+      "methods": {
+        "cancelDownloadMetadata": 1863,
+        "addTorrent_impl": 2107,
+        "downloadMetadata": 2296,
+        "handleAddTorrentAlert": 4804,
+        "handleMetadataReceivedAlert": 4894
+      },
+      "metadata_tracking_insert_line": 2346,
+      "metadata_signal_line": 4913,
+      "tracking_profile": "downloaded-id-set"
+    },
+    {
+      "blob": "6aa665fcc95dd12e529a1cd52b1406e6556bc5a5",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "6c546df70bbbb5602ddb91fbbd0e3762e75472c3",
+      "representative_version": "4.4.3.1",
+      "methods": {
+        "cancelDownloadMetadata": 1864,
+        "addTorrent_impl": 2108,
+        "downloadMetadata": 2297,
+        "handleAddTorrentAlert": 4788,
+        "handleMetadataReceivedAlert": 4878
+      },
+      "metadata_tracking_insert_line": 2347,
+      "metadata_signal_line": 4897,
+      "tracking_profile": "downloaded-id-set"
+    },
+    {
+      "blob": "ece6f6ee8c12a614c5eaac85f7af2e9cff148d89",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "4a56c3f5df344c4984900352a800deefb504ae67",
+      "representative_version": "4.4.4",
+      "methods": {
+        "cancelDownloadMetadata": 1864,
+        "addTorrent_impl": 2108,
+        "downloadMetadata": 2297,
+        "handleAddTorrentAlert": 4816,
+        "handleMetadataReceivedAlert": 4906
+      },
+      "metadata_tracking_insert_line": 2347,
+      "metadata_signal_line": 4925,
+      "tracking_profile": "downloaded-id-set"
+    },
+    {
+      "blob": "c19d68348c978cb4b612f043c6dd43bbd50dd901",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "f9811ec3b0f727562c6fa5376e8a43ca8c8c8fa3",
+      "representative_version": "4.4.5",
+      "methods": {
+        "cancelDownloadMetadata": 1864,
+        "addTorrent_impl": 2108,
+        "downloadMetadata": 2297,
+        "handleAddTorrentAlert": 4816,
+        "handleMetadataReceivedAlert": 4906
+      },
+      "metadata_tracking_insert_line": 2347,
+      "metadata_signal_line": 4932,
+      "tracking_profile": "downloaded-id-set"
+    },
+    {
+      "blob": "9a5b3f44363208e7991e7327b6afcaf7a81fd7af",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "480e3f02cae0ad7b2463e7e188867d747487c0bb",
+      "representative_version": "4.5.0",
+      "methods": {
+        "cancelDownloadMetadata": 2302,
+        "addTorrent_impl": 2593,
+        "downloadMetadata": 2803,
+        "handleAddTorrentAlerts": 5032,
+        "handleMetadataReceivedAlert": 5319
+      },
+      "metadata_tracking_insert_line": 2849,
+      "metadata_signal_line": 5349,
+      "tracking_profile": "hybrid-id-set"
+    },
+    {
+      "blob": "25a8adfa57451ac5c3900d48b572ae0140033207",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "927732f1900efcc7a6102c605c513e9f4b7f6454",
+      "representative_version": "4.5.1",
+      "methods": {
+        "cancelDownloadMetadata": 2275,
+        "addTorrent_impl": 2566,
+        "downloadMetadata": 2776,
+        "handleAddTorrentAlerts": 5022,
+        "handleMetadataReceivedAlert": 5309
+      },
+      "metadata_tracking_insert_line": 2835,
+      "metadata_signal_line": 5339,
+      "tracking_profile": "hybrid-id-set"
+    },
+    {
+      "blob": "59a1eec9d28a59f52d402f3419853a0b433132ac",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "97853f31f25bd427b7f821f16c8b1d7131842db8",
+      "representative_version": "4.5.2",
+      "methods": {
+        "cancelDownloadMetadata": 2251,
+        "addTorrent_impl": 2540,
+        "downloadMetadata": 2750,
+        "handleAddTorrentAlerts": 4994,
+        "handleMetadataReceivedAlert": 5281
+      },
+      "metadata_tracking_insert_line": 2809,
+      "metadata_signal_line": 5308,
+      "tracking_profile": "hybrid-id-set"
+    },
+    {
+      "blob": "944322d9063727eedde3d775e8aa8d6208717ddb",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "c8763f08da080cd9a9ea22caafff999ee54cbaa2",
+      "representative_version": "4.5.4",
+      "methods": {
+        "cancelDownloadMetadata": 2253,
+        "addTorrent_impl": 2542,
+        "downloadMetadata": 2752,
+        "handleAddTorrentAlerts": 4996,
+        "handleMetadataReceivedAlert": 5286
+      },
+      "metadata_tracking_insert_line": 2811,
+      "metadata_signal_line": 5313,
+      "tracking_profile": "hybrid-id-set"
+    },
+    {
+      "blob": "6680ff95ada774285346df8ca663ac833b60bb10",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "7d7097b024788814cf74b05ca6857d074467285e",
+      "representative_version": "4.5.5",
+      "methods": {
+        "cancelDownloadMetadata": 2253,
+        "addTorrent_impl": 2542,
+        "downloadMetadata": 2752,
+        "handleAddTorrentAlerts": 5001,
+        "handleMetadataReceivedAlert": 5291
+      },
+      "metadata_tracking_insert_line": 2811,
+      "metadata_signal_line": 5318,
+      "tracking_profile": "hybrid-id-set"
+    },
+    {
+      "blob": "aeaa546985c47759d085a194593a9b6ae2eff22c",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "7bc49423c7e6a69554a27b75fdc2f4ea7606ad84",
+      "representative_version": "4.6.0",
+      "methods": {
+        "cancelDownloadMetadata": 2431,
+        "addTorrent_impl": 2725,
+        "downloadMetadata": 3044,
+        "handleAddTorrentAlerts": 5449,
+        "handleMetadataReceivedAlert": 5781
+      },
+      "metadata_tracking_insert_line": 3099,
+      "metadata_signal_line": 5808,
+      "tracking_profile": "async-handle-map"
+    },
+    {
+      "blob": "e1011777c0573d8bd71e461534db944d5c173455",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "92f810873a2ae2387ddcd82e657c7ba1741b0efe",
+      "representative_version": "4.6.1",
+      "methods": {
+        "cancelDownloadMetadata": 2431,
+        "addTorrent_impl": 2730,
+        "downloadMetadata": 3049,
+        "handleAddTorrentAlerts": 5454,
+        "handleMetadataReceivedAlert": 5786
+      },
+      "metadata_tracking_insert_line": 3104,
+      "metadata_signal_line": 5813,
+      "tracking_profile": "async-handle-map"
+    },
+    {
+      "blob": "725ad773580e7ed1573169d5d28092a815b5df84",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "1773b1ea05d60ccdb2c5185e48410267c5245632",
+      "representative_version": "4.6.2",
+      "methods": {
+        "cancelDownloadMetadata": 2433,
+        "addTorrent_impl": 2732,
+        "downloadMetadata": 3051,
+        "handleAddTorrentAlerts": 5456,
+        "handleMetadataReceivedAlert": 5788
+      },
+      "metadata_tracking_insert_line": 3106,
+      "metadata_signal_line": 5815,
+      "tracking_profile": "async-handle-map"
+    },
+    {
+      "blob": "730738dd24e2854fb84c0e9efb54a9b04e2ecd0a",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "cfa7a6db46e8376273ec9ae833cf637fe7670b4e",
+      "representative_version": "4.6.3",
+      "methods": {
+        "cancelDownloadMetadata": 2433,
+        "addTorrent_impl": 2733,
+        "downloadMetadata": 3052,
+        "handleAddTorrentAlerts": 5457,
+        "handleMetadataReceivedAlert": 5797
+      },
+      "metadata_tracking_insert_line": 3107,
+      "metadata_signal_line": 5824,
+      "tracking_profile": "async-handle-map"
+    },
+    {
+      "blob": "7ef150c0acbe05fc891ddee2ca563b3b989e3fb3",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "839bc696d066aca34ebd994ee1673c4b2d5afd7b",
+      "representative_version": "4.6.7",
+      "methods": {
+        "cancelDownloadMetadata": 2433,
+        "addTorrent_impl": 2733,
+        "downloadMetadata": 3060,
+        "handleAddTorrentAlerts": 5465,
+        "handleMetadataReceivedAlert": 5805
+      },
+      "metadata_tracking_insert_line": 3115,
+      "metadata_signal_line": 5832,
+      "tracking_profile": "async-handle-map"
+    },
+    {
+      "blob": "17c704442871aefd83b1f2110985c92fead1f438",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "cce295faeb27ebf9d57498ac5e35490c845b9d4f",
+      "representative_version": "5.0.0",
+      "methods": {
+        "cancelDownloadMetadata": 2467,
+        "addTorrent_impl": 2698,
+        "downloadMetadata": 3012,
+        "handleAddTorrentAlert": 5475,
+        "handleMetadataReceivedAlert": 5782
+      },
+      "metadata_tracking_insert_line": 3072,
+      "metadata_signal_line": 5809,
+      "tracking_profile": "async-handle-map"
+    },
+    {
+      "blob": "492bfac3b0421cae61e84c1188fe80fd00a7ce6a",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "94136262a84293da0d8504724e7143df0d0baa12",
+      "representative_version": "5.0.1",
+      "methods": {
+        "cancelDownloadMetadata": 2475,
+        "addTorrent_impl": 2706,
+        "downloadMetadata": 3021,
+        "handleAddTorrentAlert": 5513,
+        "handleMetadataReceivedAlert": 5820
+      },
+      "metadata_tracking_insert_line": 3081,
+      "metadata_signal_line": 5847,
+      "tracking_profile": "async-handle-map"
+    },
+    {
+      "blob": "295b6434b94a39a1b9f47aa7064d0321edee64f8",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "15b60912610d5a1e6712013079d3b2db4b78b85d",
+      "representative_version": "5.0.2",
+      "methods": {
+        "cancelDownloadMetadata": 2475,
+        "addTorrent_impl": 2706,
+        "downloadMetadata": 3021,
+        "handleAddTorrentAlert": 5533,
+        "handleMetadataReceivedAlert": 5840
+      },
+      "metadata_tracking_insert_line": 3081,
+      "metadata_signal_line": 5867,
+      "tracking_profile": "async-handle-map"
+    },
+    {
+      "blob": "edd6cc69607b4c582e0c1bafced78f7b4c8dd1f1",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "4b794a9930435a8c011601365667b9f7de9d1e64",
+      "representative_version": "5.0.5",
+      "methods": {
+        "cancelDownloadMetadata": 2476,
+        "addTorrent_impl": 2707,
+        "downloadMetadata": 3022,
+        "handleAddTorrentAlert": 5532,
+        "handleMetadataReceivedAlert": 5839
+      },
+      "metadata_tracking_insert_line": 3082,
+      "metadata_signal_line": 5866,
+      "tracking_profile": "async-handle-map"
+    },
+    {
+      "blob": "4dee5a91142ffdb08f5b0e871fd0a41a65439159",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "da87be2b12893dfb769df8124afeb064f099dc71",
+      "representative_version": "5.1.0",
+      "methods": {
+        "cancelDownloadMetadata": 2511,
+        "addTorrent_impl": 2742,
+        "downloadMetadata": 3067,
+        "handleAddTorrentAlert": 5687,
+        "handleMetadataReceivedAlert": 5994
+      },
+      "metadata_tracking_insert_line": 3127,
+      "metadata_signal_line": 6021,
+      "tracking_profile": "async-handle-map"
+    },
+    {
+      "blob": "da1419f49a19c3aab38723979c08f0400bf5b7ad",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "202ff8a099cfc1ca9421e7d30944b3c58a4a47cd",
+      "representative_version": "5.1.2",
+      "methods": {
+        "cancelDownloadMetadata": 2512,
+        "addTorrent_impl": 2743,
+        "downloadMetadata": 3077,
+        "handleAddTorrentAlert": 5697,
+        "handleMetadataReceivedAlert": 6006
+      },
+      "metadata_tracking_insert_line": 3137,
+      "metadata_signal_line": 6033,
+      "tracking_profile": "async-handle-map"
+    },
+    {
+      "blob": "b18c4ee8b7eea3976099e55c8d8b00db2cedd1c4",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "33e5e772200b5e2f9d23af8870ce7436ec216faa",
+      "representative_version": "5.1.4",
+      "methods": {
+        "cancelDownloadMetadata": 2512,
+        "addTorrent_impl": 2743,
+        "downloadMetadata": 3077,
+        "handleAddTorrentAlert": 5714,
+        "handleMetadataReceivedAlert": 6021
+      },
+      "metadata_tracking_insert_line": 3137,
+      "metadata_signal_line": 6048,
+      "tracking_profile": "async-handle-map"
+    },
+    {
+      "blob": "ef91d04ef372a1e31b764aad2c275ed8db31d122",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "7e8db603f207fec1ee5dc192cacf44fed264452c",
+      "representative_version": "5.2.1",
+      "methods": {
+        "cancelDownloadMetadata": 2553,
+        "addTorrent_impl": 2720,
+        "downloadMetadata": 3088,
+        "handleAddTorrentAlert": 5791,
+        "handleMetadataReceivedAlert": 5999
+      },
+      "metadata_tracking_insert_line": 3148,
+      "metadata_signal_line": 6039,
+      "tracking_profile": "async-alert-callback-map"
+    },
+    {
+      "blob": "5f3f101fd1ba7fb0082c0755d4b67fa67e562031",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "a1e4649cb8ae581925acc161dbab5cbc6584c542",
+      "representative_version": "5.2.4",
+      "methods": {
+        "cancelDownloadMetadata": 2558,
+        "addTorrent_impl": 2725,
+        "downloadMetadata": 3092,
+        "handleAddTorrentAlert": 5786,
+        "handleMetadataReceivedAlert": 5994
+      },
+      "metadata_tracking_insert_line": 3152,
+      "metadata_signal_line": 6034,
+      "tracking_profile": "async-alert-callback-map"
+    },
+    {
+      "blob": "ca5551ab1f06e25c53a38ae3d45138739f8d8101",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "9213075dd5f7b352208361c6a84c1c115efc898e",
+      "representative_version": "5.3.0",
+      "methods": {
+        "cancelDownloadMetadata": 2723,
+        "addTorrent_impl": 2887,
+        "downloadMetadata": 3267,
+        "handleAddTorrentAlert": 6117,
+        "handleMetadataReceivedAlert": 6337
+      },
+      "metadata_tracking_insert_line": 3327,
+      "metadata_signal_line": 6377,
+      "tracking_profile": "async-alert-callback-map"
+    },
+    {
+      "blob": "a203687302e0d7816193929ff5ae8982294f0e19",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+      "representative_version": "5.3.1",
+      "methods": {
+        "cancelDownloadMetadata": 2727,
+        "addTorrent_impl": 2891,
+        "downloadMetadata": 3271,
+        "handleAddTorrentAlert": 6123,
+        "handleMetadataReceivedAlert": 6343
+      },
+      "metadata_tracking_insert_line": 3331,
+      "metadata_signal_line": 6383,
+      "tracking_profile": "async-alert-callback-map"
+    }
+  ],
+  "controller_sources": [
+    {
+      "blob": "e4bd35d786a1b7ebb76a357483e90424b4ef8143",
+      "metadata_endpoints": false,
+      "methods": {}
+    },
+    {
+      "blob": "2e991256f118fb94d1e24a22739c9dc37f58a91c",
+      "metadata_endpoints": false,
+      "methods": {}
+    },
+    {
+      "blob": "cdb5fd0045a203cff46f35f42bb45e5f321b4739",
+      "metadata_endpoints": false,
+      "methods": {}
+    },
+    {
+      "blob": "0b23e1e948c9436f2990e7fdfd1daa2167918a85",
+      "metadata_endpoints": false,
+      "methods": {}
+    },
+    {
+      "blob": "660bcab8cb05b718eb4663c74d900b6b21af0680",
+      "metadata_endpoints": false,
+      "methods": {}
+    },
+    {
+      "blob": "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+      "metadata_endpoints": false,
+      "methods": {}
+    },
+    {
+      "blob": "cd7535344c1a5c33e3c44db03c73ffb608a7d0d6",
+      "metadata_endpoints": false,
+      "methods": {}
+    },
+    {
+      "blob": "258039465a6ee33a9fc0ceb905e5adaa8a87daca",
+      "metadata_endpoints": false,
+      "methods": {}
+    },
+    {
+      "blob": "d5b92a57cff2f69c0be67a2c4f7a3b4b94f2cbb6",
+      "metadata_endpoints": false,
+      "methods": {}
+    },
+    {
+      "blob": "d969428b1fabdc9943f221b182c3e34ed876cd73",
+      "metadata_endpoints": false,
+      "methods": {}
+    },
+    {
+      "blob": "0ca427db36e2e4050de15ebbda553d8391efb139",
+      "metadata_endpoints": false,
+      "methods": {}
+    },
+    {
+      "blob": "5e93fb4b334facea3e0b80bfb79ba5a563d63e30",
+      "metadata_endpoints": false,
+      "methods": {}
+    },
+    {
+      "blob": "e8149dd5b0e8cf8d8de256ffb813aaed6617b30e",
+      "metadata_endpoints": false,
+      "methods": {}
+    },
+    {
+      "blob": "45edc13e194ae349585ca4bdb34289c730d5c417",
+      "metadata_endpoints": false,
+      "methods": {}
+    },
+    {
+      "blob": "98f65895c0338614e1cee2bf3f084cbb82b14f18",
+      "metadata_endpoints": false,
+      "methods": {}
+    },
+    {
+      "blob": "8596b112f56ed92f7269d788cd7f2a4d4e4748fd",
+      "metadata_endpoints": false,
+      "methods": {}
+    },
+    {
+      "blob": "46dc235281de29303f29b924e79bd47335d2fac5",
+      "metadata_endpoints": false,
+      "methods": {}
+    },
+    {
+      "blob": "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+      "metadata_endpoints": false,
+      "methods": {}
+    },
+    {
+      "blob": "72483e09d92c465ed797193bd8b822d0519e92be",
+      "metadata_endpoints": false,
+      "methods": {}
+    },
+    {
+      "blob": "6ede337e5f088f049ebe9aaf6473c936823e2aff",
+      "metadata_endpoints": false,
+      "methods": {}
+    },
+    {
+      "blob": "6080febeae322ea3a468711cea6c54fad3af14cf",
+      "metadata_endpoints": false,
+      "methods": {}
+    },
+    {
+      "blob": "57799f9e4227fd14f66d5fda6c6bd756d1588fd0",
+      "metadata_endpoints": false,
+      "methods": {}
+    },
+    {
+      "blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "metadata_endpoints": false,
+      "methods": {}
+    },
+    {
+      "blob": "74272921be72db88ea4bbe5f9c7764862b160fc1",
+      "metadata_endpoints": false,
+      "methods": {}
+    },
+    {
+      "blob": "0a0bc884c41c56c7692dfe2fb0796d606a399fe6",
+      "metadata_endpoints": false,
+      "methods": {}
+    },
+    {
+      "blob": "324bb89d6fbad27e72809d87099018d9ea8b2e1c",
+      "metadata_endpoints": false,
+      "methods": {}
+    },
+    {
+      "blob": "39e536867fd72613fe2ee502294cca770ad4ffee",
+      "metadata_endpoints": false,
+      "methods": {}
+    },
+    {
+      "blob": "5a529eb6691696149d6c777fb226a23d6630c0cc",
+      "metadata_endpoints": true,
+      "methods": {
+        "fetchMetadataAction": [
+          2167,
+          2249,
+          "1645e7f7"
+        ],
+        "parseMetadataAction": [
+          2251,
+          2274,
+          "f4dbc056"
+        ],
+        "saveMetadataAction": [
+          2276,
+          2305,
+          "8018bdd5"
+        ],
+        "onDownloadFinished": [
+          2307,
+          2334,
+          "2dff7edf"
+        ],
+        "onMetadataDownloaded": [
+          2336,
+          2354,
+          "14f60a99"
+        ],
+        "onSearchPluginTorrentDownloaded": [
+          2356,
+          2375,
+          "f7d28638"
+        ],
+        "cacheTorrentFile": [
+          2377,
+          2391,
+          "36eee926"
+        ],
+        "cacheMagnetURI": [
+          2393,
+          2404,
+          "a2846ea4"
+        ]
+      },
+      "add_cache_lines": [
+        1176,
+        1182,
+        1238,
+        1239
+      ],
+      "source_decoding": "explicit-percent-decode",
+      "invalid_source_cache": false
+    },
+    {
+      "blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "metadata_endpoints": true,
+      "methods": {
+        "fetchMetadataAction": [
+          2167,
+          2249,
+          "1645e7f7"
+        ],
+        "parseMetadataAction": [
+          2251,
+          2274,
+          "f4dbc056"
+        ],
+        "saveMetadataAction": [
+          2276,
+          2305,
+          "8018bdd5"
+        ],
+        "onDownloadFinished": [
+          2307,
+          2334,
+          "2dff7edf"
+        ],
+        "onMetadataDownloaded": [
+          2336,
+          2354,
+          "14f60a99"
+        ],
+        "onSearchPluginTorrentDownloaded": [
+          2356,
+          2375,
+          "f7d28638"
+        ],
+        "cacheTorrentFile": [
+          2377,
+          2391,
+          "36eee926"
+        ],
+        "cacheMagnetURI": [
+          2393,
+          2404,
+          "a2846ea4"
+        ]
+      },
+      "add_cache_lines": [
+        1176,
+        1182,
+        1238,
+        1239
+      ],
+      "source_decoding": "explicit-percent-decode",
+      "invalid_source_cache": false
+    },
+    {
+      "blob": "e5c17d3e1ba754d3e09fc70e8845d3c68b0803cd",
+      "metadata_endpoints": true,
+      "methods": {
+        "fetchMetadataAction": [
+          2270,
+          2357,
+          "78e4de3e"
+        ],
+        "parseMetadataAction": [
+          2359,
+          2382,
+          "f4dbc056"
+        ],
+        "saveMetadataAction": [
+          2384,
+          2413,
+          "8018bdd5"
+        ],
+        "onDownloadFinished": [
+          2463,
+          2490,
+          "2dff7edf"
+        ],
+        "onMetadataDownloaded": [
+          2492,
+          2510,
+          "14f60a99"
+        ],
+        "onSearchPluginTorrentDownloaded": [
+          2512,
+          2531,
+          "f7d28638"
+        ],
+        "cacheTorrentFile": [
+          2533,
+          2549,
+          "ab1e927b"
+        ],
+        "cacheMagnetURI": [
+          2551,
+          2562,
+          "a2846ea4"
+        ]
+      },
+      "add_cache_lines": [
+        1248,
+        1254,
+        1310,
+        1311
+      ],
+      "source_decoding": "explicit-percent-decode",
+      "invalid_source_cache": true
+    },
+    {
+      "blob": "3bcc486ea07d312c821071c89500e5f3070c2bcc",
+      "metadata_endpoints": true,
+      "methods": {
+        "fetchMetadataAction": [
+          2270,
+          2357,
+          "4bdd4c26"
+        ],
+        "parseMetadataAction": [
+          2359,
+          2382,
+          "f4dbc056"
+        ],
+        "saveMetadataAction": [
+          2384,
+          2413,
+          "151cb6d1"
+        ],
+        "onDownloadFinished": [
+          2463,
+          2490,
+          "2dff7edf"
+        ],
+        "onMetadataDownloaded": [
+          2492,
+          2510,
+          "14f60a99"
+        ],
+        "onSearchPluginTorrentDownloaded": [
+          2512,
+          2531,
+          "f7d28638"
+        ],
+        "cacheTorrentFile": [
+          2533,
+          2549,
+          "ab1e927b"
+        ],
+        "cacheMagnetURI": [
+          2551,
+          2562,
+          "a2846ea4"
+        ]
+      },
+      "add_cache_lines": [
+        1248,
+        1254,
+        1310,
+        1311
+      ],
+      "source_decoding": "already-decoded",
+      "invalid_source_cache": true
+    }
+  ],
+  "manager_sources": [
+    {
+      "blob": "bce47d6ab615fb5892375bcc8ccc8bf00dc5f8c2",
+      "versions": [
+        "5.2.0",
+        "5.2.1",
+        "5.2.2",
+        "5.2.3"
+      ],
+      "methods": {
+        "addTorrent": 54,
+        "addTorrentToSession": 99,
+        "onDownloadFinished": 109,
+        "onSessionTorrentAdded": 133,
+        "onSessionAddTorrentFailed": 144,
+        "processTorrent": 204
+      }
+    },
+    {
+      "blob": "c4e69dd07ac28a28352ca93f2b1aeeda36ad784c",
+      "versions": [
+        "5.2.4"
+      ],
+      "methods": {
+        "addTorrent": 54,
+        "addTorrentToSession": 102,
+        "onDownloadFinished": 112,
+        "onSessionTorrentAdded": 136,
+        "onSessionAddTorrentFailed": 147,
+        "processTorrent": 207
+      }
+    },
+    {
+      "blob": "c9668dcde9a4ea6d260d2f8bd3c292ad4c85025c",
+      "versions": [
+        "5.3.0",
+        "5.3.1"
+      ],
+      "methods": {
+        "addTorrent": 54,
+        "addTorrentToSession": 102,
+        "onDownloadFinished": 112,
+        "onSessionTorrentAdded": 136,
+        "onSessionDuplicateTorrentDetected": 147,
+        "onSessionAddTorrentFailed": 160,
+        "processTorrent": 220
+      }
+    }
+  ],
+  "manager_path": "src/base/addtorrentmanager.cpp",
+  "controller_path": "src/webui/api/torrentscontroller.cpp",
+  "fingerprint_note": "Third element of method range is a 32-bit FNV-1a-style fingerprint of exact extracted function text; for grouping only, not cryptographic proof.",
+  "header_samples": [
+    {
+      "version": "5.2.0",
+      "blob": "d3ef62a9dda9a2d421b12c293caadea86b458486",
+      "path": "src/webui/api/torrentscontroller.h",
+      "lines": [
+        118,
+        119,
+        120,
+        129,
+        130,
+        131
+      ]
+    },
+    {
+      "version": "5.3.1",
+      "blob": "4eb102e89ff93de90a7fd93e94c88ea35dff3658",
+      "path": "src/webui/api/torrentscontroller.h",
+      "lines": [
+        118,
+        119,
+        120,
+        130,
+        131,
+        132,
+        133
+      ]
+    }
+  ],
+  "representative_contexts": [
+    {
+      "version": "4.1.0",
+      "blob": "b8189d1266fcbd2ff90d2d000b1f9474715452a0",
+      "ranges": [
+        [
+          1947,
+          1965
+        ],
+        [
+          2124,
+          2145
+        ],
+        [
+          2255,
+          2304
+        ],
+        [
+          4103,
+          4119
+        ],
+        [
+          4154,
+          4164
+        ]
+      ]
+    },
+    {
+      "version": "4.3.5",
+      "blob": "99439a36050b272f7ee16f852ab6a3e7aec6cd3f",
+      "ranges": [
+        [
+          1880,
+          1889
+        ],
+        [
+          2111,
+          2141
+        ],
+        [
+          2264,
+          2319
+        ],
+        [
+          4628,
+          4641
+        ],
+        [
+          4710,
+          4731
+        ]
+      ]
+    },
+    {
+      "version": "5.3.1",
+      "blob": "a203687302e0d7816193929ff5ae8982294f0e19",
+      "ranges": [
+        [
+          2727,
+          2752
+        ],
+        [
+          2891,
+          2929
+        ],
+        [
+          3271,
+          3361
+        ],
+        [
+          6123,
+          6131
+        ],
+        [
+          6343,
+          6385
+        ]
+      ]
+    }
+  ],
+  "findings": [
+    "Native metadata preloading exists long before Web API metadata endpoints. Legacy 4.1.0 preloads a hidden forced upload-mode torrent, can promote its handle, or removes it and emits metadata on removal. 4.3.5 instead cancels the preload before normal addition to honor user options, and emits metadata directly after removing the hidden handle. Do not infer public API availability from internal session functions.",
+    "Tracking evolves from loaded metadata map to ID sets and hybrid ID tracking, then asynchronous handle placeholders (4.6.0+) and queued alert callbacks (5.2+). Representative 5.3.1 cancellation erases the entry before checking handle validity; metadata completion removes both known hybrid aliases and emits downloaded metadata. Late alert/cancellation race and exact lifetime effects require live or deeper review.",
+    "None of the 27 pre-5.2 controller blobs contain fetchMetadataAction, parseMetadataAction, saveMetadataAction or these two controller cache members. All four 5.2+ controller blobs implement the three endpoints. Availability is not proof of endpoint method/authentication, payload shape or cache lifetime.",
+    "fetchMetadata checks completed descriptor cache, existing transfer metadata, known/in-flight torrent, then starts metadata retrieval; HTTP URLs without known identity are deduplicated in the request set and may use server search downloader. Async result is not a successful metadata fetch. parseMetadata loads multipart torrent descriptors, inserts by TorrentID and returns serialized info array. saveMetadata resolves source identity, rejects unknown sources or unavailable cached info, and serializes a torrent from the cached descriptor. Existing transfer metadata returned by fetchMetadata does not by itself populate this cache.",
+    "In 5.2.0 through 5.3.0 fetch/save explicitly percent-decode source after parameter retrieval; 5.3.1 uses the parameter as supplied. Do not blindly double encode. 5.3.0 introduces invalid-source tracking for downloaded invalid torrent files, removed on a successful file parse; this is not a general network failure cache.",
+    "URL addition checks source/metadata cache, validates nonempty filePriorities count against cached metadata, and rejects nonempty priorities when metadata has not been fetched. Cache entries are removed after the normal URL processing branch even when addition reports failure; exception exits are separate. A returned ID is not proof that async libtorrent insertion finished. The controller can update an existing v1-keyed cached descriptor when hybrid metadata arrives; do not assume automatic rekeying.",
+    "All seven modern releases use three manager sources. Representative 5.3.1 URL add accepts an already-pending source, schedules download with file-size limit, tracks original parameters and processes torrent bytes or a magnet redirect in callback. Separate session-added, duplicate and failed signals are correlated by infohash; 5.3.0 introduces dedicated duplicate notification in this manager. These internal notifications are not automatically exposed through the add HTTP response."
+  ],
+  "client_policy": [
+    "Use version-gated metadata preflight in Phase 4 only on confirmed supporting servers; retain direct add and post-add content workflow on older servers without fabricating preflight support.",
+    "Treat async metadata/add responses as pending, not proof of transfer creation; reconcile via authenticated refresh and bounded observation. Do not retry a mutation blindly.",
+    "Scope preflight state to originating server and input; preserve exact source identity and version-specific encoding. Keep existing-transfer metadata separate from confirmed cached descriptor availability, and require fresh server evidence before applying cached file priorities.",
+    "No runtime changes in this checkpoint. Current RemoteSession addition flow does not call these metadata endpoints; future implementation needs authenticated functional tests and graphical verification."
+  ],
+  "pending": [
+    "Exact metadata JSON serialization, HTTP status mapping, controller instance/cache lifetime and invalidation, cancellation races, SSL/search downloader transitive semantics and full historical session method-body differences where only indexed.",
+    "Live 5.2+/legacy integration verification; explicit Phase 4 metadata preflight implementation.",
+    "Category normalization/mutation, remaining API families and numeric edge cases already recorded in earlier audits."
+  ]
+}
