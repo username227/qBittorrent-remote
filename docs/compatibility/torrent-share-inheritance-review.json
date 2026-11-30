@@ -1,0 +1,1103 @@
+{
+  "schema": 1,
+  "status": "source-reviewed-partial",
+  "scope": "Direct global and recursive category share-limit getter bodies in every locked session source; cross-reference prior torrent getter evidence. This is not a complete audit of configuration mutation, parent path normalization or periodic enforcement.",
+  "counts": {
+    "releases": 68,
+    "session_blobs": 50,
+    "profiles": 5
+  },
+  "releases": [
+    {
+      "version": "4.1.0",
+      "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+      "session_blob": "b8189d1266fcbd2ff90d2d000b1f9474715452a0",
+      "variant": 0
+    },
+    {
+      "version": "4.1.1",
+      "commit": "ea5a29018fba738223d0f1143ac97722e3ee9b5f",
+      "session_blob": "d5b8cdd0ce49644cdc43a200d6dbfaaf2451a0da",
+      "variant": 0
+    },
+    {
+      "version": "4.1.2",
+      "commit": "d1ebbcb35d8833dabcb5130609f2d37dec1b4f66",
+      "session_blob": "3d8d8040ae5a0287805e858478266b7dd6d67867",
+      "variant": 0
+    },
+    {
+      "version": "4.1.3",
+      "commit": "a574c4a70a5a3293d2f6135952c301d930d23627",
+      "session_blob": "441c0e5760e4d74ed95ce6bcb7c24e96821c83a4",
+      "variant": 0
+    },
+    {
+      "version": "4.1.4",
+      "commit": "0061b752001e2d5c60b88f736e46685a64ea6bb9",
+      "session_blob": "d3f00b02b616bef8dd4f4000bdcf057d0b2ac7a5",
+      "variant": 0
+    },
+    {
+      "version": "4.1.5",
+      "commit": "3f0e0a319a6f4833b238842744ed1f37104fcd4c",
+      "session_blob": "08ef4ec604e5c73d8a683774343c7a628d765c93",
+      "variant": 0
+    },
+    {
+      "version": "4.1.6",
+      "commit": "ea7e47d11328f408ba435bafaf618b483851c651",
+      "session_blob": "2594d9b3c5d5cf2d3c1b0ca8f791d6301f177e66",
+      "variant": 0
+    },
+    {
+      "version": "4.1.7",
+      "commit": "05a82afeb6c927bfc0cda4fe8fb25ecc3faecd86",
+      "session_blob": "3c2367150495516825a7d5c8db65fd4affa13cae",
+      "variant": 0
+    },
+    {
+      "version": "4.1.8",
+      "commit": "359b4649583564407628ebdac234a71c2f25e4dc",
+      "session_blob": "3c2367150495516825a7d5c8db65fd4affa13cae",
+      "variant": 0
+    },
+    {
+      "version": "4.1.9",
+      "commit": "7825d8627f8be4682167bbe091870edad9dc33b6",
+      "session_blob": "9bc5125ef7aeebd17cd52d97fe4c581ff307ff39",
+      "variant": 0
+    },
+    {
+      "version": "4.1.9.1",
+      "commit": "eea38e7c9ecb1e1df5e889cb42fc93d3f79d429f",
+      "session_blob": "9bc5125ef7aeebd17cd52d97fe4c581ff307ff39",
+      "variant": 0
+    },
+    {
+      "version": "4.2.0",
+      "commit": "912b0767071f564646e9ced06a8382b0d67423b8",
+      "session_blob": "1c4e854de919987b2843920ed2c44d99f996eb89",
+      "variant": 0
+    },
+    {
+      "version": "4.2.1",
+      "commit": "118af03534e5ded6d3c8323b5dbeeff57b177193",
+      "session_blob": "a4cf15107b6c16158f7cdc1fc0548b4fd1a60a6a",
+      "variant": 0
+    },
+    {
+      "version": "4.2.2",
+      "commit": "3c17ad566c94a92b6beefae119db3da5cb26456e",
+      "session_blob": "0115c232c5383f28c34eeff8a0241faba70a9d7b",
+      "variant": 0
+    },
+    {
+      "version": "4.2.3",
+      "commit": "29e9594859151b774ee5f2f18a989a91d541b6f2",
+      "session_blob": "3b31b97e08e88da7ab91907b8599ed00d3a6debf",
+      "variant": 0
+    },
+    {
+      "version": "4.2.4",
+      "commit": "50f676c30507ece9fca6cc2bf61cf5fe79cf46c2",
+      "session_blob": "9995f649d50cdd88e3ec3043aa00742021b3d528",
+      "variant": 0
+    },
+    {
+      "version": "4.2.5",
+      "commit": "2c65b796401f924d6889aadde958de3d2846bb4b",
+      "session_blob": "1a3aaa33287f3c5b06961c8cc63581c548bde800",
+      "variant": 0
+    },
+    {
+      "version": "4.3.0",
+      "commit": "b925cffddb386b2ca10e58fc9c55d99721cfa2ff",
+      "session_blob": "6c44bb8aa0b7a34fee506ac4dfcfcd5b35305d78",
+      "variant": 0
+    },
+    {
+      "version": "4.3.0.1",
+      "commit": "f09ee1b3986e51b9e0a63cefd361e9702a108a24",
+      "session_blob": "6c44bb8aa0b7a34fee506ac4dfcfcd5b35305d78",
+      "variant": 0
+    },
+    {
+      "version": "4.3.1",
+      "commit": "587688634561b17229a6f5951478cbdd5ae0c128",
+      "session_blob": "81c61df5df688ec1f9176fce45bf7441a01cef0d",
+      "variant": 0
+    },
+    {
+      "version": "4.3.2",
+      "commit": "abb854a1e6309bec8ddbcccd7c550cd07c13c16e",
+      "session_blob": "dec17fafc5adeff0e16c287738a9ac9682ada49e",
+      "variant": 0
+    },
+    {
+      "version": "4.3.3",
+      "commit": "da0b276d5fc4582f40e6fc8f17883083d2662316",
+      "session_blob": "087c0d34c92a0fbc393671070c9a1ed7f5f8092d",
+      "variant": 0
+    },
+    {
+      "version": "4.3.4",
+      "commit": "f7e6b964931c305c4a341c75e4b32e4e7b1443ce",
+      "session_blob": "99439a36050b272f7ee16f852ab6a3e7aec6cd3f",
+      "variant": 0
+    },
+    {
+      "version": "4.3.4.1",
+      "commit": "332b173e080aa2deb2933eb848298fd98b71514b",
+      "session_blob": "99439a36050b272f7ee16f852ab6a3e7aec6cd3f",
+      "variant": 0
+    },
+    {
+      "version": "4.3.5",
+      "commit": "063844ed44bffd3fbf2ac2792590ba47bf3fb78e",
+      "session_blob": "99439a36050b272f7ee16f852ab6a3e7aec6cd3f",
+      "variant": 0
+    },
+    {
+      "version": "4.3.6",
+      "commit": "ac8105c304b84c77b7b72fbf4547e7ad977d44fc",
+      "session_blob": "bd804bddf4e0f08fba3c7b9ce08597dc6adeafdf",
+      "variant": 0
+    },
+    {
+      "version": "4.3.7",
+      "commit": "0415c0c6f87d0093811f03c99d0e8cefe6945347",
+      "session_blob": "4cce40e92d52d9d700c48d9e5ea5fdb59192b76d",
+      "variant": 0
+    },
+    {
+      "version": "4.3.8",
+      "commit": "9392ce436db5e9ed4e5ce68d9fe1f279f0b89b9f",
+      "session_blob": "19aad6868007748bd86894b8b192f587af0994d6",
+      "variant": 0
+    },
+    {
+      "version": "4.3.9",
+      "commit": "01519b5e77d2a1e577ebc0c4291611fc37df0d4a",
+      "session_blob": "19aad6868007748bd86894b8b192f587af0994d6",
+      "variant": 0
+    },
+    {
+      "version": "4.4.0",
+      "commit": "b9164adb7ae933e81c278cd40d2c529848494e22",
+      "session_blob": "20adfecb985c17fa424c5fb92d0a18f70332998e",
+      "variant": 0
+    },
+    {
+      "version": "4.4.1",
+      "commit": "4cb386af35bc81ff911c78a5b612857703f4af81",
+      "session_blob": "eaf18588fa113b92fc67d8499c76f8a30e41d155",
+      "variant": 0
+    },
+    {
+      "version": "4.4.2",
+      "commit": "ede7c8acbb79c1c6627fa03e8402b89f47711f70",
+      "session_blob": "d3cfcab3f7ff7c54c49327725c34723b59d3018d",
+      "variant": 0
+    },
+    {
+      "version": "4.4.3",
+      "commit": "9ed9ffcaf22f281b426cf0ccc524218631bf9bf1",
+      "session_blob": "6aa665fcc95dd12e529a1cd52b1406e6556bc5a5",
+      "variant": 0
+    },
+    {
+      "version": "4.4.3.1",
+      "commit": "6c546df70bbbb5602ddb91fbbd0e3762e75472c3",
+      "session_blob": "6aa665fcc95dd12e529a1cd52b1406e6556bc5a5",
+      "variant": 0
+    },
+    {
+      "version": "4.4.4",
+      "commit": "4a56c3f5df344c4984900352a800deefb504ae67",
+      "session_blob": "ece6f6ee8c12a614c5eaac85f7af2e9cff148d89",
+      "variant": 0
+    },
+    {
+      "version": "4.4.5",
+      "commit": "f9811ec3b0f727562c6fa5376e8a43ca8c8c8fa3",
+      "session_blob": "c19d68348c978cb4b612f043c6dd43bbd50dd901",
+      "variant": 0
+    },
+    {
+      "version": "4.5.0",
+      "commit": "480e3f02cae0ad7b2463e7e188867d747487c0bb",
+      "session_blob": "9a5b3f44363208e7991e7327b6afcaf7a81fd7af",
+      "variant": 0
+    },
+    {
+      "version": "4.5.1",
+      "commit": "927732f1900efcc7a6102c605c513e9f4b7f6454",
+      "session_blob": "25a8adfa57451ac5c3900d48b572ae0140033207",
+      "variant": 0
+    },
+    {
+      "version": "4.5.2",
+      "commit": "97853f31f25bd427b7f821f16c8b1d7131842db8",
+      "session_blob": "59a1eec9d28a59f52d402f3419853a0b433132ac",
+      "variant": 0
+    },
+    {
+      "version": "4.5.3",
+      "commit": "04bd33e5b3754c7e070a9fa0cb5df294ac57b219",
+      "session_blob": "944322d9063727eedde3d775e8aa8d6208717ddb",
+      "variant": 0
+    },
+    {
+      "version": "4.5.4",
+      "commit": "c8763f08da080cd9a9ea22caafff999ee54cbaa2",
+      "session_blob": "944322d9063727eedde3d775e8aa8d6208717ddb",
+      "variant": 0
+    },
+    {
+      "version": "4.5.5",
+      "commit": "7d7097b024788814cf74b05ca6857d074467285e",
+      "session_blob": "6680ff95ada774285346df8ca663ac833b60bb10",
+      "variant": 0
+    },
+    {
+      "version": "4.6.0",
+      "commit": "7bc49423c7e6a69554a27b75fdc2f4ea7606ad84",
+      "session_blob": "aeaa546985c47759d085a194593a9b6ae2eff22c",
+      "variant": 1
+    },
+    {
+      "version": "4.6.1",
+      "commit": "92f810873a2ae2387ddcd82e657c7ba1741b0efe",
+      "session_blob": "e1011777c0573d8bd71e461534db944d5c173455",
+      "variant": 1
+    },
+    {
+      "version": "4.6.2",
+      "commit": "1773b1ea05d60ccdb2c5185e48410267c5245632",
+      "session_blob": "725ad773580e7ed1573169d5d28092a815b5df84",
+      "variant": 1
+    },
+    {
+      "version": "4.6.3",
+      "commit": "cfa7a6db46e8376273ec9ae833cf637fe7670b4e",
+      "session_blob": "730738dd24e2854fb84c0e9efb54a9b04e2ecd0a",
+      "variant": 1
+    },
+    {
+      "version": "4.6.4",
+      "commit": "785320e7f6a5e228caf817b01dca69da0b83a012",
+      "session_blob": "7ef150c0acbe05fc891ddee2ca563b3b989e3fb3",
+      "variant": 1
+    },
+    {
+      "version": "4.6.5",
+      "commit": "5e81347933adec219dab27a503f8dc9c4a1c522d",
+      "session_blob": "7ef150c0acbe05fc891ddee2ca563b3b989e3fb3",
+      "variant": 1
+    },
+    {
+      "version": "4.6.6",
+      "commit": "c01265c4cffe98db2ee2fba651f7f254ca8afbec",
+      "session_blob": "7ef150c0acbe05fc891ddee2ca563b3b989e3fb3",
+      "variant": 1
+    },
+    {
+      "version": "4.6.7",
+      "commit": "839bc696d066aca34ebd994ee1673c4b2d5afd7b",
+      "session_blob": "7ef150c0acbe05fc891ddee2ca563b3b989e3fb3",
+      "variant": 1
+    },
+    {
+      "version": "5.0.0",
+      "commit": "cce295faeb27ebf9d57498ac5e35490c845b9d4f",
+      "session_blob": "17c704442871aefd83b1f2110985c92fead1f438",
+      "variant": 2
+    },
+    {
+      "version": "5.0.1",
+      "commit": "94136262a84293da0d8504724e7143df0d0baa12",
+      "session_blob": "492bfac3b0421cae61e84c1188fe80fd00a7ce6a",
+      "variant": 2
+    },
+    {
+      "version": "5.0.2",
+      "commit": "15b60912610d5a1e6712013079d3b2db4b78b85d",
+      "session_blob": "295b6434b94a39a1b9f47aa7064d0321edee64f8",
+      "variant": 2
+    },
+    {
+      "version": "5.0.3",
+      "commit": "0188e11dd7ece1ee8b6004145c4437d7455745d4",
+      "session_blob": "edd6cc69607b4c582e0c1bafced78f7b4c8dd1f1",
+      "variant": 2
+    },
+    {
+      "version": "5.0.4",
+      "commit": "100ee5dbe0eacfff30147ad1ee666d5c5eb35eb5",
+      "session_blob": "edd6cc69607b4c582e0c1bafced78f7b4c8dd1f1",
+      "variant": 2
+    },
+    {
+      "version": "5.0.5",
+      "commit": "4b794a9930435a8c011601365667b9f7de9d1e64",
+      "session_blob": "edd6cc69607b4c582e0c1bafced78f7b4c8dd1f1",
+      "variant": 2
+    },
+    {
+      "version": "5.1.0",
+      "commit": "da87be2b12893dfb769df8124afeb064f099dc71",
+      "session_blob": "4dee5a91142ffdb08f5b0e871fd0a41a65439159",
+      "variant": 2
+    },
+    {
+      "version": "5.1.1",
+      "commit": "ea9f3800ce70ded6db66b2c9f0d2f0513399e969",
+      "session_blob": "da1419f49a19c3aab38723979c08f0400bf5b7ad",
+      "variant": 2
+    },
+    {
+      "version": "5.1.2",
+      "commit": "202ff8a099cfc1ca9421e7d30944b3c58a4a47cd",
+      "session_blob": "da1419f49a19c3aab38723979c08f0400bf5b7ad",
+      "variant": 2
+    },
+    {
+      "version": "5.1.3",
+      "commit": "6ede4e49ff1432ade8a75d37daf076b6000e2a57",
+      "session_blob": "b18c4ee8b7eea3976099e55c8d8b00db2cedd1c4",
+      "variant": 2
+    },
+    {
+      "version": "5.1.4",
+      "commit": "33e5e772200b5e2f9d23af8870ce7436ec216faa",
+      "session_blob": "b18c4ee8b7eea3976099e55c8d8b00db2cedd1c4",
+      "variant": 2
+    },
+    {
+      "version": "5.2.0",
+      "commit": "b2270f7f6fec1b10117564f642b961621ae0058a",
+      "session_blob": "ef91d04ef372a1e31b764aad2c275ed8db31d122",
+      "variant": 3
+    },
+    {
+      "version": "5.2.1",
+      "commit": "7e8db603f207fec1ee5dc192cacf44fed264452c",
+      "session_blob": "ef91d04ef372a1e31b764aad2c275ed8db31d122",
+      "variant": 3
+    },
+    {
+      "version": "5.2.2",
+      "commit": "89aad1aad9fc7d819a28db3dc01f19c6b1f1be8c",
+      "session_blob": "5f3f101fd1ba7fb0082c0755d4b67fa67e562031",
+      "variant": 3
+    },
+    {
+      "version": "5.2.3",
+      "commit": "0b63c3d17373f6132ea211c9dcd4241284ccdfaf",
+      "session_blob": "5f3f101fd1ba7fb0082c0755d4b67fa67e562031",
+      "variant": 3
+    },
+    {
+      "version": "5.2.4",
+      "commit": "a1e4649cb8ae581925acc161dbab5cbc6584c542",
+      "session_blob": "5f3f101fd1ba7fb0082c0755d4b67fa67e562031",
+      "variant": 3
+    },
+    {
+      "version": "5.3.0",
+      "commit": "9213075dd5f7b352208361c6a84c1c115efc898e",
+      "session_blob": "ca5551ab1f06e25c53a38ae3d45138739f8d8101",
+      "variant": 4
+    },
+    {
+      "version": "5.3.1",
+      "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+      "session_blob": "a203687302e0d7816193929ff5ae8982294f0e19",
+      "variant": 4
+    }
+  ],
+  "variants": [
+    {
+      "id": "global-ratio-time",
+      "first_release": "4.1.0",
+      "methods": [
+        "globalMaxRatio",
+        "globalMaxSeedingMinutes"
+      ],
+      "blobs": [
+        "b8189d1266fcbd2ff90d2d000b1f9474715452a0",
+        "d5b8cdd0ce49644cdc43a200d6dbfaaf2451a0da",
+        "3d8d8040ae5a0287805e858478266b7dd6d67867",
+        "441c0e5760e4d74ed95ce6bcb7c24e96821c83a4",
+        "d3f00b02b616bef8dd4f4000bdcf057d0b2ac7a5",
+        "08ef4ec604e5c73d8a683774343c7a628d765c93",
+        "2594d9b3c5d5cf2d3c1b0ca8f791d6301f177e66",
+        "3c2367150495516825a7d5c8db65fd4affa13cae",
+        "9bc5125ef7aeebd17cd52d97fe4c581ff307ff39",
+        "1c4e854de919987b2843920ed2c44d99f996eb89",
+        "a4cf15107b6c16158f7cdc1fc0548b4fd1a60a6a",
+        "0115c232c5383f28c34eeff8a0241faba70a9d7b",
+        "3b31b97e08e88da7ab91907b8599ed00d3a6debf",
+        "9995f649d50cdd88e3ec3043aa00742021b3d528",
+        "1a3aaa33287f3c5b06961c8cc63581c548bde800",
+        "6c44bb8aa0b7a34fee506ac4dfcfcd5b35305d78",
+        "81c61df5df688ec1f9176fce45bf7441a01cef0d",
+        "dec17fafc5adeff0e16c287738a9ac9682ada49e",
+        "087c0d34c92a0fbc393671070c9a1ed7f5f8092d",
+        "99439a36050b272f7ee16f852ab6a3e7aec6cd3f",
+        "bd804bddf4e0f08fba3c7b9ce08597dc6adeafdf",
+        "4cce40e92d52d9d700c48d9e5ea5fdb59192b76d",
+        "19aad6868007748bd86894b8b192f587af0994d6",
+        "20adfecb985c17fa424c5fb92d0a18f70332998e",
+        "eaf18588fa113b92fc67d8499c76f8a30e41d155",
+        "d3cfcab3f7ff7c54c49327725c34723b59d3018d",
+        "6aa665fcc95dd12e529a1cd52b1406e6556bc5a5",
+        "ece6f6ee8c12a614c5eaac85f7af2e9cff148d89",
+        "c19d68348c978cb4b612f043c6dd43bbd50dd901",
+        "9a5b3f44363208e7991e7327b6afcaf7a81fd7af",
+        "25a8adfa57451ac5c3900d48b572ae0140033207",
+        "59a1eec9d28a59f52d402f3419853a0b433132ac",
+        "944322d9063727eedde3d775e8aa8d6208717ddb",
+        "6680ff95ada774285346df8ca663ac833b60bb10"
+      ]
+    },
+    {
+      "id": "global-inactive-time",
+      "first_release": "4.6.0",
+      "methods": [
+        "globalMaxRatio",
+        "globalMaxSeedingMinutes",
+        "globalMaxInactiveSeedingMinutes"
+      ],
+      "blobs": [
+        "aeaa546985c47759d085a194593a9b6ae2eff22c",
+        "e1011777c0573d8bd71e461534db944d5c173455",
+        "725ad773580e7ed1573169d5d28092a815b5df84",
+        "730738dd24e2854fb84c0e9efb54a9b04e2ecd0a",
+        "7ef150c0acbe05fc891ddee2ca563b3b989e3fb3"
+      ]
+    },
+    {
+      "id": "global-share-action",
+      "first_release": "5.0.0",
+      "methods": [
+        "globalMaxRatio",
+        "globalMaxSeedingMinutes",
+        "globalMaxInactiveSeedingMinutes",
+        "shareLimitAction"
+      ],
+      "blobs": [
+        "17c704442871aefd83b1f2110985c92fead1f438",
+        "492bfac3b0421cae61e84c1188fe80fd00a7ce6a",
+        "295b6434b94a39a1b9f47aa7064d0321edee64f8",
+        "edd6cc69607b4c582e0c1bafced78f7b4c8dd1f1",
+        "4dee5a91142ffdb08f5b0e871fd0a41a65439159",
+        "da1419f49a19c3aab38723979c08f0400bf5b7ad",
+        "b18c4ee8b7eea3976099e55c8d8b00db2cedd1c4"
+      ]
+    },
+    {
+      "id": "recursive-category-fields",
+      "first_release": "5.2.0",
+      "methods": [
+        "categoryOptions",
+        "categoryRatioLimit",
+        "categorySeedingTimeLimit",
+        "categoryInactiveSeedingTimeLimit",
+        "categoryShareLimitAction",
+        "globalMaxRatio",
+        "globalMaxSeedingMinutes",
+        "globalMaxInactiveSeedingMinutes",
+        "shareLimitAction"
+      ],
+      "blobs": [
+        "ef91d04ef372a1e31b764aad2c275ed8db31d122",
+        "5f3f101fd1ba7fb0082c0755d4b67fa67e562031"
+      ]
+    },
+    {
+      "id": "recursive-share-limits-struct",
+      "first_release": "5.3.0",
+      "methods": [
+        "categoryOptions",
+        "categoryShareLimits",
+        "shareLimits"
+      ],
+      "blobs": [
+        "ca5551ab1f06e25c53a38ae3d45138739f8d8101",
+        "a203687302e0d7816193929ff5ae8982294f0e19"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "blob": "b8189d1266fcbd2ff90d2d000b1f9474715452a0",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+      "representative_version": "4.1.0",
+      "methods": {
+        "globalMaxRatio": 939,
+        "globalMaxSeedingMinutes": 957
+      }
+    },
+    {
+      "blob": "d5b8cdd0ce49644cdc43a200d6dbfaaf2451a0da",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "ea5a29018fba738223d0f1143ac97722e3ee9b5f",
+      "representative_version": "4.1.1",
+      "methods": {
+        "globalMaxRatio": 944,
+        "globalMaxSeedingMinutes": 962
+      }
+    },
+    {
+      "blob": "3d8d8040ae5a0287805e858478266b7dd6d67867",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "d1ebbcb35d8833dabcb5130609f2d37dec1b4f66",
+      "representative_version": "4.1.2",
+      "methods": {
+        "globalMaxRatio": 947,
+        "globalMaxSeedingMinutes": 965
+      }
+    },
+    {
+      "blob": "441c0e5760e4d74ed95ce6bcb7c24e96821c83a4",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "a574c4a70a5a3293d2f6135952c301d930d23627",
+      "representative_version": "4.1.3",
+      "methods": {
+        "globalMaxRatio": 947,
+        "globalMaxSeedingMinutes": 965
+      }
+    },
+    {
+      "blob": "d3f00b02b616bef8dd4f4000bdcf057d0b2ac7a5",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "0061b752001e2d5c60b88f736e46685a64ea6bb9",
+      "representative_version": "4.1.4",
+      "methods": {
+        "globalMaxRatio": 951,
+        "globalMaxSeedingMinutes": 969
+      }
+    },
+    {
+      "blob": "08ef4ec604e5c73d8a683774343c7a628d765c93",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "3f0e0a319a6f4833b238842744ed1f37104fcd4c",
+      "representative_version": "4.1.5",
+      "methods": {
+        "globalMaxRatio": 954,
+        "globalMaxSeedingMinutes": 972
+      }
+    },
+    {
+      "blob": "2594d9b3c5d5cf2d3c1b0ca8f791d6301f177e66",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "ea7e47d11328f408ba435bafaf618b483851c651",
+      "representative_version": "4.1.6",
+      "methods": {
+        "globalMaxRatio": 954,
+        "globalMaxSeedingMinutes": 972
+      }
+    },
+    {
+      "blob": "3c2367150495516825a7d5c8db65fd4affa13cae",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "359b4649583564407628ebdac234a71c2f25e4dc",
+      "representative_version": "4.1.8",
+      "methods": {
+        "globalMaxRatio": 954,
+        "globalMaxSeedingMinutes": 972
+      }
+    },
+    {
+      "blob": "9bc5125ef7aeebd17cd52d97fe4c581ff307ff39",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "eea38e7c9ecb1e1df5e889cb42fc93d3f79d429f",
+      "representative_version": "4.1.9.1",
+      "methods": {
+        "globalMaxRatio": 954,
+        "globalMaxSeedingMinutes": 972
+      }
+    },
+    {
+      "blob": "1c4e854de919987b2843920ed2c44d99f996eb89",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "912b0767071f564646e9ced06a8382b0d67423b8",
+      "representative_version": "4.2.0",
+      "methods": {
+        "globalMaxRatio": 936,
+        "globalMaxSeedingMinutes": 954
+      }
+    },
+    {
+      "blob": "a4cf15107b6c16158f7cdc1fc0548b4fd1a60a6a",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "118af03534e5ded6d3c8323b5dbeeff57b177193",
+      "representative_version": "4.2.1",
+      "methods": {
+        "globalMaxRatio": 935,
+        "globalMaxSeedingMinutes": 953
+      }
+    },
+    {
+      "blob": "0115c232c5383f28c34eeff8a0241faba70a9d7b",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "3c17ad566c94a92b6beefae119db3da5cb26456e",
+      "representative_version": "4.2.2",
+      "methods": {
+        "globalMaxRatio": 939,
+        "globalMaxSeedingMinutes": 957
+      }
+    },
+    {
+      "blob": "3b31b97e08e88da7ab91907b8599ed00d3a6debf",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "29e9594859151b774ee5f2f18a989a91d541b6f2",
+      "representative_version": "4.2.3",
+      "methods": {
+        "globalMaxRatio": 1001,
+        "globalMaxSeedingMinutes": 1019
+      }
+    },
+    {
+      "blob": "9995f649d50cdd88e3ec3043aa00742021b3d528",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "50f676c30507ece9fca6cc2bf61cf5fe79cf46c2",
+      "representative_version": "4.2.4",
+      "methods": {
+        "globalMaxRatio": 1008,
+        "globalMaxSeedingMinutes": 1026
+      }
+    },
+    {
+      "blob": "1a3aaa33287f3c5b06961c8cc63581c548bde800",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "2c65b796401f924d6889aadde958de3d2846bb4b",
+      "representative_version": "4.2.5",
+      "methods": {
+        "globalMaxRatio": 1008,
+        "globalMaxSeedingMinutes": 1026
+      }
+    },
+    {
+      "blob": "6c44bb8aa0b7a34fee506ac4dfcfcd5b35305d78",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "f09ee1b3986e51b9e0a63cefd361e9702a108a24",
+      "representative_version": "4.3.0.1",
+      "methods": {
+        "globalMaxRatio": 904,
+        "globalMaxSeedingMinutes": 922
+      }
+    },
+    {
+      "blob": "81c61df5df688ec1f9176fce45bf7441a01cef0d",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "587688634561b17229a6f5951478cbdd5ae0c128",
+      "representative_version": "4.3.1",
+      "methods": {
+        "globalMaxRatio": 938,
+        "globalMaxSeedingMinutes": 957
+      }
+    },
+    {
+      "blob": "dec17fafc5adeff0e16c287738a9ac9682ada49e",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "abb854a1e6309bec8ddbcccd7c550cd07c13c16e",
+      "representative_version": "4.3.2",
+      "methods": {
+        "globalMaxRatio": 936,
+        "globalMaxSeedingMinutes": 955
+      }
+    },
+    {
+      "blob": "087c0d34c92a0fbc393671070c9a1ed7f5f8092d",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "da0b276d5fc4582f40e6fc8f17883083d2662316",
+      "representative_version": "4.3.3",
+      "methods": {
+        "globalMaxRatio": 935,
+        "globalMaxSeedingMinutes": 954
+      }
+    },
+    {
+      "blob": "99439a36050b272f7ee16f852ab6a3e7aec6cd3f",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "063844ed44bffd3fbf2ac2792590ba47bf3fb78e",
+      "representative_version": "4.3.5",
+      "methods": {
+        "globalMaxRatio": 949,
+        "globalMaxSeedingMinutes": 968
+      }
+    },
+    {
+      "blob": "bd804bddf4e0f08fba3c7b9ce08597dc6adeafdf",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "ac8105c304b84c77b7b72fbf4547e7ad977d44fc",
+      "representative_version": "4.3.6",
+      "methods": {
+        "globalMaxRatio": 947,
+        "globalMaxSeedingMinutes": 966
+      }
+    },
+    {
+      "blob": "4cce40e92d52d9d700c48d9e5ea5fdb59192b76d",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "0415c0c6f87d0093811f03c99d0e8cefe6945347",
+      "representative_version": "4.3.7",
+      "methods": {
+        "globalMaxRatio": 947,
+        "globalMaxSeedingMinutes": 966
+      }
+    },
+    {
+      "blob": "19aad6868007748bd86894b8b192f587af0994d6",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "01519b5e77d2a1e577ebc0c4291611fc37df0d4a",
+      "representative_version": "4.3.9",
+      "methods": {
+        "globalMaxRatio": 948,
+        "globalMaxSeedingMinutes": 967
+      }
+    },
+    {
+      "blob": "20adfecb985c17fa424c5fb92d0a18f70332998e",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "b9164adb7ae933e81c278cd40d2c529848494e22",
+      "representative_version": "4.4.0",
+      "methods": {
+        "globalMaxRatio": 928,
+        "globalMaxSeedingMinutes": 947
+      }
+    },
+    {
+      "blob": "eaf18588fa113b92fc67d8499c76f8a30e41d155",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "4cb386af35bc81ff911c78a5b612857703f4af81",
+      "representative_version": "4.4.1",
+      "methods": {
+        "globalMaxRatio": 942,
+        "globalMaxSeedingMinutes": 961
+      }
+    },
+    {
+      "blob": "d3cfcab3f7ff7c54c49327725c34723b59d3018d",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "ede7c8acbb79c1c6627fa03e8402b89f47711f70",
+      "representative_version": "4.4.2",
+      "methods": {
+        "globalMaxRatio": 942,
+        "globalMaxSeedingMinutes": 961
+      }
+    },
+    {
+      "blob": "6aa665fcc95dd12e529a1cd52b1406e6556bc5a5",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "6c546df70bbbb5602ddb91fbbd0e3762e75472c3",
+      "representative_version": "4.4.3.1",
+      "methods": {
+        "globalMaxRatio": 943,
+        "globalMaxSeedingMinutes": 962
+      }
+    },
+    {
+      "blob": "ece6f6ee8c12a614c5eaac85f7af2e9cff148d89",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "4a56c3f5df344c4984900352a800deefb504ae67",
+      "representative_version": "4.4.4",
+      "methods": {
+        "globalMaxRatio": 943,
+        "globalMaxSeedingMinutes": 962
+      }
+    },
+    {
+      "blob": "c19d68348c978cb4b612f043c6dd43bbd50dd901",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "f9811ec3b0f727562c6fa5376e8a43ca8c8c8fa3",
+      "representative_version": "4.4.5",
+      "methods": {
+        "globalMaxRatio": 943,
+        "globalMaxSeedingMinutes": 962
+      }
+    },
+    {
+      "blob": "9a5b3f44363208e7991e7327b6afcaf7a81fd7af",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "480e3f02cae0ad7b2463e7e188867d747487c0bb",
+      "representative_version": "4.5.0",
+      "methods": {
+        "globalMaxRatio": 1020,
+        "globalMaxSeedingMinutes": 1039
+      }
+    },
+    {
+      "blob": "25a8adfa57451ac5c3900d48b572ae0140033207",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "927732f1900efcc7a6102c605c513e9f4b7f6454",
+      "representative_version": "4.5.1",
+      "methods": {
+        "globalMaxRatio": 1017,
+        "globalMaxSeedingMinutes": 1036
+      }
+    },
+    {
+      "blob": "59a1eec9d28a59f52d402f3419853a0b433132ac",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "97853f31f25bd427b7f821f16c8b1d7131842db8",
+      "representative_version": "4.5.2",
+      "methods": {
+        "globalMaxRatio": 1017,
+        "globalMaxSeedingMinutes": 1036
+      }
+    },
+    {
+      "blob": "944322d9063727eedde3d775e8aa8d6208717ddb",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "c8763f08da080cd9a9ea22caafff999ee54cbaa2",
+      "representative_version": "4.5.4",
+      "methods": {
+        "globalMaxRatio": 1017,
+        "globalMaxSeedingMinutes": 1036
+      }
+    },
+    {
+      "blob": "6680ff95ada774285346df8ca663ac833b60bb10",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "7d7097b024788814cf74b05ca6857d074467285e",
+      "representative_version": "4.5.5",
+      "methods": {
+        "globalMaxRatio": 1017,
+        "globalMaxSeedingMinutes": 1036
+      }
+    },
+    {
+      "blob": "aeaa546985c47759d085a194593a9b6ae2eff22c",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "7bc49423c7e6a69554a27b75fdc2f4ea7606ad84",
+      "representative_version": "4.6.0",
+      "methods": {
+        "globalMaxRatio": 1086,
+        "globalMaxSeedingMinutes": 1105,
+        "globalMaxInactiveSeedingMinutes": 1122
+      }
+    },
+    {
+      "blob": "e1011777c0573d8bd71e461534db944d5c173455",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "92f810873a2ae2387ddcd82e657c7ba1741b0efe",
+      "representative_version": "4.6.1",
+      "methods": {
+        "globalMaxRatio": 1086,
+        "globalMaxSeedingMinutes": 1105,
+        "globalMaxInactiveSeedingMinutes": 1122
+      }
+    },
+    {
+      "blob": "725ad773580e7ed1573169d5d28092a815b5df84",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "1773b1ea05d60ccdb2c5185e48410267c5245632",
+      "representative_version": "4.6.2",
+      "methods": {
+        "globalMaxRatio": 1086,
+        "globalMaxSeedingMinutes": 1105,
+        "globalMaxInactiveSeedingMinutes": 1122
+      }
+    },
+    {
+      "blob": "730738dd24e2854fb84c0e9efb54a9b04e2ecd0a",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "cfa7a6db46e8376273ec9ae833cf637fe7670b4e",
+      "representative_version": "4.6.3",
+      "methods": {
+        "globalMaxRatio": 1086,
+        "globalMaxSeedingMinutes": 1105,
+        "globalMaxInactiveSeedingMinutes": 1122
+      }
+    },
+    {
+      "blob": "7ef150c0acbe05fc891ddee2ca563b3b989e3fb3",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "839bc696d066aca34ebd994ee1673c4b2d5afd7b",
+      "representative_version": "4.6.7",
+      "methods": {
+        "globalMaxRatio": 1086,
+        "globalMaxSeedingMinutes": 1105,
+        "globalMaxInactiveSeedingMinutes": 1122
+      }
+    },
+    {
+      "blob": "17c704442871aefd83b1f2110985c92fead1f438",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "cce295faeb27ebf9d57498ac5e35490c845b9d4f",
+      "representative_version": "5.0.0",
+      "methods": {
+        "globalMaxRatio": 1190,
+        "globalMaxSeedingMinutes": 1209,
+        "globalMaxInactiveSeedingMinutes": 1226,
+        "shareLimitAction": 4943
+      }
+    },
+    {
+      "blob": "492bfac3b0421cae61e84c1188fe80fd00a7ce6a",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "94136262a84293da0d8504724e7143df0d0baa12",
+      "representative_version": "5.0.1",
+      "methods": {
+        "globalMaxRatio": 1190,
+        "globalMaxSeedingMinutes": 1209,
+        "globalMaxInactiveSeedingMinutes": 1226,
+        "shareLimitAction": 4952
+      }
+    },
+    {
+      "blob": "295b6434b94a39a1b9f47aa7064d0321edee64f8",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "15b60912610d5a1e6712013079d3b2db4b78b85d",
+      "representative_version": "5.0.2",
+      "methods": {
+        "globalMaxRatio": 1190,
+        "globalMaxSeedingMinutes": 1209,
+        "globalMaxInactiveSeedingMinutes": 1226,
+        "shareLimitAction": 4967
+      }
+    },
+    {
+      "blob": "edd6cc69607b4c582e0c1bafced78f7b4c8dd1f1",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "4b794a9930435a8c011601365667b9f7de9d1e64",
+      "representative_version": "5.0.5",
+      "methods": {
+        "globalMaxRatio": 1191,
+        "globalMaxSeedingMinutes": 1210,
+        "globalMaxInactiveSeedingMinutes": 1227,
+        "shareLimitAction": 4968
+      }
+    },
+    {
+      "blob": "4dee5a91142ffdb08f5b0e871fd0a41a65439159",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "da87be2b12893dfb769df8124afeb064f099dc71",
+      "representative_version": "5.1.0",
+      "methods": {
+        "globalMaxRatio": 1213,
+        "globalMaxSeedingMinutes": 1232,
+        "globalMaxInactiveSeedingMinutes": 1249,
+        "shareLimitAction": 5129
+      }
+    },
+    {
+      "blob": "da1419f49a19c3aab38723979c08f0400bf5b7ad",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "202ff8a099cfc1ca9421e7d30944b3c58a4a47cd",
+      "representative_version": "5.1.2",
+      "methods": {
+        "globalMaxRatio": 1215,
+        "globalMaxSeedingMinutes": 1234,
+        "globalMaxInactiveSeedingMinutes": 1250,
+        "shareLimitAction": 5139
+      }
+    },
+    {
+      "blob": "b18c4ee8b7eea3976099e55c8d8b00db2cedd1c4",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "33e5e772200b5e2f9d23af8870ce7436ec216faa",
+      "representative_version": "5.1.4",
+      "methods": {
+        "globalMaxRatio": 1215,
+        "globalMaxSeedingMinutes": 1234,
+        "globalMaxInactiveSeedingMinutes": 1250,
+        "shareLimitAction": 5139
+      }
+    },
+    {
+      "blob": "ef91d04ef372a1e31b764aad2c275ed8db31d122",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "7e8db603f207fec1ee5dc192cacf44fed264452c",
+      "representative_version": "5.2.1",
+      "methods": {
+        "categoryOptions": 918,
+        "categoryRatioLimit": 978,
+        "categorySeedingTimeLimit": 992,
+        "categoryInactiveSeedingTimeLimit": 1006,
+        "categoryShareLimitAction": 1020,
+        "globalMaxRatio": 1289,
+        "globalMaxSeedingMinutes": 1308,
+        "globalMaxInactiveSeedingMinutes": 1324,
+        "shareLimitAction": 5207
+      }
+    },
+    {
+      "blob": "5f3f101fd1ba7fb0082c0755d4b67fa67e562031",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "a1e4649cb8ae581925acc161dbab5cbc6584c542",
+      "representative_version": "5.2.4",
+      "methods": {
+        "categoryOptions": 918,
+        "categoryRatioLimit": 978,
+        "categorySeedingTimeLimit": 992,
+        "categoryInactiveSeedingTimeLimit": 1006,
+        "categoryShareLimitAction": 1020,
+        "globalMaxRatio": 1289,
+        "globalMaxSeedingMinutes": 1308,
+        "globalMaxInactiveSeedingMinutes": 1324,
+        "shareLimitAction": 5202
+      }
+    },
+    {
+      "blob": "ca5551ab1f06e25c53a38ae3d45138739f8d8101",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "9213075dd5f7b352208361c6a84c1c115efc898e",
+      "representative_version": "5.3.0",
+      "methods": {
+        "categoryOptions": 1035,
+        "categoryShareLimits": 1102,
+        "shareLimits": 1342
+      }
+    },
+    {
+      "blob": "a203687302e0d7816193929ff5ae8982294f0e19",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+      "representative_version": "5.3.1",
+      "methods": {
+        "categoryOptions": 1039,
+        "categoryShareLimits": 1106,
+        "shareLimits": 1346
+      }
+    }
+  ],
+  "findings": [
+    "Through 5.1.4 global ratio and time getters return stored global members directly. Inactive time getter appears in 4.6.0, typed share-limit action getter in 5.0.0.",
+    "All five locked 5.2.x releases use two identical category getter implementations. Each field independently returns its explicitly configured non-default value, otherwise recurses through parentCategoryName; empty category resolves to the corresponding global value. categoryOptions returns the map value.",
+    "5.3.0 and 5.3.1 use identical categoryShareLimits bodies, recursively resolving ratio, time, inactive time, mode and action individually. Empty category returns the stored global shareLimits object. Explicit unlimited (-1) is not the inherited default (-2).",
+    "The previous torrent getter audit documents the torrent-to-global and torrent-to-category inheritance boundary. Do not substitute effective fields for configured fields when editing or adding torrents."
+  ],
+  "category_option_samples": [
+    {
+      "version": "5.2.0",
+      "path": "src/base/bittorrent/categoryoptions.h",
+      "blob": "04e96a244629dda1821be281c7c223eaa5109976",
+      "lines": [
+        48,
+        49,
+        50,
+        51
+      ]
+    },
+    {
+      "version": "5.3.1",
+      "path": "src/base/bittorrent/categoryoptions.h",
+      "blob": "1c2aa568cd201f7b030a65916fb8ffa272b55bf6",
+      "lines": [
+        48
+      ]
+    }
+  ],
+  "client_policy": "Retain daemon-resolved defaults and distinct configured/effective values; no Add Torrent numeric override or client-side effective limit calculation introduced by this source audit.",
+  "pending": [
+    "parentCategoryName definition and category normalization, full defaults/mutation and enforcement audit",
+    "Qt conversion edge cases, numeric constant history, units/range and libtorrent enforcement",
+    "Metadata cache, asynchronous lifecycle and live daemon verification"
+  ]
+}
