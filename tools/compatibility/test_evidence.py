@@ -848,6 +848,57 @@ class EvidenceTests(unittest.TestCase):
             self.assertEqual(len(timer["processing_call_lines"]), 2 if version >= (5, 0, 0) else 0)
             self.assertTrue(all(n > 0 for n in timer["methods"].values()))
 
+    def test_metadata_add_lifecycle_review_covers_release_lock(self):
+        lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
+        paths = json.loads((ROOT / "torrent-add-category-path-review.json").read_text(encoding="utf-8"))
+        prior = json.loads((ROOT / "torrent-add-parameter-review.json").read_text(encoding="utf-8"))
+        review = json.loads((ROOT / "torrent-metadata-add-lifecycle-review.json").read_text(encoding="utf-8"))
+        rows = review["releases"]
+        self.assertEqual([(r["version"], r["commit"]) for r in rows],
+                         [(r["version"], r["commit"]) for r in lock["releases"]])
+        self.assertEqual([r["session_blob"] for r in rows],
+                         [r["session_blob"] for r in paths["historical_helpers"]["releases"] + paths["releases"]])
+        self.assertEqual([r["controller_blob"] for r in rows],
+                         [r["controller_blob"] for r in prior["releases"]])
+        self.assertEqual(review["counts"], {"releases": 68, "session_blobs": 50,
+                                           "controller_blobs": 31, "metadata_controller_blobs": 4,
+                                           "manager_blobs": 3})
+        sessions = {s["blob"]: s for s in review["session_sources"]}
+        controllers = {s["blob"]: s for s in review["controller_sources"]}
+        managers = {s["blob"]: s for s in review["manager_sources"]}
+        self.assertEqual(len(review["session_sources"]), 50)
+        self.assertEqual(len(review["controller_sources"]), 31)
+        self.assertEqual(len(review["manager_sources"]), 3)
+        self.assertEqual(set(sessions), {r["session_blob"] for r in rows})
+        self.assertEqual(set(controllers), {r["controller_blob"] for r in rows})
+        self.assertEqual(set(managers), {r["manager_blob"] for r in rows if r["manager_blob"]})
+        self.assertEqual(sum(s["metadata_endpoints"] for s in controllers.values()), 4)
+        for row in rows:
+            version = tuple(map(int, row["version"].split(".")))
+            modern = version >= (5, 2, 0)
+            source = sessions[row["session_blob"]]
+            self.assertEqual(len(source["methods"]), 5)
+            self.assertTrue(all(n > 0 for n in source["methods"].values()))
+            self.assertGreater(source["metadata_tracking_insert_line"], source["methods"][
+                "loadMetadata" if version < (4, 3, 2) else "downloadMetadata"])
+            self.assertGreater(source["metadata_signal_line"], 0)
+            controller = controllers[row["controller_blob"]]
+            self.assertEqual(controller["metadata_endpoints"], modern)
+            if modern:
+                self.assertEqual(len(controller["methods"]), 8)
+                self.assertEqual(len(controller["add_cache_lines"]), 4)
+                self.assertEqual(controller["invalid_source_cache"], version >= (5, 3, 0))
+                self.assertEqual(controller["source_decoding"], "already-decoded" if version >= (5, 3, 1)
+                                 else "explicit-percent-decode")
+                for start, end, fingerprint in controller["methods"].values():
+                    self.assertGreater(start, 0)
+                    self.assertGreater(end, start)
+                    self.assertRegex(fingerprint, r"^[0-9a-f]{8}$")
+                self.assertIn(row["version"], managers[row["manager_blob"]]["versions"])
+            else:
+                self.assertFalse(controller["methods"])
+                self.assertIsNone(row["manager_blob"])
+
     def test_empty_4_1_0_live_evidence(self):
         evidence = json.loads((ROOT / "evidence/qbt-4.1.0-baseline.json").read_text(encoding="utf-8"))
         self.assertEqual(evidence["expected_daemon"], "4.1.0")
