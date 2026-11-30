@@ -951,6 +951,43 @@ class EvidenceTests(unittest.TestCase):
             self.assertGreater(start, 0)
             self.assertGreater(end, start)
 
+    def test_metadata_cache_session_lifetime_matches_locked_modern_releases(self):
+        prior = json.loads((ROOT / "torrent-add-api-contracts-review.json").read_text(encoding="utf-8"))
+        review = json.loads((ROOT / "torrent-metadata-cache-lifetime-review.json").read_text(encoding="utf-8"))
+        rows = review["releases"]
+        expected = [r for r in prior["releases"] if r["webapplication_blob"]]
+        self.assertEqual([{k: r[k] for k in e} for r, e in zip(rows, expected)], expected)
+        self.assertEqual(len(rows), len(expected))
+        self.assertEqual(review["counts"], {"releases": 7, "controller_blobs": 4,
+                                            "controller_header_blobs": 2, "webapplication_blobs": 3,
+                                            "websession_blobs": 1})
+        controllers = {s["blob"]: s for s in review["controller_sources"]}
+        headers = {s["blob"]: s for s in review["controller_headers"]}
+        web = {s["blob"]: s for s in review["webapplication_sources"]}
+        self.assertEqual(set(controllers), {r["controller_blob"] for r in rows})
+        self.assertEqual(set(headers), {r["controller_header_blob"] for r in rows})
+        self.assertEqual(set(web), {r["webapplication_blob"] for r in rows})
+        for row in rows:
+            modern = tuple(map(int, row["version"].split("."))) >= (5, 3, 0)
+            source = controllers[row["controller_blob"]]
+            header = headers[row["controller_header_blob"]]
+            session = web[row["webapplication_blob"]]
+            self.assertEqual(len(source["requested_source_refs"]), 4)
+            self.assertEqual(len(source["add_removal"]), 2)
+            self.assertEqual(len(source["metadata_cache_removals"]), 1)
+            self.assertFalse(source["explicit_metadata_cancel"])
+            self.assertEqual(bool(source["invalid_source_refs"]), modern)
+            self.assertEqual(header["invalid_source_line"] is not None, modern)
+            self.assertEqual(session["controller_creation"], "lazy" if modern else "eager")
+            self.assertEqual(session["api_key_cleanup_expiry"], not modern)
+            self.assertEqual(session["count_eviction"] is not None, modern)
+            self.assertEqual(row["websession_blob"],
+                             review["websession_source"]["blob"] if modern else None)
+            for name in ("cookie_lookup", "api_key_lookup", "session_create", "session_end"):
+                start, end = session[name]
+                self.assertGreater(start, 0)
+                self.assertGreater(end, start)
+
     def test_empty_4_1_0_live_evidence(self):
         evidence = json.loads((ROOT / "evidence/qbt-4.1.0-baseline.json").read_text(encoding="utf-8"))
         self.assertEqual(evidence["expected_daemon"], "4.1.0")

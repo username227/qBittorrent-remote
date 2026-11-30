@@ -1,0 +1,328 @@
+{
+  "schema": 1,
+  "status": "source-reviewed-partial",
+  "scope": "Direct metadata cache ownership, mutation references and authenticated session lifetime in all seven locked metadata-capable releases. All four torrent controller sources, both headers, all three WebApplication sources and the shared 5.3 WebSession source inspected. Earlier releases lack these Web API metadata endpoints per prior inventory. Not a live daemon or transitive downloader cancellation audit.",
+  "counts": {
+    "releases": 7,
+    "controller_blobs": 4,
+    "controller_header_blobs": 2,
+    "webapplication_blobs": 3,
+    "websession_blobs": 1
+  },
+  "releases": [
+    {
+      "version": "5.2.0",
+      "commit": "b2270f7f6fec1b10117564f642b961621ae0058a",
+      "controller_blob": "5a529eb6691696149d6c777fb226a23d6630c0cc",
+      "webapplication_blob": "3eacee634168ca0bff3a731d1d5f78156d51e123",
+      "controller_header_blob": "d3ef62a9dda9a2d421b12c293caadea86b458486",
+      "websession_blob": null
+    },
+    {
+      "version": "5.2.1",
+      "commit": "7e8db603f207fec1ee5dc192cacf44fed264452c",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "webapplication_blob": "3eacee634168ca0bff3a731d1d5f78156d51e123",
+      "controller_header_blob": "d3ef62a9dda9a2d421b12c293caadea86b458486",
+      "websession_blob": null
+    },
+    {
+      "version": "5.2.2",
+      "commit": "89aad1aad9fc7d819a28db3dc01f19c6b1f1be8c",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "webapplication_blob": "91d9c80fd1c8615e690c6888434c742579a541a9",
+      "controller_header_blob": "d3ef62a9dda9a2d421b12c293caadea86b458486",
+      "websession_blob": null
+    },
+    {
+      "version": "5.2.3",
+      "commit": "0b63c3d17373f6132ea211c9dcd4241284ccdfaf",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "webapplication_blob": "91d9c80fd1c8615e690c6888434c742579a541a9",
+      "controller_header_blob": "d3ef62a9dda9a2d421b12c293caadea86b458486",
+      "websession_blob": null
+    },
+    {
+      "version": "5.2.4",
+      "commit": "a1e4649cb8ae581925acc161dbab5cbc6584c542",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "webapplication_blob": "91d9c80fd1c8615e690c6888434c742579a541a9",
+      "controller_header_blob": "d3ef62a9dda9a2d421b12c293caadea86b458486",
+      "websession_blob": null
+    },
+    {
+      "version": "5.3.0",
+      "commit": "9213075dd5f7b352208361c6a84c1c115efc898e",
+      "controller_blob": "e5c17d3e1ba754d3e09fc70e8845d3c68b0803cd",
+      "webapplication_blob": "98920e59808b7fba9aad682f3fc730ef37e28838",
+      "controller_header_blob": "4eb102e89ff93de90a7fd93e94c88ea35dff3658",
+      "websession_blob": "463df7483729a8304c8b23c44b8b115f42f44249"
+    },
+    {
+      "version": "5.3.1",
+      "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+      "controller_blob": "3bcc486ea07d312c821071c89500e5f3070c2bcc",
+      "webapplication_blob": "98920e59808b7fba9aad682f3fc730ef37e28838",
+      "controller_header_blob": "4eb102e89ff93de90a7fd93e94c88ea35dff3658",
+      "websession_blob": "463df7483729a8304c8b23c44b8b115f42f44249"
+    }
+  ],
+  "webapplication_sources": [
+    {
+      "blob": "3eacee634168ca0bff3a731d1d5f78156d51e123",
+      "cookie_lookup": [
+        696,
+        718
+      ],
+      "api_key_lookup": [
+        758,
+        783
+      ],
+      "session_create": [
+        821,
+        856
+      ],
+      "session_end": [
+        858,
+        869
+      ],
+      "expiry": [
+        1106,
+        1112
+      ],
+      "controller_storage": [
+        1131,
+        1140
+      ],
+      "count_eviction": null,
+      "controller_creation": "eager",
+      "api_key_cleanup_expiry": true
+    },
+    {
+      "blob": "91d9c80fd1c8615e690c6888434c742579a541a9",
+      "cookie_lookup": [
+        696,
+        718
+      ],
+      "api_key_lookup": [
+        758,
+        783
+      ],
+      "session_create": [
+        821,
+        856
+      ],
+      "session_end": [
+        858,
+        869
+      ],
+      "expiry": [
+        1108,
+        1114
+      ],
+      "controller_storage": [
+        1133,
+        1142
+      ],
+      "count_eviction": null,
+      "controller_creation": "eager",
+      "api_key_cleanup_expiry": true
+    },
+    {
+      "blob": "98920e59808b7fba9aad682f3fc730ef37e28838",
+      "cookie_lookup": [
+        780,
+        815
+      ],
+      "api_key_lookup": [
+        818,
+        841
+      ],
+      "session_create": [
+        878,
+        940
+      ],
+      "session_end": [
+        942,
+        950
+      ],
+      "expiry": null,
+      "controller_storage": null,
+      "count_eviction": [
+        893,
+        905
+      ],
+      "controller_creation": "lazy",
+      "api_key_cleanup_expiry": false
+    }
+  ],
+  "websession_source": {
+    "blob": "463df7483729a8304c8b23c44b8b115f42f44249",
+    "path": "src/webui/websession.cpp",
+    "controller_storage": [
+      69,
+      85
+    ],
+    "cookie_expiry": [
+      92,
+      99
+    ],
+    "api_key_expiry": [
+      118,
+      122
+    ],
+    "timestamp": [
+      59,
+      67
+    ]
+  },
+  "controller_headers": [
+    {
+      "blob": "d3ef62a9dda9a2d421b12c293caadea86b458486",
+      "cache_members": [
+        129,
+        130,
+        131
+      ],
+      "invalid_source_line": null
+    },
+    {
+      "blob": "4eb102e89ff93de90a7fd93e94c88ea35dff3658",
+      "cache_members": [
+        130,
+        131,
+        132
+      ],
+      "invalid_source_line": 133
+    }
+  ],
+  "controller_sources": [
+    {
+      "blob": "5a529eb6691696149d6c777fb226a23d6630c0cc",
+      "constructor": 554,
+      "metadata_signal": 557,
+      "add_removal": [
+        1238,
+        1239
+      ],
+      "requested_source_refs": [
+        2220,
+        2239,
+        2310,
+        2358
+      ],
+      "source_cache_removals": [
+        1238,
+        2327,
+        2373,
+        2389
+      ],
+      "metadata_cache_removals": [
+        1239
+      ],
+      "invalid_source_refs": [],
+      "explicit_metadata_cancel": false
+    },
+    {
+      "blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "constructor": 554,
+      "metadata_signal": 557,
+      "add_removal": [
+        1238,
+        1239
+      ],
+      "requested_source_refs": [
+        2220,
+        2239,
+        2310,
+        2358
+      ],
+      "source_cache_removals": [
+        1238,
+        2327,
+        2373,
+        2389
+      ],
+      "metadata_cache_removals": [
+        1239
+      ],
+      "invalid_source_refs": [],
+      "explicit_metadata_cancel": false
+    },
+    {
+      "blob": "e5c17d3e1ba754d3e09fc70e8845d3c68b0803cd",
+      "constructor": 621,
+      "metadata_signal": 624,
+      "add_removal": [
+        1310,
+        1311
+      ],
+      "requested_source_refs": [
+        2328,
+        2347,
+        2466,
+        2514
+      ],
+      "source_cache_removals": [
+        1310,
+        2483,
+        2529,
+        2547
+      ],
+      "metadata_cache_removals": [
+        1311
+      ],
+      "invalid_source_refs": [
+        2323,
+        2541,
+        2546
+      ],
+      "explicit_metadata_cancel": false
+    },
+    {
+      "blob": "3bcc486ea07d312c821071c89500e5f3070c2bcc",
+      "constructor": 621,
+      "metadata_signal": 624,
+      "add_removal": [
+        1310,
+        1311
+      ],
+      "requested_source_refs": [
+        2328,
+        2347,
+        2466,
+        2514
+      ],
+      "source_cache_removals": [
+        1310,
+        2483,
+        2529,
+        2547
+      ],
+      "metadata_cache_removals": [
+        1311
+      ],
+      "invalid_source_refs": [
+        2323,
+        2541,
+        2546
+      ],
+      "explicit_metadata_cancel": false
+    }
+  ],
+  "findings": [
+    "Both controller headers declare ordinary instance-local QHash/QSet caches; no TTL, size limit or explicit eviction policy for individual cache entries appears in the inspected direct cache references. Source and metadata cache entries are removed by the add path; pending URL markers are removed by download/search completion. 5.3 caches invalid torrent sources and clears that marker on successful file parsing. These observations do not imply unbounded retention in every execution path or guarantee remote work stops when the controller disappears.",
+    "5.2.x eagerly registers a TorrentsController per WebSession and retains it by scope. Cookie lookup deletes expired sessions, logout deletes the session, and new session creation sweeps expired sessions. API-key lookup bypasses direct expiry and refreshes the timestamp, but the shared hasExpired implementation and new-session sweep do not exclude API-key sessions. Thus an idle API-key session may lose cache during another session creation even though the same key still authenticates.",
+    "5.3.x uses separate CookieBasedWebSession and APIKeyBasedWebSession types and lazy controller factories. API-key hasExpired returns false, but the configured positive session-count limit removes the oldest timestamp from the entire session map when a session is created, without excluding API-key sessions. Cookie timeout and logout also remove sessions. A valid credential does not guarantee continuity of cached metadata.",
+    "All four controller sources connect to the daemon-wide metadataDownloaded signal and use controller-local pending source bookkeeping. No explicit metadata cancellation action or internal cancellation call is present in the reviewed controller sources. Session destruction and client dialog cancellation cannot be treated as proof of daemon-side cancellation; shared session-level metadata work and downloader callback lifetimes need separate review."
+  ],
+  "client_policy": [
+    "Bind Phase 4 metadata preview and selected-file submission to the originating server and authenticated session generation; invalidate local readiness on disconnect, session replacement or server switch. Do not transfer cache identifiers between servers or sessions.",
+    "A cache miss can occur even with a still-valid credential, particularly after session-count eviction. Reacquire metadata explicitly and revalidate torrent identity and file ordering before submitting selected priorities; never silently add with different priorities or retry an ambiguous mutation.",
+    "Stop local polling when a dialog closes; do not claim remote cancellation on 5.2.x/5.3.x. No runtime change in this checkpoint."
+  ],
+  "pending": [
+    "Transitive downloader ownership, QObject callback teardown and daemon-wide metadata cancellation/duplicate races; live session timeout, capacity eviction, URL failure/retry and cache-miss behavior.",
+    "Remaining API families and full functional release verification."
+  ]
+}
