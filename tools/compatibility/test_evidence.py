@@ -899,6 +899,58 @@ class EvidenceTests(unittest.TestCase):
                 self.assertFalse(controller["methods"])
                 self.assertIsNone(row["manager_blob"])
 
+    def test_add_metadata_ssl_downloader_contracts_cover_release_lock(self):
+        lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
+        prior = json.loads((ROOT / "torrent-add-parameter-review.json").read_text(encoding="utf-8"))
+        review = json.loads((ROOT / "torrent-add-api-contracts-review.json").read_text(encoding="utf-8"))
+        rows = review["releases"]
+        self.assertEqual([(r["version"], r["commit"]) for r in rows],
+                         [(r["version"], r["commit"]) for r in lock["releases"]])
+        self.assertEqual([r["controller_blob"] for r in rows],
+                         [r["controller_blob"] for r in prior["releases"]])
+        self.assertEqual(review["counts"], {"releases": 68, "controller_blobs": 31,
+                                           "ssl_controller_blobs": 8, "metadata_controller_blobs": 4,
+                                           "webapplication_blobs": 3})
+        sources = {s["blob"]: s for s in review["controller_sources"]}
+        web = {s["blob"]: s for s in review["webapplication_sources"]}
+        self.assertEqual(len(review["controller_sources"]), 31)
+        self.assertEqual(len(review["webapplication_sources"]), 3)
+        self.assertEqual(set(sources), {r["controller_blob"] for r in rows})
+        self.assertEqual(set(web), {r["webapplication_blob"] for r in rows if r["webapplication_blob"]})
+        self.assertEqual(sum(s["ssl"] is not None for s in sources.values()), 8)
+        self.assertEqual(sum(s["metadata"] is not None for s in sources.values()), 4)
+        contract = review["metadata_contract"]
+        self.assertEqual(contract["priority_parser_values"], [-1, 0, 1, 6, 7])
+        self.assertEqual(contract["client_selection_values"], [0, 1, 6, 7])
+        self.assertEqual(contract["http_status"], {"async": 202, "ok": 200})
+        for row in rows:
+            version = tuple(map(int, row["version"].split(".")))
+            source = sources[row["controller_blob"]]
+            self.assertEqual(source["ssl"] is not None, version >= (5, 0, 0))
+            self.assertEqual(source["metadata"] is not None, version >= (5, 2, 0))
+            if source["ssl"]:
+                for lines in source["ssl"].values():
+                    self.assertEqual(len(lines), 3)
+                    self.assertTrue(all(n > 0 for n in lines))
+            if source["metadata"]:
+                metadata = source["metadata"]
+                self.assertEqual(metadata["filter_priority"], version >= (5, 3, 0))
+                self.assertEqual(metadata["downloader_add_condition"],
+                                 "nonempty-plugin" if version == (5, 2, 0)
+                                 else "nonempty-plugin-and-unknown-identity")
+                self.assertEqual(len(metadata["methods"]), 5)
+                for start, end in metadata["methods"].values():
+                    self.assertGreater(start, 0)
+                    self.assertGreater(end, start)
+                self.assertIn(row["version"], web[row["webapplication_blob"]]["versions"])
+            else:
+                self.assertIsNone(row["webapplication_blob"])
+        for sample in review["helper_samples"]:
+            self.assertRegex(sample["blob"], r"^[0-9a-f]{40}$")
+            start, end = sample["range"]
+            self.assertGreater(start, 0)
+            self.assertGreater(end, start)
+
     def test_empty_4_1_0_live_evidence(self):
         evidence = json.loads((ROOT / "evidence/qbt-4.1.0-baseline.json").read_text(encoding="utf-8"))
         self.assertEqual(evidence["expected_daemon"], "4.1.0")
