@@ -1,0 +1,3098 @@
+{
+  "schema": 1,
+  "status": "source-reviewed-partial",
+  "scope": "Direct counter, eligibility and timer-activation methods and indexed processing calls across all locked session and torrent backend sources; representative creation and category mutation call contexts. Does not prove transitive libtorrent counters, every reevaluation path, or live enforcement.",
+  "counts": {
+    "releases": 68,
+    "session_blobs": 50,
+    "backend_blobs": 44
+  },
+  "releases": [
+    {
+      "version": "4.1.0",
+      "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+      "session_blob": "b8189d1266fcbd2ff90d2d000b1f9474715452a0",
+      "backend_blob": "4f49f5c887ec597ec4d526f5271b475720f96fdb"
+    },
+    {
+      "version": "4.1.1",
+      "commit": "ea5a29018fba738223d0f1143ac97722e3ee9b5f",
+      "session_blob": "d5b8cdd0ce49644cdc43a200d6dbfaaf2451a0da",
+      "backend_blob": "509fa67bd72b40c92ce68d4a161b67588d7471bd"
+    },
+    {
+      "version": "4.1.2",
+      "commit": "d1ebbcb35d8833dabcb5130609f2d37dec1b4f66",
+      "session_blob": "3d8d8040ae5a0287805e858478266b7dd6d67867",
+      "backend_blob": "7fa4015e9ba185ce9283b2a2eebdd2957f637995"
+    },
+    {
+      "version": "4.1.3",
+      "commit": "a574c4a70a5a3293d2f6135952c301d930d23627",
+      "session_blob": "441c0e5760e4d74ed95ce6bcb7c24e96821c83a4",
+      "backend_blob": "3c6cb1f387712d66dd2d12b37aac10ef5f3df4bb"
+    },
+    {
+      "version": "4.1.4",
+      "commit": "0061b752001e2d5c60b88f736e46685a64ea6bb9",
+      "session_blob": "d3f00b02b616bef8dd4f4000bdcf057d0b2ac7a5",
+      "backend_blob": "6c4567b350fd20f240103624aca07b15dc4bacb9"
+    },
+    {
+      "version": "4.1.5",
+      "commit": "3f0e0a319a6f4833b238842744ed1f37104fcd4c",
+      "session_blob": "08ef4ec604e5c73d8a683774343c7a628d765c93",
+      "backend_blob": "069ad11ab7041dd48e274e0c88e2e4307aa8b17e"
+    },
+    {
+      "version": "4.1.6",
+      "commit": "ea7e47d11328f408ba435bafaf618b483851c651",
+      "session_blob": "2594d9b3c5d5cf2d3c1b0ca8f791d6301f177e66",
+      "backend_blob": "93aa75d60e9fec1aac2d5dbd10b43bccc92ac66e"
+    },
+    {
+      "version": "4.1.7",
+      "commit": "05a82afeb6c927bfc0cda4fe8fb25ecc3faecd86",
+      "session_blob": "3c2367150495516825a7d5c8db65fd4affa13cae",
+      "backend_blob": "ec1528e2c044d5ce27578bdd08485e12eee6290d"
+    },
+    {
+      "version": "4.1.8",
+      "commit": "359b4649583564407628ebdac234a71c2f25e4dc",
+      "session_blob": "3c2367150495516825a7d5c8db65fd4affa13cae",
+      "backend_blob": "d21658d0fed23a8a55eec963650ac82a652a3e80"
+    },
+    {
+      "version": "4.1.9",
+      "commit": "7825d8627f8be4682167bbe091870edad9dc33b6",
+      "session_blob": "9bc5125ef7aeebd17cd52d97fe4c581ff307ff39",
+      "backend_blob": "d21658d0fed23a8a55eec963650ac82a652a3e80"
+    },
+    {
+      "version": "4.1.9.1",
+      "commit": "eea38e7c9ecb1e1df5e889cb42fc93d3f79d429f",
+      "session_blob": "9bc5125ef7aeebd17cd52d97fe4c581ff307ff39",
+      "backend_blob": "d21658d0fed23a8a55eec963650ac82a652a3e80"
+    },
+    {
+      "version": "4.2.0",
+      "commit": "912b0767071f564646e9ced06a8382b0d67423b8",
+      "session_blob": "1c4e854de919987b2843920ed2c44d99f996eb89",
+      "backend_blob": "1cdaa59ef682b71680246e3362dcb270eac4e14e"
+    },
+    {
+      "version": "4.2.1",
+      "commit": "118af03534e5ded6d3c8323b5dbeeff57b177193",
+      "session_blob": "a4cf15107b6c16158f7cdc1fc0548b4fd1a60a6a",
+      "backend_blob": "4cd72a25029158e6b4ec0168f3192642aea767da"
+    },
+    {
+      "version": "4.2.2",
+      "commit": "3c17ad566c94a92b6beefae119db3da5cb26456e",
+      "session_blob": "0115c232c5383f28c34eeff8a0241faba70a9d7b",
+      "backend_blob": "47ccdbcebe9a93dc773c1d4bde6d835415ea6ae5"
+    },
+    {
+      "version": "4.2.3",
+      "commit": "29e9594859151b774ee5f2f18a989a91d541b6f2",
+      "session_blob": "3b31b97e08e88da7ab91907b8599ed00d3a6debf",
+      "backend_blob": "47ccdbcebe9a93dc773c1d4bde6d835415ea6ae5"
+    },
+    {
+      "version": "4.2.4",
+      "commit": "50f676c30507ece9fca6cc2bf61cf5fe79cf46c2",
+      "session_blob": "9995f649d50cdd88e3ec3043aa00742021b3d528",
+      "backend_blob": "53f654d1d7ff71dd6893bf59e287793c6481472e"
+    },
+    {
+      "version": "4.2.5",
+      "commit": "2c65b796401f924d6889aadde958de3d2846bb4b",
+      "session_blob": "1a3aaa33287f3c5b06961c8cc63581c548bde800",
+      "backend_blob": "53f654d1d7ff71dd6893bf59e287793c6481472e"
+    },
+    {
+      "version": "4.3.0",
+      "commit": "b925cffddb386b2ca10e58fc9c55d99721cfa2ff",
+      "session_blob": "6c44bb8aa0b7a34fee506ac4dfcfcd5b35305d78",
+      "backend_blob": "28093007ec67b03104b6bc810323c0de783d4abb"
+    },
+    {
+      "version": "4.3.0.1",
+      "commit": "f09ee1b3986e51b9e0a63cefd361e9702a108a24",
+      "session_blob": "6c44bb8aa0b7a34fee506ac4dfcfcd5b35305d78",
+      "backend_blob": "28093007ec67b03104b6bc810323c0de783d4abb"
+    },
+    {
+      "version": "4.3.1",
+      "commit": "587688634561b17229a6f5951478cbdd5ae0c128",
+      "session_blob": "81c61df5df688ec1f9176fce45bf7441a01cef0d",
+      "backend_blob": "3aa72e760e118b5e4209fbbd5f477485c446a52f"
+    },
+    {
+      "version": "4.3.2",
+      "commit": "abb854a1e6309bec8ddbcccd7c550cd07c13c16e",
+      "session_blob": "dec17fafc5adeff0e16c287738a9ac9682ada49e",
+      "backend_blob": "2424e5f16d04a2a7c600405ad9aba3da1df7665b"
+    },
+    {
+      "version": "4.3.3",
+      "commit": "da0b276d5fc4582f40e6fc8f17883083d2662316",
+      "session_blob": "087c0d34c92a0fbc393671070c9a1ed7f5f8092d",
+      "backend_blob": "f1f9aa2e36ca532e5c381253842a4fc5040c138e"
+    },
+    {
+      "version": "4.3.4",
+      "commit": "f7e6b964931c305c4a341c75e4b32e4e7b1443ce",
+      "session_blob": "99439a36050b272f7ee16f852ab6a3e7aec6cd3f",
+      "backend_blob": "bbc1bde316f3e078bda92c6e29405ead4812480b"
+    },
+    {
+      "version": "4.3.4.1",
+      "commit": "332b173e080aa2deb2933eb848298fd98b71514b",
+      "session_blob": "99439a36050b272f7ee16f852ab6a3e7aec6cd3f",
+      "backend_blob": "bbc1bde316f3e078bda92c6e29405ead4812480b"
+    },
+    {
+      "version": "4.3.5",
+      "commit": "063844ed44bffd3fbf2ac2792590ba47bf3fb78e",
+      "session_blob": "99439a36050b272f7ee16f852ab6a3e7aec6cd3f",
+      "backend_blob": "ea3eec4cd165c0eae9f2df4def4d904ca42d9e11"
+    },
+    {
+      "version": "4.3.6",
+      "commit": "ac8105c304b84c77b7b72fbf4547e7ad977d44fc",
+      "session_blob": "bd804bddf4e0f08fba3c7b9ce08597dc6adeafdf",
+      "backend_blob": "167e20d738ccc0b68bfe3a3f7437f2d5bf48bc41"
+    },
+    {
+      "version": "4.3.7",
+      "commit": "0415c0c6f87d0093811f03c99d0e8cefe6945347",
+      "session_blob": "4cce40e92d52d9d700c48d9e5ea5fdb59192b76d",
+      "backend_blob": "18306cf588663ae601765c9b6da5e34395c92d36"
+    },
+    {
+      "version": "4.3.8",
+      "commit": "9392ce436db5e9ed4e5ce68d9fe1f279f0b89b9f",
+      "session_blob": "19aad6868007748bd86894b8b192f587af0994d6",
+      "backend_blob": "18306cf588663ae601765c9b6da5e34395c92d36"
+    },
+    {
+      "version": "4.3.9",
+      "commit": "01519b5e77d2a1e577ebc0c4291611fc37df0d4a",
+      "session_blob": "19aad6868007748bd86894b8b192f587af0994d6",
+      "backend_blob": "18306cf588663ae601765c9b6da5e34395c92d36"
+    },
+    {
+      "version": "4.4.0",
+      "commit": "b9164adb7ae933e81c278cd40d2c529848494e22",
+      "session_blob": "20adfecb985c17fa424c5fb92d0a18f70332998e",
+      "backend_blob": "48597dab5ab2d7aae4741f28b37deb12fad5263d"
+    },
+    {
+      "version": "4.4.1",
+      "commit": "4cb386af35bc81ff911c78a5b612857703f4af81",
+      "session_blob": "eaf18588fa113b92fc67d8499c76f8a30e41d155",
+      "backend_blob": "7068083df16dc8c1ea7af19cf98b157c332fa68a"
+    },
+    {
+      "version": "4.4.2",
+      "commit": "ede7c8acbb79c1c6627fa03e8402b89f47711f70",
+      "session_blob": "d3cfcab3f7ff7c54c49327725c34723b59d3018d",
+      "backend_blob": "897621fd319a3e4b97b9ff840eae6a36e1de6b58"
+    },
+    {
+      "version": "4.4.3",
+      "commit": "9ed9ffcaf22f281b426cf0ccc524218631bf9bf1",
+      "session_blob": "6aa665fcc95dd12e529a1cd52b1406e6556bc5a5",
+      "backend_blob": "ca3b650ccd346d7b6784fcbcfec97f99d17c21bd"
+    },
+    {
+      "version": "4.4.3.1",
+      "commit": "6c546df70bbbb5602ddb91fbbd0e3762e75472c3",
+      "session_blob": "6aa665fcc95dd12e529a1cd52b1406e6556bc5a5",
+      "backend_blob": "ca3b650ccd346d7b6784fcbcfec97f99d17c21bd"
+    },
+    {
+      "version": "4.4.4",
+      "commit": "4a56c3f5df344c4984900352a800deefb504ae67",
+      "session_blob": "ece6f6ee8c12a614c5eaac85f7af2e9cff148d89",
+      "backend_blob": "ca3b650ccd346d7b6784fcbcfec97f99d17c21bd"
+    },
+    {
+      "version": "4.4.5",
+      "commit": "f9811ec3b0f727562c6fa5376e8a43ca8c8c8fa3",
+      "session_blob": "c19d68348c978cb4b612f043c6dd43bbd50dd901",
+      "backend_blob": "ca3b650ccd346d7b6784fcbcfec97f99d17c21bd"
+    },
+    {
+      "version": "4.5.0",
+      "commit": "480e3f02cae0ad7b2463e7e188867d747487c0bb",
+      "session_blob": "9a5b3f44363208e7991e7327b6afcaf7a81fd7af",
+      "backend_blob": "31a098991cbe9c0f585abfe330a7b16a3ff685da"
+    },
+    {
+      "version": "4.5.1",
+      "commit": "927732f1900efcc7a6102c605c513e9f4b7f6454",
+      "session_blob": "25a8adfa57451ac5c3900d48b572ae0140033207",
+      "backend_blob": "67d0dabbe56c682c51a243f2bec554ab75613cfc"
+    },
+    {
+      "version": "4.5.2",
+      "commit": "97853f31f25bd427b7f821f16c8b1d7131842db8",
+      "session_blob": "59a1eec9d28a59f52d402f3419853a0b433132ac",
+      "backend_blob": "596b339fc9ed5242d1b78e2c7ce8b3be59f39840"
+    },
+    {
+      "version": "4.5.3",
+      "commit": "04bd33e5b3754c7e070a9fa0cb5df294ac57b219",
+      "session_blob": "944322d9063727eedde3d775e8aa8d6208717ddb",
+      "backend_blob": "01e7f528dc72d33a40a1b7b651f0880dc197fa41"
+    },
+    {
+      "version": "4.5.4",
+      "commit": "c8763f08da080cd9a9ea22caafff999ee54cbaa2",
+      "session_blob": "944322d9063727eedde3d775e8aa8d6208717ddb",
+      "backend_blob": "01e7f528dc72d33a40a1b7b651f0880dc197fa41"
+    },
+    {
+      "version": "4.5.5",
+      "commit": "7d7097b024788814cf74b05ca6857d074467285e",
+      "session_blob": "6680ff95ada774285346df8ca663ac833b60bb10",
+      "backend_blob": "423aa26e57fdb6f00e25364eac8253a180a595ea"
+    },
+    {
+      "version": "4.6.0",
+      "commit": "7bc49423c7e6a69554a27b75fdc2f4ea7606ad84",
+      "session_blob": "aeaa546985c47759d085a194593a9b6ae2eff22c",
+      "backend_blob": "f1125655776d7163cebfc20876326700d2378d2a"
+    },
+    {
+      "version": "4.6.1",
+      "commit": "92f810873a2ae2387ddcd82e657c7ba1741b0efe",
+      "session_blob": "e1011777c0573d8bd71e461534db944d5c173455",
+      "backend_blob": "7cab602d77fe1509b8727fc48ddb62bad1f59914"
+    },
+    {
+      "version": "4.6.2",
+      "commit": "1773b1ea05d60ccdb2c5185e48410267c5245632",
+      "session_blob": "725ad773580e7ed1573169d5d28092a815b5df84",
+      "backend_blob": "7cab602d77fe1509b8727fc48ddb62bad1f59914"
+    },
+    {
+      "version": "4.6.3",
+      "commit": "cfa7a6db46e8376273ec9ae833cf637fe7670b4e",
+      "session_blob": "730738dd24e2854fb84c0e9efb54a9b04e2ecd0a",
+      "backend_blob": "7cab602d77fe1509b8727fc48ddb62bad1f59914"
+    },
+    {
+      "version": "4.6.4",
+      "commit": "785320e7f6a5e228caf817b01dca69da0b83a012",
+      "session_blob": "7ef150c0acbe05fc891ddee2ca563b3b989e3fb3",
+      "backend_blob": "7cab602d77fe1509b8727fc48ddb62bad1f59914"
+    },
+    {
+      "version": "4.6.5",
+      "commit": "5e81347933adec219dab27a503f8dc9c4a1c522d",
+      "session_blob": "7ef150c0acbe05fc891ddee2ca563b3b989e3fb3",
+      "backend_blob": "fea7c3858f1220ef259e02c77f044d67dbb78c7e"
+    },
+    {
+      "version": "4.6.6",
+      "commit": "c01265c4cffe98db2ee2fba651f7f254ca8afbec",
+      "session_blob": "7ef150c0acbe05fc891ddee2ca563b3b989e3fb3",
+      "backend_blob": "f2311b2b73e2c89995f514e5f90a3e72bfa63376"
+    },
+    {
+      "version": "4.6.7",
+      "commit": "839bc696d066aca34ebd994ee1673c4b2d5afd7b",
+      "session_blob": "7ef150c0acbe05fc891ddee2ca563b3b989e3fb3",
+      "backend_blob": "f2311b2b73e2c89995f514e5f90a3e72bfa63376"
+    },
+    {
+      "version": "5.0.0",
+      "commit": "cce295faeb27ebf9d57498ac5e35490c845b9d4f",
+      "session_blob": "17c704442871aefd83b1f2110985c92fead1f438",
+      "backend_blob": "da5e4690e9b0cebca7e7ecd5abfa0246fc689624"
+    },
+    {
+      "version": "5.0.1",
+      "commit": "94136262a84293da0d8504724e7143df0d0baa12",
+      "session_blob": "492bfac3b0421cae61e84c1188fe80fd00a7ce6a",
+      "backend_blob": "9cd370839f088c70dfcc9276077a3f9378145e6d"
+    },
+    {
+      "version": "5.0.2",
+      "commit": "15b60912610d5a1e6712013079d3b2db4b78b85d",
+      "session_blob": "295b6434b94a39a1b9f47aa7064d0321edee64f8",
+      "backend_blob": "a3b82eff5b7aebe44c6d4c8abc1a8d45fe83bea5"
+    },
+    {
+      "version": "5.0.3",
+      "commit": "0188e11dd7ece1ee8b6004145c4437d7455745d4",
+      "session_blob": "edd6cc69607b4c582e0c1bafced78f7b4c8dd1f1",
+      "backend_blob": "f5a42142dcdf56ab695b768116df80a913c060d2"
+    },
+    {
+      "version": "5.0.4",
+      "commit": "100ee5dbe0eacfff30147ad1ee666d5c5eb35eb5",
+      "session_blob": "edd6cc69607b4c582e0c1bafced78f7b4c8dd1f1",
+      "backend_blob": "f5a42142dcdf56ab695b768116df80a913c060d2"
+    },
+    {
+      "version": "5.0.5",
+      "commit": "4b794a9930435a8c011601365667b9f7de9d1e64",
+      "session_blob": "edd6cc69607b4c582e0c1bafced78f7b4c8dd1f1",
+      "backend_blob": "f5a42142dcdf56ab695b768116df80a913c060d2"
+    },
+    {
+      "version": "5.1.0",
+      "commit": "da87be2b12893dfb769df8124afeb064f099dc71",
+      "session_blob": "4dee5a91142ffdb08f5b0e871fd0a41a65439159",
+      "backend_blob": "45cc7f3bfc4719b67fc9f67ea4f271f64136c6cb"
+    },
+    {
+      "version": "5.1.1",
+      "commit": "ea9f3800ce70ded6db66b2c9f0d2f0513399e969",
+      "session_blob": "da1419f49a19c3aab38723979c08f0400bf5b7ad",
+      "backend_blob": "96547fe77a71477d2a4d61999856e9353d6b2e15"
+    },
+    {
+      "version": "5.1.2",
+      "commit": "202ff8a099cfc1ca9421e7d30944b3c58a4a47cd",
+      "session_blob": "da1419f49a19c3aab38723979c08f0400bf5b7ad",
+      "backend_blob": "96547fe77a71477d2a4d61999856e9353d6b2e15"
+    },
+    {
+      "version": "5.1.3",
+      "commit": "6ede4e49ff1432ade8a75d37daf076b6000e2a57",
+      "session_blob": "b18c4ee8b7eea3976099e55c8d8b00db2cedd1c4",
+      "backend_blob": "96547fe77a71477d2a4d61999856e9353d6b2e15"
+    },
+    {
+      "version": "5.1.4",
+      "commit": "33e5e772200b5e2f9d23af8870ce7436ec216faa",
+      "session_blob": "b18c4ee8b7eea3976099e55c8d8b00db2cedd1c4",
+      "backend_blob": "96547fe77a71477d2a4d61999856e9353d6b2e15"
+    },
+    {
+      "version": "5.2.0",
+      "commit": "b2270f7f6fec1b10117564f642b961621ae0058a",
+      "session_blob": "ef91d04ef372a1e31b764aad2c275ed8db31d122",
+      "backend_blob": "0cf6c1c26c98ec4552c53b64407a6509c7a8395e"
+    },
+    {
+      "version": "5.2.1",
+      "commit": "7e8db603f207fec1ee5dc192cacf44fed264452c",
+      "session_blob": "ef91d04ef372a1e31b764aad2c275ed8db31d122",
+      "backend_blob": "0cf6c1c26c98ec4552c53b64407a6509c7a8395e"
+    },
+    {
+      "version": "5.2.2",
+      "commit": "89aad1aad9fc7d819a28db3dc01f19c6b1f1be8c",
+      "session_blob": "5f3f101fd1ba7fb0082c0755d4b67fa67e562031",
+      "backend_blob": "0cf6c1c26c98ec4552c53b64407a6509c7a8395e"
+    },
+    {
+      "version": "5.2.3",
+      "commit": "0b63c3d17373f6132ea211c9dcd4241284ccdfaf",
+      "session_blob": "5f3f101fd1ba7fb0082c0755d4b67fa67e562031",
+      "backend_blob": "bd7af56ac16321cae4b7d94da357d51a3b1ef86c"
+    },
+    {
+      "version": "5.2.4",
+      "commit": "a1e4649cb8ae581925acc161dbab5cbc6584c542",
+      "session_blob": "5f3f101fd1ba7fb0082c0755d4b67fa67e562031",
+      "backend_blob": "bd7af56ac16321cae4b7d94da357d51a3b1ef86c"
+    },
+    {
+      "version": "5.3.0",
+      "commit": "9213075dd5f7b352208361c6a84c1c115efc898e",
+      "session_blob": "ca5551ab1f06e25c53a38ae3d45138739f8d8101",
+      "backend_blob": "77d45eeb7285738f0066b4119b60f2ef53e43674"
+    },
+    {
+      "version": "5.3.1",
+      "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+      "session_blob": "a203687302e0d7816193929ff5ae8982294f0e19",
+      "backend_blob": "6361a4bdc27448845aa76a82ed2af5ac3fcb3883"
+    }
+  ],
+  "counter_sources": [
+    {
+      "blob": "4f49f5c887ec597ec4d526f5271b475720f96fdb",
+      "path": "src/base/bittorrent/torrenthandle.cpp",
+      "representative_version": "4.1.0",
+      "profile": "legacy-native",
+      "methods": {
+        "realRatio": {
+          "line": 1148,
+          "fingerprint": "b3ada8f3"
+        },
+        "seedingTime": {
+          "line": 929,
+          "fingerprint": "d57384b6"
+        },
+        "finishedTime": {
+          "line": 924,
+          "fingerprint": "9e38d7a5"
+        },
+        "timeSinceActivity": {
+          "line": 1059,
+          "fingerprint": "e0e99c07"
+        },
+        "timeSinceUpload": {
+          "line": 1049,
+          "fingerprint": "12c9bc8f"
+        },
+        "timeSinceDownload": {
+          "line": 1054,
+          "fingerprint": "1e0e5928"
+        },
+        "isSeed": {
+          "line": 753,
+          "fingerprint": "d5822cc2"
+        },
+        "isForced": {
+          "line": 766,
+          "fingerprint": "95a1be14"
+        }
+      }
+    },
+    {
+      "blob": "509fa67bd72b40c92ce68d4a161b67588d7471bd",
+      "path": "src/base/bittorrent/torrenthandle.cpp",
+      "representative_version": "4.1.1",
+      "profile": "legacy-native",
+      "methods": {
+        "realRatio": {
+          "line": 1144,
+          "fingerprint": "b3ada8f3"
+        },
+        "seedingTime": {
+          "line": 925,
+          "fingerprint": "d57384b6"
+        },
+        "finishedTime": {
+          "line": 920,
+          "fingerprint": "9e38d7a5"
+        },
+        "timeSinceActivity": {
+          "line": 1055,
+          "fingerprint": "e0e99c07"
+        },
+        "timeSinceUpload": {
+          "line": 1045,
+          "fingerprint": "12c9bc8f"
+        },
+        "timeSinceDownload": {
+          "line": 1050,
+          "fingerprint": "1e0e5928"
+        },
+        "isSeed": {
+          "line": 756,
+          "fingerprint": "d5822cc2"
+        },
+        "isForced": {
+          "line": 769,
+          "fingerprint": "95a1be14"
+        }
+      }
+    },
+    {
+      "blob": "7fa4015e9ba185ce9283b2a2eebdd2957f637995",
+      "path": "src/base/bittorrent/torrenthandle.cpp",
+      "representative_version": "4.1.2",
+      "profile": "legacy-native",
+      "methods": {
+        "realRatio": {
+          "line": 1152,
+          "fingerprint": "b3ada8f3"
+        },
+        "seedingTime": {
+          "line": 933,
+          "fingerprint": "d57384b6"
+        },
+        "finishedTime": {
+          "line": 928,
+          "fingerprint": "9e38d7a5"
+        },
+        "timeSinceActivity": {
+          "line": 1063,
+          "fingerprint": "e0e99c07"
+        },
+        "timeSinceUpload": {
+          "line": 1053,
+          "fingerprint": "12c9bc8f"
+        },
+        "timeSinceDownload": {
+          "line": 1058,
+          "fingerprint": "1e0e5928"
+        },
+        "isSeed": {
+          "line": 764,
+          "fingerprint": "d5822cc2"
+        },
+        "isForced": {
+          "line": 777,
+          "fingerprint": "95a1be14"
+        }
+      }
+    },
+    {
+      "blob": "3c6cb1f387712d66dd2d12b37aac10ef5f3df4bb",
+      "path": "src/base/bittorrent/torrenthandle.cpp",
+      "representative_version": "4.1.3",
+      "profile": "legacy-native",
+      "methods": {
+        "realRatio": {
+          "line": 1149,
+          "fingerprint": "b3ada8f3"
+        },
+        "seedingTime": {
+          "line": 930,
+          "fingerprint": "d57384b6"
+        },
+        "finishedTime": {
+          "line": 925,
+          "fingerprint": "9e38d7a5"
+        },
+        "timeSinceActivity": {
+          "line": 1060,
+          "fingerprint": "e0e99c07"
+        },
+        "timeSinceUpload": {
+          "line": 1050,
+          "fingerprint": "12c9bc8f"
+        },
+        "timeSinceDownload": {
+          "line": 1055,
+          "fingerprint": "1e0e5928"
+        },
+        "isSeed": {
+          "line": 761,
+          "fingerprint": "d5822cc2"
+        },
+        "isForced": {
+          "line": 774,
+          "fingerprint": "95a1be14"
+        }
+      }
+    },
+    {
+      "blob": "6c4567b350fd20f240103624aca07b15dc4bacb9",
+      "path": "src/base/bittorrent/torrenthandle.cpp",
+      "representative_version": "4.1.4",
+      "profile": "legacy-native",
+      "methods": {
+        "realRatio": {
+          "line": 1149,
+          "fingerprint": "b3ada8f3"
+        },
+        "seedingTime": {
+          "line": 930,
+          "fingerprint": "d57384b6"
+        },
+        "finishedTime": {
+          "line": 925,
+          "fingerprint": "9e38d7a5"
+        },
+        "timeSinceActivity": {
+          "line": 1060,
+          "fingerprint": "e0e99c07"
+        },
+        "timeSinceUpload": {
+          "line": 1050,
+          "fingerprint": "12c9bc8f"
+        },
+        "timeSinceDownload": {
+          "line": 1055,
+          "fingerprint": "1e0e5928"
+        },
+        "isSeed": {
+          "line": 761,
+          "fingerprint": "d5822cc2"
+        },
+        "isForced": {
+          "line": 774,
+          "fingerprint": "95a1be14"
+        }
+      }
+    },
+    {
+      "blob": "069ad11ab7041dd48e274e0c88e2e4307aa8b17e",
+      "path": "src/base/bittorrent/torrenthandle.cpp",
+      "representative_version": "4.1.5",
+      "profile": "legacy-native",
+      "methods": {
+        "realRatio": {
+          "line": 1149,
+          "fingerprint": "b3ada8f3"
+        },
+        "seedingTime": {
+          "line": 929,
+          "fingerprint": "d57384b6"
+        },
+        "finishedTime": {
+          "line": 924,
+          "fingerprint": "9e38d7a5"
+        },
+        "timeSinceActivity": {
+          "line": 1060,
+          "fingerprint": "e0e99c07"
+        },
+        "timeSinceUpload": {
+          "line": 1050,
+          "fingerprint": "12c9bc8f"
+        },
+        "timeSinceDownload": {
+          "line": 1055,
+          "fingerprint": "1e0e5928"
+        },
+        "isSeed": {
+          "line": 760,
+          "fingerprint": "d5822cc2"
+        },
+        "isForced": {
+          "line": 773,
+          "fingerprint": "95a1be14"
+        }
+      }
+    },
+    {
+      "blob": "93aa75d60e9fec1aac2d5dbd10b43bccc92ac66e",
+      "path": "src/base/bittorrent/torrenthandle.cpp",
+      "representative_version": "4.1.6",
+      "profile": "legacy-native",
+      "methods": {
+        "realRatio": {
+          "line": 1149,
+          "fingerprint": "b3ada8f3"
+        },
+        "seedingTime": {
+          "line": 929,
+          "fingerprint": "d57384b6"
+        },
+        "finishedTime": {
+          "line": 924,
+          "fingerprint": "9e38d7a5"
+        },
+        "timeSinceActivity": {
+          "line": 1060,
+          "fingerprint": "e0e99c07"
+        },
+        "timeSinceUpload": {
+          "line": 1050,
+          "fingerprint": "12c9bc8f"
+        },
+        "timeSinceDownload": {
+          "line": 1055,
+          "fingerprint": "1e0e5928"
+        },
+        "isSeed": {
+          "line": 760,
+          "fingerprint": "d5822cc2"
+        },
+        "isForced": {
+          "line": 773,
+          "fingerprint": "95a1be14"
+        }
+      }
+    },
+    {
+      "blob": "ec1528e2c044d5ce27578bdd08485e12eee6290d",
+      "path": "src/base/bittorrent/torrenthandle.cpp",
+      "representative_version": "4.1.7",
+      "profile": "legacy-native",
+      "methods": {
+        "realRatio": {
+          "line": 1152,
+          "fingerprint": "b3ada8f3"
+        },
+        "seedingTime": {
+          "line": 932,
+          "fingerprint": "d57384b6"
+        },
+        "finishedTime": {
+          "line": 927,
+          "fingerprint": "9e38d7a5"
+        },
+        "timeSinceActivity": {
+          "line": 1063,
+          "fingerprint": "e0e99c07"
+        },
+        "timeSinceUpload": {
+          "line": 1053,
+          "fingerprint": "12c9bc8f"
+        },
+        "timeSinceDownload": {
+          "line": 1058,
+          "fingerprint": "1e0e5928"
+        },
+        "isSeed": {
+          "line": 763,
+          "fingerprint": "d5822cc2"
+        },
+        "isForced": {
+          "line": 776,
+          "fingerprint": "95a1be14"
+        }
+      }
+    },
+    {
+      "blob": "d21658d0fed23a8a55eec963650ac82a652a3e80",
+      "path": "src/base/bittorrent/torrenthandle.cpp",
+      "representative_version": "4.1.9.1",
+      "profile": "legacy-native",
+      "methods": {
+        "realRatio": {
+          "line": 1152,
+          "fingerprint": "b3ada8f3"
+        },
+        "seedingTime": {
+          "line": 932,
+          "fingerprint": "d57384b6"
+        },
+        "finishedTime": {
+          "line": 927,
+          "fingerprint": "9e38d7a5"
+        },
+        "timeSinceActivity": {
+          "line": 1063,
+          "fingerprint": "e0e99c07"
+        },
+        "timeSinceUpload": {
+          "line": 1053,
+          "fingerprint": "12c9bc8f"
+        },
+        "timeSinceDownload": {
+          "line": 1058,
+          "fingerprint": "1e0e5928"
+        },
+        "isSeed": {
+          "line": 763,
+          "fingerprint": "d5822cc2"
+        },
+        "isForced": {
+          "line": 776,
+          "fingerprint": "95a1be14"
+        }
+      }
+    },
+    {
+      "blob": "1cdaa59ef682b71680246e3362dcb270eac4e14e",
+      "path": "src/base/bittorrent/torrenthandle.cpp",
+      "representative_version": "4.2.0",
+      "profile": "libtorrent-conditional",
+      "methods": {
+        "realRatio": {
+          "line": 1272,
+          "fingerprint": "0b081193"
+        },
+        "seedingTime": {
+          "line": 1025,
+          "fingerprint": "1267deb9"
+        },
+        "finishedTime": {
+          "line": 1016,
+          "fingerprint": "99e6c005"
+        },
+        "timeSinceActivity": {
+          "line": 1176,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 1154,
+          "fingerprint": "e38a1212"
+        },
+        "timeSinceDownload": {
+          "line": 1165,
+          "fingerprint": "28e75249"
+        },
+        "isSeed": {
+          "line": 840,
+          "fingerprint": "23696152"
+        },
+        "isForced": {
+          "line": 853,
+          "fingerprint": "46f43513"
+        }
+      }
+    },
+    {
+      "blob": "4cd72a25029158e6b4ec0168f3192642aea767da",
+      "path": "src/base/bittorrent/torrenthandle.cpp",
+      "representative_version": "4.2.1",
+      "profile": "libtorrent-conditional",
+      "methods": {
+        "realRatio": {
+          "line": 1268,
+          "fingerprint": "0b081193"
+        },
+        "seedingTime": {
+          "line": 1021,
+          "fingerprint": "1267deb9"
+        },
+        "finishedTime": {
+          "line": 1012,
+          "fingerprint": "99e6c005"
+        },
+        "timeSinceActivity": {
+          "line": 1172,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 1150,
+          "fingerprint": "e38a1212"
+        },
+        "timeSinceDownload": {
+          "line": 1161,
+          "fingerprint": "28e75249"
+        },
+        "isSeed": {
+          "line": 840,
+          "fingerprint": "23696152"
+        },
+        "isForced": {
+          "line": 853,
+          "fingerprint": "46f43513"
+        }
+      }
+    },
+    {
+      "blob": "47ccdbcebe9a93dc773c1d4bde6d835415ea6ae5",
+      "path": "src/base/bittorrent/torrenthandle.cpp",
+      "representative_version": "4.2.3",
+      "profile": "libtorrent-conditional",
+      "methods": {
+        "realRatio": {
+          "line": 1256,
+          "fingerprint": "0b081193"
+        },
+        "seedingTime": {
+          "line": 1009,
+          "fingerprint": "1267deb9"
+        },
+        "finishedTime": {
+          "line": 1000,
+          "fingerprint": "99e6c005"
+        },
+        "timeSinceActivity": {
+          "line": 1160,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 1138,
+          "fingerprint": "e38a1212"
+        },
+        "timeSinceDownload": {
+          "line": 1149,
+          "fingerprint": "28e75249"
+        },
+        "isSeed": {
+          "line": 830,
+          "fingerprint": "23696152"
+        },
+        "isForced": {
+          "line": 843,
+          "fingerprint": "46f43513"
+        }
+      }
+    },
+    {
+      "blob": "53f654d1d7ff71dd6893bf59e287793c6481472e",
+      "path": "src/base/bittorrent/torrenthandleimpl.cpp",
+      "representative_version": "4.2.5",
+      "profile": "libtorrent-conditional",
+      "methods": {
+        "realRatio": {
+          "line": 1218,
+          "fingerprint": "0b081193"
+        },
+        "seedingTime": {
+          "line": 971,
+          "fingerprint": "1267deb9"
+        },
+        "finishedTime": {
+          "line": 962,
+          "fingerprint": "99e6c005"
+        },
+        "timeSinceActivity": {
+          "line": 1122,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 1100,
+          "fingerprint": "e38a1212"
+        },
+        "timeSinceDownload": {
+          "line": 1111,
+          "fingerprint": "28e75249"
+        },
+        "isSeed": {
+          "line": 792,
+          "fingerprint": "23696152"
+        },
+        "isForced": {
+          "line": 805,
+          "fingerprint": "46f43513"
+        }
+      }
+    },
+    {
+      "blob": "28093007ec67b03104b6bc810323c0de783d4abb",
+      "path": "src/base/bittorrent/torrenthandleimpl.cpp",
+      "representative_version": "4.3.0.1",
+      "profile": "duration-native-flags",
+      "methods": {
+        "realRatio": {
+          "line": 1082,
+          "fingerprint": "92f7c5f7"
+        },
+        "seedingTime": {
+          "line": 859,
+          "fingerprint": "7afa64fe"
+        },
+        "finishedTime": {
+          "line": 854,
+          "fingerprint": "2d49dd2f"
+        },
+        "timeSinceActivity": {
+          "line": 994,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 980,
+          "fingerprint": "101fedee"
+        },
+        "timeSinceDownload": {
+          "line": 987,
+          "fingerprint": "ba9a64ce"
+        },
+        "isSeed": {
+          "line": 718,
+          "fingerprint": "23696152"
+        },
+        "isForced": {
+          "line": 731,
+          "fingerprint": "bd1f7acb"
+        }
+      }
+    },
+    {
+      "blob": "3aa72e760e118b5e4209fbbd5f477485c446a52f",
+      "path": "src/base/bittorrent/torrenthandleimpl.cpp",
+      "representative_version": "4.3.1",
+      "profile": "duration-operating-mode",
+      "methods": {
+        "realRatio": {
+          "line": 1077,
+          "fingerprint": "92f7c5f7"
+        },
+        "seedingTime": {
+          "line": 849,
+          "fingerprint": "7afa64fe"
+        },
+        "finishedTime": {
+          "line": 844,
+          "fingerprint": "2d49dd2f"
+        },
+        "timeSinceActivity": {
+          "line": 988,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 974,
+          "fingerprint": "101fedee"
+        },
+        "timeSinceDownload": {
+          "line": 981,
+          "fingerprint": "ba9a64ce"
+        },
+        "isSeed": {
+          "line": 712,
+          "fingerprint": "5f16baa6"
+        },
+        "isForced": {
+          "line": 718,
+          "fingerprint": "34482849"
+        }
+      }
+    },
+    {
+      "blob": "2424e5f16d04a2a7c600405ad9aba3da1df7665b",
+      "path": "src/base/bittorrent/torrenthandleimpl.cpp",
+      "representative_version": "4.3.2",
+      "profile": "duration-operating-mode",
+      "methods": {
+        "realRatio": {
+          "line": 1084,
+          "fingerprint": "92f7c5f7"
+        },
+        "seedingTime": {
+          "line": 853,
+          "fingerprint": "7afa64fe"
+        },
+        "finishedTime": {
+          "line": 848,
+          "fingerprint": "2d49dd2f"
+        },
+        "timeSinceActivity": {
+          "line": 995,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 981,
+          "fingerprint": "101fedee"
+        },
+        "timeSinceDownload": {
+          "line": 988,
+          "fingerprint": "ba9a64ce"
+        },
+        "isSeed": {
+          "line": 709,
+          "fingerprint": "5f16baa6"
+        },
+        "isForced": {
+          "line": 715,
+          "fingerprint": "34482849"
+        }
+      }
+    },
+    {
+      "blob": "f1f9aa2e36ca532e5c381253842a4fc5040c138e",
+      "path": "src/base/bittorrent/torrentimpl.cpp",
+      "representative_version": "4.3.3",
+      "profile": "duration-operating-mode",
+      "methods": {
+        "realRatio": {
+          "line": 1097,
+          "fingerprint": "92f7c5f7"
+        },
+        "seedingTime": {
+          "line": 851,
+          "fingerprint": "7afa64fe"
+        },
+        "finishedTime": {
+          "line": 846,
+          "fingerprint": "2d49dd2f"
+        },
+        "timeSinceActivity": {
+          "line": 993,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 979,
+          "fingerprint": "101fedee"
+        },
+        "timeSinceDownload": {
+          "line": 986,
+          "fingerprint": "ba9a64ce"
+        },
+        "isSeed": {
+          "line": 707,
+          "fingerprint": "5f16baa6"
+        },
+        "isForced": {
+          "line": 713,
+          "fingerprint": "34482849"
+        }
+      }
+    },
+    {
+      "blob": "bbc1bde316f3e078bda92c6e29405ead4812480b",
+      "path": "src/base/bittorrent/torrentimpl.cpp",
+      "representative_version": "4.3.4.1",
+      "profile": "duration-operating-mode",
+      "methods": {
+        "realRatio": {
+          "line": 1238,
+          "fingerprint": "92f7c5f7"
+        },
+        "seedingTime": {
+          "line": 992,
+          "fingerprint": "7afa64fe"
+        },
+        "finishedTime": {
+          "line": 987,
+          "fingerprint": "2d49dd2f"
+        },
+        "timeSinceActivity": {
+          "line": 1134,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 1120,
+          "fingerprint": "101fedee"
+        },
+        "timeSinceDownload": {
+          "line": 1127,
+          "fingerprint": "ba9a64ce"
+        },
+        "isSeed": {
+          "line": 850,
+          "fingerprint": "5f16baa6"
+        },
+        "isForced": {
+          "line": 856,
+          "fingerprint": "34482849"
+        }
+      }
+    },
+    {
+      "blob": "ea3eec4cd165c0eae9f2df4def4d904ca42d9e11",
+      "path": "src/base/bittorrent/torrentimpl.cpp",
+      "representative_version": "4.3.5",
+      "profile": "duration-operating-mode",
+      "methods": {
+        "realRatio": {
+          "line": 1244,
+          "fingerprint": "92f7c5f7"
+        },
+        "seedingTime": {
+          "line": 998,
+          "fingerprint": "7afa64fe"
+        },
+        "finishedTime": {
+          "line": 993,
+          "fingerprint": "2d49dd2f"
+        },
+        "timeSinceActivity": {
+          "line": 1140,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 1126,
+          "fingerprint": "101fedee"
+        },
+        "timeSinceDownload": {
+          "line": 1133,
+          "fingerprint": "ba9a64ce"
+        },
+        "isSeed": {
+          "line": 850,
+          "fingerprint": "5f16baa6"
+        },
+        "isForced": {
+          "line": 856,
+          "fingerprint": "34482849"
+        }
+      }
+    },
+    {
+      "blob": "167e20d738ccc0b68bfe3a3f7437f2d5bf48bc41",
+      "path": "src/base/bittorrent/torrentimpl.cpp",
+      "representative_version": "4.3.6",
+      "profile": "duration-operating-mode",
+      "methods": {
+        "realRatio": {
+          "line": 1250,
+          "fingerprint": "92f7c5f7"
+        },
+        "seedingTime": {
+          "line": 1004,
+          "fingerprint": "7afa64fe"
+        },
+        "finishedTime": {
+          "line": 999,
+          "fingerprint": "2d49dd2f"
+        },
+        "timeSinceActivity": {
+          "line": 1146,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 1132,
+          "fingerprint": "101fedee"
+        },
+        "timeSinceDownload": {
+          "line": 1139,
+          "fingerprint": "ba9a64ce"
+        },
+        "isSeed": {
+          "line": 850,
+          "fingerprint": "5f16baa6"
+        },
+        "isForced": {
+          "line": 856,
+          "fingerprint": "34482849"
+        }
+      }
+    },
+    {
+      "blob": "18306cf588663ae601765c9b6da5e34395c92d36",
+      "path": "src/base/bittorrent/torrentimpl.cpp",
+      "representative_version": "4.3.9",
+      "profile": "duration-operating-mode",
+      "methods": {
+        "realRatio": {
+          "line": 1286,
+          "fingerprint": "92f7c5f7"
+        },
+        "seedingTime": {
+          "line": 1038,
+          "fingerprint": "7afa64fe"
+        },
+        "finishedTime": {
+          "line": 1033,
+          "fingerprint": "2d49dd2f"
+        },
+        "timeSinceActivity": {
+          "line": 1180,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 1166,
+          "fingerprint": "101fedee"
+        },
+        "timeSinceDownload": {
+          "line": 1173,
+          "fingerprint": "ba9a64ce"
+        },
+        "isSeed": {
+          "line": 884,
+          "fingerprint": "5f16baa6"
+        },
+        "isForced": {
+          "line": 890,
+          "fingerprint": "34482849"
+        }
+      }
+    },
+    {
+      "blob": "48597dab5ab2d7aae4741f28b37deb12fad5263d",
+      "path": "src/base/bittorrent/torrentimpl.cpp",
+      "representative_version": "4.4.0",
+      "profile": "duration-operating-mode",
+      "methods": {
+        "realRatio": {
+          "line": 1319,
+          "fingerprint": "92f7c5f7"
+        },
+        "seedingTime": {
+          "line": 1069,
+          "fingerprint": "7afa64fe"
+        },
+        "finishedTime": {
+          "line": 1064,
+          "fingerprint": "2d49dd2f"
+        },
+        "timeSinceActivity": {
+          "line": 1213,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 1199,
+          "fingerprint": "101fedee"
+        },
+        "timeSinceDownload": {
+          "line": 1206,
+          "fingerprint": "ba9a64ce"
+        },
+        "isSeed": {
+          "line": 924,
+          "fingerprint": "5f16baa6"
+        },
+        "isForced": {
+          "line": 930,
+          "fingerprint": "34482849"
+        }
+      }
+    },
+    {
+      "blob": "7068083df16dc8c1ea7af19cf98b157c332fa68a",
+      "path": "src/base/bittorrent/torrentimpl.cpp",
+      "representative_version": "4.4.1",
+      "profile": "duration-operating-mode",
+      "methods": {
+        "realRatio": {
+          "line": 1322,
+          "fingerprint": "92f7c5f7"
+        },
+        "seedingTime": {
+          "line": 1072,
+          "fingerprint": "7afa64fe"
+        },
+        "finishedTime": {
+          "line": 1067,
+          "fingerprint": "2d49dd2f"
+        },
+        "timeSinceActivity": {
+          "line": 1216,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 1202,
+          "fingerprint": "101fedee"
+        },
+        "timeSinceDownload": {
+          "line": 1209,
+          "fingerprint": "ba9a64ce"
+        },
+        "isSeed": {
+          "line": 927,
+          "fingerprint": "5f16baa6"
+        },
+        "isForced": {
+          "line": 933,
+          "fingerprint": "34482849"
+        }
+      }
+    },
+    {
+      "blob": "897621fd319a3e4b97b9ff840eae6a36e1de6b58",
+      "path": "src/base/bittorrent/torrentimpl.cpp",
+      "representative_version": "4.4.2",
+      "profile": "duration-operating-mode",
+      "methods": {
+        "realRatio": {
+          "line": 1330,
+          "fingerprint": "92f7c5f7"
+        },
+        "seedingTime": {
+          "line": 1080,
+          "fingerprint": "7afa64fe"
+        },
+        "finishedTime": {
+          "line": 1075,
+          "fingerprint": "2d49dd2f"
+        },
+        "timeSinceActivity": {
+          "line": 1224,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 1210,
+          "fingerprint": "101fedee"
+        },
+        "timeSinceDownload": {
+          "line": 1217,
+          "fingerprint": "ba9a64ce"
+        },
+        "isSeed": {
+          "line": 935,
+          "fingerprint": "5f16baa6"
+        },
+        "isForced": {
+          "line": 941,
+          "fingerprint": "34482849"
+        }
+      }
+    },
+    {
+      "blob": "ca3b650ccd346d7b6784fcbcfec97f99d17c21bd",
+      "path": "src/base/bittorrent/torrentimpl.cpp",
+      "representative_version": "4.4.5",
+      "profile": "duration-operating-mode",
+      "methods": {
+        "realRatio": {
+          "line": 1332,
+          "fingerprint": "92f7c5f7"
+        },
+        "seedingTime": {
+          "line": 1082,
+          "fingerprint": "7afa64fe"
+        },
+        "finishedTime": {
+          "line": 1077,
+          "fingerprint": "2d49dd2f"
+        },
+        "timeSinceActivity": {
+          "line": 1226,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 1212,
+          "fingerprint": "101fedee"
+        },
+        "timeSinceDownload": {
+          "line": 1219,
+          "fingerprint": "ba9a64ce"
+        },
+        "isSeed": {
+          "line": 937,
+          "fingerprint": "5f16baa6"
+        },
+        "isForced": {
+          "line": 943,
+          "fingerprint": "34482849"
+        }
+      }
+    },
+    {
+      "blob": "31a098991cbe9c0f585abfe330a7b16a3ff685da",
+      "path": "src/base/bittorrent/torrentimpl.cpp",
+      "representative_version": "4.5.0",
+      "profile": "finished-counter",
+      "methods": {
+        "realRatio": {
+          "line": 1331,
+          "fingerprint": "92f7c5f7"
+        },
+        "finishedTime": {
+          "line": 1094,
+          "fingerprint": "2d49dd2f"
+        },
+        "timeSinceActivity": {
+          "line": 1229,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 1215,
+          "fingerprint": "101fedee"
+        },
+        "timeSinceDownload": {
+          "line": 1222,
+          "fingerprint": "ba9a64ce"
+        },
+        "isSeed": {
+          "line": 959,
+          "fingerprint": "5f16baa6"
+        },
+        "isForced": {
+          "line": 965,
+          "fingerprint": "34482849"
+        }
+      }
+    },
+    {
+      "blob": "67d0dabbe56c682c51a243f2bec554ab75613cfc",
+      "path": "src/base/bittorrent/torrentimpl.cpp",
+      "representative_version": "4.5.1",
+      "profile": "finished-counter",
+      "methods": {
+        "realRatio": {
+          "line": 1342,
+          "fingerprint": "92f7c5f7"
+        },
+        "finishedTime": {
+          "line": 1105,
+          "fingerprint": "2d49dd2f"
+        },
+        "timeSinceActivity": {
+          "line": 1240,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 1226,
+          "fingerprint": "101fedee"
+        },
+        "timeSinceDownload": {
+          "line": 1233,
+          "fingerprint": "ba9a64ce"
+        },
+        "isSeed": {
+          "line": 970,
+          "fingerprint": "5f16baa6"
+        },
+        "isForced": {
+          "line": 976,
+          "fingerprint": "34482849"
+        }
+      }
+    },
+    {
+      "blob": "596b339fc9ed5242d1b78e2c7ce8b3be59f39840",
+      "path": "src/base/bittorrent/torrentimpl.cpp",
+      "representative_version": "4.5.2",
+      "profile": "finished-counter",
+      "methods": {
+        "realRatio": {
+          "line": 1342,
+          "fingerprint": "92f7c5f7"
+        },
+        "finishedTime": {
+          "line": 1105,
+          "fingerprint": "2d49dd2f"
+        },
+        "timeSinceActivity": {
+          "line": 1240,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 1226,
+          "fingerprint": "101fedee"
+        },
+        "timeSinceDownload": {
+          "line": 1233,
+          "fingerprint": "ba9a64ce"
+        },
+        "isSeed": {
+          "line": 970,
+          "fingerprint": "5f16baa6"
+        },
+        "isForced": {
+          "line": 976,
+          "fingerprint": "34482849"
+        }
+      }
+    },
+    {
+      "blob": "01e7f528dc72d33a40a1b7b651f0880dc197fa41",
+      "path": "src/base/bittorrent/torrentimpl.cpp",
+      "representative_version": "4.5.4",
+      "profile": "finished-counter",
+      "methods": {
+        "realRatio": {
+          "line": 1348,
+          "fingerprint": "92f7c5f7"
+        },
+        "finishedTime": {
+          "line": 1111,
+          "fingerprint": "2d49dd2f"
+        },
+        "timeSinceActivity": {
+          "line": 1246,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 1232,
+          "fingerprint": "101fedee"
+        },
+        "timeSinceDownload": {
+          "line": 1239,
+          "fingerprint": "ba9a64ce"
+        },
+        "isSeed": {
+          "line": 976,
+          "fingerprint": "5f16baa6"
+        },
+        "isForced": {
+          "line": 982,
+          "fingerprint": "34482849"
+        }
+      }
+    },
+    {
+      "blob": "423aa26e57fdb6f00e25364eac8253a180a595ea",
+      "path": "src/base/bittorrent/torrentimpl.cpp",
+      "representative_version": "4.5.5",
+      "profile": "finished-counter",
+      "methods": {
+        "realRatio": {
+          "line": 1348,
+          "fingerprint": "92f7c5f7"
+        },
+        "finishedTime": {
+          "line": 1111,
+          "fingerprint": "2d49dd2f"
+        },
+        "timeSinceActivity": {
+          "line": 1246,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 1232,
+          "fingerprint": "101fedee"
+        },
+        "timeSinceDownload": {
+          "line": 1239,
+          "fingerprint": "ba9a64ce"
+        },
+        "isSeed": {
+          "line": 976,
+          "fingerprint": "5f16baa6"
+        },
+        "isForced": {
+          "line": 982,
+          "fingerprint": "34482849"
+        }
+      }
+    },
+    {
+      "blob": "f1125655776d7163cebfc20876326700d2378d2a",
+      "path": "src/base/bittorrent/torrentimpl.cpp",
+      "representative_version": "4.6.0",
+      "profile": "finished-eligibility",
+      "methods": {
+        "realRatio": {
+          "line": 1415,
+          "fingerprint": "92f7c5f7"
+        },
+        "finishedTime": {
+          "line": 1163,
+          "fingerprint": "2d49dd2f"
+        },
+        "timeSinceActivity": {
+          "line": 1307,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 1293,
+          "fingerprint": "101fedee"
+        },
+        "timeSinceDownload": {
+          "line": 1300,
+          "fingerprint": "ba9a64ce"
+        },
+        "isFinished": {
+          "line": 1028,
+          "fingerprint": "5f16baa6"
+        },
+        "isForced": {
+          "line": 1034,
+          "fingerprint": "34482849"
+        }
+      }
+    },
+    {
+      "blob": "7cab602d77fe1509b8727fc48ddb62bad1f59914",
+      "path": "src/base/bittorrent/torrentimpl.cpp",
+      "representative_version": "4.6.4",
+      "profile": "finished-eligibility",
+      "methods": {
+        "realRatio": {
+          "line": 1415,
+          "fingerprint": "92f7c5f7"
+        },
+        "finishedTime": {
+          "line": 1163,
+          "fingerprint": "2d49dd2f"
+        },
+        "timeSinceActivity": {
+          "line": 1307,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 1293,
+          "fingerprint": "101fedee"
+        },
+        "timeSinceDownload": {
+          "line": 1300,
+          "fingerprint": "ba9a64ce"
+        },
+        "isFinished": {
+          "line": 1028,
+          "fingerprint": "5f16baa6"
+        },
+        "isForced": {
+          "line": 1034,
+          "fingerprint": "34482849"
+        }
+      }
+    },
+    {
+      "blob": "fea7c3858f1220ef259e02c77f044d67dbb78c7e",
+      "path": "src/base/bittorrent/torrentimpl.cpp",
+      "representative_version": "4.6.5",
+      "profile": "finished-eligibility",
+      "methods": {
+        "realRatio": {
+          "line": 1415,
+          "fingerprint": "92f7c5f7"
+        },
+        "finishedTime": {
+          "line": 1163,
+          "fingerprint": "2d49dd2f"
+        },
+        "timeSinceActivity": {
+          "line": 1307,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 1293,
+          "fingerprint": "101fedee"
+        },
+        "timeSinceDownload": {
+          "line": 1300,
+          "fingerprint": "ba9a64ce"
+        },
+        "isFinished": {
+          "line": 1028,
+          "fingerprint": "5f16baa6"
+        },
+        "isForced": {
+          "line": 1034,
+          "fingerprint": "34482849"
+        }
+      }
+    },
+    {
+      "blob": "f2311b2b73e2c89995f514e5f90a3e72bfa63376",
+      "path": "src/base/bittorrent/torrentimpl.cpp",
+      "representative_version": "4.6.7",
+      "profile": "finished-eligibility",
+      "methods": {
+        "realRatio": {
+          "line": 1421,
+          "fingerprint": "92f7c5f7"
+        },
+        "finishedTime": {
+          "line": 1167,
+          "fingerprint": "2d49dd2f"
+        },
+        "timeSinceActivity": {
+          "line": 1311,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 1297,
+          "fingerprint": "101fedee"
+        },
+        "timeSinceDownload": {
+          "line": 1304,
+          "fingerprint": "ba9a64ce"
+        },
+        "isFinished": {
+          "line": 1032,
+          "fingerprint": "5f16baa6"
+        },
+        "isForced": {
+          "line": 1038,
+          "fingerprint": "34482849"
+        }
+      }
+    },
+    {
+      "blob": "da5e4690e9b0cebca7e7ecd5abfa0246fc689624",
+      "path": "src/base/bittorrent/torrentimpl.cpp",
+      "representative_version": "5.0.0",
+      "profile": "stopped-forced",
+      "methods": {
+        "realRatio": {
+          "line": 1523,
+          "fingerprint": "92f7c5f7"
+        },
+        "finishedTime": {
+          "line": 1269,
+          "fingerprint": "2d49dd2f"
+        },
+        "timeSinceActivity": {
+          "line": 1413,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 1399,
+          "fingerprint": "101fedee"
+        },
+        "timeSinceDownload": {
+          "line": 1406,
+          "fingerprint": "ba9a64ce"
+        },
+        "isFinished": {
+          "line": 1134,
+          "fingerprint": "5f16baa6"
+        },
+        "isForced": {
+          "line": 1140,
+          "fingerprint": "634bc31a"
+        }
+      }
+    },
+    {
+      "blob": "9cd370839f088c70dfcc9276077a3f9378145e6d",
+      "path": "src/base/bittorrent/torrentimpl.cpp",
+      "representative_version": "5.0.1",
+      "profile": "stopped-forced",
+      "methods": {
+        "realRatio": {
+          "line": 1523,
+          "fingerprint": "92f7c5f7"
+        },
+        "finishedTime": {
+          "line": 1269,
+          "fingerprint": "2d49dd2f"
+        },
+        "timeSinceActivity": {
+          "line": 1413,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 1399,
+          "fingerprint": "101fedee"
+        },
+        "timeSinceDownload": {
+          "line": 1406,
+          "fingerprint": "ba9a64ce"
+        },
+        "isFinished": {
+          "line": 1134,
+          "fingerprint": "5f16baa6"
+        },
+        "isForced": {
+          "line": 1140,
+          "fingerprint": "634bc31a"
+        }
+      }
+    },
+    {
+      "blob": "a3b82eff5b7aebe44c6d4c8abc1a8d45fe83bea5",
+      "path": "src/base/bittorrent/torrentimpl.cpp",
+      "representative_version": "5.0.2",
+      "profile": "stopped-forced",
+      "methods": {
+        "realRatio": {
+          "line": 1528,
+          "fingerprint": "92f7c5f7"
+        },
+        "finishedTime": {
+          "line": 1274,
+          "fingerprint": "2d49dd2f"
+        },
+        "timeSinceActivity": {
+          "line": 1418,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 1404,
+          "fingerprint": "101fedee"
+        },
+        "timeSinceDownload": {
+          "line": 1411,
+          "fingerprint": "ba9a64ce"
+        },
+        "isFinished": {
+          "line": 1139,
+          "fingerprint": "5f16baa6"
+        },
+        "isForced": {
+          "line": 1145,
+          "fingerprint": "634bc31a"
+        }
+      }
+    },
+    {
+      "blob": "f5a42142dcdf56ab695b768116df80a913c060d2",
+      "path": "src/base/bittorrent/torrentimpl.cpp",
+      "representative_version": "5.0.5",
+      "profile": "stopped-forced",
+      "methods": {
+        "realRatio": {
+          "line": 1535,
+          "fingerprint": "92f7c5f7"
+        },
+        "finishedTime": {
+          "line": 979,
+          "fingerprint": "2d49dd2f"
+        },
+        "timeSinceActivity": {
+          "line": 1000,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 984,
+          "fingerprint": "101fedee"
+        },
+        "timeSinceDownload": {
+          "line": 992,
+          "fingerprint": "ba9a64ce"
+        },
+        "isFinished": {
+          "line": 1195,
+          "fingerprint": "5f16baa6"
+        },
+        "isForced": {
+          "line": 1201,
+          "fingerprint": "634bc31a"
+        }
+      }
+    },
+    {
+      "blob": "45cc7f3bfc4719b67fc9f67ea4f271f64136c6cb",
+      "path": "src/base/bittorrent/torrentimpl.cpp",
+      "representative_version": "5.1.0",
+      "profile": "stopped-forced",
+      "methods": {
+        "realRatio": {
+          "line": 1539,
+          "fingerprint": "92f7c5f7"
+        },
+        "finishedTime": {
+          "line": 983,
+          "fingerprint": "2d49dd2f"
+        },
+        "timeSinceActivity": {
+          "line": 1004,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 988,
+          "fingerprint": "101fedee"
+        },
+        "timeSinceDownload": {
+          "line": 996,
+          "fingerprint": "ba9a64ce"
+        },
+        "isFinished": {
+          "line": 1199,
+          "fingerprint": "5f16baa6"
+        },
+        "isForced": {
+          "line": 1205,
+          "fingerprint": "634bc31a"
+        }
+      }
+    },
+    {
+      "blob": "96547fe77a71477d2a4d61999856e9353d6b2e15",
+      "path": "src/base/bittorrent/torrentimpl.cpp",
+      "representative_version": "5.1.4",
+      "profile": "uncapped-nonzero-denominator",
+      "methods": {
+        "realRatio": {
+          "line": 1539,
+          "fingerprint": "8788922e"
+        },
+        "finishedTime": {
+          "line": 983,
+          "fingerprint": "2d49dd2f"
+        },
+        "timeSinceActivity": {
+          "line": 1004,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 988,
+          "fingerprint": "101fedee"
+        },
+        "timeSinceDownload": {
+          "line": 996,
+          "fingerprint": "ba9a64ce"
+        },
+        "isFinished": {
+          "line": 1199,
+          "fingerprint": "5f16baa6"
+        },
+        "isForced": {
+          "line": 1205,
+          "fingerprint": "634bc31a"
+        }
+      }
+    },
+    {
+      "blob": "0cf6c1c26c98ec4552c53b64407a6509c7a8395e",
+      "path": "src/base/bittorrent/torrentimpl.cpp",
+      "representative_version": "5.2.2",
+      "profile": "uncapped-nonzero-denominator",
+      "methods": {
+        "realRatio": {
+          "line": 1516,
+          "fingerprint": "8788922e"
+        },
+        "finishedTime": {
+          "line": 1007,
+          "fingerprint": "2d49dd2f"
+        },
+        "timeSinceActivity": {
+          "line": 1028,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 1012,
+          "fingerprint": "101fedee"
+        },
+        "timeSinceDownload": {
+          "line": 1020,
+          "fingerprint": "ba9a64ce"
+        },
+        "isFinished": {
+          "line": 1205,
+          "fingerprint": "5f16baa6"
+        },
+        "isForced": {
+          "line": 1211,
+          "fingerprint": "634bc31a"
+        }
+      }
+    },
+    {
+      "blob": "bd7af56ac16321cae4b7d94da357d51a3b1ef86c",
+      "path": "src/base/bittorrent/torrentimpl.cpp",
+      "representative_version": "5.2.4",
+      "profile": "uncapped-nonzero-denominator",
+      "methods": {
+        "realRatio": {
+          "line": 1516,
+          "fingerprint": "8788922e"
+        },
+        "finishedTime": {
+          "line": 1007,
+          "fingerprint": "2d49dd2f"
+        },
+        "timeSinceActivity": {
+          "line": 1028,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 1012,
+          "fingerprint": "101fedee"
+        },
+        "timeSinceDownload": {
+          "line": 1020,
+          "fingerprint": "ba9a64ce"
+        },
+        "isFinished": {
+          "line": 1205,
+          "fingerprint": "5f16baa6"
+        },
+        "isForced": {
+          "line": 1211,
+          "fingerprint": "634bc31a"
+        }
+      }
+    },
+    {
+      "blob": "77d45eeb7285738f0066b4119b60f2ef53e43674",
+      "path": "src/base/bittorrent/torrentimpl.cpp",
+      "representative_version": "5.3.0",
+      "profile": "uncapped-nonzero-denominator",
+      "methods": {
+        "realRatio": {
+          "line": 1562,
+          "fingerprint": "8788922e"
+        },
+        "finishedTime": {
+          "line": 1030,
+          "fingerprint": "2d49dd2f"
+        },
+        "timeSinceActivity": {
+          "line": 1051,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 1035,
+          "fingerprint": "101fedee"
+        },
+        "timeSinceDownload": {
+          "line": 1043,
+          "fingerprint": "ba9a64ce"
+        },
+        "isFinished": {
+          "line": 1263,
+          "fingerprint": "5f16baa6"
+        },
+        "isForced": {
+          "line": 1269,
+          "fingerprint": "634bc31a"
+        }
+      }
+    },
+    {
+      "blob": "6361a4bdc27448845aa76a82ed2af5ac3fcb3883",
+      "path": "src/base/bittorrent/torrentimpl.cpp",
+      "representative_version": "5.3.1",
+      "profile": "uncapped-nonzero-denominator",
+      "methods": {
+        "realRatio": {
+          "line": 1562,
+          "fingerprint": "8788922e"
+        },
+        "finishedTime": {
+          "line": 1030,
+          "fingerprint": "2d49dd2f"
+        },
+        "timeSinceActivity": {
+          "line": 1051,
+          "fingerprint": "81a7119f"
+        },
+        "timeSinceUpload": {
+          "line": 1035,
+          "fingerprint": "101fedee"
+        },
+        "timeSinceDownload": {
+          "line": 1043,
+          "fingerprint": "ba9a64ce"
+        },
+        "isFinished": {
+          "line": 1263,
+          "fingerprint": "5f16baa6"
+        },
+        "isForced": {
+          "line": 1269,
+          "fingerprint": "634bc31a"
+        }
+      }
+    }
+  ],
+  "timer_sources": [
+    {
+      "blob": "b8189d1266fcbd2ff90d2d000b1f9474715452a0",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+      "representative_version": "4.1.0",
+      "interval_line": 380,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 3471,
+        "handleTorrentShareLimitChanged": 3483,
+        "hasPerTorrentRatioLimit": 3667,
+        "hasPerTorrentSeedingTimeLimit": 3675
+      },
+      "processing_call_lines": [],
+      "activation": "configured-two-thresholds"
+    },
+    {
+      "blob": "d5b8cdd0ce49644cdc43a200d6dbfaaf2451a0da",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "ea5a29018fba738223d0f1143ac97722e3ee9b5f",
+      "representative_version": "4.1.1",
+      "interval_line": 384,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 3491,
+        "handleTorrentShareLimitChanged": 3503,
+        "hasPerTorrentRatioLimit": 3687,
+        "hasPerTorrentSeedingTimeLimit": 3695
+      },
+      "processing_call_lines": [],
+      "activation": "configured-two-thresholds"
+    },
+    {
+      "blob": "3d8d8040ae5a0287805e858478266b7dd6d67867",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "d1ebbcb35d8833dabcb5130609f2d37dec1b4f66",
+      "representative_version": "4.1.2",
+      "interval_line": 384,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 3516,
+        "handleTorrentShareLimitChanged": 3528,
+        "hasPerTorrentRatioLimit": 3731,
+        "hasPerTorrentSeedingTimeLimit": 3739
+      },
+      "processing_call_lines": [],
+      "activation": "configured-two-thresholds"
+    },
+    {
+      "blob": "441c0e5760e4d74ed95ce6bcb7c24e96821c83a4",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "a574c4a70a5a3293d2f6135952c301d930d23627",
+      "representative_version": "4.1.3",
+      "interval_line": 384,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 3516,
+        "handleTorrentShareLimitChanged": 3528,
+        "hasPerTorrentRatioLimit": 3746,
+        "hasPerTorrentSeedingTimeLimit": 3754
+      },
+      "processing_call_lines": [],
+      "activation": "configured-two-thresholds"
+    },
+    {
+      "blob": "d3f00b02b616bef8dd4f4000bdcf057d0b2ac7a5",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "0061b752001e2d5c60b88f736e46685a64ea6bb9",
+      "representative_version": "4.1.4",
+      "interval_line": 384,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 3528,
+        "handleTorrentShareLimitChanged": 3540,
+        "hasPerTorrentRatioLimit": 3758,
+        "hasPerTorrentSeedingTimeLimit": 3766
+      },
+      "processing_call_lines": [],
+      "activation": "configured-two-thresholds"
+    },
+    {
+      "blob": "08ef4ec604e5c73d8a683774343c7a628d765c93",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "3f0e0a319a6f4833b238842744ed1f37104fcd4c",
+      "representative_version": "4.1.5",
+      "interval_line": 387,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 3582,
+        "handleTorrentShareLimitChanged": 3594,
+        "hasPerTorrentRatioLimit": 3798,
+        "hasPerTorrentSeedingTimeLimit": 3806
+      },
+      "processing_call_lines": [],
+      "activation": "configured-two-thresholds"
+    },
+    {
+      "blob": "2594d9b3c5d5cf2d3c1b0ca8f791d6301f177e66",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "ea7e47d11328f408ba435bafaf618b483851c651",
+      "representative_version": "4.1.6",
+      "interval_line": 387,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 3582,
+        "handleTorrentShareLimitChanged": 3594,
+        "hasPerTorrentRatioLimit": 3798,
+        "hasPerTorrentSeedingTimeLimit": 3806
+      },
+      "processing_call_lines": [],
+      "activation": "configured-two-thresholds"
+    },
+    {
+      "blob": "3c2367150495516825a7d5c8db65fd4affa13cae",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "359b4649583564407628ebdac234a71c2f25e4dc",
+      "representative_version": "4.1.8",
+      "interval_line": 387,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 3598,
+        "handleTorrentShareLimitChanged": 3610,
+        "hasPerTorrentRatioLimit": 3807,
+        "hasPerTorrentSeedingTimeLimit": 3815
+      },
+      "processing_call_lines": [],
+      "activation": "configured-two-thresholds"
+    },
+    {
+      "blob": "9bc5125ef7aeebd17cd52d97fe4c581ff307ff39",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "eea38e7c9ecb1e1df5e889cb42fc93d3f79d429f",
+      "representative_version": "4.1.9.1",
+      "interval_line": 387,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 3598,
+        "handleTorrentShareLimitChanged": 3610,
+        "hasPerTorrentRatioLimit": 3807,
+        "hasPerTorrentSeedingTimeLimit": 3815
+      },
+      "processing_call_lines": [],
+      "activation": "configured-two-thresholds"
+    },
+    {
+      "blob": "1c4e854de919987b2843920ed2c44d99f996eb89",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "912b0767071f564646e9ced06a8382b0d67423b8",
+      "representative_version": "4.2.0",
+      "interval_line": 489,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 3526,
+        "handleTorrentShareLimitChanged": 3538,
+        "hasPerTorrentRatioLimit": 3735,
+        "hasPerTorrentSeedingTimeLimit": 3743
+      },
+      "processing_call_lines": [],
+      "activation": "configured-two-thresholds"
+    },
+    {
+      "blob": "a4cf15107b6c16158f7cdc1fc0548b4fd1a60a6a",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "118af03534e5ded6d3c8323b5dbeeff57b177193",
+      "representative_version": "4.2.1",
+      "interval_line": 488,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 3639,
+        "handleTorrentShareLimitChanged": 3651,
+        "hasPerTorrentRatioLimit": 3848,
+        "hasPerTorrentSeedingTimeLimit": 3856
+      },
+      "processing_call_lines": [],
+      "activation": "configured-two-thresholds"
+    },
+    {
+      "blob": "0115c232c5383f28c34eeff8a0241faba70a9d7b",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "3c17ad566c94a92b6beefae119db3da5cb26456e",
+      "representative_version": "4.2.2",
+      "interval_line": 492,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 3743,
+        "handleTorrentShareLimitChanged": 3755,
+        "hasPerTorrentRatioLimit": 4030,
+        "hasPerTorrentSeedingTimeLimit": 4038
+      },
+      "processing_call_lines": [],
+      "activation": "configured-two-thresholds"
+    },
+    {
+      "blob": "3b31b97e08e88da7ab91907b8599ed00d3a6debf",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "29e9594859151b774ee5f2f18a989a91d541b6f2",
+      "representative_version": "4.2.3",
+      "interval_line": 554,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 3816,
+        "handleTorrentShareLimitChanged": 3828,
+        "hasPerTorrentRatioLimit": 4103,
+        "hasPerTorrentSeedingTimeLimit": 4111
+      },
+      "processing_call_lines": [],
+      "activation": "configured-two-thresholds"
+    },
+    {
+      "blob": "9995f649d50cdd88e3ec3043aa00742021b3d528",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "50f676c30507ece9fca6cc2bf61cf5fe79cf46c2",
+      "representative_version": "4.2.4",
+      "interval_line": 561,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 3808,
+        "handleTorrentShareLimitChanged": 3820,
+        "hasPerTorrentRatioLimit": 4090,
+        "hasPerTorrentSeedingTimeLimit": 4098
+      },
+      "processing_call_lines": [],
+      "activation": "configured-two-thresholds"
+    },
+    {
+      "blob": "1a3aaa33287f3c5b06961c8cc63581c548bde800",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "2c65b796401f924d6889aadde958de3d2846bb4b",
+      "representative_version": "4.2.5",
+      "interval_line": 561,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 3811,
+        "handleTorrentShareLimitChanged": 3823,
+        "hasPerTorrentRatioLimit": 4093,
+        "hasPerTorrentSeedingTimeLimit": 4101
+      },
+      "processing_call_lines": [],
+      "activation": "configured-two-thresholds"
+    },
+    {
+      "blob": "6c44bb8aa0b7a34fee506ac4dfcfcd5b35305d78",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "f09ee1b3986e51b9e0a63cefd361e9702a108a24",
+      "representative_version": "4.3.0.1",
+      "interval_line": 461,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 3613,
+        "handleTorrentShareLimitChanged": 3625,
+        "hasPerTorrentRatioLimit": 3906,
+        "hasPerTorrentSeedingTimeLimit": 3914
+      },
+      "processing_call_lines": [],
+      "activation": "configured-two-thresholds"
+    },
+    {
+      "blob": "81c61df5df688ec1f9176fce45bf7441a01cef0d",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "587688634561b17229a6f5951478cbdd5ae0c128",
+      "representative_version": "4.3.1",
+      "interval_line": 474,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 3781,
+        "handleTorrentShareLimitChanged": 3795,
+        "hasPerTorrentRatioLimit": 4089,
+        "hasPerTorrentSeedingTimeLimit": 4097
+      },
+      "processing_call_lines": [],
+      "activation": "configured-two-thresholds"
+    },
+    {
+      "blob": "dec17fafc5adeff0e16c287738a9ac9682ada49e",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "abb854a1e6309bec8ddbcccd7c550cd07c13c16e",
+      "representative_version": "4.3.2",
+      "interval_line": 468,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 3757,
+        "handleTorrentShareLimitChanged": 3771,
+        "hasPerTorrentRatioLimit": 4060,
+        "hasPerTorrentSeedingTimeLimit": 4068
+      },
+      "processing_call_lines": [],
+      "activation": "configured-two-thresholds"
+    },
+    {
+      "blob": "087c0d34c92a0fbc393671070c9a1ed7f5f8092d",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "da0b276d5fc4582f40e6fc8f17883083d2662316",
+      "representative_version": "4.3.3",
+      "interval_line": 467,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 3752,
+        "handleTorrentShareLimitChanged": 3766,
+        "hasPerTorrentRatioLimit": 4055,
+        "hasPerTorrentSeedingTimeLimit": 4063
+      },
+      "processing_call_lines": [],
+      "activation": "configured-two-thresholds"
+    },
+    {
+      "blob": "99439a36050b272f7ee16f852ab6a3e7aec6cd3f",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "063844ed44bffd3fbf2ac2792590ba47bf3fb78e",
+      "representative_version": "4.3.5",
+      "interval_line": 481,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 3785,
+        "handleTorrentShareLimitChanged": 3799,
+        "hasPerTorrentRatioLimit": 4106,
+        "hasPerTorrentSeedingTimeLimit": 4114
+      },
+      "processing_call_lines": [],
+      "activation": "configured-two-thresholds"
+    },
+    {
+      "blob": "bd804bddf4e0f08fba3c7b9ce08597dc6adeafdf",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "ac8105c304b84c77b7b72fbf4547e7ad977d44fc",
+      "representative_version": "4.3.6",
+      "interval_line": 483,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 3790,
+        "handleTorrentShareLimitChanged": 3804,
+        "hasPerTorrentRatioLimit": 4111,
+        "hasPerTorrentSeedingTimeLimit": 4119
+      },
+      "processing_call_lines": [],
+      "activation": "configured-two-thresholds"
+    },
+    {
+      "blob": "4cce40e92d52d9d700c48d9e5ea5fdb59192b76d",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "0415c0c6f87d0093811f03c99d0e8cefe6945347",
+      "representative_version": "4.3.7",
+      "interval_line": 483,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 3790,
+        "handleTorrentShareLimitChanged": 3804,
+        "hasPerTorrentRatioLimit": 4111,
+        "hasPerTorrentSeedingTimeLimit": 4119
+      },
+      "processing_call_lines": [],
+      "activation": "configured-two-thresholds"
+    },
+    {
+      "blob": "19aad6868007748bd86894b8b192f587af0994d6",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "01519b5e77d2a1e577ebc0c4291611fc37df0d4a",
+      "representative_version": "4.3.9",
+      "interval_line": 484,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 3806,
+        "handleTorrentShareLimitChanged": 3820,
+        "hasPerTorrentRatioLimit": 4127,
+        "hasPerTorrentSeedingTimeLimit": 4135
+      },
+      "processing_call_lines": [],
+      "activation": "configured-two-thresholds"
+    },
+    {
+      "blob": "20adfecb985c17fa424c5fb92d0a18f70332998e",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "b9164adb7ae933e81c278cd40d2c529848494e22",
+      "representative_version": "4.4.0",
+      "interval_line": 439,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 3852,
+        "handleTorrentShareLimitChanged": 3866,
+        "hasPerTorrentRatioLimit": 4214,
+        "hasPerTorrentSeedingTimeLimit": 4222
+      },
+      "processing_call_lines": [],
+      "activation": "configured-two-thresholds"
+    },
+    {
+      "blob": "eaf18588fa113b92fc67d8499c76f8a30e41d155",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "4cb386af35bc81ff911c78a5b612857703f4af81",
+      "representative_version": "4.4.1",
+      "interval_line": 453,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 3866,
+        "handleTorrentShareLimitChanged": 3880,
+        "hasPerTorrentRatioLimit": 4236,
+        "hasPerTorrentSeedingTimeLimit": 4244
+      },
+      "processing_call_lines": [],
+      "activation": "configured-two-thresholds"
+    },
+    {
+      "blob": "d3cfcab3f7ff7c54c49327725c34723b59d3018d",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "ede7c8acbb79c1c6627fa03e8402b89f47711f70",
+      "representative_version": "4.4.2",
+      "interval_line": 453,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 3893,
+        "handleTorrentShareLimitChanged": 3907,
+        "hasPerTorrentRatioLimit": 4263,
+        "hasPerTorrentSeedingTimeLimit": 4271
+      },
+      "processing_call_lines": [],
+      "activation": "configured-two-thresholds"
+    },
+    {
+      "blob": "6aa665fcc95dd12e529a1cd52b1406e6556bc5a5",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "6c546df70bbbb5602ddb91fbbd0e3762e75472c3",
+      "representative_version": "4.4.3.1",
+      "interval_line": 454,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 3894,
+        "handleTorrentShareLimitChanged": 3908,
+        "hasPerTorrentRatioLimit": 4248,
+        "hasPerTorrentSeedingTimeLimit": 4256
+      },
+      "processing_call_lines": [],
+      "activation": "configured-two-thresholds"
+    },
+    {
+      "blob": "ece6f6ee8c12a614c5eaac85f7af2e9cff148d89",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "4a56c3f5df344c4984900352a800deefb504ae67",
+      "representative_version": "4.4.4",
+      "interval_line": 454,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 3904,
+        "handleTorrentShareLimitChanged": 3918,
+        "hasPerTorrentRatioLimit": 4258,
+        "hasPerTorrentSeedingTimeLimit": 4266
+      },
+      "processing_call_lines": [],
+      "activation": "configured-two-thresholds"
+    },
+    {
+      "blob": "c19d68348c978cb4b612f043c6dd43bbd50dd901",
+      "path": "src/base/bittorrent/session.cpp",
+      "commit": "f9811ec3b0f727562c6fa5376e8a43ca8c8c8fa3",
+      "representative_version": "4.4.5",
+      "interval_line": 454,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 3904,
+        "handleTorrentShareLimitChanged": 3918,
+        "hasPerTorrentRatioLimit": 4258,
+        "hasPerTorrentSeedingTimeLimit": 4266
+      },
+      "processing_call_lines": [],
+      "activation": "configured-two-thresholds"
+    },
+    {
+      "blob": "9a5b3f44363208e7991e7327b6afcaf7a81fd7af",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "480e3f02cae0ad7b2463e7e188867d747487c0bb",
+      "representative_version": "4.5.0",
+      "interval_line": 528,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 4516,
+        "handleTorrentShareLimitChanged": 4530,
+        "hasPerTorrentRatioLimit": 4863,
+        "hasPerTorrentSeedingTimeLimit": 4871
+      },
+      "processing_call_lines": [],
+      "activation": "configured-two-thresholds"
+    },
+    {
+      "blob": "25a8adfa57451ac5c3900d48b572ae0140033207",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "927732f1900efcc7a6102c605c513e9f4b7f6454",
+      "representative_version": "4.5.1",
+      "interval_line": 528,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 4502,
+        "handleTorrentShareLimitChanged": 4516,
+        "hasPerTorrentRatioLimit": 4853,
+        "hasPerTorrentSeedingTimeLimit": 4861
+      },
+      "processing_call_lines": [],
+      "activation": "configured-two-thresholds"
+    },
+    {
+      "blob": "59a1eec9d28a59f52d402f3419853a0b433132ac",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "97853f31f25bd427b7f821f16c8b1d7131842db8",
+      "representative_version": "4.5.2",
+      "interval_line": 528,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 4474,
+        "handleTorrentShareLimitChanged": 4488,
+        "hasPerTorrentRatioLimit": 4825,
+        "hasPerTorrentSeedingTimeLimit": 4833
+      },
+      "processing_call_lines": [],
+      "activation": "configured-two-thresholds"
+    },
+    {
+      "blob": "944322d9063727eedde3d775e8aa8d6208717ddb",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "c8763f08da080cd9a9ea22caafff999ee54cbaa2",
+      "representative_version": "4.5.4",
+      "interval_line": 528,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 4476,
+        "handleTorrentShareLimitChanged": 4490,
+        "hasPerTorrentRatioLimit": 4827,
+        "hasPerTorrentSeedingTimeLimit": 4835
+      },
+      "processing_call_lines": [],
+      "activation": "configured-two-thresholds"
+    },
+    {
+      "blob": "6680ff95ada774285346df8ca663ac833b60bb10",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "7d7097b024788814cf74b05ca6857d074467285e",
+      "representative_version": "4.5.5",
+      "interval_line": 528,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 4476,
+        "handleTorrentShareLimitChanged": 4490,
+        "hasPerTorrentRatioLimit": 4832,
+        "hasPerTorrentSeedingTimeLimit": 4840
+      },
+      "processing_call_lines": [],
+      "activation": "configured-two-thresholds"
+    },
+    {
+      "blob": "aeaa546985c47759d085a194593a9b6ae2eff22c",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "7bc49423c7e6a69554a27b75fdc2f4ea7606ad84",
+      "representative_version": "4.6.0",
+      "interval_line": 555,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 4914,
+        "handleTorrentShareLimitChanged": 4929,
+        "hasPerTorrentRatioLimit": 5266,
+        "hasPerTorrentSeedingTimeLimit": 5274,
+        "hasPerTorrentInactiveSeedingTimeLimit": 5282
+      },
+      "processing_call_lines": [],
+      "activation": "configured-three-thresholds"
+    },
+    {
+      "blob": "e1011777c0573d8bd71e461534db944d5c173455",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "92f810873a2ae2387ddcd82e657c7ba1741b0efe",
+      "representative_version": "4.6.1",
+      "interval_line": 555,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 4919,
+        "handleTorrentShareLimitChanged": 4934,
+        "hasPerTorrentRatioLimit": 5271,
+        "hasPerTorrentSeedingTimeLimit": 5279,
+        "hasPerTorrentInactiveSeedingTimeLimit": 5287
+      },
+      "processing_call_lines": [],
+      "activation": "configured-three-thresholds"
+    },
+    {
+      "blob": "725ad773580e7ed1573169d5d28092a815b5df84",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "1773b1ea05d60ccdb2c5185e48410267c5245632",
+      "representative_version": "4.6.2",
+      "interval_line": 555,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 4921,
+        "handleTorrentShareLimitChanged": 4936,
+        "hasPerTorrentRatioLimit": 5273,
+        "hasPerTorrentSeedingTimeLimit": 5281,
+        "hasPerTorrentInactiveSeedingTimeLimit": 5289
+      },
+      "processing_call_lines": [],
+      "activation": "configured-three-thresholds"
+    },
+    {
+      "blob": "730738dd24e2854fb84c0e9efb54a9b04e2ecd0a",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "cfa7a6db46e8376273ec9ae833cf637fe7670b4e",
+      "representative_version": "4.6.3",
+      "interval_line": 555,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 4922,
+        "handleTorrentShareLimitChanged": 4937,
+        "hasPerTorrentRatioLimit": 5274,
+        "hasPerTorrentSeedingTimeLimit": 5282,
+        "hasPerTorrentInactiveSeedingTimeLimit": 5290
+      },
+      "processing_call_lines": [],
+      "activation": "configured-three-thresholds"
+    },
+    {
+      "blob": "7ef150c0acbe05fc891ddee2ca563b3b989e3fb3",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "839bc696d066aca34ebd994ee1673c4b2d5afd7b",
+      "representative_version": "4.6.7",
+      "interval_line": 555,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 4930,
+        "handleTorrentShareLimitChanged": 4945,
+        "hasPerTorrentRatioLimit": 5282,
+        "hasPerTorrentSeedingTimeLimit": 5290,
+        "hasPerTorrentInactiveSeedingTimeLimit": 5298
+      },
+      "processing_call_lines": [],
+      "activation": "configured-three-thresholds"
+    },
+    {
+      "blob": "17c704442871aefd83b1f2110985c92fead1f438",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "cce295faeb27ebf9d57498ac5e35490c845b9d4f",
+      "representative_version": "5.0.0",
+      "interval_line": 554,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 4970,
+        "handleTorrentShareLimitChanged": 4985,
+        "hasPerTorrentRatioLimit": 5303,
+        "hasPerTorrentSeedingTimeLimit": 5311,
+        "hasPerTorrentInactiveSeedingTimeLimit": 5319
+      },
+      "processing_call_lines": [
+        561,
+        6121
+      ],
+      "activation": "configured-three-thresholds"
+    },
+    {
+      "blob": "492bfac3b0421cae61e84c1188fe80fd00a7ce6a",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "94136262a84293da0d8504724e7143df0d0baa12",
+      "representative_version": "5.0.1",
+      "interval_line": 554,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 4979,
+        "handleTorrentShareLimitChanged": 4994,
+        "hasPerTorrentRatioLimit": 5341,
+        "hasPerTorrentSeedingTimeLimit": 5349,
+        "hasPerTorrentInactiveSeedingTimeLimit": 5357
+      },
+      "processing_call_lines": [
+        561,
+        5245
+      ],
+      "activation": "configured-three-thresholds"
+    },
+    {
+      "blob": "295b6434b94a39a1b9f47aa7064d0321edee64f8",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "15b60912610d5a1e6712013079d3b2db4b78b85d",
+      "representative_version": "5.0.2",
+      "interval_line": 554,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 4994,
+        "handleTorrentShareLimitChanged": 5009,
+        "hasPerTorrentRatioLimit": 5353,
+        "hasPerTorrentSeedingTimeLimit": 5361,
+        "hasPerTorrentInactiveSeedingTimeLimit": 5369
+      },
+      "processing_call_lines": [
+        561,
+        5257
+      ],
+      "activation": "configured-three-thresholds"
+    },
+    {
+      "blob": "edd6cc69607b4c582e0c1bafced78f7b4c8dd1f1",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "4b794a9930435a8c011601365667b9f7de9d1e64",
+      "representative_version": "5.0.5",
+      "interval_line": 555,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 4995,
+        "handleTorrentShareLimitChanged": 5010,
+        "hasPerTorrentRatioLimit": 5354,
+        "hasPerTorrentSeedingTimeLimit": 5362,
+        "hasPerTorrentInactiveSeedingTimeLimit": 5370
+      },
+      "processing_call_lines": [
+        562,
+        5258
+      ],
+      "activation": "configured-three-thresholds"
+    },
+    {
+      "blob": "4dee5a91142ffdb08f5b0e871fd0a41a65439159",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "da87be2b12893dfb769df8124afeb064f099dc71",
+      "representative_version": "5.1.0",
+      "interval_line": 564,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 5156,
+        "handleTorrentShareLimitChanged": 5171,
+        "hasPerTorrentRatioLimit": 5515,
+        "hasPerTorrentSeedingTimeLimit": 5523,
+        "hasPerTorrentInactiveSeedingTimeLimit": 5531
+      },
+      "processing_call_lines": [
+        571,
+        5419
+      ],
+      "activation": "configured-three-thresholds"
+    },
+    {
+      "blob": "da1419f49a19c3aab38723979c08f0400bf5b7ad",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "202ff8a099cfc1ca9421e7d30944b3c58a4a47cd",
+      "representative_version": "5.1.2",
+      "interval_line": 566,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 5166,
+        "handleTorrentShareLimitChanged": 5181,
+        "hasPerTorrentRatioLimit": 5525,
+        "hasPerTorrentSeedingTimeLimit": 5533,
+        "hasPerTorrentInactiveSeedingTimeLimit": 5541
+      },
+      "processing_call_lines": [
+        573,
+        5429
+      ],
+      "activation": "configured-three-thresholds"
+    },
+    {
+      "blob": "b18c4ee8b7eea3976099e55c8d8b00db2cedd1c4",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "33e5e772200b5e2f9d23af8870ce7436ec216faa",
+      "representative_version": "5.1.4",
+      "interval_line": 566,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 5166,
+        "handleTorrentShareLimitChanged": 5181,
+        "hasPerTorrentRatioLimit": 5525,
+        "hasPerTorrentSeedingTimeLimit": 5533,
+        "hasPerTorrentInactiveSeedingTimeLimit": 5541
+      },
+      "processing_call_lines": [
+        573,
+        5429
+      ],
+      "activation": "configured-three-thresholds"
+    },
+    {
+      "blob": "ef91d04ef372a1e31b764aad2c275ed8db31d122",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "7e8db603f207fec1ee5dc192cacf44fed264452c",
+      "representative_version": "5.2.1",
+      "interval_line": 612,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 5232,
+        "handleTorrentShareLimitChanged": 5247,
+        "hasPerTorrentRatioLimit": 5604,
+        "hasPerTorrentSeedingTimeLimit": 5612,
+        "hasPerTorrentInactiveSeedingTimeLimit": 5620
+      },
+      "processing_call_lines": [
+        619,
+        5506
+      ],
+      "activation": "configured-fields-category-era"
+    },
+    {
+      "blob": "5f3f101fd1ba7fb0082c0755d4b67fa67e562031",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "a1e4649cb8ae581925acc161dbab5cbc6584c542",
+      "representative_version": "5.2.4",
+      "interval_line": 612,
+      "interval_seconds": 10,
+      "methods": {
+        "updateSeedingLimitTimer": 5227,
+        "handleTorrentShareLimitChanged": 5242,
+        "hasPerTorrentRatioLimit": 5599,
+        "hasPerTorrentSeedingTimeLimit": 5607,
+        "hasPerTorrentInactiveSeedingTimeLimit": 5615
+      },
+      "processing_call_lines": [
+        619,
+        5501
+      ],
+      "activation": "configured-fields-category-era"
+    },
+    {
+      "blob": "ca5551ab1f06e25c53a38ae3d45138739f8d8101",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "9213075dd5f7b352208361c6a84c1c115efc898e",
+      "representative_version": "5.3.0",
+      "interval_line": 678,
+      "interval_seconds": 10,
+      "methods": {
+        "updateShareLimitsTimer": 5453,
+        "handleTorrentShareLimitChanged": 5543
+      },
+      "processing_call_lines": [
+        685,
+        5856
+      ],
+      "activation": "effective-fields"
+    },
+    {
+      "blob": "a203687302e0d7816193929ff5ae8982294f0e19",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+      "representative_version": "5.3.1",
+      "interval_line": 682,
+      "interval_seconds": 10,
+      "methods": {
+        "updateShareLimitsTimer": 5457,
+        "handleTorrentShareLimitChanged": 5547
+      },
+      "processing_call_lines": [
+        689,
+        5862
+      ],
+      "activation": "effective-fields"
+    }
+  ],
+  "counter_profiles": [
+    {
+      "id": "legacy-native",
+      "blobs": [
+        "4f49f5c887ec597ec4d526f5271b475720f96fdb",
+        "509fa67bd72b40c92ce68d4a161b67588d7471bd",
+        "7fa4015e9ba185ce9283b2a2eebdd2957f637995",
+        "3c6cb1f387712d66dd2d12b37aac10ef5f3df4bb",
+        "6c4567b350fd20f240103624aca07b15dc4bacb9",
+        "069ad11ab7041dd48e274e0c88e2e4307aa8b17e",
+        "93aa75d60e9fec1aac2d5dbd10b43bccc92ac66e",
+        "ec1528e2c044d5ce27578bdd08485e12eee6290d",
+        "d21658d0fed23a8a55eec963650ac82a652a3e80"
+      ]
+    },
+    {
+      "id": "libtorrent-conditional",
+      "blobs": [
+        "1cdaa59ef682b71680246e3362dcb270eac4e14e",
+        "4cd72a25029158e6b4ec0168f3192642aea767da",
+        "47ccdbcebe9a93dc773c1d4bde6d835415ea6ae5",
+        "53f654d1d7ff71dd6893bf59e287793c6481472e"
+      ]
+    },
+    {
+      "id": "duration-native-flags",
+      "blobs": [
+        "28093007ec67b03104b6bc810323c0de783d4abb"
+      ]
+    },
+    {
+      "id": "duration-operating-mode",
+      "blobs": [
+        "3aa72e760e118b5e4209fbbd5f477485c446a52f",
+        "2424e5f16d04a2a7c600405ad9aba3da1df7665b",
+        "f1f9aa2e36ca532e5c381253842a4fc5040c138e",
+        "bbc1bde316f3e078bda92c6e29405ead4812480b",
+        "ea3eec4cd165c0eae9f2df4def4d904ca42d9e11",
+        "167e20d738ccc0b68bfe3a3f7437f2d5bf48bc41",
+        "18306cf588663ae601765c9b6da5e34395c92d36",
+        "48597dab5ab2d7aae4741f28b37deb12fad5263d",
+        "7068083df16dc8c1ea7af19cf98b157c332fa68a",
+        "897621fd319a3e4b97b9ff840eae6a36e1de6b58",
+        "ca3b650ccd346d7b6784fcbcfec97f99d17c21bd"
+      ]
+    },
+    {
+      "id": "finished-counter",
+      "blobs": [
+        "31a098991cbe9c0f585abfe330a7b16a3ff685da",
+        "67d0dabbe56c682c51a243f2bec554ab75613cfc",
+        "596b339fc9ed5242d1b78e2c7ce8b3be59f39840",
+        "01e7f528dc72d33a40a1b7b651f0880dc197fa41",
+        "423aa26e57fdb6f00e25364eac8253a180a595ea"
+      ]
+    },
+    {
+      "id": "finished-eligibility",
+      "blobs": [
+        "f1125655776d7163cebfc20876326700d2378d2a",
+        "7cab602d77fe1509b8727fc48ddb62bad1f59914",
+        "fea7c3858f1220ef259e02c77f044d67dbb78c7e",
+        "f2311b2b73e2c89995f514e5f90a3e72bfa63376"
+      ]
+    },
+    {
+      "id": "stopped-forced",
+      "blobs": [
+        "da5e4690e9b0cebca7e7ecd5abfa0246fc689624",
+        "9cd370839f088c70dfcc9276077a3f9378145e6d",
+        "a3b82eff5b7aebe44c6d4c8abc1a8d45fe83bea5",
+        "f5a42142dcdf56ab695b768116df80a913c060d2",
+        "45cc7f3bfc4719b67fc9f67ea4f271f64136c6cb"
+      ]
+    },
+    {
+      "id": "uncapped-nonzero-denominator",
+      "blobs": [
+        "96547fe77a71477d2a4d61999856e9353d6b2e15",
+        "0cf6c1c26c98ec4552c53b64407a6509c7a8395e",
+        "bd7af56ac16321cae4b7d94da357d51a3b1ef86c",
+        "77d45eeb7285738f0066b4119b60f2ef53e43674",
+        "6361a4bdc27448845aa76a82ed2af5ac3fcb3883"
+      ]
+    }
+  ],
+  "fingerprint_note": "Counter fingerprints are FNV-1a-style 32-bit identifiers of whitespace-normalized function bodies, for grouping only; source blob and start line are authoritative.",
+  "findings": [
+    "All inspected ratio methods use lifetime upload divided by lifetime download, substituting total_done when reported download is below 1% of total_done. Zero denominator returns zero when upload is zero, otherwise MAX_RATIO. Through 5.1.3 the nonzero-denominator ratio is capped at MAX_RATIO; 5.1.4 removes that final cap.",
+    "4.1.x returns native integer duration and activity fields. 4.2.x conditionally uses old native fields or libtorrent duration/last-activity timestamps depending on the build; 4.3.x onward uses the duration/timestamp implementation. Activity helpers return -1 for missing timestamps and combine elapsed upload/download time by choosing the valid one when only one is negative, otherwise the minimum. Both missing remains -1. Integer division by 60 in enforcement means negative one second truncates to zero minutes; do not assume unknown activity is always skipped.",
+    "Seed/finished eligibility tests native finished or seeding states; the forced predicate changes from native pause/automatic management flags to operating mode and eventually stopped terminology. seedingTime getter disappears from inspected backends at 4.5.0, when enforcement switches to finishedTime.",
+    "All 50 inspected session sources configure a ten-second enforcement timer. Legacy activation uses global thresholds and configured per-torrent values; inactive time is included from 4.6.0. From 5.0.0 the indexed periodic per-torrent calls are accompanied by an additional direct processing call; representative 5.2.1 and 5.3.1 completion contexts process newly finished torrents.",
+    "5.2.x category-aware enforcement still uses configured per-torrent values in timer activation helpers. Representative 5.2.1 createTorrent activation checks configured ratio and seeding time only. This suggests a potential category-only or inactive-only activation gap when global limits are disabled, not a verified live-server defect. 5.3.x uses effective limits for timer activation; representative 5.3.1 creation checks all three effective thresholds, and category option/category change handlers refresh the timer."
+  ],
+  "representative_contexts": [
+    {
+      "version": "5.2.1",
+      "blob": "ef91d04ef372a1e31b764aad2c275ed8db31d122",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "ranges": [
+        [
+          612,
+          620
+        ],
+        [
+          5495,
+          5507
+        ],
+        [
+          5927,
+          5938
+        ]
+      ]
+    },
+    {
+      "version": "5.3.1",
+      "blob": "a203687302e0d7816193929ff5ae8982294f0e19",
+      "path": "src/base/bittorrent/sessionimpl.cpp",
+      "ranges": [
+        [
+          682,
+          690
+        ],
+        [
+          1194,
+          1204
+        ],
+        [
+          5561,
+          5565
+        ],
+        [
+          5852,
+          5863
+        ],
+        [
+          6264,
+          6278
+        ]
+      ]
+    }
+  ],
+  "client_policy": "Retain upstream ratio and activity values; do not rederive enforcement in the client or compensate for a suspected daemon timer issue. No application change in this checkpoint.",
+  "pending": [
+    "Complete transitive timer activation and reevaluation paths, numeric constant and conversion boundary tests, rate-limit libtorrent normalization and actual runtime verification; prioritize exposed API contracts and track remaining upstream-only internals explicitly.",
+    "Metadata cache and asynchronous addition lifecycle, category normalization/mutation, remaining API families."
+  ]
+}
