@@ -1,0 +1,1123 @@
+{
+  "schema": 1,
+  "status": "source-reviewed-partial",
+  "scope": "All 68 release mappings from the prior locked Add Torrent parameter audit. Direct SSL controller fields in all eight supporting controller blobs; metadata serialization, file priority parsing and downloader branches in all four supporting controller blobs. HTTP status/registration mapping across all seven 5.2+ releases. Representative downstream helper and controller lifetime evidence; not a live or exhaustive transitive audit.",
+  "counts": {
+    "releases": 68,
+    "controller_blobs": 31,
+    "ssl_controller_blobs": 8,
+    "metadata_controller_blobs": 4,
+    "webapplication_blobs": 3
+  },
+  "releases": [
+    {
+      "version": "4.1.0",
+      "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+      "controller_blob": "e4bd35d786a1b7ebb76a357483e90424b4ef8143",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.1.1",
+      "commit": "ea5a29018fba738223d0f1143ac97722e3ee9b5f",
+      "controller_blob": "2e991256f118fb94d1e24a22739c9dc37f58a91c",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.1.2",
+      "commit": "d1ebbcb35d8833dabcb5130609f2d37dec1b4f66",
+      "controller_blob": "cdb5fd0045a203cff46f35f42bb45e5f321b4739",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.1.3",
+      "commit": "a574c4a70a5a3293d2f6135952c301d930d23627",
+      "controller_blob": "0b23e1e948c9436f2990e7fdfd1daa2167918a85",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.1.4",
+      "commit": "0061b752001e2d5c60b88f736e46685a64ea6bb9",
+      "controller_blob": "660bcab8cb05b718eb4663c74d900b6b21af0680",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.1.5",
+      "commit": "3f0e0a319a6f4833b238842744ed1f37104fcd4c",
+      "controller_blob": "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.1.6",
+      "commit": "ea7e47d11328f408ba435bafaf618b483851c651",
+      "controller_blob": "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.1.7",
+      "commit": "05a82afeb6c927bfc0cda4fe8fb25ecc3faecd86",
+      "controller_blob": "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.1.8",
+      "commit": "359b4649583564407628ebdac234a71c2f25e4dc",
+      "controller_blob": "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.1.9",
+      "commit": "7825d8627f8be4682167bbe091870edad9dc33b6",
+      "controller_blob": "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.1.9.1",
+      "commit": "eea38e7c9ecb1e1df5e889cb42fc93d3f79d429f",
+      "controller_blob": "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.2.0",
+      "commit": "912b0767071f564646e9ced06a8382b0d67423b8",
+      "controller_blob": "cd7535344c1a5c33e3c44db03c73ffb608a7d0d6",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.2.1",
+      "commit": "118af03534e5ded6d3c8323b5dbeeff57b177193",
+      "controller_blob": "258039465a6ee33a9fc0ceb905e5adaa8a87daca",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.2.2",
+      "commit": "3c17ad566c94a92b6beefae119db3da5cb26456e",
+      "controller_blob": "d5b92a57cff2f69c0be67a2c4f7a3b4b94f2cbb6",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.2.3",
+      "commit": "29e9594859151b774ee5f2f18a989a91d541b6f2",
+      "controller_blob": "d5b92a57cff2f69c0be67a2c4f7a3b4b94f2cbb6",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.2.4",
+      "commit": "50f676c30507ece9fca6cc2bf61cf5fe79cf46c2",
+      "controller_blob": "d5b92a57cff2f69c0be67a2c4f7a3b4b94f2cbb6",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.2.5",
+      "commit": "2c65b796401f924d6889aadde958de3d2846bb4b",
+      "controller_blob": "d5b92a57cff2f69c0be67a2c4f7a3b4b94f2cbb6",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.3.0",
+      "commit": "b925cffddb386b2ca10e58fc9c55d99721cfa2ff",
+      "controller_blob": "d969428b1fabdc9943f221b182c3e34ed876cd73",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.3.0.1",
+      "commit": "f09ee1b3986e51b9e0a63cefd361e9702a108a24",
+      "controller_blob": "d969428b1fabdc9943f221b182c3e34ed876cd73",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.3.1",
+      "commit": "587688634561b17229a6f5951478cbdd5ae0c128",
+      "controller_blob": "0ca427db36e2e4050de15ebbda553d8391efb139",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.3.2",
+      "commit": "abb854a1e6309bec8ddbcccd7c550cd07c13c16e",
+      "controller_blob": "5e93fb4b334facea3e0b80bfb79ba5a563d63e30",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.3.3",
+      "commit": "da0b276d5fc4582f40e6fc8f17883083d2662316",
+      "controller_blob": "e8149dd5b0e8cf8d8de256ffb813aaed6617b30e",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.3.4",
+      "commit": "f7e6b964931c305c4a341c75e4b32e4e7b1443ce",
+      "controller_blob": "45edc13e194ae349585ca4bdb34289c730d5c417",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.3.4.1",
+      "commit": "332b173e080aa2deb2933eb848298fd98b71514b",
+      "controller_blob": "45edc13e194ae349585ca4bdb34289c730d5c417",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.3.5",
+      "commit": "063844ed44bffd3fbf2ac2792590ba47bf3fb78e",
+      "controller_blob": "98f65895c0338614e1cee2bf3f084cbb82b14f18",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.3.6",
+      "commit": "ac8105c304b84c77b7b72fbf4547e7ad977d44fc",
+      "controller_blob": "98f65895c0338614e1cee2bf3f084cbb82b14f18",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.3.7",
+      "commit": "0415c0c6f87d0093811f03c99d0e8cefe6945347",
+      "controller_blob": "8596b112f56ed92f7269d788cd7f2a4d4e4748fd",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.3.8",
+      "commit": "9392ce436db5e9ed4e5ce68d9fe1f279f0b89b9f",
+      "controller_blob": "8596b112f56ed92f7269d788cd7f2a4d4e4748fd",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.3.9",
+      "commit": "01519b5e77d2a1e577ebc0c4291611fc37df0d4a",
+      "controller_blob": "8596b112f56ed92f7269d788cd7f2a4d4e4748fd",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.4.0",
+      "commit": "b9164adb7ae933e81c278cd40d2c529848494e22",
+      "controller_blob": "46dc235281de29303f29b924e79bd47335d2fac5",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.4.1",
+      "commit": "4cb386af35bc81ff911c78a5b612857703f4af81",
+      "controller_blob": "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.4.2",
+      "commit": "ede7c8acbb79c1c6627fa03e8402b89f47711f70",
+      "controller_blob": "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.4.3",
+      "commit": "9ed9ffcaf22f281b426cf0ccc524218631bf9bf1",
+      "controller_blob": "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.4.3.1",
+      "commit": "6c546df70bbbb5602ddb91fbbd0e3762e75472c3",
+      "controller_blob": "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.4.4",
+      "commit": "4a56c3f5df344c4984900352a800deefb504ae67",
+      "controller_blob": "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.4.5",
+      "commit": "f9811ec3b0f727562c6fa5376e8a43ca8c8c8fa3",
+      "controller_blob": "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.5.0",
+      "commit": "480e3f02cae0ad7b2463e7e188867d747487c0bb",
+      "controller_blob": "72483e09d92c465ed797193bd8b822d0519e92be",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.5.1",
+      "commit": "927732f1900efcc7a6102c605c513e9f4b7f6454",
+      "controller_blob": "6ede337e5f088f049ebe9aaf6473c936823e2aff",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.5.2",
+      "commit": "97853f31f25bd427b7f821f16c8b1d7131842db8",
+      "controller_blob": "6080febeae322ea3a468711cea6c54fad3af14cf",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.5.3",
+      "commit": "04bd33e5b3754c7e070a9fa0cb5df294ac57b219",
+      "controller_blob": "6080febeae322ea3a468711cea6c54fad3af14cf",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.5.4",
+      "commit": "c8763f08da080cd9a9ea22caafff999ee54cbaa2",
+      "controller_blob": "6080febeae322ea3a468711cea6c54fad3af14cf",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.5.5",
+      "commit": "7d7097b024788814cf74b05ca6857d074467285e",
+      "controller_blob": "6080febeae322ea3a468711cea6c54fad3af14cf",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.6.0",
+      "commit": "7bc49423c7e6a69554a27b75fdc2f4ea7606ad84",
+      "controller_blob": "57799f9e4227fd14f66d5fda6c6bd756d1588fd0",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.6.1",
+      "commit": "92f810873a2ae2387ddcd82e657c7ba1741b0efe",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.6.2",
+      "commit": "1773b1ea05d60ccdb2c5185e48410267c5245632",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.6.3",
+      "commit": "cfa7a6db46e8376273ec9ae833cf637fe7670b4e",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.6.4",
+      "commit": "785320e7f6a5e228caf817b01dca69da0b83a012",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.6.5",
+      "commit": "5e81347933adec219dab27a503f8dc9c4a1c522d",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.6.6",
+      "commit": "c01265c4cffe98db2ee2fba651f7f254ca8afbec",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "webapplication_blob": null
+    },
+    {
+      "version": "4.6.7",
+      "commit": "839bc696d066aca34ebd994ee1673c4b2d5afd7b",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "webapplication_blob": null
+    },
+    {
+      "version": "5.0.0",
+      "commit": "cce295faeb27ebf9d57498ac5e35490c845b9d4f",
+      "controller_blob": "74272921be72db88ea4bbe5f9c7764862b160fc1",
+      "webapplication_blob": null
+    },
+    {
+      "version": "5.0.1",
+      "commit": "94136262a84293da0d8504724e7143df0d0baa12",
+      "controller_blob": "74272921be72db88ea4bbe5f9c7764862b160fc1",
+      "webapplication_blob": null
+    },
+    {
+      "version": "5.0.2",
+      "commit": "15b60912610d5a1e6712013079d3b2db4b78b85d",
+      "controller_blob": "74272921be72db88ea4bbe5f9c7764862b160fc1",
+      "webapplication_blob": null
+    },
+    {
+      "version": "5.0.3",
+      "commit": "0188e11dd7ece1ee8b6004145c4437d7455745d4",
+      "controller_blob": "74272921be72db88ea4bbe5f9c7764862b160fc1",
+      "webapplication_blob": null
+    },
+    {
+      "version": "5.0.4",
+      "commit": "100ee5dbe0eacfff30147ad1ee666d5c5eb35eb5",
+      "controller_blob": "0a0bc884c41c56c7692dfe2fb0796d606a399fe6",
+      "webapplication_blob": null
+    },
+    {
+      "version": "5.0.5",
+      "commit": "4b794a9930435a8c011601365667b9f7de9d1e64",
+      "controller_blob": "0a0bc884c41c56c7692dfe2fb0796d606a399fe6",
+      "webapplication_blob": null
+    },
+    {
+      "version": "5.1.0",
+      "commit": "da87be2b12893dfb769df8124afeb064f099dc71",
+      "controller_blob": "324bb89d6fbad27e72809d87099018d9ea8b2e1c",
+      "webapplication_blob": null
+    },
+    {
+      "version": "5.1.1",
+      "commit": "ea9f3800ce70ded6db66b2c9f0d2f0513399e969",
+      "controller_blob": "39e536867fd72613fe2ee502294cca770ad4ffee",
+      "webapplication_blob": null
+    },
+    {
+      "version": "5.1.2",
+      "commit": "202ff8a099cfc1ca9421e7d30944b3c58a4a47cd",
+      "controller_blob": "39e536867fd72613fe2ee502294cca770ad4ffee",
+      "webapplication_blob": null
+    },
+    {
+      "version": "5.1.3",
+      "commit": "6ede4e49ff1432ade8a75d37daf076b6000e2a57",
+      "controller_blob": "39e536867fd72613fe2ee502294cca770ad4ffee",
+      "webapplication_blob": null
+    },
+    {
+      "version": "5.1.4",
+      "commit": "33e5e772200b5e2f9d23af8870ce7436ec216faa",
+      "controller_blob": "39e536867fd72613fe2ee502294cca770ad4ffee",
+      "webapplication_blob": null
+    },
+    {
+      "version": "5.2.0",
+      "commit": "b2270f7f6fec1b10117564f642b961621ae0058a",
+      "controller_blob": "5a529eb6691696149d6c777fb226a23d6630c0cc",
+      "webapplication_blob": "3eacee634168ca0bff3a731d1d5f78156d51e123"
+    },
+    {
+      "version": "5.2.1",
+      "commit": "7e8db603f207fec1ee5dc192cacf44fed264452c",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "webapplication_blob": "3eacee634168ca0bff3a731d1d5f78156d51e123"
+    },
+    {
+      "version": "5.2.2",
+      "commit": "89aad1aad9fc7d819a28db3dc01f19c6b1f1be8c",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "webapplication_blob": "91d9c80fd1c8615e690c6888434c742579a541a9"
+    },
+    {
+      "version": "5.2.3",
+      "commit": "0b63c3d17373f6132ea211c9dcd4241284ccdfaf",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "webapplication_blob": "91d9c80fd1c8615e690c6888434c742579a541a9"
+    },
+    {
+      "version": "5.2.4",
+      "commit": "a1e4649cb8ae581925acc161dbab5cbc6584c542",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "webapplication_blob": "91d9c80fd1c8615e690c6888434c742579a541a9"
+    },
+    {
+      "version": "5.3.0",
+      "commit": "9213075dd5f7b352208361c6a84c1c115efc898e",
+      "controller_blob": "e5c17d3e1ba754d3e09fc70e8845d3c68b0803cd",
+      "webapplication_blob": "98920e59808b7fba9aad682f3fc730ef37e28838"
+    },
+    {
+      "version": "5.3.1",
+      "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+      "controller_blob": "3bcc486ea07d312c821071c89500e5f3070c2bcc",
+      "webapplication_blob": "98920e59808b7fba9aad682f3fc730ef37e28838"
+    }
+  ],
+  "controller_path": "src/webui/api/torrentscontroller.cpp",
+  "controller_sources": [
+    {
+      "blob": "e4bd35d786a1b7ebb76a357483e90424b4ef8143",
+      "ssl": null,
+      "metadata": null
+    },
+    {
+      "blob": "2e991256f118fb94d1e24a22739c9dc37f58a91c",
+      "ssl": null,
+      "metadata": null
+    },
+    {
+      "blob": "cdb5fd0045a203cff46f35f42bb45e5f321b4739",
+      "ssl": null,
+      "metadata": null
+    },
+    {
+      "blob": "0b23e1e948c9436f2990e7fdfd1daa2167918a85",
+      "ssl": null,
+      "metadata": null
+    },
+    {
+      "blob": "660bcab8cb05b718eb4663c74d900b6b21af0680",
+      "ssl": null,
+      "metadata": null
+    },
+    {
+      "blob": "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+      "ssl": null,
+      "metadata": null
+    },
+    {
+      "blob": "cd7535344c1a5c33e3c44db03c73ffb608a7d0d6",
+      "ssl": null,
+      "metadata": null
+    },
+    {
+      "blob": "258039465a6ee33a9fc0ceb905e5adaa8a87daca",
+      "ssl": null,
+      "metadata": null
+    },
+    {
+      "blob": "d5b92a57cff2f69c0be67a2c4f7a3b4b94f2cbb6",
+      "ssl": null,
+      "metadata": null
+    },
+    {
+      "blob": "d969428b1fabdc9943f221b182c3e34ed876cd73",
+      "ssl": null,
+      "metadata": null
+    },
+    {
+      "blob": "0ca427db36e2e4050de15ebbda553d8391efb139",
+      "ssl": null,
+      "metadata": null
+    },
+    {
+      "blob": "5e93fb4b334facea3e0b80bfb79ba5a563d63e30",
+      "ssl": null,
+      "metadata": null
+    },
+    {
+      "blob": "e8149dd5b0e8cf8d8de256ffb813aaed6617b30e",
+      "ssl": null,
+      "metadata": null
+    },
+    {
+      "blob": "45edc13e194ae349585ca4bdb34289c730d5c417",
+      "ssl": null,
+      "metadata": null
+    },
+    {
+      "blob": "98f65895c0338614e1cee2bf3f084cbb82b14f18",
+      "ssl": null,
+      "metadata": null
+    },
+    {
+      "blob": "8596b112f56ed92f7269d788cd7f2a4d4e4748fd",
+      "ssl": null,
+      "metadata": null
+    },
+    {
+      "blob": "46dc235281de29303f29b924e79bd47335d2fac5",
+      "ssl": null,
+      "metadata": null
+    },
+    {
+      "blob": "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+      "ssl": null,
+      "metadata": null
+    },
+    {
+      "blob": "72483e09d92c465ed797193bd8b822d0519e92be",
+      "ssl": null,
+      "metadata": null
+    },
+    {
+      "blob": "6ede337e5f088f049ebe9aaf6473c936823e2aff",
+      "ssl": null,
+      "metadata": null
+    },
+    {
+      "blob": "6080febeae322ea3a468711cea6c54fad3af14cf",
+      "ssl": null,
+      "metadata": null
+    },
+    {
+      "blob": "57799f9e4227fd14f66d5fda6c6bd756d1588fd0",
+      "ssl": null,
+      "metadata": null
+    },
+    {
+      "blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "ssl": null,
+      "metadata": null
+    },
+    {
+      "blob": "74272921be72db88ea4bbe5f9c7764862b160fc1",
+      "ssl": {
+        "key_lines": [
+          116,
+          117,
+          118
+        ],
+        "add_parse_lines": [
+          772,
+          773,
+          774
+        ],
+        "set_parse_lines": [
+          1522,
+          1523,
+          1524
+        ]
+      },
+      "metadata": null
+    },
+    {
+      "blob": "0a0bc884c41c56c7692dfe2fb0796d606a399fe6",
+      "ssl": {
+        "key_lines": [
+          116,
+          117,
+          118
+        ],
+        "add_parse_lines": [
+          772,
+          773,
+          774
+        ],
+        "set_parse_lines": [
+          1528,
+          1529,
+          1530
+        ]
+      },
+      "metadata": null
+    },
+    {
+      "blob": "324bb89d6fbad27e72809d87099018d9ea8b2e1c",
+      "ssl": {
+        "key_lines": [
+          115,
+          116,
+          117
+        ],
+        "add_parse_lines": [
+          873,
+          874,
+          875
+        ],
+        "set_parse_lines": [
+          1661,
+          1662,
+          1663
+        ]
+      },
+      "metadata": null
+    },
+    {
+      "blob": "39e536867fd72613fe2ee502294cca770ad4ffee",
+      "ssl": {
+        "key_lines": [
+          115,
+          116,
+          117
+        ],
+        "add_parse_lines": [
+          873,
+          874,
+          875
+        ],
+        "set_parse_lines": [
+          1661,
+          1662,
+          1663
+        ]
+      },
+      "metadata": null
+    },
+    {
+      "blob": "5a529eb6691696149d6c777fb226a23d6630c0cc",
+      "ssl": {
+        "key_lines": [
+          130,
+          131,
+          132
+        ],
+        "add_parse_lines": [
+          1158,
+          1159,
+          1160
+        ],
+        "set_parse_lines": [
+          2155,
+          2156,
+          2157
+        ]
+      },
+      "metadata": {
+        "methods": {
+          "serializeInfoHash": [
+            398,
+            405
+          ],
+          "serializeTorrentInfo_info": [
+            407,
+            438
+          ],
+          "serializeTorrentInfo_descriptor": [
+            440,
+            467
+          ],
+          "serializeTorrentInfo_transfer": [
+            469,
+            496
+          ],
+          "parseDownloadPriority": [
+            498,
+            507
+          ]
+        },
+        "filter_priority": false,
+        "priority_parameter_lines": [
+          1109,
+          1113,
+          1115,
+          1118,
+          1120,
+          1184,
+          1187,
+          1190,
+          1205,
+          1220
+        ],
+        "downloader_validation_lines": [
+          1127,
+          1128,
+          2176,
+          2177
+        ],
+        "downloader_add_condition": "nonempty-plugin",
+        "downloader_add_line": 1202,
+        "downloader_fetch_line": 2224
+      }
+    },
+    {
+      "blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "ssl": {
+        "key_lines": [
+          130,
+          131,
+          132
+        ],
+        "add_parse_lines": [
+          1158,
+          1159,
+          1160
+        ],
+        "set_parse_lines": [
+          2155,
+          2156,
+          2157
+        ]
+      },
+      "metadata": {
+        "methods": {
+          "serializeInfoHash": [
+            398,
+            405
+          ],
+          "serializeTorrentInfo_info": [
+            407,
+            438
+          ],
+          "serializeTorrentInfo_descriptor": [
+            440,
+            467
+          ],
+          "serializeTorrentInfo_transfer": [
+            469,
+            496
+          ],
+          "parseDownloadPriority": [
+            498,
+            507
+          ]
+        },
+        "filter_priority": false,
+        "priority_parameter_lines": [
+          1109,
+          1113,
+          1115,
+          1118,
+          1120,
+          1184,
+          1187,
+          1190,
+          1205,
+          1220
+        ],
+        "downloader_validation_lines": [
+          1127,
+          1128,
+          2176,
+          2177
+        ],
+        "downloader_add_condition": "nonempty-plugin-and-unknown-identity",
+        "downloader_add_line": 1202,
+        "downloader_fetch_line": 2224
+      }
+    },
+    {
+      "blob": "e5c17d3e1ba754d3e09fc70e8845d3c68b0803cd",
+      "ssl": {
+        "key_lines": [
+          132,
+          133,
+          134
+        ],
+        "add_parse_lines": [
+          1230,
+          1231,
+          1232
+        ],
+        "set_parse_lines": [
+          2258,
+          2259,
+          2260
+        ]
+      },
+      "metadata": {
+        "methods": {
+          "serializeInfoHash": [
+            456,
+            463
+          ],
+          "serializeTorrentInfo_info": [
+            465,
+            505
+          ],
+          "serializeTorrentInfo_descriptor": [
+            507,
+            534
+          ],
+          "serializeTorrentInfo_transfer": [
+            536,
+            563
+          ],
+          "parseDownloadPriority": [
+            565,
+            574
+          ]
+        },
+        "filter_priority": true,
+        "priority_parameter_lines": [
+          1177,
+          1181,
+          1183,
+          1186,
+          1188,
+          1256,
+          1259,
+          1262,
+          1277,
+          1292
+        ],
+        "downloader_validation_lines": [
+          1195,
+          1196,
+          2279,
+          2280
+        ],
+        "downloader_add_condition": "nonempty-plugin-and-unknown-identity",
+        "downloader_add_line": 1274,
+        "downloader_fetch_line": 2332
+      }
+    },
+    {
+      "blob": "3bcc486ea07d312c821071c89500e5f3070c2bcc",
+      "ssl": {
+        "key_lines": [
+          132,
+          133,
+          134
+        ],
+        "add_parse_lines": [
+          1230,
+          1231,
+          1232
+        ],
+        "set_parse_lines": [
+          2258,
+          2259,
+          2260
+        ]
+      },
+      "metadata": {
+        "methods": {
+          "serializeInfoHash": [
+            456,
+            463
+          ],
+          "serializeTorrentInfo_info": [
+            465,
+            505
+          ],
+          "serializeTorrentInfo_descriptor": [
+            507,
+            534
+          ],
+          "serializeTorrentInfo_transfer": [
+            536,
+            563
+          ],
+          "parseDownloadPriority": [
+            565,
+            574
+          ]
+        },
+        "filter_priority": true,
+        "priority_parameter_lines": [
+          1177,
+          1181,
+          1183,
+          1186,
+          1188,
+          1256,
+          1259,
+          1262,
+          1277,
+          1292
+        ],
+        "downloader_validation_lines": [
+          1195,
+          1196,
+          2279,
+          2280
+        ],
+        "downloader_add_condition": "nonempty-plugin-and-unknown-identity",
+        "downloader_add_line": 1274,
+        "downloader_fetch_line": 2332
+      }
+    }
+  ],
+  "webapplication_path": "src/webui/webapplication.cpp",
+  "webapplication_sources": [
+    {
+      "blob": "3eacee634168ca0bff3a731d1d5f78156d51e123",
+      "versions": [
+        "5.2.0",
+        "5.2.1"
+      ],
+      "async_line": 399,
+      "controller_registration_line": 845,
+      "error_lines": [
+        416,
+        418,
+        420,
+        422
+      ]
+    },
+    {
+      "blob": "91d9c80fd1c8615e690c6888434c742579a541a9",
+      "versions": [
+        "5.2.2",
+        "5.2.3",
+        "5.2.4"
+      ],
+      "async_line": 399,
+      "controller_registration_line": 845,
+      "error_lines": [
+        416,
+        418,
+        420,
+        422
+      ]
+    },
+    {
+      "blob": "98920e59808b7fba9aad682f3fc730ef37e28838",
+      "versions": [
+        "5.3.0",
+        "5.3.1"
+      ],
+      "async_line": 412,
+      "controller_registration_line": 915,
+      "error_lines": [
+        449,
+        451,
+        453,
+        455
+      ]
+    }
+  ],
+  "metadata_contract": {
+    "identity_keys": [
+      "hash",
+      "infohash_v1",
+      "infohash_v2"
+    ],
+    "info_keys": [
+      "files",
+      "length",
+      "name",
+      "piece_length",
+      "pieces_num",
+      "private"
+    ],
+    "file_keys": [
+      "path",
+      "length"
+    ],
+    "optional_file_keys_from_5_3": [
+      "priority"
+    ],
+    "descriptor_and_transfer_keys": [
+      "trackers",
+      "webseeds",
+      "created_by",
+      "creation_date",
+      "comment"
+    ],
+    "tracker_keys": [
+      "url",
+      "tier"
+    ],
+    "priority_parser_values": [
+      -1,
+      0,
+      1,
+      6,
+      7
+    ],
+    "client_selection_values": [
+      0,
+      1,
+      6,
+      7
+    ],
+    "http_status": {
+      "async": 202,
+      "ok": 200
+    },
+    "http_errors": {
+      "BadData": 415,
+      "BadParams": 400,
+      "Conflict": 409,
+      "NotFound": 404
+    }
+  },
+  "helper_samples": [
+    {
+      "version": "5.2.0",
+      "path": "src/webui/api/serialize/serialize_torrent.h",
+      "blob": "6f57a994078765ed388c030a43816d7c9f593a9c",
+      "range": [
+        42,
+        45
+      ]
+    },
+    {
+      "version": "5.3.1",
+      "path": "src/webui/api/serialize/serialize_torrent.h",
+      "blob": "1d38bf136a81afa14ad7244059312434458e2d8c",
+      "range": [
+        42,
+        45
+      ]
+    },
+    {
+      "version": "5.2.0",
+      "path": "src/base/bittorrent/downloadpriority.h",
+      "blob": "b26893de2fd74cdaeb9dc9d074a60b2656539e1a",
+      "range": [
+        33,
+        43
+      ]
+    },
+    {
+      "version": "5.2.0",
+      "path": "src/base/bittorrent/downloadpriority.cpp",
+      "blob": "b1086224b15f92e8a81cdb2d32bc713ba2581027",
+      "range": [
+        33,
+        46
+      ]
+    },
+    {
+      "version": "5.3.1",
+      "path": "src/base/bittorrent/downloadpriority.cpp",
+      "blob": "b1086224b15f92e8a81cdb2d32bc713ba2581027",
+      "range": [
+        33,
+        46
+      ]
+    },
+    {
+      "version": "5.0.0",
+      "path": "src/base/utils/sslkey.cpp",
+      "blob": "7a6583ba589efb2a7d6d749d6642d6fbf5a96c90",
+      "range": [
+        34,
+        40
+      ]
+    },
+    {
+      "version": "5.3.1",
+      "path": "src/base/utils/sslkey.cpp",
+      "blob": "7a6583ba589efb2a7d6d749d6642d6fbf5a96c90",
+      "range": [
+        34,
+        40
+      ]
+    },
+    {
+      "version": "5.3.1",
+      "path": "src/base/bittorrent/sslparameters.cpp",
+      "blob": "ba7ecce2a04b060d6389348faeda6475de38927d",
+      "range": [
+        31,
+        34
+      ]
+    },
+    {
+      "version": "5.3.1",
+      "path": "src/base/bittorrent/torrentimpl.cpp",
+      "blob": "6361a4bdc27448845aa76a82ed2af5ac3fcb3883",
+      "range": [
+        2649,
+        2673
+      ]
+    },
+    {
+      "version": "5.2.0",
+      "path": "src/base/search/searchpluginmanager.cpp",
+      "blob": "c616815215c9e3361f7ca7b15b4484aad989d05d",
+      "range": [
+        354,
+        357
+      ]
+    },
+    {
+      "version": "5.3.1",
+      "path": "src/base/search/searchpluginmanager.cpp",
+      "blob": "7c2d17c20547b3e1f53f5f10ec81d04c7d6648d7",
+      "range": [
+        383,
+        386
+      ]
+    },
+    {
+      "version": "5.3.1",
+      "path": "src/webui/websession.cpp",
+      "blob": "463df7483729a8304c8b23c44b8b115f42f44249",
+      "range": [
+        69,
+        85
+      ]
+    }
+  ],
+  "findings": [
+    "The four metadata-supporting controllers serialize identity independently from ready metadata. Pending responses can contain identity only or an empty object. Ready metadata contains nested info, file array in native file-index order, length sum, name, piece size/count and privacy; descriptor and existing-transfer serializers append tracker tiers, web seeds, creator, date and comment. parseMetadata returns an array; fetchMetadata returns an object. Do not infer cache availability merely from a ready existing-transfer response.",
+    "From 5.3.0 file entries optionally include priority computed by applying filename filters; 5.2 lacks this field. A metadata response priority is not necessarily the currently assigned priority of an existing transfer. Missing priority must not be interpreted as ignored.",
+    "The Add Torrent filePriorities comma-separated parser rejects multiple torrent sources, uploaded files, noninteger values and invalid priority enum values; empty parts are skipped. A nonempty vector requires cached metadata and exact file count. Representative validator accepts 0,1,6,7 and Mixed (-1); client policy is to emit only concrete 0,1,6,7. Do not infer backend acceptance of Mixed or arbitrary enum values.",
+    "The three SSL Add Torrent parameters appear from 5.0.0 with identical direct parsing across eight controller blobs: certificate from Latin1 bytes, EC then RSA private key helper (representative samples), DH bytes. The representative 5.3.1 native apply path requires non-null certificate/key and nonempty DH parameters; it forwards to set_ssl_certificate_buffer. These are torrent SSL settings, not remote HTTP/TLS server configuration. No private keys in logs or evidence fixtures.",
+    "All four modern controllers validate nonempty downloader against server plugin inventory. 5.2.0 takes the plugin branch whenever downloader is nonempty and cached metadata is missing; 5.2.1 and later require unknown identity too. The fetch path uses the plugin for unresolved supported URL sources. Representative plugin manager creates a SearchDownloadHandler; prior lifecycle audit covers completion routing. Plugin availability and completion cannot be inferred from version alone.",
+    "All seven modern releases map async status to HTTP 202 and regular successful payload to 200; error types map to UnsupportedMediaType, BadRequest, Conflict, NotFound HTTP errors. 5.3.x null regular results can produce 204. 5.2 registers a controller object under current session; representative 5.3.1 lazy factory retains an instance in the WebSession. Scope cache workflows to the same authenticated session and server. Exact expiry/eviction and API key session behavior remain unverified."
+  ],
+  "client_policy": [
+    "Gate metadata/file-selection preflight on supporting server capabilities; keep legacy direct add/post-add workflow.",
+    "Keep file index ordering; distinguish absent priority from explicit zero, and omit overrides when preserving server defaults. Require complete metadata and exact concrete vector for a single cached source.",
+    "Treat 202 as pending, retain originating source/identity and session, bound polling, never assume automatic retry is harmless.",
+    "SSL private key material must not be logged or stored in compatibility evidence; no addition UI or runtime SSL implementation introduced here.",
+    "Use a valid server-side plugin identifier only for explicitly selected supported search workflows; no client-side imitation of the daemon downloader."
+  ],
+  "pending": [
+    "Historical controller registration/expiry details beyond inspected representatives; exact metadata cancellation and cache invalidation behavior under concurrent requests.",
+    "Complete helper inventories and backend application of file priorities, filename filtering, SSL validity and plugin process lifecycle where only representative sources inspected; prioritize when implementing exposed Phase 4 workflows.",
+    "Targeted live tests, Qt/libtorrent numerical edge cases, category mutation, remaining API families."
+  ]
+}
