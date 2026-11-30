@@ -1,10 +1,12 @@
 """Exercise CI scope using real Git trees, not a synthetic changed-file list."""
-import subprocess
+import os
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-from ci_scope import classify
+from ci_scope import classify, git
 
 
 class ScopeTests(unittest.TestCase):
@@ -20,7 +22,7 @@ class ScopeTests(unittest.TestCase):
         self.base = self.commit()
 
     def git(self, *args):
-        return subprocess.check_output(["git", *args], cwd=self.root).decode().strip()
+        return git(*args, cwd=self.root).decode().strip()
 
     def write(self, path, contents="fixture"):
         file = self.root / path
@@ -44,6 +46,13 @@ class ScopeTests(unittest.TestCase):
         self.assertTrue(classify("push", {"before": self.base, "after": head}, self.root)[0])
         self.assertFalse(classify("push", {"before": self.base, "after": head, "forced": True},
                                   self.root)[0])
+
+    def test_explicit_git_path_without_path_lookup(self):
+        executable = os.environ.get("QBT_REMOTE_GIT_EXECUTABLE") or shutil.which("git")
+        self.assertTrue(executable, "Git executable is required")
+        with patch.dict(os.environ, {"QBT_REMOTE_GIT_EXECUTABLE": str(Path(executable).resolve()),
+                                     "PATH": ""}):
+            self.assertEqual(self.git("rev-parse", "HEAD"), self.base)
 
     def test_mixed_source_and_evidence(self):
         self.write("docs/compatibility/new-review.json")

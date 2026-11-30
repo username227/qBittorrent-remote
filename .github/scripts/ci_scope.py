@@ -23,7 +23,9 @@ SHA = re.compile(r"[0-9a-f]{40}")
 
 
 def git(*args, cwd):
-    return subprocess.check_output(["git", *args], cwd=cwd, stderr=subprocess.DEVNULL)
+    # MSYS2's minimal PATH intentionally excludes the runner's native Git.
+    executable = os.environ.get("QBT_REMOTE_GIT_EXECUTABLE") or "git"
+    return subprocess.check_output([executable, *args], cwd=cwd, stderr=subprocess.DEVNULL)
 
 
 def classify(event_name, event, cwd):

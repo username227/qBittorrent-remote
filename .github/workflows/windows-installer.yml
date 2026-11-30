@@ -38,6 +38,13 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Locate runner Git for classification, tests and build identity
+        shell: pwsh
+        run: |
+          $git = (Get-Command git.exe -CommandType Application | Select-Object -First 1).Source
+          if (-not $git) { throw 'Runner Git is unavailable' }
+          "QBT_REMOTE_GIT_EXECUTABLE=$git" >> $env:GITHUB_ENV
+
       - name: Classify exact checkout changes
         id: scope
         shell: pwsh
@@ -50,14 +57,6 @@ jobs:
       - name: Exercise offline compatibility tests through CTest
         shell: pwsh
         run: ctest --preset audit --no-tests=error
-
-      - name: Locate runner Git for build identity
-        if: steps.scope.outputs.audit_only != 'true'
-        shell: pwsh
-        run: |
-          $git = (Get-Command git.exe -CommandType Application | Select-Object -First 1).Source
-          if (-not $git) { throw 'Runner Git is unavailable' }
-          "QBT_REMOTE_GIT_EXECUTABLE=$git" >> $env:GITHUB_ENV
 
       - name: Install MSYS2 UCRT64 toolchain
         if: steps.scope.outputs.audit_only != 'true'
