@@ -742,6 +742,36 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual([v for source in review["helper_sources"] for v in source["releases"]],
                          [r["version"] for r in rows if r["helper_blob"]])
 
+    def test_share_limit_inheritance_review_covers_release_lock(self):
+        lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
+        paths = json.loads((ROOT / "torrent-add-category-path-review.json").read_text(encoding="utf-8"))
+        review = json.loads((ROOT / "torrent-share-inheritance-review.json").read_text(encoding="utf-8"))
+        prior = paths["historical_helpers"]["releases"] + paths["releases"]
+        rows, variants = review["releases"], review["variants"]
+        self.assertEqual([(r["version"], r["commit"]) for r in rows],
+                         [(r["version"], r["commit"]) for r in lock["releases"]])
+        self.assertEqual([r["session_blob"] for r in rows], [r["session_blob"] for r in prior])
+        self.assertEqual(review["counts"], {"releases": 68, "session_blobs": 50, "profiles": 5})
+        self.assertEqual([v["first_release"] for v in variants],
+                         ["4.1.0", "4.6.0", "5.0.0", "5.2.0", "5.3.0"])
+        blobs = [b for v in variants for b in v["blobs"]]
+        self.assertEqual(len(blobs), 50)
+        self.assertEqual(len(set(blobs)), 50)
+        sources = {s["blob"]: s for s in review["sources"]}
+        self.assertEqual(len(review["sources"]), 50)
+        self.assertEqual(set(sources), set(blobs))
+        self.assertEqual(set(sources), {r["session_blob"] for r in rows})
+        for row in rows:
+            version = tuple(map(int, row["version"].split(".")))
+            index = sum(version >= v for v in ((4, 6, 0), (5, 0, 0), (5, 2, 0), (5, 3, 0)))
+            self.assertEqual(row["variant"], index)
+            variant = variants[index]
+            self.assertIn(row["session_blob"], variant["blobs"])
+            methods = sources[row["session_blob"]]["methods"]
+            self.assertEqual(set(methods), set(variant["methods"]))
+            self.assertTrue(all(isinstance(n, int) and n > 0 for n in methods.values()))
+            self.assertEqual(len(set(methods.values())), len(methods))
+
     def test_empty_4_1_0_live_evidence(self):
         evidence = json.loads((ROOT / "evidence/qbt-4.1.0-baseline.json").read_text(encoding="utf-8"))
         self.assertEqual(evidence["expected_daemon"], "4.1.0")
