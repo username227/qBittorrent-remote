@@ -772,6 +772,36 @@ class EvidenceTests(unittest.TestCase):
             self.assertTrue(all(isinstance(n, int) and n > 0 for n in methods.values()))
             self.assertEqual(len(set(methods.values())), len(methods))
 
+    def test_share_limit_enforcement_review_covers_release_lock(self):
+        lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
+        paths = json.loads((ROOT / "torrent-add-category-path-review.json").read_text(encoding="utf-8"))
+        review = json.loads((ROOT / "torrent-share-enforcement-review.json").read_text(encoding="utf-8"))
+        prior = paths["historical_helpers"]["releases"] + paths["releases"]
+        rows = review["releases"]
+        self.assertEqual([(r["version"], r["commit"]) for r in rows],
+                         [(r["version"], r["commit"]) for r in lock["releases"]])
+        self.assertEqual([r["session_blob"] for r in rows], [r["session_blob"] for r in prior])
+        self.assertEqual(review["counts"], {"releases": 68, "session_blobs": 50, "body_fingerprints": 16})
+        sources = {s["blob"]: s for s in review["sources"]}
+        self.assertEqual(len(review["sources"]), 50)
+        self.assertEqual(len(sources), 50)
+        self.assertEqual(set(sources), {r["session_blob"] for r in rows})
+        profiles = {p["fingerprint"]: p["blobs"] for p in review["profiles"]}
+        self.assertEqual(len(profiles), 16)
+        blobs = [b for group in profiles.values() for b in group]
+        self.assertEqual(len(blobs), 50)
+        self.assertEqual(set(blobs), set(sources))
+        for row in rows:
+            source = sources[row["session_blob"]]
+            self.assertEqual(row["body_fingerprint"], source["body_fingerprint"])
+            self.assertIn(source["blob"], profiles[source["body_fingerprint"]])
+            self.assertRegex(source["body_fingerprint"], r"^[0-9a-f]{1,8}$")
+            start, end = source["lines"]
+            self.assertGreater(start, 0)
+            self.assertGreater(end, start)
+            method = "processTorrentShareLimits" if tuple(map(int, row["version"].split("."))) >= (5, 0, 0) else "processShareLimits"
+            self.assertEqual(source["method"], method)
+
     def test_empty_4_1_0_live_evidence(self):
         evidence = json.loads((ROOT / "evidence/qbt-4.1.0-baseline.json").read_text(encoding="utf-8"))
         self.assertEqual(evidence["expected_daemon"], "4.1.0")
