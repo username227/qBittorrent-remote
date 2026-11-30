@@ -802,6 +802,52 @@ class EvidenceTests(unittest.TestCase):
             method = "processTorrentShareLimits" if tuple(map(int, row["version"].split("."))) >= (5, 0, 0) else "processShareLimits"
             self.assertEqual(source["method"], method)
 
+    def test_share_counters_and_timers_cover_release_lock(self):
+        lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
+        paths = json.loads((ROOT / "torrent-add-category-path-review.json").read_text(encoding="utf-8"))
+        prior = json.loads((ROOT / "torrent-metadata-share-review.json").read_text(encoding="utf-8"))
+        review = json.loads((ROOT / "torrent-share-counters-timers-review.json").read_text(encoding="utf-8"))
+        rows = review["releases"]
+        self.assertEqual([(r["version"], r["commit"]) for r in rows],
+                         [(r["version"], r["commit"]) for r in lock["releases"]])
+        self.assertEqual([r["session_blob"] for r in rows],
+                         [r["session_blob"] for r in paths["historical_helpers"]["releases"] + paths["releases"]])
+        self.assertEqual([r["backend_blob"] for r in rows],
+                         [r["backend_blob"] for r in prior["releases"]])
+        self.assertEqual(review["counts"], {"releases": 68, "session_blobs": 50, "backend_blobs": 44})
+        counters = {s["blob"]: s for s in review["counter_sources"]}
+        timers = {s["blob"]: s for s in review["timer_sources"]}
+        self.assertEqual(len(review["counter_sources"]), 44)
+        self.assertEqual(len(review["timer_sources"]), 50)
+        self.assertEqual(set(counters), {r["backend_blob"] for r in rows})
+        self.assertEqual(set(timers), {r["session_blob"] for r in rows})
+        groups = {g["id"]: g["blobs"] for g in review["counter_profiles"]}
+        blobs = [b for group in groups.values() for b in group]
+        self.assertEqual(len(blobs), 44)
+        self.assertEqual(set(blobs), set(counters))
+        for row in rows:
+            version = tuple(map(int, row["version"].split(".")))
+            counter = counters[row["backend_blob"]]
+            self.assertIn(counter["blob"], groups[counter["profile"]])
+            methods = counter["methods"]
+            self.assertTrue({"realRatio", "finishedTime", "timeSinceActivity",
+                             "timeSinceUpload", "timeSinceDownload", "isForced"} <= set(methods))
+            self.assertEqual("seedingTime" in methods, version < (4, 5, 0))
+            self.assertEqual("isFinished" in methods, version >= (4, 6, 0))
+            self.assertEqual("isSeed" in methods, version < (4, 6, 0))
+            for method in methods.values():
+                self.assertGreater(method["line"], 0)
+                self.assertRegex(method["fingerprint"], r"^[0-9a-f]{8}$")
+            timer = timers[row["session_blob"]]
+            self.assertEqual(timer["interval_seconds"], 10)
+            self.assertGreater(timer["interval_line"], 0)
+            self.assertIn("handleTorrentShareLimitChanged", timer["methods"])
+            self.assertEqual("updateShareLimitsTimer" in timer["methods"], version >= (5, 3, 0))
+            self.assertEqual("hasPerTorrentInactiveSeedingTimeLimit" in timer["methods"],
+                             (4, 6, 0) <= version < (5, 3, 0))
+            self.assertEqual(len(timer["processing_call_lines"]), 2 if version >= (5, 0, 0) else 0)
+            self.assertTrue(all(n > 0 for n in timer["methods"].values()))
+
     def test_empty_4_1_0_live_evidence(self):
         evidence = json.loads((ROOT / "evidence/qbt-4.1.0-baseline.json").read_text(encoding="utf-8"))
         self.assertEqual(evidence["expected_daemon"], "4.1.0")
