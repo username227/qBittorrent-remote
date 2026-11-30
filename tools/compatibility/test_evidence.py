@@ -678,6 +678,37 @@ class EvidenceTests(unittest.TestCase):
             self.assertEqual(lines, sorted(set(lines)))
             self.assertTrue(all(isinstance(n, int) and n > 0 for n in lines))
 
+    def test_add_numeric_backend_covers_release_lock(self):
+        lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
+        paths = json.loads((ROOT / "torrent-add-category-path-review.json").read_text(encoding="utf-8"))
+        review = json.loads((ROOT / "torrent-add-numeric-backend-review.json").read_text(encoding="utf-8"))
+        prior = paths["historical_helpers"]["releases"] + paths["releases"]
+        rows = review["releases"]
+        self.assertEqual([(r["version"], r["commit"]) for r in rows],
+                         [(r["version"], r["commit"]) for r in lock["releases"]])
+        self.assertEqual([r["session_blob"] for r in rows], [r["session_blob"] for r in prior])
+        self.assertEqual(review["counts"], {"releases": 68, "session_blobs": 50, "forwarding_profiles": 7})
+        blobs = [b for v in review["variants"] for b in v["blobs"]]
+        self.assertEqual(len(blobs), 50)
+        self.assertEqual(len(set(blobs)), 50)
+        self.assertEqual(set(blobs), {r["session_blob"] for r in rows})
+        sources = {r["blob"]: r for r in review["sources"]}
+        self.assertEqual(len(review["sources"]), 50)
+        self.assertEqual(set(sources), set(blobs))
+        for row in rows:
+            version = tuple(map(int, row["version"].split(".")))
+            variant = review["variants"][row["variant"]]
+            self.assertIn(row["session_blob"], variant["blobs"])
+            self.assertEqual(row["variant"] >= 4, version >= (4, 6, 3))
+            self.assertEqual(row["variant"] >= 5, version >= (5, 0, 0))
+            self.assertEqual(row["variant"] == 6, version >= (5, 3, 0))
+            lines = sources[row["session_blob"]]["lines"]
+            self.assertEqual(lines, sorted(set(lines)))
+            self.assertTrue(all(isinstance(n, int) and n > 0 for n in lines))
+        for sample in review["constant_samples"]:
+            self.assertEqual((sample["default"], sample["unlimited"]), (-2, -1))
+            self.assertRegex(sample["blob"], r"^[0-9a-f]{40}$")
+
     def test_empty_4_1_0_live_evidence(self):
         evidence = json.loads((ROOT / "evidence/qbt-4.1.0-baseline.json").read_text(encoding="utf-8"))
         self.assertEqual(evidence["expected_daemon"], "4.1.0")
