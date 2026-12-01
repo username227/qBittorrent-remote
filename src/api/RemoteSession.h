@@ -200,6 +200,7 @@ signals:
     void preferencesFailed(const QString &reason);
     void operationSucceeded(const QString &description);
     void operationFailed(const QString &description, const QString &reason);
+    void operationOutcomeUncertain(const QString &description, const QString &reason);
     void torrentDetailsReceived(const QString &hash, int tab, const QJsonValue &data);
     void torrentTrackersChanged(const QString &hash);
     void trackerTierEditFinished(const QString &hash);
@@ -231,7 +232,8 @@ private:
                         const QString &description, bool checkAccepted = false,
                         std::function<void()> onAccepted = {},
                         std::function<void(const QString &)> onRejected = {},
-                        bool reportOperation = true, qsizetype additionCount = 0);
+                        bool reportOperation = true, qsizetype additionCount = 0,
+                        bool containsHttpTorrentUrl = false);
     void checkReply(QNetworkReply *reply,
                     const std::function<void(const QByteArray &)> &onSuccess,
                     const std::function<void(const QString &)> &onFailure = {},
@@ -264,6 +266,7 @@ private:
         BytesResult onBytes;
         bool reportOperation = true;
         qsizetype additionCount = 0;
+        bool containsHttpTorrentUrl = false;
     };
 
     QNetworkAccessManager m_network;

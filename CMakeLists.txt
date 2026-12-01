@@ -395,6 +395,7 @@ if(BUILD_TESTING)
     add_remote_workflow_group(remote_torrent_addition_workflow 90
         remoteBrowserNavigatesAuthenticatedServerPaths
         torrentAdditionResponseContracts
+        historicalUrlAddFailureOutcome
         torrentFileUploadPreservesBinaryMetadata
         userDropsTorrentFilesAndMagnetIntoNativeTransferView
         externalFileOpenReusesExistingWindowAndWaitsForAuthentication

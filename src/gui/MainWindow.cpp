@@ -3843,6 +3843,13 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
                 });
             }
         });
+    connect(session, &Remote::RemoteSession::operationOutcomeUncertain, this,
+        [this, connection](const QString &description, const QString &reason) {
+            if (!containsConnection(connection))
+                return;
+            QMessageBox::warning(this, tr("Remote torrent operation outcome uncertain"),
+                tr("%1 on %2: %3").arg(description, connection->profile.name, reason));
+        });
     connect(session, &Remote::RemoteSession::operationFailed, this,
         [this, connection](const QString &description, const QString &reason) {
             if (!containsConnection(connection))
