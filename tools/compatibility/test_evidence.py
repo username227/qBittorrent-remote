@@ -1187,6 +1187,42 @@ class EvidenceTests(unittest.TestCase):
             if sample["handler_blob"] is not None:
                 self.assertEqual(row["handler_blob"], sample["handler_blob"])
 
+    def test_historical_url_add_routing_matches_locked_releases(self):
+        prior = json.loads((ROOT / "torrent-metadata-add-lifecycle-review.json").read_text(encoding="utf-8"))
+        downloader = json.loads((ROOT / "torrent-historical-downloader-review.json").read_text(encoding="utf-8"))
+        review = json.loads((ROOT / "torrent-historical-url-routing-review.json").read_text(encoding="utf-8"))
+        rows = review["releases"]
+        keys = ("version", "commit", "controller_blob", "session_blob")
+        self.assertEqual([{k: r[k] for k in keys} for r in rows],
+                         [{k: r[k] for k in keys} for r in prior["releases"][:61]])
+        self.assertEqual([r["add_manager_blob"] for r in rows],
+                         [r["add_manager_blob"] for r in downloader["releases"]])
+        self.assertEqual(review["counts"], {"releases": 61, "controller_blobs": 27,
+                         "legacy_session_blobs": 39, "add_manager_blobs": 4, "application_samples": 4})
+        controllers = {s["blob"]: s for s in review["sources"]["controller"]}
+        sessions = {s["blob"]: s for s in review["sources"]["session"]}
+        self.assertEqual(len(review["sources"]["controller"]), 27)
+        self.assertEqual(len(review["sources"]["session"]), 39)
+        self.assertEqual(set(controllers), {r["controller_blob"] for r in rows})
+        self.assertEqual(set(sessions), {r["session_blob"] for r in rows[:50]})
+        for row in rows:
+            v = tuple(map(int, row["version"].split(".")))
+            controller = controllers[row["controller_blob"]]
+            start, end = controller["add_action"]
+            self.assertTrue(0 < start < controller["url_submit"] < controller["upload_submit"] < end)
+            self.assertEqual(controller["url_target"], "session" if v < (5, 0, 0)
+                             else "application-add-manager")
+            if v < (5, 0, 0):
+                session = sessions[row["session_blob"]]
+                self.assertTrue(0 < session["completion"] < session["download"] < session["store_params"])
+                self.assertEqual(session["early_url_false"], v < (4, 1, 4))
+                self.assertEqual(bool(session["separate_failure"]), v < (4, 2, 0))
+        self.assertEqual([r["version"] for r in rows[:50]
+                          if sessions[r["session_blob"]]["early_url_false"]],
+                         ["4.1.0", "4.1.1", "4.1.2", "4.1.3"])
+        self.assertEqual([s["version"] for s in review["application_samples"]],
+                         ["4.1.0", "4.6.7", "5.0.0", "5.1.4"])
+
     def test_empty_4_1_0_live_evidence(self):
         evidence = json.loads((ROOT / "evidence/qbt-4.1.0-baseline.json").read_text(encoding="utf-8"))
         self.assertEqual(evidence["expected_daemon"], "4.1.0")
