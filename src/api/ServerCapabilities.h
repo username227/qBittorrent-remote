@@ -29,7 +29,7 @@ public:
         DownloadCookies, RssBasic, RssRefresh, RssMarkRead, RssMatchingArticles,
         RssFeedUrl, RssFeedRefreshInterval, RssRulePriority, RssRuleTransfer,
         TorrentCreator, CreatorEncodedUrls, CreatorIgnoreDotfiles, CreatorIndependentSource,
-        WebUIApiKey
+        WebUIApiKey, CategoryShareLimits
     };
     enum class TrackerEditSyntax { Unknown, Unsupported, LegacyOrigUrl, ModernUrl };
 
@@ -38,7 +38,9 @@ public:
     const QString &daemonVersion() const noexcept { return m_daemonText; }
     const QString &apiVersion() const noexcept { return m_apiText; }
     bool hasKnownRelease() const noexcept { return m_knownRelease; }
-    bool hasWebApiV2() const noexcept { return m_api.majorVersion() == 2; }
+    bool hasWebApiV2() const noexcept { return !m_api.isNull() && m_api.majorVersion() == 2; }
+    bool hasIncompatibleApiGeneration() const noexcept
+    { return !m_api.isNull() && m_api.majorVersion() != 2; }
     bool legacyV1TorrentId() const noexcept
     { return sinceDaemon(4, 3, 4) == Status::Unsupported; }
     // Configured fields required by the authenticated setShareLimits contract.

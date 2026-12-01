@@ -122,6 +122,7 @@ ServerCapabilities::Status ServerCapabilities::status(Feature feature) const noe
     case Feature::NetworkInterfaceListing: return sinceDaemon(4, 2, 0);
     case Feature::DownloadCookies: return sinceDaemon(5, 1, 0);
     case Feature::WebUIApiKey: return sinceDaemon(5, 2, 0);
+    case Feature::CategoryShareLimits: return sinceDaemonAndApi(5, 3, 0, 16, 0);
     case Feature::RssBasic: return sinceDaemon(4, 1, 0);
     case Feature::RssRefresh: return sinceDaemon(4, 1, 8);
     case Feature::RssMarkRead: case Feature::RssMatchingArticles: return sinceDaemon(4, 2, 5);
@@ -251,6 +252,9 @@ QString ServerCapabilities::unavailableReason(Feature feature) const
 
 QString ServerCapabilities::versionWarning() const
 {
+    if (hasIncompatibleApiGeneration())
+        return QCoreApplication::translate("ServerCapabilities",
+            "Incompatible Web API generation; this client requires Web API v2.");
     if (!m_knownRelease || !hasWebApiV2())
         return QCoreApplication::translate("ServerCapabilities",
             "Unrecognized stable release or Web API version; some operations are unavailable.");
@@ -258,6 +262,13 @@ QString ServerCapabilities::versionWarning() const
         || status(Feature::PathFreeSpace) == Status::Unknown)
         return QCoreApplication::translate("ServerCapabilities",
             "Daemon and Web API versions disagree on some capabilities; affected operations are unavailable.");
+    // The pinned inventory is not live certification. Retain the target
+    // 4.1.0 floor without falsely implying that every older daemon has passed
+    // full integration testing. Acceptance of a tested floor is separate.
+    if (m_daemon < QVersionNumber(5, 3, 1))
+        return QCoreApplication::translate("ServerCapabilities",
+            "Older server: compatibility is provisional pending full daemon verification. "
+            "Keep the server updated for security.");
     return {};
 }
 

@@ -1928,8 +1928,10 @@ void MainWindow::updateTorrentActionState()
     const bool sessionSupported = ready && sessionState.isBool()
         && server->session->capabilities().status(Remote::ServerCapabilities::Feature::SessionPause)
             == Remote::ServerCapabilities::Status::Supported;
-    const auto sessionReason = ready ? server->session->capabilities().unavailableReason(
+    QString sessionReason = ready ? server->session->capabilities().unavailableReason(
         Remote::ServerCapabilities::Feature::SessionPause) : QString();
+    if (ready && sessionReason.isEmpty() && !sessionState.isBool())
+        sessionReason = tr("The server has not reported its session pause state.");
     m_ui->actionPauseSession->setToolTip(sessionReason);
     m_ui->actionResumeSession->setToolTip(sessionReason);
     const bool paused = sessionSupported && sessionState.toBool();
@@ -1944,7 +1946,11 @@ void MainWindow::updateTorrentActionState()
     const bool startStopSupported = ready && server->session->capabilities().status(
         Remote::ServerCapabilities::Feature::TorrentStartStop) == Remote::ServerCapabilities::Status::Supported;
     for (QAction *action : {m_ui->actionStart, m_ui->actionStop})
+    {
         action->setEnabled(selected && startStopSupported);
+        action->setToolTip(ready ? server->session->capabilities().unavailableReason(
+            Feature::TorrentStartStop) : QString());
+    }
     const bool queueing = ready && server->pane->queueingEnabled();
     bool incomplete = false;
     if (queueing && selected)

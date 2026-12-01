@@ -22,6 +22,7 @@
 #include "gui/RemoteTrackerEntriesDialog.h"
 #include "gui/RemoteTorrentContentLayoutDialog.h"
 #include "gui/RemoteTorrentOptionsDialog.h"
+#include "gui/RemoteCategoryDialog.h"
 #include "gui/upstream/transferlistdelegate.h"
 #include "gui/upstream/proptabbar.h"
 #include "api/CredentialVault.h"
@@ -2087,7 +2088,11 @@ private slots:
             if (version == "4.1.0") api = "2.0"; // observed live wire value
             const auto caps = Caps::fromVersions("v" + version, api);
             QVERIFY2(caps.hasKnownRelease() && caps.hasWebApiV2(), qPrintable(version));
-            QVERIFY2(caps.versionWarning().isEmpty(), qPrintable(version));
+            if (version == "5.3.1")
+                QVERIFY2(caps.versionWarning().isEmpty(), qPrintable(version));
+            else
+                QVERIFY2(caps.versionWarning().contains("provisional"), qPrintable(version));
+            QVERIFY(!caps.hasIncompatibleApiGeneration());
             const bool modern = version.startsWith("5.2.") || version.startsWith("5.3.");
             const bool newest = version.startsWith("5.3.");
             const auto v = QVersionNumber::fromString(version);
@@ -2116,6 +2121,7 @@ private slots:
             };
             QCOMPARE(caps.status(Feature::DownloadCookies), since(5, 1, 0));
             QCOMPARE(caps.status(Feature::WebUIApiKey), since(5, 2, 0));
+            QCOMPARE(caps.status(Feature::CategoryShareLimits), since(5, 3, 0));
             QCOMPARE(caps.status(Feature::RssBasic), Status::Supported);
             QCOMPARE(caps.status(Feature::RssRefresh), since(4, 1, 8));
             QCOMPARE(caps.status(Feature::RssMarkRead), since(4, 2, 5));
@@ -2184,6 +2190,10 @@ private slots:
             QCOMPARE(caps.status(Feature::PathFreeSpace), Status::Unknown);
             QCOMPARE(caps.trackerEditSyntax(), Syntax::Unknown);
         }
+        for (const auto *api : {"1.0", "3.0.0", "7.4"})
+            QVERIFY(Caps::fromVersions("v5.3.1", QString::fromLatin1(api)).hasIncompatibleApiGeneration());
+        for (const auto *api : {"", "2", "2.16.2junk", "2.16.2", "2.0"})
+            QVERIFY(!Caps::fromVersions("v5.3.1", QString::fromLatin1(api)).hasIncompatibleApiGeneration());
         const auto contradictory = Caps::fromVersions("v5.1.4", "2.16.2");
         QCOMPARE(contradictory.status(Feature::TrackerTierEditing), Status::Unknown);
         QCOMPARE(contradictory.trackerEditSyntax(), Syntax::Unknown);
@@ -4301,6 +4311,129 @@ private slots:
         QCOMPARE(two->text(), missing);
     }
 
+    void categoryShareLimitsAtCreationBoundary()
+    {
+        using Feature = Remote::ServerCapabilities::Feature;
+        using Status = Remote::ServerCapabilities::Status;
+        for (const bool supported : {false, true})
+        {
+            DemoQbittorrentServer server(true);
+            server.setReportedVersions(supported ? "v5.3.0" : "v5.2.4",
+                supported ? "2.16.2" : "2.15.1");
+            QVERIFY(server.start());
+            Remote::RemoteSession session;
+            Remote::ServerProfile profile;
+            profile.name = "Category boundary";
+            profile.username = "demo";
+            profile.url = server.url();
+            session.connectToServer(profile, "demo-password");
+            QTRY_VERIFY_WITH_TIMEOUT(session.isConnected(), 6000);
+            QCOMPARE(session.capabilities().status(Feature::CategoryShareLimits),
+                supported ? Status::Supported : Status::Unsupported);
+            QTemporaryDir temp;
+            QVERIFY(temp.isValid());
+            QSettings settings(temp.filePath("category-boundary.ini"), QSettings::IniFormat);
+            // No existing category definitions: creation must use the
+            // daemon contract, not discover capabilities from other rows.
+            RemoteCategoryDialog dialog("New category", false, {}, {}, {}, {});
+            dialog.configurePathBrowsing(settings, "fixture", "Category boundary", &session);
+            dialog.show();
+            auto *box = dialog.findChild<QGroupBox *>("torrentShareLimitsBox");
+            auto *ratio = dialog.findChild<QComboBox *>("comboBoxRatioMode");
+            auto *value = dialog.findChild<QDoubleSpinBox *>("spinBoxRatioValue");
+            QVERIFY(box && ratio && value);
+            QVERIFY(box->isVisible());
+            QCOMPARE(box->isEnabled(), supported);
+            QSignalSpy errors(&session, &Remote::RemoteSession::operationFailed);
+            if (!supported)
+            {
+                QVERIFY(!box->toolTip().isEmpty());
+                session.saveCategory("New category", QJsonObject{{"ratioLimit", 1.5}}, false);
+                QCOMPARE(errors.size(), 1);
+                QCOMPARE(server.commandsFor("/api/v2/torrents/createCategory"), 0);
+                QVERIFY(!dialog.fields().contains("ratioLimit"));
+            }
+            else
+            {
+                QCOMPARE(ratio->currentIndex(), 0);
+                ratio->setCurrentIndex(2);
+                value->setValue(1.5);
+                QCOMPARE(dialog.fields().value("ratioLimit").toDouble(), 1.5);
+                session.saveCategory(dialog.categoryName(), dialog.fields(), false);
+                QTRY_COMPARE_WITH_TIMEOUT(server.commandsFor("/api/v2/torrents/createCategory"), 1, 6000);
+                const QUrlQuery wire(QString::fromUtf8(server.lastCommandBody("/api/v2/torrents/createCategory")));
+                QCOMPARE(wire.queryItemValue("ratioLimit"), QStringLiteral("1.5"));
+                QVERIFY(!wire.hasQueryItem("seedingTimeLimit"));
+                QCOMPARE(errors.size(), 0);
+                // Readable path but missing configured limits: never show
+                // fabricated defaults when editing an existing category.
+                RemoteCategoryDialog edit("Music", true, QJsonObject{{"savePath", "/share/Music"}}, {}, {}, {});
+                edit.configurePathBrowsing(settings, "fixture", "Category boundary", &session);
+                auto *editBox = edit.findChild<QGroupBox *>("torrentShareLimitsBox");
+                QVERIFY(editBox && !editBox->isEnabled());
+                QVERIFY(!editBox->toolTip().isEmpty());
+            }
+        }
+    }
+
+    void incompatibleApiAndProvisionalLegacyWarning()
+    {
+        // Independent fixtures: a successful authenticated response does
+        // not establish that a different API generation is usable.
+        for (const auto *api : {"1.0", "3.0.0"})
+        {
+            DemoQbittorrentServer server(true);
+            server.setReportedVersions("v5.3.1", QString::fromLatin1(api));
+            QVERIFY(server.start());
+            Remote::RemoteSession session;
+            Remote::ServerProfile profile;
+            profile.name = "Wrong API generation";
+            profile.username = "demo";
+            profile.url = server.url();
+            QSignalSpy connected(&session, &Remote::RemoteSession::connected);
+            QSignalSpy failed(&session, &Remote::RemoteSession::failed);
+            session.connectToServer(profile, "demo-password");
+            QTRY_COMPARE_WITH_TIMEOUT(failed.size(), 1, 6000);
+            QVERIFY(failed.first().first().toString().contains("Incompatible Web API generation"));
+            QVERIFY(failed.first().first().toString().contains(QString::fromLatin1(api)));
+            QCOMPARE(connected.size(), 0);
+            QVERIFY(!session.isConnected());
+            QCOMPARE(server.syncRequests(), 0);
+        }
+
+        DemoQbittorrentServer legacy(true), reference(true);
+        legacy.setHistoricalConnectionProfile("4.1.0", "2.0", false, true);
+        reference.setHistoricalConnectionProfile("5.3.1", "2.16.2", true, false);
+        QVERIFY(legacy.start() && reference.start());
+        QTemporaryDir temp;
+        QVERIFY(temp.isValid());
+        QSettings settings(temp.filePath("provisional-compatibility.ini"), QSettings::IniFormat);
+        DemoCredentialVault vault;
+        MainWindow window(nullptr, &settings, &vault);
+        window.show();
+        openConnectDialog(window, legacy.url());
+        auto *tabs = window.findChild<QTabWidget *>("serverTabs");
+        auto *pause = window.findChild<QAction *>("actionPauseSession");
+        QVERIFY(tabs && pause);
+        QTRY_VERIFY_WITH_TIMEOUT(window.statusBar()->currentMessage().contains("compatibility is provisional"), 6000);
+        QTRY_VERIFY_WITH_TIMEOUT(legacy.syncRequests() > 0, 6000);
+        QVERIFY(tabs->tabToolTip(0).contains("compatibility is provisional"));
+        QVERIFY(!pause->isEnabled() && !pause->toolTip().isEmpty());
+
+        openConnectDialog(window, reference.url(), false, true, true, "Reference daemon");
+        QTRY_VERIFY_WITH_TIMEOUT(window.statusBar()->currentMessage().contains("Connected to Reference daemon"), 6000);
+        QTRY_VERIFY_WITH_TIMEOUT(reference.syncRequests() > 0, 6000);
+        QVERIFY(!window.statusBar()->currentMessage().contains("compatibility is provisional"));
+        QVERIFY(!tabs->tabToolTip(1).contains("compatibility is provisional"));
+        // Reference fixture has no session_state; the capability exists
+        // but the persistent command is disabled with an explanation.
+        QVERIFY(!pause->isEnabled());
+        QVERIFY(pause->toolTip().contains("session pause state"));
+        tabs->setCurrentIndex(0);
+        QTRY_VERIFY(window.statusBar()->currentMessage().contains("compatibility is provisional"));
+        QVERIFY(!pause->isEnabled() && pause->toolTip().contains("not supported"));
+    }
+
     void historicalLoginFailures()
     {
         for (const bool modern : {false, true})
@@ -4714,7 +4847,7 @@ private slots:
         DemoQbittorrentServer server(true);
         server.enableTorrentSyncDemo();
         server.enableMappedFolderDemo(); // Live remote save_path drives directory filtering.
-        server.setReportedVersions(QStringLiteral("v7.5.30"), QStringLiteral("4.9.2"));
+        server.setReportedVersions(QStringLiteral("v7.5.30"), QStringLiteral("2.49.2"));
         QVERIFY(server.start());
 
         QTemporaryDir temp;
@@ -12049,9 +12182,9 @@ private slots:
         // Distinct fake versions catch cross-server label leakage; assertions
         // use each server's actual configured responses, not fixed UI strings.
         first.setReportedVersions(QStringLiteral("v9.15-alpha"),
-                                  QStringLiteral("3.1"));
+                                  QStringLiteral("2.31"));
         second.setReportedVersions(QStringLiteral("v8.6-beta"),
-                                   QStringLiteral("7.4"));
+                                   QStringLiteral("2.74"));
         QVERIFY(first.start());
         QVERIFY(second.start());
 

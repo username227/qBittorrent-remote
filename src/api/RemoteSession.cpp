@@ -489,6 +489,13 @@ void RemoteSession::requestApiVersion(const QString &version)
                 return;
             }
             m_capabilities = ServerCapabilities::fromVersions(version, apiVersion);
+            if (m_capabilities.hasIncompatibleApiGeneration())
+            {
+                fail(tr("Incompatible Web API generation %1 on qBittorrent %2. "
+                        "This client requires Web API v2; use a server with a v2 Web API.")
+                    .arg(apiVersion, version));
+                return;
+            }
             m_connected = true;
             emit connected(version, apiVersion);
             // The first request uses rid=0 for the full server snapshot.
@@ -1980,6 +1987,17 @@ void RemoteSession::saveCategory(const QString &category, const QJsonObject &fie
     }
     if (edit && fields.isEmpty())
         return;
+    const QStringList shareParams{QStringLiteral("ratioLimit"), QStringLiteral("seedingTimeLimit"),
+        QStringLiteral("inactiveSeedingTimeLimit"), QStringLiteral("shareLimitsMode"),
+        QStringLiteral("shareLimitAction")};
+    if (std::any_of(shareParams.cbegin(), shareParams.cend(),
+            [&fields](const QString &key) { return fields.contains(key); })
+        && m_capabilities.status(ServerCapabilities::Feature::CategoryShareLimits) != ServerCapabilities::Status::Supported)
+    {
+        emit operationFailed(tr("Save torrent category"),
+            m_capabilities.unavailableReason(ServerCapabilities::Feature::CategoryShareLimits));
+        return;
+    }
     if (m_capabilities.status(ServerCapabilities::Feature::CategorySavePath) != ServerCapabilities::Status::Supported
         && !fields.value(QStringLiteral("savePath")).toString().isEmpty())
     {

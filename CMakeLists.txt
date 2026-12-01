@@ -337,6 +337,8 @@ if(BUILD_TESTING)
     add_remote_workflow_group(remote_historical_connection_workflow 120
         historicalCategorySynchronization
         historicalLoginFailures
+        incompatibleApiAndProvisionalLegacyWarning
+        categoryShareLimitsAtCreationBoundary
     )
     add_remote_workflow_group(remote_historical_sync_envelope_workflow 120
         historicalSyncMembershipAndRollover
