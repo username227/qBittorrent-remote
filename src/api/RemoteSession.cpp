@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "api/RemoteSession.h"
+#include "api/ServerPath.h"
 
 #include <QCryptographicHash>
 #include <QDateTime>
@@ -312,6 +313,7 @@ void RemoteSession::connectToServer(const ServerProfile &profile,
 
     m_syncTimer.stop();
     m_operations.clear();
+    m_legacySpeedModeBusy = false;
     m_capabilities = {};
     ++m_detailGeneration;
     m_detailHash.clear();
@@ -611,6 +613,12 @@ void RemoteSession::queueOperation(const QString &endpoint, const QByteArray &bo
 
 void RemoteSession::setSessionPaused(bool paused)
 {
+    const auto feature = ServerCapabilities::Feature::SessionPause;
+    if (m_capabilities.status(feature) != ServerCapabilities::Status::Supported)
+    {
+        emit operationFailed(tr("Change session pause state"), m_capabilities.unavailableReason(feature));
+        return;
+    }
     // A true libtorrent session pause preserves the HTTP API and individual
     // torrent states. Never emulate it with torrents/stop or torrents/start.
     queueOperation(paused ? QStringLiteral("api/v2/transfer/pauseSession")
@@ -619,8 +627,86 @@ void RemoteSession::setSessionPaused(bool paused)
                    paused ? tr("Pause session") : tr("Resume session"), true);
 }
 
+void RemoteSession::readAlternativeSpeedMode(std::function<void(bool)> received,
+    PreferencesError rejected, bool prioritize)
+{
+    QueuedOperation request;
+    request.endpoint = QStringLiteral("api/v2/transfer/speedLimitsMode");
+    request.description = tr("Read alternative speed mode");
+    request.bytesRequest = true;
+    request.reportOperation = false;
+    request.onRejected = rejected;
+    request.onBytes = [this, received, rejected](const QByteArray &response) {
+        const auto value = response.trimmed();
+        if (value == QByteArrayLiteral("0") || value == QByteArrayLiteral("1"))
+            received(value == QByteArrayLiteral("1"));
+        else
+            rejected(tr("Invalid alternative speed mode returned by the server."));
+    };
+    if (prioritize) m_operations.prepend(std::move(request));
+    else m_operations.enqueue(std::move(request));
+    pumpOperations();
+}
+
 void RemoteSession::setAlternativeSpeedLimitsEnabled(bool enabled)
 {
+    const auto feature = ServerCapabilities::Feature::AlternativeSpeedMode;
+    const QString description = tr("Set alternative speed mode");
+    if (!m_connected || !m_address || m_capabilities.status(feature) != ServerCapabilities::Status::Supported)
+    {
+        emit operationFailed(description, m_capabilities.unavailableReason(feature));
+        return;
+    }
+    if (m_capabilities.status(ServerCapabilities::Feature::ExplicitSpeedMode)
+        == ServerCapabilities::Status::Unsupported)
+    {
+        if (m_legacySpeedModeBusy)
+        {
+            emit operationFailed(description, tr("A speed mode change is already being verified."));
+            return;
+        }
+        m_legacySpeedModeBusy = true;
+        // Legacy qBittorrent has only a non-idempotent toggle. Read the
+        // current mode immediately before sending it, at most once. Read
+        // back afterward: the scheduler or another client can race us.
+        const auto uncertain = [this, description](const QString &reason) {
+            m_legacySpeedModeBusy = false;
+            emit operationOutcomeUncertain(description,
+                tr("%1 Check the synchronized speed mode before trying again.").arg(reason));
+        };
+        readAlternativeSpeedMode([this, enabled, description, uncertain](bool current) {
+            if (current == enabled)
+            {
+                m_legacySpeedModeBusy = false;
+                emit operationSucceeded(description);
+                return;
+            }
+            QueuedOperation change;
+            change.endpoint = QStringLiteral("api/v2/transfer/toggleSpeedLimitsMode");
+            change.contentType = QByteArrayLiteral("application/x-www-form-urlencoded");
+            change.description = description;
+            change.checkAccepted = true;
+            change.reportOperation = false;
+            change.onRejected = uncertain;
+            change.onAccepted = [this, enabled, description, uncertain] {
+                readAlternativeSpeedMode([this, enabled, description, uncertain](bool actual) {
+                    if (actual != enabled)
+                    {
+                        uncertain(tr("The server did not retain the requested speed mode."));
+                        return;
+                    }
+                    m_legacySpeedModeBusy = false;
+                    emit operationSucceeded(description);
+                }, uncertain, true);
+            };
+            m_operations.prepend(std::move(change));
+            pumpOperations();
+        }, [this, description](const QString &reason) {
+            m_legacySpeedModeBusy = false;
+            emit operationFailed(description, reason);
+        });
+        return;
+    }
     // Use an explicit mode, not the toggle endpoint: retrying or switching
     // active server must never invert the wrong session's speed mode.
     QUrlQuery form;
@@ -780,11 +866,17 @@ void RemoteSession::requestDirectoryContent(const QString &path, bool directorie
         if (rejected) rejected(tr("The selected server or directory is unavailable."));
         return;
     }
+    if (!supportsDirectoryListing())
+    {
+        if (rejected) rejected(m_capabilities.unavailableReason(ServerCapabilities::Feature::DirectoryListing));
+        return;
+    }
     QueuedOperation request;
     request.endpoint = QStringLiteral("api/v2/app/getDirectoryContent?dirPath=")
         + QString::fromLatin1(QUrl::toPercentEncoding(path))
-        + (directories ? QStringLiteral("&mode=dirs") : QStringLiteral("&mode=files"))
-        + QStringLiteral("&withMetadata=true");
+        + (directories ? QStringLiteral("&mode=dirs") : QStringLiteral("&mode=files"));
+    if (m_capabilities.status(ServerCapabilities::Feature::DirectoryMetadata) != ServerCapabilities::Status::Unsupported)
+        request.endpoint += QStringLiteral("&withMetadata=true");
     request.description = tr("Read remote directory");
     request.jsonArrayRequest = true;
     request.reportOperation = false;
@@ -856,6 +948,12 @@ void RemoteSession::setCookies(const QJsonArray &cookies, std::function<void()> 
 
 void RemoteSession::requestNetworkInterfaces(ArrayResult received, PreferencesError rejected)
 {
+    const auto feature = ServerCapabilities::Feature::NetworkInterfaceListing;
+    if (m_capabilities.status(feature) == ServerCapabilities::Status::Unsupported)
+    {
+        if (rejected) rejected(m_capabilities.unavailableReason(feature));
+        return;
+    }
     if (!m_connected || !m_address)
     {
         if (rejected) rejected(tr("The selected server is not connected."));
@@ -874,6 +972,12 @@ void RemoteSession::requestNetworkInterfaces(ArrayResult received, PreferencesEr
 
 void RemoteSession::requestNetworkAddresses(const QString &iface, ArrayResult received, PreferencesError rejected)
 {
+    const auto feature = ServerCapabilities::Feature::NetworkInterfaceListing;
+    if (m_capabilities.status(feature) == ServerCapabilities::Status::Unsupported)
+    {
+        if (rejected) rejected(m_capabilities.unavailableReason(feature));
+        return;
+    }
     if (!m_connected || !m_address)
     {
         if (rejected) rejected(tr("The selected server is not connected."));
@@ -1043,6 +1147,39 @@ void RemoteSession::setPreferences(const QJsonObject &changes,
             return;
         }
     }
+    // 4.1.0–4.3.0 unconditionally assign both automatic-tracker settings
+    // even for an unrelated sparse preference update. Preserve missing
+    // fields from a fresh authenticated read; refuse an incomplete snapshot.
+    if (m_capabilities.legacyUnconditionalTrackerPreferences())
+    {
+        const QString enabled = QStringLiteral("add_trackers_enabled");
+        const QString trackers = QStringLiteral("add_trackers");
+        const auto reject = [this, rejected](const QString &reason) {
+            if (rejected) rejected(reason);
+            else emit operationFailed(tr("Update server preferences"), reason);
+        };
+        if ((changes.contains(enabled) && !changes.value(enabled).isBool())
+            || (changes.contains(trackers) && !changes.value(trackers).isString()))
+        {
+            reject(tr("Invalid automatic tracker preferences."));
+            return;
+        }
+        if (!changes.contains(enabled) || !changes.contains(trackers))
+        {
+            requestPreferences([this, changes, enabled, trackers, accepted, rejected, reject](const QJsonObject &current) {
+                QJsonObject complete = changes;
+                for (const auto &key : {enabled, trackers})
+                    if (!complete.contains(key)) complete.insert(key, current.value(key));
+                if (!complete.value(enabled).isBool() || !complete.value(trackers).isString())
+                {
+                    reject(tr("Cannot preserve the server's automatic tracker settings. No preferences were changed."));
+                    return;
+                }
+                setPreferences(complete, accepted, rejected);
+            }, reject);
+            return;
+        }
+    }
     // Form encoding must preserve literal '+', '&', '%' and Unicode
     // (especially future SMTP/proxy credentials), not interpret '+' as space.
     const QByteArray body = QByteArrayLiteral("json=") + QUrl::toPercentEncoding(
@@ -1057,6 +1194,14 @@ void RemoteSession::setPreferences(const QJsonObject &changes,
 
 void RemoteSession::sendTestEmail(std::function<void()> accepted, PreferencesError rejected)
 {
+    const auto feature = ServerCapabilities::Feature::TestEmail;
+    if (m_capabilities.status(feature) != ServerCapabilities::Status::Supported)
+    {
+        const auto reason = m_capabilities.unavailableReason(feature);
+        if (rejected) rejected(reason);
+        else emit operationFailed(tr("Send test email"), reason);
+        return;
+    }
     queueOperation(QStringLiteral("api/v2/app/sendTestEmail"), {},
         QByteArrayLiteral("application/x-www-form-urlencoded"),
         tr("Send test email"), true, std::move(accepted), std::move(rejected), false);
@@ -1578,26 +1723,20 @@ void RemoteSession::setTorrentLocation(const QStringList &hashes, const QString 
         QStringLiteral("^(?:[a-fA-F0-9]{40}|[a-fA-F0-9]{64})$"));
     if (hashes.isEmpty() || std::any_of(hashes.cbegin(), hashes.cend(),
             [&validHash](const QString &hash) { return !validHash.match(hash).hasMatch(); })
-        || remotePath.isEmpty() || remotePath == QLatin1String("/")
-        || !remotePath.startsWith(QLatin1Char('/'))
-        || remotePath.contains(QLatin1Char('\\'))
-        || remotePath.contains(QLatin1Char('\n'))
-        || remotePath.contains(QLatin1Char('\r')))
+        || !ServerPath::isNonRootAbsolute(remotePath))
     {
         emit operationFailed(tr("Set torrent location"),
-            tr("Select valid torrents and a non-root absolute remote POSIX folder."));
+            tr("Select valid torrents and a non-root absolute folder on the remote server."));
         return;
     }
-    QUrlQuery form;
-    form.addQueryItem(QStringLiteral("hashes"), hashes.join(QLatin1Char('|')));
-    form.addQueryItem(QStringLiteral("location"), remotePath);
+    const QByteArray form = QByteArrayLiteral("hashes=") + QUrl::toPercentEncoding(hashes.join(QLatin1Char('|')))
+        + QByteArrayLiteral("&location=") + QUrl::toPercentEncoding(ServerPath::normalized(remotePath));
     const QString description = tr("Set torrent location");
     if (m_capabilities.legacyExistingLocationOnly())
     {
         // 4.1.0/1 silently return for missing directories. Acceptance is
         // not proof that the torrent moved; continue ordinary sync.
-        queueOperation(QStringLiteral("api/v2/torrents/setLocation"),
-            form.toString(QUrl::FullyEncoded).toUtf8(),
+        queueOperation(QStringLiteral("api/v2/torrents/setLocation"), form,
             QByteArrayLiteral("application/x-www-form-urlencoded"), description, true,
             [this, description]() {
                 emit operationOutcomeUncertain(description,
@@ -1608,8 +1747,7 @@ void RemoteSession::setTorrentLocation(const QStringList &hashes, const QString 
             }, false);
         return;
     }
-    queueOperation(QStringLiteral("api/v2/torrents/setLocation"),
-                   form.toString(QUrl::FullyEncoded).toUtf8(),
+    queueOperation(QStringLiteral("api/v2/torrents/setLocation"), form,
                    QByteArrayLiteral("application/x-www-form-urlencoded"), description);
 }
 
@@ -1951,19 +2089,14 @@ void RemoteSession::setTorrentSavePath(const QStringList &hashes, const QString 
             m_capabilities.unavailableReason(ServerCapabilities::Feature::TorrentPaths));
         return;
     }
-    if (!validSelectedTorrentHashes(hashes) || path.isEmpty()
-        || path == QLatin1String("/") || !path.startsWith(QLatin1Char('/'))
-        || path.contains(QLatin1Char('\\')) || path.contains(QLatin1Char('\r'))
-        || path.contains(QLatin1Char('\n')))
+    if (!validSelectedTorrentHashes(hashes) || !ServerPath::isNonRootAbsolute(path))
     {
         emit operationFailed(tr("Set torrent save path"), tr("Invalid torrent or server path."));
         return;
     }
-    QUrlQuery form;
-    form.addQueryItem(QStringLiteral("id"), hashes.join(QLatin1Char('|')));
-    form.addQueryItem(QStringLiteral("path"), path);
-    queueOperation(QStringLiteral("api/v2/torrents/setSavePath"),
-        form.toString(QUrl::FullyEncoded).toUtf8(),
+    const QByteArray form = QByteArrayLiteral("id=") + QUrl::toPercentEncoding(hashes.join(QLatin1Char('|')))
+        + QByteArrayLiteral("&path=") + QUrl::toPercentEncoding(ServerPath::normalized(path));
+    queueOperation(QStringLiteral("api/v2/torrents/setSavePath"), form,
         QByteArrayLiteral("application/x-www-form-urlencoded"),
         tr("Set torrent save path"), true);
 }
@@ -1977,20 +2110,14 @@ void RemoteSession::setTorrentDownloadPath(const QStringList &hashes, const QStr
         return;
     }
     if (!validSelectedTorrentHashes(hashes)
-        || (!path.isEmpty() && (path == QLatin1String("/")
-            || !path.startsWith(QLatin1Char('/'))
-            || path.contains(QLatin1Char('\\'))
-            || path.contains(QLatin1Char('\r'))
-            || path.contains(QLatin1Char('\n')))))
+        || (!path.isEmpty() && !ServerPath::isNonRootAbsolute(path)))
     {
         emit operationFailed(tr("Set incomplete torrent path"), tr("Invalid torrent or server path."));
         return;
     }
-    QUrlQuery form;
-    form.addQueryItem(QStringLiteral("id"), hashes.join(QLatin1Char('|')));
-    form.addQueryItem(QStringLiteral("path"), path);
-    queueOperation(QStringLiteral("api/v2/torrents/setDownloadPath"),
-        form.toString(QUrl::FullyEncoded).toUtf8(),
+    const QByteArray form = QByteArrayLiteral("id=") + QUrl::toPercentEncoding(hashes.join(QLatin1Char('|')))
+        + QByteArrayLiteral("&path=") + QUrl::toPercentEncoding(ServerPath::normalized(path));
+    queueOperation(QStringLiteral("api/v2/torrents/setDownloadPath"), form,
         QByteArrayLiteral("application/x-www-form-urlencoded"),
         tr("Set incomplete torrent path"), true);
 }
@@ -2965,6 +3092,7 @@ void RemoteSession::disconnectFromServer()
 {
     m_syncTimer.stop();
     m_operations.clear();
+    m_legacySpeedModeBusy = false;
     if (m_pendingReply)
     {
         auto *reply = m_pendingReply.data();
@@ -2995,6 +3123,7 @@ void RemoteSession::fail(const QString &reason)
 {
     m_syncTimer.stop();
     m_operations.clear();
+    m_legacySpeedModeBusy = false;
     m_connected = false;
     m_capabilities = {};
     emit failed(reason);

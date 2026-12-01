@@ -718,6 +718,13 @@ public:
                                 if (!m_ignorePreferences)
                                 {
                                     const auto updates = parsed.object();
+                                    const auto version = QVersionNumber::fromString(QString::fromUtf8(m_reportedQbtVersion).mid(1));
+                                    // Older setPreferences does not check presence for these two keys.
+                                    if (version < QVersionNumber(4, 3, 1) && !version.isNull())
+                                    {
+                                        m_preferences.insert("add_trackers_enabled", updates.value("add_trackers_enabled").toBool());
+                                        m_preferences.insert("add_trackers", updates.value("add_trackers").toString());
+                                    }
                                     if (m_webUITransitionDemo)
                                     {
                                         if (updates.contains("web_ui_username"))
@@ -837,17 +844,20 @@ public:
                             const QUrlQuery query(QString::fromLatin1(path.mid(path.indexOf('?') + 1)));
                             const QString dir = query.queryItemValue("dirPath", QUrl::FullyDecoded);
                             const bool dirs = query.queryItemValue("mode") == "dirs";
+                            const auto version = QVersionNumber::fromString(QString::fromUtf8(m_reportedQbtVersion).mid(1));
+                            const bool metadata = version >= QVersionNumber(5, 2, 0)
+                                && query.queryItemValue("withMetadata") == "true";
                             QJsonArray entries;
                             if (dir == "/browse" || dir == "/browse/Space & 100%")
                             {
                                 if (dirs && dir == "/browse")
                                 {
-                                    if (m_modernResponses) entries.append(QJsonObject{{"name", "Space & 100%"}, {"type", "dir"}, {"last_modification_date", 1700000000}});
+                                    if (metadata) entries.append(QJsonObject{{"name", "Space & 100%"}, {"type", "dir"}, {"last_modification_date", 1700000000}});
                                     else entries.append("/browse/Space & 100%");
                                 }
                                 if (!dirs && dir != "/browse")
                                 {
-                                    if (m_modernResponses) entries.append(QJsonObject{{"name", "sample file.txt"}, {"type", "file"}, {"size", 4096}, {"last_modification_date", 1700000000}});
+                                    if (metadata) entries.append(QJsonObject{{"name", "sample file.txt"}, {"type", "file"}, {"size", 4096}, {"last_modification_date", 1700000000}});
                                     else entries.append("/browse/Space & 100%/sample file.txt");
                                 }
                                 response = QJsonDocument(entries).toJson(QJsonDocument::Compact);
@@ -889,7 +899,12 @@ public:
                             }
                             else
                             {
-                                if (path == "/api/v2/transfer/setSpeedLimitsMode")
+                                const auto version = QVersionNumber::fromString(QString::fromUtf8(m_reportedQbtVersion).mid(1));
+                                if (path == "/api/v2/transfer/speedLimitsMode" && fields.value(0) == "GET")
+                                    response = m_legacySpeedModeResponse.isEmpty() ? QByteArray::number(m_trayAltMode ? 1 : 0) : m_legacySpeedModeResponse;
+                                else if (path == "/api/v2/transfer/toggleSpeedLimitsMode" && fields.value(0) == "POST")
+                                    m_trayAltMode = !m_trayAltMode;
+                                else if (path == "/api/v2/transfer/setSpeedLimitsMode" && version >= QVersionNumber(4, 5, 0))
                                 {
                                     const QUrlQuery form(QString::fromUtf8(body));
                                     m_trayAltMode = form.queryItemValue(
@@ -1347,6 +1362,7 @@ public:
     void rejectPreferenceWrites(bool reject) { m_rejectPreferences = reject; }
     void ignorePreferenceWrites(bool ignore) { m_ignorePreferences = ignore; }
     bool trayAlternative() const { return m_trayAltMode; }
+    void setLegacySpeedModeResponse(const QByteArray &response) { m_legacySpeedModeResponse = response; }
     void setLogEntries(const QJsonArray &general, const QJsonArray &peers) { m_generalLog = general; m_peerLog = peers; }
     void setDownloadCookies(const QJsonArray &cookies) { m_downloadCookies = cookies; }
     QJsonArray downloadCookies() const { return m_downloadCookies; }
@@ -1487,6 +1503,12 @@ public:
             count += request.first == endpoint;
         return count;
     }
+    QByteArray lastCommandEndpoint(const QByteArray &prefix) const
+    {
+        for (auto it = m_commands.crbegin(); it != m_commands.crend(); ++it)
+            if (it->first.startsWith(prefix)) return it->first;
+        return {};
+    }
     QByteArray lastCommandBody(const QByteArray &endpoint) const
     {
         for (auto it = m_commands.crbegin(); it != m_commands.crend(); ++it)
@@ -1595,6 +1617,7 @@ private:
     QJsonObject m_statusRates;
     bool m_trayDemo = false;
     bool m_trayAltMode = false;
+    QByteArray m_legacySpeedModeResponse;
     QJsonArray m_downloadCookies;
     QJsonArray m_generalLog, m_peerLog;
     bool m_sessionPauseDemo = false;
@@ -2057,6 +2080,14 @@ private slots:
             QCOMPARE(caps.status(Feature::WebSeedEditing), v < QVersionNumber(5, 1, 0) ? Status::Unsupported : Status::Supported);
             QCOMPARE(caps.status(Feature::FileRename), v < QVersionNumber(4, 2, 1) ? Status::Unsupported : Status::Supported);
             QCOMPARE(caps.status(Feature::ContentPathRename), v < QVersionNumber(4, 3, 3) ? Status::Unsupported : Status::Supported);
+            QCOMPARE(caps.status(Feature::SessionPause), v < QVersionNumber(5, 3, 0) ? Status::Unsupported : Status::Supported);
+            QCOMPARE(caps.status(Feature::AlternativeSpeedMode), Status::Supported);
+            QCOMPARE(caps.status(Feature::ExplicitSpeedMode), v < QVersionNumber(4, 5, 0) ? Status::Unsupported : Status::Supported);
+            QCOMPARE(caps.status(Feature::DirectoryListing), v < QVersionNumber(5, 0, 0) ? Status::Unsupported : Status::Supported);
+            QCOMPARE(caps.status(Feature::DirectoryMetadata), v < QVersionNumber(5, 2, 0) ? Status::Unsupported : Status::Supported);
+            QCOMPARE(caps.status(Feature::NetworkInterfaceListing), v < QVersionNumber(4, 2, 0) ? Status::Unsupported : Status::Supported);
+            QCOMPARE(caps.status(Feature::TestEmail), v < QVersionNumber(5, 0, 0) ? Status::Unsupported : Status::Supported);
+            QCOMPARE(caps.legacyUnconditionalTrackerPreferences(), v < QVersionNumber(4, 3, 1));
             QCOMPARE(caps.legacySingleFilePriority(), v < QVersionNumber(4, 1, 5));
             QCOMPARE(caps.legacyImplicitFileIndexes(), v < QVersionNumber(4, 4, 0));
             QCOMPARE(caps.legacyFileRename(), v >= QVersionNumber(4, 2, 1) && v < QVersionNumber(4, 3, 3));
@@ -2401,6 +2432,138 @@ private slots:
         QTRY_VERIFY_WITH_TIMEOUT(oldGuard.isNull(), 6000);
         QVERIFY(modern->isConnected() && latest->isConnected());
         QCOMPARE(modern->capabilities().status(Feature::TrackerTierEditing), Status::Supported);
+    }
+
+    void historicalPreferencesFilesystemAndSessionContracts()
+    {
+        DemoQbittorrentServer old(true), boundary(true), middle(true), modern(true);
+        Remote::RemoteSession oldSession, boundarySession, middleSession, modernSession;
+        const QString tracker = QStringLiteral("https://tracker.example/announce?token=a%2Bb&x=+");
+        const QJsonObject initial{{"up_limit", 1024}, {"add_trackers_enabled", true}, {"add_trackers", tracker}};
+        const auto start = [&initial](DemoQbittorrentServer &server, Remote::RemoteSession &session,
+                                      const QString &version, const QString &api) {
+            server.setReportedVersions(version, api);
+            server.setServerPreferences(initial);
+            if (!server.start()) return false;
+            Remote::ServerProfile profile;
+            profile.url = server.url();
+            profile.username = "demo";
+            profile.name = "Historical preferences";
+            session.connectToServer(profile, "demo-password");
+            return true;
+        };
+        modern.enableSessionPauseDemo();
+        old.enableNativeTrayDemo(false);
+        QVERIFY(start(old, oldSession, "v4.1.0", "2.0"));
+        QVERIFY(start(boundary, boundarySession, "v4.3.1", "2.7.0"));
+        QVERIFY(start(middle, middleSession, "v5.1.4", "2.11.4"));
+        QVERIFY(start(modern, modernSession, "v5.3.1", "2.16.2"));
+        QTRY_VERIFY_WITH_TIMEOUT(oldSession.isConnected() && boundarySession.isConnected()
+            && middleSession.isConnected() && modernSession.isConnected(), 10000);
+        const QByteArray route("/api/v2/app/setPreferences");
+        const int reads = old.preferenceReads();
+        int accepted = 0, rejected = 0;
+        const auto accept = [&] { ++accepted; };
+        const auto reject = [&](const QString &) { ++rejected; };
+        oldSession.setPreferences({{"up_limit", 2048}}, accept, reject);
+        QTRY_COMPARE_WITH_TIMEOUT(accepted, 1, 6000);
+        QCOMPARE(rejected, 0);
+        QVERIFY(old.preferenceReads() > reads);
+        QCOMPARE(old.serverPreferences().value("up_limit").toInt(), 2048);
+        QCOMPARE(old.serverPreferences().value("add_trackers_enabled").toBool(), true);
+        QCOMPARE(old.serverPreferences().value("add_trackers").toString(), tracker);
+        const auto payload = [](DemoQbittorrentServer &server) {
+            return QJsonDocument::fromJson(QUrlQuery(QString::fromUtf8(
+                server.lastCommandBody("/api/v2/app/setPreferences")))
+                .queryItemValue("json", QUrl::FullyDecoded).toUtf8()).object();
+        };
+        QCOMPARE(payload(old).value("add_trackers").toString(), tracker);
+        QCOMPARE(payload(old).value("add_trackers_enabled").toBool(), true);
+        const int boundaryReads = boundary.preferenceReads();
+        boundarySession.setPreferences({{"up_limit", 2048}}, accept, reject);
+        QTRY_COMPARE_WITH_TIMEOUT(accepted, 2, 6000);
+        QCOMPARE(boundary.preferenceReads(), boundaryReads);
+        QCOMPARE(payload(boundary), QJsonObject({{"up_limit", 2048}}));
+        oldSession.setPreferences({{"add_trackers_enabled", false}}, accept, reject);
+        QTRY_COMPARE_WITH_TIMEOUT(accepted, 3, 6000);
+        QCOMPARE(old.serverPreferences().value("add_trackers_enabled").toBool(), false);
+        QCOMPARE(old.serverPreferences().value("add_trackers").toString(), tracker);
+        old.setServerPreferences({{"up_limit", 2048}});
+        oldSession.setPreferences({{"up_limit", 4096}}, accept, reject);
+        QTRY_COMPARE_WITH_TIMEOUT(rejected, 1, 6000);
+        QCOMPARE(old.commandsFor(route), 2);
+        QCOMPARE(old.serverPreferences().value("up_limit").toInt(), 2048);
+
+        QSignalSpy failures(&oldSession, &Remote::RemoteSession::operationFailed);
+        oldSession.setSessionPaused(true);
+        QCOMPARE(failures.size(), 1);
+        QCOMPARE(old.commandsFor("/api/v2/transfer/pauseSession"), 0);
+        QSignalSpy speedSuccess(&oldSession, &Remote::RemoteSession::operationSucceeded);
+        const QByteArray readMode("/api/v2/transfer/speedLimitsMode");
+        const QByteArray toggleMode("/api/v2/transfer/toggleSpeedLimitsMode");
+        oldSession.setAlternativeSpeedLimitsEnabled(true);
+        QTRY_COMPARE_WITH_TIMEOUT(speedSuccess.size(), 1, 6000);
+        QVERIFY(old.trayAlternative());
+        QCOMPARE(old.commandsFor(readMode), 2);
+        QCOMPARE(old.commandsFor(toggleMode), 1);
+        oldSession.setAlternativeSpeedLimitsEnabled(true);
+        QTRY_COMPARE_WITH_TIMEOUT(speedSuccess.size(), 2, 6000);
+        QCOMPARE(old.commandsFor(readMode), 3);
+        QCOMPARE(old.commandsFor(toggleMode), 1);
+        old.setLegacySpeedModeResponse("unknown");
+        oldSession.setAlternativeSpeedLimitsEnabled(false);
+        QTRY_COMPARE_WITH_TIMEOUT(failures.size(), 2, 6000);
+        QCOMPARE(old.commandsFor(toggleMode), 1);
+        QVERIFY(old.trayAlternative());
+        QCOMPARE(old.commandsFor("/api/v2/transfer/setSpeedLimitsMode"), 0);
+        QVERIFY(!oldSession.supportsDirectoryListing());
+        int listings = 0;
+        const auto got = [&](const QJsonArray &) { ++listings; };
+        oldSession.requestDirectoryContent("/browse", true, got, reject);
+        oldSession.requestNetworkInterfaces(got, reject);
+        oldSession.requestNetworkAddresses("", got, reject);
+        oldSession.sendTestEmail(accept, reject);
+        QCOMPARE(rejected, 5);
+        QCOMPARE(listings, 0);
+        QVERIFY(old.lastCommandEndpoint("/api/v2/app/getDirectoryContent?").isEmpty());
+        QCOMPARE(old.commandsFor("/api/v2/app/sendTestEmail"), 0);
+
+        QJsonArray legacyEntries, modernEntries;
+        middleSession.requestDirectoryContent("/browse", true,
+            [&](const QJsonArray &entries) { legacyEntries = entries; }, reject);
+        modernSession.requestDirectoryContent("/browse", true,
+            [&](const QJsonArray &entries) { modernEntries = entries; }, reject);
+        QTRY_COMPARE_WITH_TIMEOUT(legacyEntries.size(), 1, 6000);
+        QTRY_COMPARE_WITH_TIMEOUT(modernEntries.size(), 1, 6000);
+        QCOMPARE(legacyEntries.first().toString(), QStringLiteral("/browse/Space & 100%"));
+        QCOMPARE(modernEntries.first().toObject().value("name").toString(), QStringLiteral("Space & 100%"));
+        QVERIFY(!middle.lastCommandEndpoint("/api/v2/app/getDirectoryContent?").contains("withMetadata"));
+        QVERIFY(modern.lastCommandEndpoint("/api/v2/app/getDirectoryContent?").contains("withMetadata=true"));
+        const QString windowsPath = QStringLiteral("C:\\Media\\Space + 100%");
+        const QString normalizedPath = QStringLiteral("C:/Media/Space + 100%");
+        QVERIFY(RemoteFileDialog::isAbsoluteServerPath(windowsPath));
+        QVERIFY(RemoteFileDialog::isAbsoluteServerPath(QStringLiteral("//server/share/folder")));
+        QVERIFY(!RemoteFileDialog::isAbsoluteServerPath(QStringLiteral("C:relative")));
+        QVERIFY(!RemoteFileDialog::isAbsoluteServerPath(QStringLiteral("//?/C:/secret")));
+        const QStringList hashes{QString(40, QLatin1Char('a'))};
+        middleSession.setTorrentLocation(hashes, windowsPath);
+        middleSession.setTorrentSavePath(hashes, windowsPath);
+        middleSession.setTorrentDownloadPath(hashes, windowsPath);
+        for (const QByteArray route : {QByteArray("/api/v2/torrents/setLocation"),
+                                       QByteArray("/api/v2/torrents/setSavePath"),
+                                       QByteArray("/api/v2/torrents/setDownloadPath")}) {
+            QTRY_COMPARE_WITH_TIMEOUT(middle.commandsFor(route), 1, 6000);
+            const QUrlQuery body(QString::fromUtf8(middle.lastCommandBody(route)));
+            QCOMPARE(body.queryItemValue(route.endsWith("setLocation") ? QStringLiteral("location")
+                                                                       : QStringLiteral("path"),
+                                         QUrl::FullyDecoded), normalizedPath);
+        }
+        modernSession.setSessionPaused(true);
+        QTRY_VERIFY_WITH_TIMEOUT(modern.sessionPaused(), 6000);
+        QCOMPARE(modern.commandsFor("/api/v2/transfer/pauseSession"), 1);
+        QCOMPARE(old.commandsFor("/api/v2/transfer/pauseSession"), 0);
+        QCOMPARE(rejected, 5);
+        QCOMPARE(accepted, 3);
     }
 
     void nativeTrayMenuControlsRemoteSessionAndSpeedLimitsWhileHidden()
@@ -14780,7 +14943,7 @@ private slots:
 
         QTemporaryDir temp;
         QVERIFY(temp.isValid());
-        QVERIFY(QDir().mkpath(temp.filePath(QStringLiteral("NAS/New Location"))));
+        QVERIFY(QDir().mkpath(temp.filePath(QStringLiteral("NAS/New Location + 100%2F & more"))));
         QSettings settings(temp.filePath(QStringLiteral("profiles.ini")), QSettings::IniFormat);
         DemoCredentialVault vault;
         MainWindow window(nullptr, &settings, &vault);
@@ -14870,7 +15033,7 @@ private slots:
             }
         } driver;
         QApplication::instance()->installEventFilter(&driver);
-        const QString localLocation = temp.filePath(QStringLiteral("NAS/New Location"));
+        const QString localLocation = temp.filePath(QStringLiteral("NAS/New Location + 100%2F & more"));
         // Use per-instance data on the driver to avoid static global paths.
         driver.setProperty("localPath", localLocation);
         QTimer::singleShot(0, &window, [&]() {
@@ -14906,8 +15069,9 @@ private slots:
             server.lastCommandBody("/api/v2/torrents/setLocation")));
         QCOMPARE(post.queryItemValue(QStringLiteral("hashes")),
                  QStringLiteral("0123456789abcdef0123456789abcdef01234567"));
-        QCOMPARE(post.queryItemValue(QStringLiteral("location")),
-                 QStringLiteral("/share/NAS/New Location"));
+        // Match the daemon form parser: decode reserved characters exactly once.
+        QCOMPARE(post.queryItemValue(QStringLiteral("location"), QUrl::FullyDecoded),
+                 QStringLiteral("/share/NAS/New Location + 100%2F & more"));
         QCOMPARE(server.commandsFor("/api/v2/torrents/rename"), 0);
     }
 

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "gui/MainWindow.h"
+#include "api/ServerPath.h"
 #include "gui/BytePresentation.h"
 #include "RemoteBuildVersion.h"
 #include "gui/CompletionNotifier.h"
@@ -1729,14 +1730,10 @@ void MainWindow::setSelectedTorrentLocation()
         const QString mapped = Remote::PathMappingStore::toRemote(input, mappings);
         const QString remote = destination->property("explicitRemotePath").toString() == input
             || mapped.isEmpty() ? input : mapped;
-        if (remote.isEmpty() || remote == QLatin1String("/")
-            || !remote.startsWith(QLatin1Char('/'))
-            || remote.contains(QLatin1Char('\\'))
-            || remote.contains(QLatin1Char('\n'))
-            || remote.contains(QLatin1Char('\r')))
+        if (!Remote::ServerPath::isNonRootAbsolute(remote))
         {
             QMessageBox::warning(&dialog, tr("Invalid remote location"),
-                tr("Enter a non-root absolute POSIX path on %1, or browse a mapped "
+                tr("Enter a non-root absolute server path on %1, or browse a mapped "
                    "local NAS folder.").arg(connection->profile.name));
             return;
         }
@@ -1857,7 +1854,13 @@ void MainWindow::updateTorrentActionState()
     m_ui->actionStatistics->setEnabled(ready);
     m_ui->actionManageCookies->setEnabled(ready);
     const auto sessionState = ready ? server->pane->serverState().value("session_state") : QJsonValue();
-    const bool sessionSupported = ready && sessionState.isBool();
+    const bool sessionSupported = ready && sessionState.isBool()
+        && server->session->capabilities().status(Remote::ServerCapabilities::Feature::SessionPause)
+            == Remote::ServerCapabilities::Status::Supported;
+    const auto sessionReason = ready ? server->session->capabilities().unavailableReason(
+        Remote::ServerCapabilities::Feature::SessionPause) : QString();
+    m_ui->actionPauseSession->setToolTip(sessionReason);
+    m_ui->actionResumeSession->setToolTip(sessionReason);
     const bool paused = sessionSupported && sessionState.toBool();
     // Preserve the native menu location even when this server cannot
     // provide session control. Unknown state is not a running session.
@@ -2076,7 +2079,10 @@ void MainWindow::updateTrayActionState()
     const bool ready = server && server->connected;
     const bool altKnown = ready && server->altSpeedModeKnown;
     m_ui->actionSetGlobalSpeedLimits->setEnabled(ready);
-    m_ui->actionUseAlternativeSpeedLimits->setEnabled(altKnown);
+    const QString altReason = ready ? server->session->capabilities().unavailableReason(
+        Remote::ServerCapabilities::Feature::AlternativeSpeedMode) : QString();
+    m_ui->actionUseAlternativeSpeedLimits->setEnabled(altKnown && altReason.isEmpty());
+    m_ui->actionUseAlternativeSpeedLimits->setToolTip(altReason);
     {
         QSignalBlocker blocker(m_ui->actionUseAlternativeSpeedLimits);
         m_ui->actionUseAlternativeSpeedLimits->setChecked(
@@ -2125,10 +2131,12 @@ void MainWindow::updateStatusBarIndicators()
 
     const bool known = ready && server->altSpeedModeKnown;
     const bool alternative = known && server->altSpeedMode;
-    m_alternativeSpeedButton->setEnabled(known);
+    const auto altReason = ready ? server->session->capabilities().unavailableReason(
+        Remote::ServerCapabilities::Feature::AlternativeSpeedMode) : QString();
+    m_alternativeSpeedButton->setEnabled(known && altReason.isEmpty());
     m_alternativeSpeedButton->setChecked(alternative);
     m_alternativeSpeedButton->setIcon(upstreamIcon(alternative ? "slow" : "slow_off"));
-    m_alternativeSpeedButton->setToolTip(!known
+    m_alternativeSpeedButton->setToolTip(!altReason.isEmpty() ? altReason : !known
         ? tr("Alternative speed limit mode is unavailable from the selected server.")
         : alternative ? tr("Click to switch to regular speed limits")
                       : tr("Click to switch to alternative speed limits"));

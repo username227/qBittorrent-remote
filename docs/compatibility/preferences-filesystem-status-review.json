@@ -1,0 +1,3501 @@
+{
+  "schema": 1,
+  "scope": "Preferences, filesystem and transfer/status action presence across the locked releases; literal preference inventories and selected behavior contracts. Source evidence, not blanket behavioral or live certification.",
+  "inventories": [
+    "preferences-source-inventory-legacy.json",
+    "preferences-source-inventory-middle.json",
+    "preferences-source-inventory-modern.json"
+  ],
+  "counts": {
+    "releases": 68,
+    "adjacent": 67,
+    "app_controller_blobs": 33,
+    "sync_controller_blobs": 26,
+    "actions": 25
+  },
+  "actions": [
+    "AppController::buildInfo",
+    "AppController::defaultSavePath",
+    "AppController::getDirectoryContent",
+    "AppController::getFreeSpaceAtPath",
+    "AppController::networkInterfaceAddressList",
+    "AppController::networkInterfaceList",
+    "AppController::preferences",
+    "AppController::processInfo",
+    "AppController::sendTestEmail",
+    "AppController::setPreferences",
+    "AppController::shutdown",
+    "AppController::version",
+    "AppController::webapiVersion",
+    "TransferController::downloadLimit",
+    "TransferController::getSpeedLimits",
+    "TransferController::info",
+    "TransferController::pauseSession",
+    "TransferController::resumeSession",
+    "TransferController::setDownloadLimit",
+    "TransferController::setSpeedLimits",
+    "TransferController::setSpeedLimitsMode",
+    "TransferController::setUploadLimit",
+    "TransferController::speedLimitsMode",
+    "TransferController::toggleSpeedLimitsMode",
+    "TransferController::uploadLimit"
+  ],
+  "first_present": {
+    "AppController::buildInfo": "4.2.0",
+    "AppController::defaultSavePath": "4.1.0",
+    "AppController::getDirectoryContent": "5.0.0",
+    "AppController::getFreeSpaceAtPath": "5.3.0",
+    "AppController::networkInterfaceAddressList": "4.2.0",
+    "AppController::networkInterfaceList": "4.2.0",
+    "AppController::preferences": "4.1.0",
+    "AppController::processInfo": "5.2.0",
+    "AppController::sendTestEmail": "5.0.0",
+    "AppController::setPreferences": "4.1.0",
+    "AppController::shutdown": "4.1.0",
+    "AppController::version": "4.1.0",
+    "AppController::webapiVersion": "4.1.0",
+    "TransferController::downloadLimit": "4.1.0",
+    "TransferController::getSpeedLimits": "5.3.0",
+    "TransferController::info": "4.1.0",
+    "TransferController::pauseSession": "5.3.0",
+    "TransferController::resumeSession": "5.3.0",
+    "TransferController::setDownloadLimit": "4.1.0",
+    "TransferController::setSpeedLimits": "5.3.0",
+    "TransferController::setSpeedLimitsMode": "4.5.0",
+    "TransferController::setUploadLimit": "4.1.0",
+    "TransferController::speedLimitsMode": "4.1.0",
+    "TransferController::toggleSpeedLimitsMode": "4.1.0",
+    "TransferController::uploadLimit": "4.1.0"
+  },
+  "releases": [
+    {
+      "version": "4.1.0",
+      "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+      "app_controller_blob": "694cd59bd7c17d419fa1180c5438856863a7ff0b",
+      "sync_controller_blob": "1c2126fd21c50698661129b9a33487f22ec08f50",
+      "actions": [
+        "AppController::defaultSavePath",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.1.1",
+      "commit": "ea5a29018fba738223d0f1143ac97722e3ee9b5f",
+      "app_controller_blob": "26775b2035b450ef0f39db077b3697d8571c4c5e",
+      "sync_controller_blob": "a90e69a93894e0d37cc36672522685ced9c021ed",
+      "actions": [
+        "AppController::defaultSavePath",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.1.2",
+      "commit": "d1ebbcb35d8833dabcb5130609f2d37dec1b4f66",
+      "app_controller_blob": "fad7bc23e060fe608ad7b0c0fa495f1c1054c4e9",
+      "sync_controller_blob": "d8fe4d46489eb275ace08f1d86dd6047161eaf46",
+      "actions": [
+        "AppController::defaultSavePath",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.1.3",
+      "commit": "a574c4a70a5a3293d2f6135952c301d930d23627",
+      "app_controller_blob": "fad7bc23e060fe608ad7b0c0fa495f1c1054c4e9",
+      "sync_controller_blob": "597a207e3c8c91098887f21aac41fac596d5bffc",
+      "actions": [
+        "AppController::defaultSavePath",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.1.4",
+      "commit": "0061b752001e2d5c60b88f736e46685a64ea6bb9",
+      "app_controller_blob": "445a3dd4462700a1035667a6d34b3de60033bc85",
+      "sync_controller_blob": "86f4ccec8ef55a0b7f8daf6f239f24dbd66c66c8",
+      "actions": [
+        "AppController::defaultSavePath",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.1.5",
+      "commit": "3f0e0a319a6f4833b238842744ed1f37104fcd4c",
+      "app_controller_blob": "3616ced24fcecf88fcddf3be1d6765f252bc9e9a",
+      "sync_controller_blob": "0bc77fd14353b63ef877a4093c683d58862c937a",
+      "actions": [
+        "AppController::defaultSavePath",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.1.6",
+      "commit": "ea7e47d11328f408ba435bafaf618b483851c651",
+      "app_controller_blob": "3616ced24fcecf88fcddf3be1d6765f252bc9e9a",
+      "sync_controller_blob": "e16e059b257888b34770868ffb01f5afda600c34",
+      "actions": [
+        "AppController::defaultSavePath",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.1.7",
+      "commit": "05a82afeb6c927bfc0cda4fe8fb25ecc3faecd86",
+      "app_controller_blob": "3616ced24fcecf88fcddf3be1d6765f252bc9e9a",
+      "sync_controller_blob": "e16e059b257888b34770868ffb01f5afda600c34",
+      "actions": [
+        "AppController::defaultSavePath",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.1.8",
+      "commit": "359b4649583564407628ebdac234a71c2f25e4dc",
+      "app_controller_blob": "3616ced24fcecf88fcddf3be1d6765f252bc9e9a",
+      "sync_controller_blob": "e16e059b257888b34770868ffb01f5afda600c34",
+      "actions": [
+        "AppController::defaultSavePath",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.1.9",
+      "commit": "7825d8627f8be4682167bbe091870edad9dc33b6",
+      "app_controller_blob": "3616ced24fcecf88fcddf3be1d6765f252bc9e9a",
+      "sync_controller_blob": "e16e059b257888b34770868ffb01f5afda600c34",
+      "actions": [
+        "AppController::defaultSavePath",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.1.9.1",
+      "commit": "eea38e7c9ecb1e1df5e889cb42fc93d3f79d429f",
+      "app_controller_blob": "3616ced24fcecf88fcddf3be1d6765f252bc9e9a",
+      "sync_controller_blob": "e16e059b257888b34770868ffb01f5afda600c34",
+      "actions": [
+        "AppController::defaultSavePath",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.2.0",
+      "commit": "912b0767071f564646e9ced06a8382b0d67423b8",
+      "app_controller_blob": "a12c8519e2e55fab67f2be224c76d6fdb707d493",
+      "sync_controller_blob": "0531a70ee98360169f4fdf640b4c0d06dc712cd2",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.2.1",
+      "commit": "118af03534e5ded6d3c8323b5dbeeff57b177193",
+      "app_controller_blob": "04d3ae4a5cc09d2eb3095e3e87ce6504f4d7f988",
+      "sync_controller_blob": "0531a70ee98360169f4fdf640b4c0d06dc712cd2",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.2.2",
+      "commit": "3c17ad566c94a92b6beefae119db3da5cb26456e",
+      "app_controller_blob": "49f5c5a723a8c30207f743be0cfaa16d70c1a11f",
+      "sync_controller_blob": "17df7ca0c0c96e5e447a50b1c4c19c5b4c01a751",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.2.3",
+      "commit": "29e9594859151b774ee5f2f18a989a91d541b6f2",
+      "app_controller_blob": "23495031dfa50d21413791ddfb9ed2b9693494d4",
+      "sync_controller_blob": "17df7ca0c0c96e5e447a50b1c4c19c5b4c01a751",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.2.4",
+      "commit": "50f676c30507ece9fca6cc2bf61cf5fe79cf46c2",
+      "app_controller_blob": "c7136efea60cc559ba84971189ead5277be05d26",
+      "sync_controller_blob": "8c5fe46211209be92cae39cda9ef5c89d1b69b36",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.2.5",
+      "commit": "2c65b796401f924d6889aadde958de3d2846bb4b",
+      "app_controller_blob": "83d61706e3f1d59da89b0b3773c68c6d5006eef6",
+      "sync_controller_blob": "8c5fe46211209be92cae39cda9ef5c89d1b69b36",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.3.0",
+      "commit": "b925cffddb386b2ca10e58fc9c55d99721cfa2ff",
+      "app_controller_blob": "5967d26d9c96d22697c373a43685dade22985eea",
+      "sync_controller_blob": "86b9008939e6a01268fa62b0421378c9de321a1d",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.3.0.1",
+      "commit": "f09ee1b3986e51b9e0a63cefd361e9702a108a24",
+      "app_controller_blob": "5967d26d9c96d22697c373a43685dade22985eea",
+      "sync_controller_blob": "86b9008939e6a01268fa62b0421378c9de321a1d",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.3.1",
+      "commit": "587688634561b17229a6f5951478cbdd5ae0c128",
+      "app_controller_blob": "c50d7ce2202451e8b155658b052ca9004bd2eae0",
+      "sync_controller_blob": "b333b7db7f739c87fba93194cf95b53262573186",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.3.2",
+      "commit": "abb854a1e6309bec8ddbcccd7c550cd07c13c16e",
+      "app_controller_blob": "17b6767deb8ba4edfb8b39eadacb223ebfc2e515",
+      "sync_controller_blob": "f486cf60496eabe77a9da16dd94388f36e82625a",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.3.3",
+      "commit": "da0b276d5fc4582f40e6fc8f17883083d2662316",
+      "app_controller_blob": "c0947d5621ff93225d45ac951b21616b95d8e8d7",
+      "sync_controller_blob": "b8c24b39cdd5c485cb1dd7d86149ec8d3d59c7fa",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.3.4",
+      "commit": "f7e6b964931c305c4a341c75e4b32e4e7b1443ce",
+      "app_controller_blob": "0f82313c97aad84c465935b239bb763e884ac6ed",
+      "sync_controller_blob": "7f7798abeab801376a9ac902f9585787aa239f02",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.3.4.1",
+      "commit": "332b173e080aa2deb2933eb848298fd98b71514b",
+      "app_controller_blob": "0f82313c97aad84c465935b239bb763e884ac6ed",
+      "sync_controller_blob": "7f7798abeab801376a9ac902f9585787aa239f02",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.3.5",
+      "commit": "063844ed44bffd3fbf2ac2792590ba47bf3fb78e",
+      "app_controller_blob": "3a3c01b0473877f77c82e69fa9c2684170f8d48b",
+      "sync_controller_blob": "7f7798abeab801376a9ac902f9585787aa239f02",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.3.6",
+      "commit": "ac8105c304b84c77b7b72fbf4547e7ad977d44fc",
+      "app_controller_blob": "9866c2245735b036709546b34335cd8af1d1c9fc",
+      "sync_controller_blob": "7f7798abeab801376a9ac902f9585787aa239f02",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.3.7",
+      "commit": "0415c0c6f87d0093811f03c99d0e8cefe6945347",
+      "app_controller_blob": "9866c2245735b036709546b34335cd8af1d1c9fc",
+      "sync_controller_blob": "7f7798abeab801376a9ac902f9585787aa239f02",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.3.8",
+      "commit": "9392ce436db5e9ed4e5ce68d9fe1f279f0b89b9f",
+      "app_controller_blob": "9d1e5433c4acc5a452c2bde329220b32a23ca480",
+      "sync_controller_blob": "7f7798abeab801376a9ac902f9585787aa239f02",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.3.9",
+      "commit": "01519b5e77d2a1e577ebc0c4291611fc37df0d4a",
+      "app_controller_blob": "9d1e5433c4acc5a452c2bde329220b32a23ca480",
+      "sync_controller_blob": "7f7798abeab801376a9ac902f9585787aa239f02",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.4.0",
+      "commit": "b9164adb7ae933e81c278cd40d2c529848494e22",
+      "app_controller_blob": "7bed599823eb1052e539924915bb70688c8be5ea",
+      "sync_controller_blob": "7a5be46eba5bdcca06b01defc7b9793992adf965",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.4.1",
+      "commit": "4cb386af35bc81ff911c78a5b612857703f4af81",
+      "app_controller_blob": "7bed599823eb1052e539924915bb70688c8be5ea",
+      "sync_controller_blob": "9171c2b41e28c89181df03825c8e1111757ede4a",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.4.2",
+      "commit": "ede7c8acbb79c1c6627fa03e8402b89f47711f70",
+      "app_controller_blob": "7bed599823eb1052e539924915bb70688c8be5ea",
+      "sync_controller_blob": "9171c2b41e28c89181df03825c8e1111757ede4a",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.4.3",
+      "commit": "9ed9ffcaf22f281b426cf0ccc524218631bf9bf1",
+      "app_controller_blob": "7bed599823eb1052e539924915bb70688c8be5ea",
+      "sync_controller_blob": "9171c2b41e28c89181df03825c8e1111757ede4a",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.4.3.1",
+      "commit": "6c546df70bbbb5602ddb91fbbd0e3762e75472c3",
+      "app_controller_blob": "7bed599823eb1052e539924915bb70688c8be5ea",
+      "sync_controller_blob": "9171c2b41e28c89181df03825c8e1111757ede4a",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.4.4",
+      "commit": "4a56c3f5df344c4984900352a800deefb504ae67",
+      "app_controller_blob": "7bed599823eb1052e539924915bb70688c8be5ea",
+      "sync_controller_blob": "9171c2b41e28c89181df03825c8e1111757ede4a",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.4.5",
+      "commit": "f9811ec3b0f727562c6fa5376e8a43ca8c8c8fa3",
+      "app_controller_blob": "7bed599823eb1052e539924915bb70688c8be5ea",
+      "sync_controller_blob": "9171c2b41e28c89181df03825c8e1111757ede4a",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.5.0",
+      "commit": "480e3f02cae0ad7b2463e7e188867d747487c0bb",
+      "app_controller_blob": "0b82613c740900963ca2badc2073e052805e3478",
+      "sync_controller_blob": "f7770aeb5c373bc887b137f2e7dc761c38018afe",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setSpeedLimitsMode",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.5.1",
+      "commit": "927732f1900efcc7a6102c605c513e9f4b7f6454",
+      "app_controller_blob": "e0ddc7d5b3a7f8deee62f29963d42b18b39d1816",
+      "sync_controller_blob": "1473d4cd69f5f9aa5488d1fbcb66b83b556efaed",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setSpeedLimitsMode",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.5.2",
+      "commit": "97853f31f25bd427b7f821f16c8b1d7131842db8",
+      "app_controller_blob": "f7a723af83c70dfc47ba30e635f87d61db685664",
+      "sync_controller_blob": "1473d4cd69f5f9aa5488d1fbcb66b83b556efaed",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setSpeedLimitsMode",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.5.3",
+      "commit": "04bd33e5b3754c7e070a9fa0cb5df294ac57b219",
+      "app_controller_blob": "f7a723af83c70dfc47ba30e635f87d61db685664",
+      "sync_controller_blob": "1473d4cd69f5f9aa5488d1fbcb66b83b556efaed",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setSpeedLimitsMode",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.5.4",
+      "commit": "c8763f08da080cd9a9ea22caafff999ee54cbaa2",
+      "app_controller_blob": "f7a723af83c70dfc47ba30e635f87d61db685664",
+      "sync_controller_blob": "1473d4cd69f5f9aa5488d1fbcb66b83b556efaed",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setSpeedLimitsMode",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.5.5",
+      "commit": "7d7097b024788814cf74b05ca6857d074467285e",
+      "app_controller_blob": "f7a723af83c70dfc47ba30e635f87d61db685664",
+      "sync_controller_blob": "1473d4cd69f5f9aa5488d1fbcb66b83b556efaed",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setSpeedLimitsMode",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.6.0",
+      "commit": "7bc49423c7e6a69554a27b75fdc2f4ea7606ad84",
+      "app_controller_blob": "346e9a8d9afd7814ca5eb816f617a9d966e71c16",
+      "sync_controller_blob": "830614b289f5d419ac8f7c4f6be4306345d4c173",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setSpeedLimitsMode",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.6.1",
+      "commit": "92f810873a2ae2387ddcd82e657c7ba1741b0efe",
+      "app_controller_blob": "cb60f96e0b5affa6e0aa0bb8d13a3993407007ef",
+      "sync_controller_blob": "e484b213ed11c4371b003e37f59c129683cde850",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setSpeedLimitsMode",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.6.2",
+      "commit": "1773b1ea05d60ccdb2c5185e48410267c5245632",
+      "app_controller_blob": "cb60f96e0b5affa6e0aa0bb8d13a3993407007ef",
+      "sync_controller_blob": "e484b213ed11c4371b003e37f59c129683cde850",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setSpeedLimitsMode",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.6.3",
+      "commit": "cfa7a6db46e8376273ec9ae833cf637fe7670b4e",
+      "app_controller_blob": "cb60f96e0b5affa6e0aa0bb8d13a3993407007ef",
+      "sync_controller_blob": "e484b213ed11c4371b003e37f59c129683cde850",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setSpeedLimitsMode",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.6.4",
+      "commit": "785320e7f6a5e228caf817b01dca69da0b83a012",
+      "app_controller_blob": "cb60f96e0b5affa6e0aa0bb8d13a3993407007ef",
+      "sync_controller_blob": "e484b213ed11c4371b003e37f59c129683cde850",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setSpeedLimitsMode",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.6.5",
+      "commit": "5e81347933adec219dab27a503f8dc9c4a1c522d",
+      "app_controller_blob": "cb60f96e0b5affa6e0aa0bb8d13a3993407007ef",
+      "sync_controller_blob": "e484b213ed11c4371b003e37f59c129683cde850",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setSpeedLimitsMode",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.6.6",
+      "commit": "c01265c4cffe98db2ee2fba651f7f254ca8afbec",
+      "app_controller_blob": "cb60f96e0b5affa6e0aa0bb8d13a3993407007ef",
+      "sync_controller_blob": "e484b213ed11c4371b003e37f59c129683cde850",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setSpeedLimitsMode",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "4.6.7",
+      "commit": "839bc696d066aca34ebd994ee1673c4b2d5afd7b",
+      "app_controller_blob": "cb60f96e0b5affa6e0aa0bb8d13a3993407007ef",
+      "sync_controller_blob": "e484b213ed11c4371b003e37f59c129683cde850",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setSpeedLimitsMode",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "5.0.0",
+      "commit": "cce295faeb27ebf9d57498ac5e35490c845b9d4f",
+      "app_controller_blob": "2d216ff9234efab72cceb543619df0a3a5450806",
+      "sync_controller_blob": "dd883132aabe63bdb0e490d20d1c1218b7d654ad",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::getDirectoryContent",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::sendTestEmail",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setSpeedLimitsMode",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "5.0.1",
+      "commit": "94136262a84293da0d8504724e7143df0d0baa12",
+      "app_controller_blob": "922754ee1f5ff8166ca6713c13dea091085a847a",
+      "sync_controller_blob": "dd883132aabe63bdb0e490d20d1c1218b7d654ad",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::getDirectoryContent",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::sendTestEmail",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setSpeedLimitsMode",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "5.0.2",
+      "commit": "15b60912610d5a1e6712013079d3b2db4b78b85d",
+      "app_controller_blob": "922754ee1f5ff8166ca6713c13dea091085a847a",
+      "sync_controller_blob": "dd883132aabe63bdb0e490d20d1c1218b7d654ad",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::getDirectoryContent",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::sendTestEmail",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setSpeedLimitsMode",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "5.0.3",
+      "commit": "0188e11dd7ece1ee8b6004145c4437d7455745d4",
+      "app_controller_blob": "922754ee1f5ff8166ca6713c13dea091085a847a",
+      "sync_controller_blob": "dd883132aabe63bdb0e490d20d1c1218b7d654ad",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::getDirectoryContent",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::sendTestEmail",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setSpeedLimitsMode",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "5.0.4",
+      "commit": "100ee5dbe0eacfff30147ad1ee666d5c5eb35eb5",
+      "app_controller_blob": "922754ee1f5ff8166ca6713c13dea091085a847a",
+      "sync_controller_blob": "dd883132aabe63bdb0e490d20d1c1218b7d654ad",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::getDirectoryContent",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::sendTestEmail",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setSpeedLimitsMode",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "5.0.5",
+      "commit": "4b794a9930435a8c011601365667b9f7de9d1e64",
+      "app_controller_blob": "922754ee1f5ff8166ca6713c13dea091085a847a",
+      "sync_controller_blob": "dd883132aabe63bdb0e490d20d1c1218b7d654ad",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::getDirectoryContent",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::sendTestEmail",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setSpeedLimitsMode",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "5.1.0",
+      "commit": "da87be2b12893dfb769df8124afeb064f099dc71",
+      "app_controller_blob": "95bb6e0d01fec6135dbbd3fd2418fd3d3bb0e718",
+      "sync_controller_blob": "96ef9dd28d4311cb67c1acda103dc93aca5b2477",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::getDirectoryContent",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::sendTestEmail",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setSpeedLimitsMode",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "5.1.1",
+      "commit": "ea9f3800ce70ded6db66b2c9f0d2f0513399e969",
+      "app_controller_blob": "95bb6e0d01fec6135dbbd3fd2418fd3d3bb0e718",
+      "sync_controller_blob": "96ef9dd28d4311cb67c1acda103dc93aca5b2477",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::getDirectoryContent",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::sendTestEmail",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setSpeedLimitsMode",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "5.1.2",
+      "commit": "202ff8a099cfc1ca9421e7d30944b3c58a4a47cd",
+      "app_controller_blob": "a1fc0e1da06cd743ff2a0427866d2e95882c0b8f",
+      "sync_controller_blob": "96ef9dd28d4311cb67c1acda103dc93aca5b2477",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::getDirectoryContent",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::sendTestEmail",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setSpeedLimitsMode",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "5.1.3",
+      "commit": "6ede4e49ff1432ade8a75d37daf076b6000e2a57",
+      "app_controller_blob": "6cc014d467269689afd17cf663d800235aa5fd87",
+      "sync_controller_blob": "96ef9dd28d4311cb67c1acda103dc93aca5b2477",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::getDirectoryContent",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::sendTestEmail",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setSpeedLimitsMode",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "5.1.4",
+      "commit": "33e5e772200b5e2f9d23af8870ce7436ec216faa",
+      "app_controller_blob": "6cc014d467269689afd17cf663d800235aa5fd87",
+      "sync_controller_blob": "96ef9dd28d4311cb67c1acda103dc93aca5b2477",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::getDirectoryContent",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::sendTestEmail",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setSpeedLimitsMode",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "5.2.0",
+      "commit": "b2270f7f6fec1b10117564f642b961621ae0058a",
+      "app_controller_blob": "aadd9afbe9dc6d878a2d65c14b448b21db80b432",
+      "sync_controller_blob": "e9b3ea13ea13fe40ba683653f4f93f8a9a023081",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::getDirectoryContent",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::processInfo",
+        "AppController::sendTestEmail",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setSpeedLimitsMode",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "5.2.1",
+      "commit": "7e8db603f207fec1ee5dc192cacf44fed264452c",
+      "app_controller_blob": "aadd9afbe9dc6d878a2d65c14b448b21db80b432",
+      "sync_controller_blob": "e9b3ea13ea13fe40ba683653f4f93f8a9a023081",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::getDirectoryContent",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::processInfo",
+        "AppController::sendTestEmail",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setSpeedLimitsMode",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "5.2.2",
+      "commit": "89aad1aad9fc7d819a28db3dc01f19c6b1f1be8c",
+      "app_controller_blob": "aadd9afbe9dc6d878a2d65c14b448b21db80b432",
+      "sync_controller_blob": "e9b3ea13ea13fe40ba683653f4f93f8a9a023081",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::getDirectoryContent",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::processInfo",
+        "AppController::sendTestEmail",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setSpeedLimitsMode",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "5.2.3",
+      "commit": "0b63c3d17373f6132ea211c9dcd4241284ccdfaf",
+      "app_controller_blob": "aadd9afbe9dc6d878a2d65c14b448b21db80b432",
+      "sync_controller_blob": "e9b3ea13ea13fe40ba683653f4f93f8a9a023081",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::getDirectoryContent",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::processInfo",
+        "AppController::sendTestEmail",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setSpeedLimitsMode",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "5.2.4",
+      "commit": "a1e4649cb8ae581925acc161dbab5cbc6584c542",
+      "app_controller_blob": "aadd9afbe9dc6d878a2d65c14b448b21db80b432",
+      "sync_controller_blob": "e9b3ea13ea13fe40ba683653f4f93f8a9a023081",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::getDirectoryContent",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::processInfo",
+        "AppController::sendTestEmail",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::info",
+        "TransferController::setDownloadLimit",
+        "TransferController::setSpeedLimitsMode",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "5.3.0",
+      "commit": "9213075dd5f7b352208361c6a84c1c115efc898e",
+      "app_controller_blob": "3df8c2d57f8a6186573da02652506d966aa380b1",
+      "sync_controller_blob": "982ae0e5cd30780312ac655f76ff449cb2086b7f",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::getDirectoryContent",
+        "AppController::getFreeSpaceAtPath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::processInfo",
+        "AppController::sendTestEmail",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::getSpeedLimits",
+        "TransferController::info",
+        "TransferController::pauseSession",
+        "TransferController::resumeSession",
+        "TransferController::setDownloadLimit",
+        "TransferController::setSpeedLimits",
+        "TransferController::setSpeedLimitsMode",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    },
+    {
+      "version": "5.3.1",
+      "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+      "app_controller_blob": "a9e8c1eae009fdcccc7e5de6216c70e20c58e034",
+      "sync_controller_blob": "6075de1513c15cfef865084bb11f1d2df0f12acb",
+      "actions": [
+        "AppController::buildInfo",
+        "AppController::defaultSavePath",
+        "AppController::getDirectoryContent",
+        "AppController::getFreeSpaceAtPath",
+        "AppController::networkInterfaceAddressList",
+        "AppController::networkInterfaceList",
+        "AppController::preferences",
+        "AppController::processInfo",
+        "AppController::sendTestEmail",
+        "AppController::setPreferences",
+        "AppController::shutdown",
+        "AppController::version",
+        "AppController::webapiVersion",
+        "TransferController::downloadLimit",
+        "TransferController::getSpeedLimits",
+        "TransferController::info",
+        "TransferController::pauseSession",
+        "TransferController::resumeSession",
+        "TransferController::setDownloadLimit",
+        "TransferController::setSpeedLimits",
+        "TransferController::setSpeedLimitsMode",
+        "TransferController::setUploadLimit",
+        "TransferController::speedLimitsMode",
+        "TransferController::toggleSpeedLimitsMode",
+        "TransferController::uploadLimit"
+      ]
+    }
+  ],
+  "adjacent": [
+    {
+      "from": "4.1.0",
+      "to": "4.1.1",
+      "app_changed": true,
+      "sync_changed": true,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [
+          "rss_auto_downloading_enabled",
+          "rss_max_articles_per_feed",
+          "rss_processing_enabled",
+          "rss_refresh_interval"
+        ],
+        "removed": [
+          "RSSAutoDownloadingEnabled",
+          "RSSMaxArticlesPerFeed",
+          "RSSProcessingEnabled",
+          "RSSRefreshInterval"
+        ]
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.1.1",
+      "to": "4.1.2",
+      "app_changed": true,
+      "sync_changed": true,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [
+          "web_ui_clickjacking_protection_enabled",
+          "web_ui_csrf_protection_enabled"
+        ],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [
+          "web_ui_clickjacking_protection_enabled",
+          "web_ui_csrf_protection_enabled"
+        ],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.1.2",
+      "to": "4.1.3",
+      "app_changed": false,
+      "sync_changed": true,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.1.3",
+      "to": "4.1.4",
+      "app_changed": true,
+      "sync_changed": true,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.1.4",
+      "to": "4.1.5",
+      "app_changed": true,
+      "sync_changed": true,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [
+          "alternative_webui_enabled",
+          "alternative_webui_path",
+          "auto_delete_mode",
+          "auto_tmm_enabled",
+          "category_changed_tmm_enabled",
+          "create_subfolder_enabled",
+          "limit_lan_peers",
+          "mail_notification_sender",
+          "save_path_changed_tmm_enabled",
+          "slow_torrent_dl_rate_threshold",
+          "slow_torrent_inactive_timer",
+          "slow_torrent_ul_rate_threshold",
+          "start_paused_enabled",
+          "torrent_changed_tmm_enabled",
+          "web_ui_host_header_validation_enabled"
+        ],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [
+          "web_ui_host_header_validation_enabled"
+        ],
+        "removed": [
+          "export_dir",
+          "export_dir_fin",
+          "incomplete_files_ext",
+          "preallocate_all"
+        ]
+      }
+    },
+    {
+      "from": "4.1.5",
+      "to": "4.1.6",
+      "app_changed": false,
+      "sync_changed": true,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.1.6",
+      "to": "4.1.7",
+      "app_changed": false,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.1.7",
+      "to": "4.1.8",
+      "app_changed": false,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.1.8",
+      "to": "4.1.9",
+      "app_changed": false,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.1.9",
+      "to": "4.1.9.1",
+      "app_changed": false,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.1.9.1",
+      "to": "4.2.0",
+      "app_changed": true,
+      "sync_changed": true,
+      "actions": {
+        "added": [
+          "AppController::buildInfo",
+          "AppController::networkInterfaceAddressList",
+          "AppController::networkInterfaceList"
+        ],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [
+          "announce_ip",
+          "announce_to_all_tiers",
+          "announce_to_all_trackers",
+          "async_io_threads",
+          "checking_memory_use",
+          "current_interface_address",
+          "current_network_interface",
+          "disk_cache",
+          "disk_cache_ttl",
+          "embedded_tracker_port",
+          "enable_coalesce_read_write",
+          "enable_embedded_tracker",
+          "enable_multi_connections_from_same_ip",
+          "enable_os_cache",
+          "enable_super_seeding",
+          "enable_upload_suggestions",
+          "file_pool_size",
+          "listen_on_ipv6_address",
+          "outgoing_ports_max",
+          "outgoing_ports_min",
+          "recheck_completed_torrents",
+          "resolve_peer_countries",
+          "save_resume_data_interval",
+          "send_buffer_low_watermark",
+          "send_buffer_watermark",
+          "send_buffer_watermark_factor",
+          "socket_backlog_size",
+          "upload_choking_algorithm",
+          "upload_slots_behavior",
+          "utp_tcp_mixed_mode",
+          "web_ui_https_cert_path",
+          "web_ui_https_key_path",
+          "web_ui_session_timeout"
+        ],
+        "removed": [
+          "force_proxy",
+          "ssl_cert",
+          "ssl_key",
+          "web_ui_password"
+        ]
+      },
+      "setter_guard_literals": {
+        "added": [
+          "alternative_webui_enabled",
+          "alternative_webui_path",
+          "announce_ip",
+          "announce_to_all_tiers",
+          "announce_to_all_trackers",
+          "async_io_threads",
+          "auto_delete_mode",
+          "auto_tmm_enabled",
+          "category_changed_tmm_enabled",
+          "checking_memory_use",
+          "create_subfolder_enabled",
+          "current_interface_address",
+          "current_network_interface",
+          "disk_cache",
+          "disk_cache_ttl",
+          "embedded_tracker_port",
+          "enable_coalesce_read_write",
+          "enable_embedded_tracker",
+          "enable_multi_connections_from_same_ip",
+          "enable_os_cache",
+          "enable_super_seeding",
+          "enable_upload_suggestions",
+          "export_dir",
+          "export_dir_fin",
+          "file_pool_size",
+          "incomplete_files_ext",
+          "limit_lan_peers",
+          "listen_on_ipv6_address",
+          "mail_notification_sender",
+          "outgoing_ports_max",
+          "outgoing_ports_min",
+          "preallocate_all",
+          "recheck_completed_torrents",
+          "resolve_peer_countries",
+          "rss_auto_downloading_enabled",
+          "rss_max_articles_per_feed",
+          "rss_processing_enabled",
+          "rss_refresh_interval",
+          "save_path_changed_tmm_enabled",
+          "save_resume_data_interval",
+          "send_buffer_low_watermark",
+          "send_buffer_watermark",
+          "send_buffer_watermark_factor",
+          "slow_torrent_dl_rate_threshold",
+          "slow_torrent_inactive_timer",
+          "slow_torrent_ul_rate_threshold",
+          "socket_backlog_size",
+          "start_paused_enabled",
+          "torrent_changed_tmm_enabled",
+          "upload_choking_algorithm",
+          "upload_slots_behavior",
+          "utp_tcp_mixed_mode",
+          "web_ui_https_cert_path",
+          "web_ui_https_key_path",
+          "web_ui_session_timeout"
+        ],
+        "removed": [
+          "force_proxy",
+          "ssl_cert",
+          "ssl_key"
+        ]
+      }
+    },
+    {
+      "from": "4.2.0",
+      "to": "4.2.1",
+      "app_changed": true,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": [
+          "listen_on_ipv6_address"
+        ]
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": [
+          "listen_on_ipv6_address"
+        ]
+      }
+    },
+    {
+      "from": "4.2.1",
+      "to": "4.2.2",
+      "app_changed": true,
+      "sync_changed": true,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [
+          "enable_piece_extent_affinity",
+          "stop_tracker_timeout",
+          "web_ui_ban_duration",
+          "web_ui_max_auth_fail_count",
+          "web_ui_secure_cookie_enabled"
+        ],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [
+          "enable_piece_extent_affinity",
+          "stop_tracker_timeout",
+          "web_ui_ban_duration",
+          "web_ui_max_auth_fail_count",
+          "web_ui_secure_cookie_enabled"
+        ],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.2.2",
+      "to": "4.2.3",
+      "app_changed": true,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [
+          "upnp_lease_duration"
+        ],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [
+          "upnp_lease_duration"
+        ],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.2.3",
+      "to": "4.2.4",
+      "app_changed": true,
+      "sync_changed": true,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": [
+          "enable_super_seeding"
+        ]
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": [
+          "enable_super_seeding"
+        ]
+      }
+    },
+    {
+      "from": "4.2.4",
+      "to": "4.2.5",
+      "app_changed": true,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [
+          "rss_download_repack_proper_episodes",
+          "rss_smart_episode_filters",
+          "web_ui_custom_http_headers",
+          "web_ui_use_custom_http_headers_enabled"
+        ],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [
+          "rss_download_repack_proper_episodes",
+          "rss_smart_episode_filters",
+          "web_ui_custom_http_headers",
+          "web_ui_use_custom_http_headers_enabled"
+        ],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.2.5",
+      "to": "4.3.0",
+      "app_changed": true,
+      "sync_changed": true,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [
+          "block_peers_on_privileged_ports",
+          "hashing_threads",
+          "max_concurrent_http_announces",
+          "peer_turnover",
+          "peer_turnover_cutoff",
+          "peer_turnover_interval",
+          "validate_https_tracker_certificate"
+        ],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [
+          "block_peers_on_privileged_ports",
+          "hashing_threads",
+          "max_concurrent_http_announces",
+          "peer_turnover",
+          "peer_turnover_cutoff",
+          "peer_turnover_interval",
+          "validate_https_tracker_certificate"
+        ],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.3.0",
+      "to": "4.3.0.1",
+      "app_changed": false,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.3.0.1",
+      "to": "4.3.1",
+      "app_changed": true,
+      "sync_changed": true,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [
+          "add_trackers",
+          "add_trackers_enabled"
+        ],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.3.1",
+      "to": "4.3.2",
+      "app_changed": true,
+      "sync_changed": true,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [
+          "idn_support_enabled",
+          "torrent_content_layout"
+        ],
+        "removed": [
+          "create_subfolder_enabled"
+        ]
+      },
+      "setter_guard_literals": {
+        "added": [
+          "idn_support_enabled",
+          "torrent_content_layout"
+        ],
+        "removed": [
+          "create_subfolder_enabled"
+        ]
+      }
+    },
+    {
+      "from": "4.3.2",
+      "to": "4.3.3",
+      "app_changed": true,
+      "sync_changed": true,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.3.3",
+      "to": "4.3.4",
+      "app_changed": true,
+      "sync_changed": true,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [
+          "peer_tos"
+        ],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [
+          "peer_tos"
+        ],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.3.4",
+      "to": "4.3.4.1",
+      "app_changed": false,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.3.4.1",
+      "to": "4.3.5",
+      "app_changed": true,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.3.5",
+      "to": "4.3.6",
+      "app_changed": true,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.3.6",
+      "to": "4.3.7",
+      "app_changed": false,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.3.7",
+      "to": "4.3.8",
+      "app_changed": true,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [
+          "ssrf_mitigation"
+        ],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [
+          "ssrf_mitigation"
+        ],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.3.8",
+      "to": "4.3.9",
+      "app_changed": false,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.3.9",
+      "to": "4.4.0",
+      "app_changed": true,
+      "sync_changed": true,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [
+          "connection_speed",
+          "reannounce_when_address_changed",
+          "web_ui_reverse_proxies_list",
+          "web_ui_reverse_proxy_enabled"
+        ],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [
+          "connection_speed",
+          "reannounce_when_address_changed",
+          "web_ui_reverse_proxies_list",
+          "web_ui_reverse_proxy_enabled"
+        ],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.4.0",
+      "to": "4.4.1",
+      "app_changed": false,
+      "sync_changed": true,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.4.1",
+      "to": "4.4.2",
+      "app_changed": false,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.4.2",
+      "to": "4.4.3",
+      "app_changed": false,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.4.3",
+      "to": "4.4.3.1",
+      "app_changed": false,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.4.3.1",
+      "to": "4.4.4",
+      "app_changed": false,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.4.4",
+      "to": "4.4.5",
+      "app_changed": false,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.4.5",
+      "to": "4.5.0",
+      "app_changed": true,
+      "sync_changed": true,
+      "actions": {
+        "added": [
+          "TransferController::setSpeedLimitsMode"
+        ],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [
+          "autorun_on_torrent_added_enabled",
+          "autorun_on_torrent_added_program",
+          "disk_io_read_mode",
+          "disk_io_type",
+          "disk_io_write_mode",
+          "disk_queue_size",
+          "embedded_tracker_port_forwarding",
+          "excluded_file_names",
+          "excluded_file_names_enabled",
+          "max_active_checking_torrents",
+          "memory_working_set_limit",
+          "performance_warning",
+          "proxy_hostname_lookup",
+          "refresh_interval",
+          "request_queue_size",
+          "torrent_stop_condition",
+          "use_category_paths_in_manual_mode"
+        ],
+        "removed": [
+          "enable_os_cache"
+        ]
+      },
+      "setter_guard_literals": {
+        "added": [
+          "autorun_on_torrent_added_enabled",
+          "autorun_on_torrent_added_program",
+          "disk_io_read_mode",
+          "disk_io_type",
+          "disk_io_write_mode",
+          "disk_queue_size",
+          "embedded_tracker_port_forwarding",
+          "excluded_file_names",
+          "excluded_file_names_enabled",
+          "max_active_checking_torrents",
+          "memory_working_set_limit",
+          "performance_warning",
+          "proxy_hostname_lookup",
+          "refresh_interval",
+          "request_queue_size",
+          "torrent_stop_condition",
+          "use_category_paths_in_manual_mode"
+        ],
+        "removed": [
+          "enable_os_cache"
+        ]
+      }
+    },
+    {
+      "from": "4.5.0",
+      "to": "4.5.1",
+      "app_changed": true,
+      "sync_changed": true,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [
+          "resume_data_storage_type"
+        ],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [
+          "resume_data_storage_type"
+        ],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.5.1",
+      "to": "4.5.2",
+      "app_changed": true,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.5.2",
+      "to": "4.5.3",
+      "app_changed": false,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.5.3",
+      "to": "4.5.4",
+      "app_changed": false,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.5.4",
+      "to": "4.5.5",
+      "app_changed": false,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.5.5",
+      "to": "4.6.0",
+      "app_changed": true,
+      "sync_changed": true,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [
+          "add_to_top_of_queue",
+          "bdecode_depth_limit",
+          "bdecode_token_limit",
+          "current_interface_name",
+          "file_log_age",
+          "file_log_age_type",
+          "file_log_backup_enabled",
+          "file_log_delete_old",
+          "file_log_enabled",
+          "file_log_max_size",
+          "file_log_path",
+          "max_inactive_seeding_time",
+          "max_inactive_seeding_time_enabled",
+          "merge_trackers",
+          "proxy_bittorrent",
+          "proxy_misc",
+          "proxy_rss",
+          "socket_receive_buffer_size",
+          "socket_send_buffer_size",
+          "torrent_file_size_limit",
+          "use_subcategories"
+        ],
+        "removed": [
+          "proxy_torrents_only"
+        ]
+      },
+      "setter_guard_literals": {
+        "added": [
+          "add_to_top_of_queue",
+          "bdecode_depth_limit",
+          "bdecode_token_limit",
+          "file_log_age",
+          "file_log_age_type",
+          "file_log_backup_enabled",
+          "file_log_delete_old",
+          "file_log_enabled",
+          "file_log_max_size",
+          "file_log_path",
+          "max_inactive_seeding_time_enabled",
+          "merge_trackers",
+          "proxy_auth_enabled",
+          "proxy_bittorrent",
+          "proxy_misc",
+          "proxy_rss",
+          "socket_receive_buffer_size",
+          "socket_send_buffer_size",
+          "torrent_file_size_limit",
+          "use_subcategories"
+        ],
+        "removed": [
+          "proxy_torrents_only"
+        ]
+      }
+    },
+    {
+      "from": "4.6.0",
+      "to": "4.6.1",
+      "app_changed": true,
+      "sync_changed": true,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [
+          "i2p_address",
+          "i2p_enabled",
+          "i2p_inbound_length",
+          "i2p_inbound_quantity",
+          "i2p_mixed_mode",
+          "i2p_outbound_length",
+          "i2p_outbound_quantity",
+          "i2p_port"
+        ],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [
+          "i2p_address",
+          "i2p_enabled",
+          "i2p_inbound_length",
+          "i2p_inbound_quantity",
+          "i2p_mixed_mode",
+          "i2p_outbound_length",
+          "i2p_outbound_quantity",
+          "i2p_port"
+        ],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.6.1",
+      "to": "4.6.2",
+      "app_changed": false,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.6.2",
+      "to": "4.6.3",
+      "app_changed": false,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.6.3",
+      "to": "4.6.4",
+      "app_changed": false,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.6.4",
+      "to": "4.6.5",
+      "app_changed": false,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.6.5",
+      "to": "4.6.6",
+      "app_changed": false,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.6.6",
+      "to": "4.6.7",
+      "app_changed": false,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "4.6.7",
+      "to": "5.0.0",
+      "app_changed": true,
+      "sync_changed": true,
+      "actions": {
+        "added": [
+          "AppController::getDirectoryContent",
+          "AppController::sendTestEmail"
+        ],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [
+          "add_stopped_enabled",
+          "app_instance_name",
+          "delete_torrent_content_files",
+          "dht_bootstrap_nodes",
+          "mark_of_the_web",
+          "python_executable_path",
+          "rss_fetch_delay",
+          "ssl_enabled",
+          "ssl_listen_port",
+          "torrent_content_remove_option",
+          "use_unwanted_folder"
+        ],
+        "removed": [
+          "start_paused_enabled"
+        ]
+      },
+      "setter_guard_literals": {
+        "added": [
+          "add_stopped_enabled",
+          "app_instance_name",
+          "delete_torrent_content_files",
+          "dht_bootstrap_nodes",
+          "mark_of_the_web",
+          "python_executable_path",
+          "rss_fetch_delay",
+          "ssl_enabled",
+          "ssl_listen_port",
+          "torrent_content_remove_option",
+          "use_unwanted_folder"
+        ],
+        "removed": [
+          "start_paused_enabled"
+        ]
+      }
+    },
+    {
+      "from": "5.0.0",
+      "to": "5.0.1",
+      "app_changed": true,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [
+          "ignore_ssl_errors"
+        ],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [
+          "ignore_ssl_errors"
+        ],
+        "removed": []
+      }
+    },
+    {
+      "from": "5.0.1",
+      "to": "5.0.2",
+      "app_changed": false,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "5.0.2",
+      "to": "5.0.3",
+      "app_changed": false,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "5.0.3",
+      "to": "5.0.4",
+      "app_changed": false,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "5.0.4",
+      "to": "5.0.5",
+      "app_changed": false,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "5.0.5",
+      "to": "5.1.0",
+      "app_changed": true,
+      "sync_changed": true,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [
+          "add_trackers_from_url_enabled",
+          "add_trackers_url",
+          "add_trackers_url_list",
+          "announce_port",
+          "confirm_torrent_deletion",
+          "confirm_torrent_recheck",
+          "save_statistics_interval",
+          "status_bar_external_ip"
+        ],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [
+          "add_trackers_from_url_enabled",
+          "add_trackers_url",
+          "announce_port",
+          "confirm_torrent_deletion",
+          "confirm_torrent_recheck",
+          "save_statistics_interval",
+          "status_bar_external_ip"
+        ],
+        "removed": []
+      }
+    },
+    {
+      "from": "5.1.0",
+      "to": "5.1.1",
+      "app_changed": false,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "5.1.1",
+      "to": "5.1.2",
+      "app_changed": true,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "5.1.2",
+      "to": "5.1.3",
+      "app_changed": true,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "5.1.3",
+      "to": "5.1.4",
+      "app_changed": false,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "5.1.4",
+      "to": "5.2.0",
+      "app_changed": true,
+      "sync_changed": true,
+      "actions": {
+        "added": [
+          "AppController::processInfo"
+        ],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [
+          "hostname_cache_ttl",
+          "resolve_peer_host_names",
+          "web_ui_api_key"
+        ],
+        "removed": [
+          "use_subcategories"
+        ]
+      },
+      "setter_guard_literals": {
+        "added": [
+          "hostname_cache_ttl",
+          "max_inactive_seeding_time",
+          "max_ratio",
+          "max_seeding_time",
+          "resolve_peer_host_names"
+        ],
+        "removed": [
+          "schedule_from_hour",
+          "schedule_from_min",
+          "schedule_to_hour",
+          "schedule_to_min",
+          "use_subcategories"
+        ]
+      }
+    },
+    {
+      "from": "5.2.0",
+      "to": "5.2.1",
+      "app_changed": false,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "5.2.1",
+      "to": "5.2.2",
+      "app_changed": false,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "5.2.2",
+      "to": "5.2.3",
+      "app_changed": false,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "5.2.3",
+      "to": "5.2.4",
+      "app_changed": false,
+      "sync_changed": false,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "from": "5.2.4",
+      "to": "5.3.0",
+      "app_changed": true,
+      "sync_changed": true,
+      "actions": {
+        "added": [
+          "AppController::getFreeSpaceAtPath",
+          "TransferController::getSpeedLimits",
+          "TransferController::pauseSession",
+          "TransferController::resumeSession",
+          "TransferController::setSpeedLimits"
+        ],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [
+          "enable_multi_connections_from_same_peer_id",
+          "i2p_inbound_length_variance",
+          "i2p_outbound_length_variance",
+          "i2p_pex_enabled",
+          "mail_notification_encryption_type",
+          "max_outstanding_block_requests",
+          "remove_torrent_file_backup",
+          "seeding_outgoing_connections",
+          "share_limits_mode",
+          "shutdown_timeout",
+          "start_paused",
+          "store_search_job_results",
+          "store_search_jobs",
+          "torrent_files_backup_dir",
+          "torrent_files_backup_enabled",
+          "torrent_files_finished_backup_dir",
+          "torrent_files_finished_backup_dir_enabled",
+          "web_ui_sessions_count_limit",
+          "webtorrent_stun_server"
+        ],
+        "removed": [
+          "export_dir",
+          "export_dir_fin",
+          "mail_notification_ssl_enabled"
+        ]
+      },
+      "setter_guard_literals": {
+        "added": [
+          "enable_multi_connections_from_same_peer_id",
+          "i2p_inbound_length_variance",
+          "i2p_outbound_length_variance",
+          "i2p_pex_enabled",
+          "mail_notification_encryption_type",
+          "max_outstanding_block_requests",
+          "remove_torrent_file_backup",
+          "seeding_outgoing_connections",
+          "share_limits_mode",
+          "shutdown_timeout",
+          "start_paused",
+          "store_search_job_results",
+          "store_search_jobs",
+          "torrent_files_backup_dir",
+          "torrent_files_backup_enabled",
+          "torrent_files_finished_backup_dir",
+          "torrent_files_finished_backup_dir_enabled",
+          "web_ui_sessions_count_limit",
+          "webtorrent_stun_server"
+        ],
+        "removed": [
+          "export_dir",
+          "export_dir_fin",
+          "mail_notification_ssl_enabled"
+        ]
+      }
+    },
+    {
+      "from": "5.3.0",
+      "to": "5.3.1",
+      "app_changed": true,
+      "sync_changed": true,
+      "actions": {
+        "added": [],
+        "removed": []
+      },
+      "getter_literals": {
+        "added": [],
+        "removed": []
+      },
+      "setter_guard_literals": {
+        "added": [],
+        "removed": []
+      }
+    }
+  ],
+  "findings": [
+    {
+      "contract": "Legacy sparse preferences updates",
+      "range": "4.1.0–4.3.0",
+      "source": "src/webui/api/appcontroller.cpp",
+      "anchors": [
+        {
+          "version": "4.3.0",
+          "lines": "573–574"
+        },
+        {
+          "version": "4.3.1",
+          "lines": "585–588"
+        }
+      ],
+      "behavior": "Both automatic tracker settings are unconditionally assigned before 4.3.1. Preserve missing values using fresh typed preferences; reject incomplete preservation instead of clearing settings. Read/write is not atomic against another client."
+    },
+    {
+      "contract": "Alternative speed mode",
+      "source": "src/webui/api/transfercontroller.cpp",
+      "anchors": [
+        {
+          "version": "4.1.0",
+          "lines": "104–114"
+        },
+        {
+          "version": "4.5.0",
+          "lines": "122–134"
+        }
+      ],
+      "behavior": "Legacy mode query and toggle; explicit setter from 4.5.0. Read/toggle only if needed/readback, at most one toggle, never retry on ambiguous outcome. Another client can race the sequence."
+    },
+    {
+      "contract": "Directory listing",
+      "source": "src/webui/api/appcontroller.cpp",
+      "anchors": [
+        {
+          "version": "5.0.0",
+          "lines": "1141–1173"
+        },
+        {
+          "version": "5.2.0",
+          "lines": "1218–1281"
+        },
+        {
+          "version": "5.3.1",
+          "lines": "1293–1363"
+        }
+      ],
+      "behavior": "Directory listing from 5.0.0, legacy full-path strings; optional metadata from 5.2.0. Path free-space decimal response from 5.3.0. Server path syntax must not depend on desktop OS."
+    },
+    {
+      "contract": "Session pause",
+      "source": "src/webui/api/transfercontroller.cpp",
+      "anchors": [
+        {
+          "version": "5.3.1",
+          "lines": "194–202"
+        }
+      ],
+      "behavior": "True session pause/resume from 5.3.0; never emulate with all-torrent mutations. Require reported session state for GUI control."
+    },
+    {
+      "contract": "Optional operations",
+      "behavior": "Network interface enumeration from 4.2.0; test email from 5.0.0, successful request is not proof of delivery; unknown optional reads may probe, unsupported known reads are suppressed. Build/process information and sync field provenance recorded in earlier reviews."
+    },
+    {
+      "contract": "Preference field distinctions",
+      "behavior": "Proxy numeric type and derived auth before 4.6.0 versus string type and independent auth afterwards; SMTP boolean versus newer encryption enum; compound scheduling fields and global limit units require typed preservation. Literal key inventories are only source candidates, not a complete writable-field matrix."
+    }
+  ],
+  "unverified": [
+    "Live daemon behavior, including competing clients and lost responses.",
+    "Per-setting semantic and backend/build-specific validation beyond selected contracts; literal matching can miss indirect and unconditional setters.",
+    "Native Windows daemon path behavior and remote content path separators; local-to-remote mapping storage remains POSIX-only.",
+    "Full transfer endpoint behavioral verification; action presence is not proof of equivalent results."
+  ]
+}

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "gui/RemoteFileDialog.h"
+#include "api/ServerPath.h"
 #include "gui/BytePresentation.h"
 
 #include <QCompleter>
@@ -22,30 +23,9 @@
 
 namespace
 {
-bool windowsPath(const QString &p)
-{
-    static const QRegularExpression drive(QStringLiteral("^[A-Za-z]:[/\\\\]"));
-    return drive.match(p).hasMatch() || p.startsWith(QStringLiteral("//")) || p.startsWith(QStringLiteral("\\\\"));
-}
-QString normalized(QString path)
-{
-    if (windowsPath(path)) path.replace(QLatin1Char('\\'), QLatin1Char('/'));
-    // Keep drive and UNC roots intact. Never use the desktop filesystem
-    // to canonicalize, resolve symlinks or interpret remote names.
-    while (path.size() > 1 && path.endsWith('/') && !(path.size() == 3 && path.at(1) == ':'))
-        path.chop(1);
-    return path;
-}
-QString rootOf(const QString &p)
-{
-    if (p.startsWith("//"))
-    {
-        const auto parts = p.mid(2).split('/', Qt::SkipEmptyParts);
-        return parts.size() >= 2 ? QStringLiteral("//") + parts[0] + '/' + parts[1] : QString();
-    }
-    if (p.size() >= 3 && p.at(1) == ':' && p.at(2) == '/') return p.left(3);
-    return p.startsWith('/') ? QStringLiteral("/") : QString();
-}
+bool windowsPath(const QString &p) { return Remote::ServerPath::windows(p); }
+QString normalized(const QString &p) { return Remote::ServerPath::normalized(p); }
+QString rootOf(const QString &p) { return Remote::ServerPath::root(p); }
 QString joinPath(const QString &parent, const QString &name)
 {
     return parent + (parent.endsWith('/') ? QString() : QStringLiteral("/")) + name;
@@ -66,15 +46,7 @@ bool samePath(const QString &a, const QString &b)
 
 bool RemoteFileDialog::isAbsoluteServerPath(const QString &path)
 {
-    if (path.contains(QChar::Null) || path.contains('\r') || path.contains('\n')) return false;
-    const QString p = normalized(path);
-    const QString root = rootOf(p);
-    if (root.isEmpty()) return false;
-    if (p.size() >= 2 && p.at(1) == ':' && !p.at(0).isLetter()) return false;
-    if (!windowsPath(p) && p.contains('\\')) return false;
-    for (const auto &part : p.split('/', Qt::SkipEmptyParts))
-        if (part == "." || part == "..") return false;
-    return true;
+    return Remote::ServerPath::isAbsolute(path);
 }
 
 QString RemoteFileDialog::parentDirectory(const QString &path)

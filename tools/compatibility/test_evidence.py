@@ -1436,6 +1436,73 @@ class EvidenceTests(unittest.TestCase):
         for filename in review["existing_evidence"]:
             self.assertTrue((ROOT / filename).is_file(), filename)
 
+    def test_preferences_filesystem_status_release_matrix(self):
+        root = ROOT
+        read = lambda name: json.loads((root / name).read_text(encoding="utf-8"))
+        review = read("preferences-filesystem-status-review.json")
+        locked = read("releases.lock.json")["releases"]
+        app = read("app-session-review.json")["releases"]
+        sync = read("main-sync-review.json")["releases"]
+        history = read("action-history.json")["releases"]
+        rows = review["releases"]
+        self.assertEqual(len(rows), 68)
+        self.assertEqual(len(review["adjacent"]), 67)
+        self.assertEqual([(r["version"], r["commit"]) for r in rows],
+                         [(r["version"], r["commit"]) for r in locked])
+        sources = {}
+        for name in review["inventories"]:
+            for source in read(name)["sources"]:
+                blob = source["blob"]
+                self.assertNotIn(blob, sources)
+                sources[blob] = source
+                for key in ("read_literal_keys", "write_literal_keys"):
+                    self.assertEqual(source[key], sorted(set(source[key])))
+                for key in ("preferences_lines", "set_preferences_lines"):
+                    self.assertLess(source[key][0], source[key][1])
+        self.assertEqual(len(sources), 33)
+        self.assertEqual(set(sources), {r["app_controller_blob"] for r in rows})
+        self.assertEqual(len({r["sync_controller_blob"] for r in rows}), 26)
+        actions = set()
+        selected = set(review["actions"])
+        self.assertEqual(len(selected), 25)
+        def delta(before, after):
+            return {"added": sorted(set(after) - set(before)),
+                    "removed": sorted(set(before) - set(after))}
+        for i, row in enumerate(rows):
+            self.assertEqual(row["app_controller_blob"], app[i]["app_controller_blob"])
+            self.assertEqual(row["sync_controller_blob"], sync[i]["sync_controller_blob"])
+            self.assertEqual(row["version"], history[i]["version"])
+            actions.update(history[i]["added"])
+            actions.difference_update(history[i]["removed"])
+            self.assertEqual(row["actions"], sorted(actions & selected))
+            if not i:
+                continue
+            previous = rows[i - 1]
+            before = sources[previous["app_controller_blob"]]
+            after = sources[row["app_controller_blob"]]
+            self.assertEqual(review["adjacent"][i - 1], {
+                "from": previous["version"], "to": row["version"],
+                "app_changed": previous["app_controller_blob"] != row["app_controller_blob"],
+                "sync_changed": previous["sync_controller_blob"] != row["sync_controller_blob"],
+                "actions": delta(previous["actions"], row["actions"]),
+                "getter_literals": delta(before["read_literal_keys"], after["read_literal_keys"]),
+                "setter_guard_literals": delta(before["write_literal_keys"], after["write_literal_keys"]),
+            })
+        for action in selected:
+            self.assertEqual(review["first_present"][action],
+                             next(r["version"] for r in rows if action in r["actions"]))
+        for action, version in {
+            "AppController::networkInterfaceList": "4.2.0",
+            "AppController::networkInterfaceAddressList": "4.2.0",
+            "TransferController::setSpeedLimitsMode": "4.5.0",
+            "AppController::getDirectoryContent": "5.0.0",
+            "AppController::sendTestEmail": "5.0.0",
+            "AppController::getFreeSpaceAtPath": "5.3.0",
+            "TransferController::pauseSession": "5.3.0",
+            "TransferController::resumeSession": "5.3.0",
+        }.items():
+            self.assertEqual(review["first_present"][action], version)
+
     def test_empty_4_1_0_live_evidence(self):
         evidence = json.loads((ROOT / "evidence/qbt-4.1.0-baseline.json").read_text(encoding="utf-8"))
         self.assertEqual(evidence["expected_daemon"], "4.1.0")
