@@ -431,6 +431,7 @@ if(BUILD_TESTING)
     add_remote_workflow_group(remote_torrent_actions_workflow 75
         userQueueSubmenuSendsSelectedTorrentCommandsToAuthenticatedServer
         userForceActionsReachSelectedAuthenticatedRemoteServer
+        mixedHistoricalTorrentControlWorkflows
         rejectedTorrentActionDoesNotDisconnectServer
         userRenamesSelectedTorrentThroughActualContextMenuAndDialog
         realTorrentActionsUseAuthenticatedServerApis

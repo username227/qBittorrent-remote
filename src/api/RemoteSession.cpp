@@ -1439,14 +1439,25 @@ void RemoteSession::commandTorrents(TorrentCommand command,
         }
     }
 
+    using Feature = ServerCapabilities::Feature;
+    const bool startStop = command == TorrentCommand::Start || command == TorrentCommand::Stop;
+    const auto required = startStop ? Feature::TorrentStartStop : Feature::TorrentReannounce;
+    if ((startStop || command == TorrentCommand::ForceReannounce)
+        && m_capabilities.status(required) != ServerCapabilities::Status::Supported)
+    {
+        emit operationFailed(tr("Torrent action"), m_capabilities.unavailableReason(required));
+        return;
+    }
     QString endpoint;
     QString description;
     switch (command)
     {
     case TorrentCommand::Start:
-        endpoint = QStringLiteral("start"); description = tr("Start torrents"); break;
+        endpoint = m_capabilities.legacyTorrentCommands() ? QStringLiteral("resume") : QStringLiteral("start");
+        description = tr("Start torrents"); break;
     case TorrentCommand::Stop:
-        endpoint = QStringLiteral("stop"); description = tr("Stop torrents"); break;
+        endpoint = m_capabilities.legacyTorrentCommands() ? QStringLiteral("pause") : QStringLiteral("stop");
+        description = tr("Stop torrents"); break;
     case TorrentCommand::ForceStart:
         endpoint = QStringLiteral("setForceStart"); description = tr("Force start torrents"); break;
     case TorrentCommand::ForceRecheck:
@@ -1497,10 +1508,26 @@ void RemoteSession::setTorrentLocation(const QStringList &hashes, const QString 
     QUrlQuery form;
     form.addQueryItem(QStringLiteral("hashes"), hashes.join(QLatin1Char('|')));
     form.addQueryItem(QStringLiteral("location"), remotePath);
+    const QString description = tr("Set torrent location");
+    if (m_capabilities.legacyExistingLocationOnly())
+    {
+        // 4.1.0/1 silently return for missing directories. Acceptance is
+        // not proof that the torrent moved; continue ordinary sync.
+        queueOperation(QStringLiteral("api/v2/torrents/setLocation"),
+            form.toString(QUrl::FullyEncoded).toUtf8(),
+            QByteArrayLiteral("application/x-www-form-urlencoded"), description, true,
+            [this, description]() {
+                emit operationOutcomeUncertain(description,
+                    tr("This qBittorrent version silently ignores nonexistent remote directories. "
+                       "Verify the updated save path; the server does not confirm the move."));
+            }, [this, description](const QString &reason) {
+                emit operationFailed(description, reason);
+            }, false);
+        return;
+    }
     queueOperation(QStringLiteral("api/v2/torrents/setLocation"),
                    form.toString(QUrl::FullyEncoded).toUtf8(),
-                   QByteArrayLiteral("application/x-www-form-urlencoded"),
-                   tr("Set torrent location"));
+                   QByteArrayLiteral("application/x-www-form-urlencoded"), description);
 }
 
 
@@ -1568,11 +1595,34 @@ void RemoteSession::saveCategory(const QString &category, const QJsonObject &fie
     }
     if (edit && fields.isEmpty())
         return;
+    if (m_capabilities.status(ServerCapabilities::Feature::CategorySavePath) != ServerCapabilities::Status::Supported
+        && !fields.value(QStringLiteral("savePath")).toString().isEmpty())
+    {
+        emit operationFailed(tr("Save torrent category"),
+            m_capabilities.unavailableReason(ServerCapabilities::Feature::CategorySavePath));
+        return;
+    }
+    if (m_capabilities.status(ServerCapabilities::Feature::TorrentPaths) != ServerCapabilities::Status::Supported
+        && (fields.contains(QStringLiteral("downloadPathEnabled")) || fields.contains(QStringLiteral("downloadPath"))))
+    {
+        emit operationFailed(tr("Save torrent category"),
+            m_capabilities.unavailableReason(ServerCapabilities::Feature::TorrentPaths));
+        return;
+    }
     if (edit && m_capabilities.status(ServerCapabilities::Feature::SafeCategoryEditing)
             != ServerCapabilities::Status::Supported)
     {
         emit operationFailed(tr("Edit torrent category"),
             m_capabilities.unavailableReason(ServerCapabilities::Feature::SafeCategoryEditing));
+        return;
+    }
+    if (edit && m_capabilities.categoryEditReplacesPaths()
+        && (!fields.value(QStringLiteral("savePath")).isString()
+            || (m_capabilities.status(ServerCapabilities::Feature::TorrentPaths) == ServerCapabilities::Status::Supported
+                && !fields.contains(QStringLiteral("downloadPathEnabled")))))
+    {
+        emit operationFailed(tr("Edit torrent category"),
+            tr("This server replaces category paths. Both current path settings must be supplied to preserve them."));
         return;
     }
     QUrlQuery form;
@@ -1609,6 +1659,12 @@ void RemoteSession::removeCategories(const QStringList &categories)
 
 void RemoteSession::manageTagDefinitions(const QStringList &tags, bool create)
 {
+    if (m_capabilities.status(ServerCapabilities::Feature::TorrentTags) != ServerCapabilities::Status::Supported)
+    {
+        emit operationFailed(tr("Manage tags"),
+            m_capabilities.unavailableReason(ServerCapabilities::Feature::TorrentTags));
+        return;
+    }
     if (!validSelectedTags(tags))
     {
         emit operationFailed(tr("Manage tags"), tr("Invalid tag names."));
@@ -1626,6 +1682,12 @@ void RemoteSession::manageTagDefinitions(const QStringList &tags, bool create)
 void RemoteSession::changeTorrentTags(const QStringList &hashes,
                                       const QStringList &tags, bool add)
 {
+    if (m_capabilities.status(ServerCapabilities::Feature::TorrentTags) != ServerCapabilities::Status::Supported)
+    {
+        emit operationFailed(tr("Change torrent tags"),
+            m_capabilities.unavailableReason(ServerCapabilities::Feature::TorrentTags));
+        return;
+    }
     // Empty tags is intentional only when clearing all memberships.
     if (!validSelectedTorrentHashes(hashes) || (!tags.isEmpty() && !validSelectedTags(tags))
         || (add && tags.isEmpty()))
@@ -1646,6 +1708,12 @@ void RemoteSession::changeTorrentTags(const QStringList &hashes,
 void RemoteSession::createAndAddTorrentTags(const QStringList &hashes,
                                              const QStringList &tags)
 {
+    if (m_capabilities.status(ServerCapabilities::Feature::TorrentTags) != ServerCapabilities::Status::Supported)
+    {
+        emit operationFailed(tr("Create torrent tags"),
+            m_capabilities.unavailableReason(ServerCapabilities::Feature::TorrentTags));
+        return;
+    }
     if (!validSelectedTorrentHashes(hashes) || !validSelectedTags(tags))
     {
         emit operationFailed(tr("Create torrent tags"), tr("Invalid selection or tag names."));
@@ -1680,6 +1748,13 @@ void RemoteSession::setTorrentAutoManagement(const QStringList &hashes, bool ena
 
 void RemoteSession::requestTorrentExport(const QString &hash)
 {
+    if (m_capabilities.status(ServerCapabilities::Feature::TorrentExport) != ServerCapabilities::Status::Supported)
+    {
+        const QString reason = m_capabilities.unavailableReason(ServerCapabilities::Feature::TorrentExport);
+        emit operationFailed(tr("Export .torrent"), reason);
+        emit torrentExportFailed(hash, reason);
+        return;
+    }
     static const QRegularExpression validHash(
         QStringLiteral("^(?:[a-fA-F0-9]{40}|[a-fA-F0-9]{64})$"));
     if (!m_connected || !m_address || !validHash.match(hash).hasMatch())
@@ -1749,6 +1824,12 @@ void RemoteSession::renameTorrentContentItem(const QString &hash, const QString 
 
 void RemoteSession::setTorrentSavePath(const QStringList &hashes, const QString &path)
 {
+    if (m_capabilities.status(ServerCapabilities::Feature::TorrentPaths) != ServerCapabilities::Status::Supported)
+    {
+        emit operationFailed(tr("Set torrent save path"),
+            m_capabilities.unavailableReason(ServerCapabilities::Feature::TorrentPaths));
+        return;
+    }
     if (!validSelectedTorrentHashes(hashes) || path.isEmpty()
         || path == QLatin1String("/") || !path.startsWith(QLatin1Char('/'))
         || path.contains(QLatin1Char('\\')) || path.contains(QLatin1Char('\r'))
@@ -1768,6 +1849,12 @@ void RemoteSession::setTorrentSavePath(const QStringList &hashes, const QString 
 
 void RemoteSession::setTorrentDownloadPath(const QStringList &hashes, const QString &path)
 {
+    if (m_capabilities.status(ServerCapabilities::Feature::TorrentPaths) != ServerCapabilities::Status::Supported)
+    {
+        emit operationFailed(tr("Set incomplete torrent path"),
+            m_capabilities.unavailableReason(ServerCapabilities::Feature::TorrentPaths));
+        return;
+    }
     if (!validSelectedTorrentHashes(hashes)
         || (!path.isEmpty() && (path == QLatin1String("/")
             || !path.startsWith(QLatin1Char('/'))

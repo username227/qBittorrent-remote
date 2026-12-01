@@ -933,6 +933,8 @@ public:
                                     tags = remaining;
                                 }
                                 else if (path == "/api/v2/torrents/stop"
+                                         || path == "/api/v2/torrents/pause"
+                                         || path == "/api/v2/torrents/resume"
                                          || path == "/api/v2/torrents/start"
                                          || path == "/api/v2/torrents/setForceStart")
                                 {
@@ -940,7 +942,8 @@ public:
                                     {
                                         auto torrent = torrents.value(hash).toObject();
                                         if (torrent.isEmpty()) continue;
-                                        torrent.insert(QStringLiteral("state"), path == "/api/v2/torrents/stop"
+                                        torrent.insert(QStringLiteral("state"), path == "/api/v2/torrents/pause"
+                                            ? QStringLiteral("pausedUP") : path == "/api/v2/torrents/stop"
                                             ? QStringLiteral("stoppedUP") : path == "/api/v2/torrents/setForceStart"
                                             ? QStringLiteral("forcedUP") : QStringLiteral("uploading"));
                                         torrents.insert(hash, torrent);
@@ -1477,7 +1480,20 @@ private:
         const bool pathSpace = m_capabilityProfile == CapabilityProfile::V530;
         const QUrlQuery form(QString::fromUtf8(body));
         const auto reject = [&status](int code) { status = code; return true; };
-        if (path == "/api/v2/torrents/editTracker")
+        if (path == "/api/v2/torrents/start" || path == "/api/v2/torrents/stop"
+            || path == "/api/v2/torrents/pause" || path == "/api/v2/torrents/resume")
+        {
+            const bool legacyRoute = path.endsWith("/pause") || path.endsWith("/resume");
+            if (legacyRoute != earliest) return reject(404);
+            if (method != "POST" || !form.hasQueryItem("hashes")) return reject(400);
+        }
+        else if (earliest && (path == "/api/v2/torrents/createTags"
+            || path == "/api/v2/torrents/deleteTags" || path == "/api/v2/torrents/addTags"
+            || path == "/api/v2/torrents/removeTags" || path == "/api/v2/torrents/editCategory"
+            || path == "/api/v2/torrents/setSavePath" || path == "/api/v2/torrents/setDownloadPath"
+            || path.startsWith("/api/v2/torrents/export?")))
+            return reject(404);
+        else if (path == "/api/v2/torrents/editTracker")
         {
             if (earliest) return reject(404);
             if (method != "POST" || !form.hasQueryItem("hash")) return reject(400);
@@ -1996,6 +2012,16 @@ private slots:
             QVERIFY2(caps.versionWarning().isEmpty(), qPrintable(version));
             const bool modern = version.startsWith("5.2.") || version.startsWith("5.3.");
             const bool newest = version.startsWith("5.3.");
+            const auto v = QVersionNumber::fromString(version);
+            QCOMPARE(caps.status(Feature::TorrentStartStop), Status::Supported);
+            QCOMPARE(caps.legacyTorrentCommands(), v < QVersionNumber(5, 0, 0));
+            QCOMPARE(caps.legacyExistingLocationOnly(), v < QVersionNumber(4, 1, 2));
+            QCOMPARE(caps.status(Feature::TorrentReannounce), v < QVersionNumber(4, 1, 2) ? Status::Unsupported : Status::Supported);
+            QCOMPARE(caps.status(Feature::TorrentTags), v < QVersionNumber(4, 2, 0) ? Status::Unsupported : Status::Supported);
+            QCOMPARE(caps.status(Feature::CategorySavePath), v < QVersionNumber(4, 1, 3) ? Status::Unsupported : Status::Supported);
+            QCOMPARE(caps.status(Feature::TorrentPaths), v < QVersionNumber(4, 4, 0) ? Status::Unsupported : Status::Supported);
+            QCOMPARE(caps.status(Feature::TorrentExport), v < QVersionNumber(4, 5, 0) ? Status::Unsupported : Status::Supported);
+            QCOMPARE(caps.status(Feature::SafeCategoryEditing), (v < QVersionNumber(4, 1, 3) || (modern && !newest)) ? Status::Unsupported : Status::Supported);
             QCOMPARE(caps.status(Feature::BuildInfo), version.startsWith("4.1.")
                 ? Status::Unsupported : Status::Supported);
             QCOMPARE(caps.status(Feature::ProcessInfo), modern ? Status::Supported : Status::Unsupported);
@@ -2950,6 +2976,7 @@ private slots:
         QTest::newRow("4.1.1") << QString("4.1.1") << QString("2.0.1") << true << false;
         QTest::newRow("4.1.2") << QString("4.1.2") << QString("2.0.2") << true << false;
         QTest::newRow("4.1.3") << QString("4.1.3") << QString("2.1.0") << false << false;
+        QTest::newRow("4.4.0") << QString("4.4.0") << QString("2.8.4") << false << false;
         QTest::newRow("5.1.4") << QString("5.1.4") << QString("2.11.4") << false << false;
         QTest::newRow("5.2.0") << QString("5.2.0") << QString("2.15.1") << false << true;
         QTest::newRow("5.3.1") << QString("5.3.1") << QString("2.16.2") << false << true;
@@ -2964,11 +2991,11 @@ private slots:
         DemoQbittorrentServer server(true);
         server.setHistoricalConnectionProfile(version, api, modernLogin, listCategories);
         const QString hash(40, QLatin1Char('a'));
-        const auto categories = [listCategories](const QStringList &names) -> QJsonValue {
+        const auto categories = [listCategories, version](const QStringList &names) -> QJsonValue {
             if (listCategories) return QJsonArray::fromStringList(names);
             QJsonObject result;
             for (const auto &name : names)
-                result.insert(name, QJsonObject{{"name", name}, {"savePath", "/share/" + name}});
+                result.insert(name, QJsonObject{{"name", name}, {version == "4.4.0" ? QStringLiteral("save_path") : QStringLiteral("savePath"), "/share/" + name}});
             return result;
         };
         // An empty category is not inferable from any torrent's category field.
@@ -3016,6 +3043,38 @@ private slots:
         else
             QCOMPARE(pane->categoryDefinitions().value("Music").toObject().value("savePath").toString(),
                      QString("/share/Music"));
+
+        // Native context actions follow this connection, not another server.
+        if (version == "4.1.0" || version == "4.1.2" || version == "5.3.1")
+        {
+            auto *table = pane->table();
+            table->selectRow(0);
+            bool inspected = false;
+            QTimer watchdog;
+            watchdog.setSingleShot(true);
+            connect(&watchdog, &QTimer::timeout, &window, [] {
+                if (auto *popup = QApplication::activePopupWidget()) popup->close();
+            });
+            watchdog.start(5000);
+            QTimer::singleShot(0, &window, [&] {
+                auto *menu = qobject_cast<QMenu *>(QApplication::activePopupWidget());
+                if (!menu) return;
+                const auto close = qScopeGuard([menu] { menu->close(); });
+                auto *tags = menu->findChild<QMenu *>("torrentContextTagsMenu");
+                auto *reannounce = menu->findChild<QAction *>("torrentContextForceReannounce");
+                auto *exportAction = menu->findChild<QAction *>("torrentContextExportTorrent");
+                QVERIFY(tags && reannounce && exportAction);
+                QCOMPARE(tags->menuAction()->isEnabled(), version == "5.3.1");
+                QCOMPARE(reannounce->isEnabled(), version != "4.1.0");
+                QCOMPARE(exportAction->isEnabled(), version == "5.3.1");
+                if (version == "4.1.0") QVERIFY(!reannounce->toolTip().isEmpty());
+                inspected = true;
+            });
+            const QModelIndex row = table->model()->index(0, 0);
+            QVERIFY(QMetaObject::invokeMethod(table, "customContextMenuRequested", Qt::DirectConnection,
+                Q_ARG(QPoint, table->visualRect(row).center())));
+            QVERIFY(inspected);
+        }
 
         // Exercise the real menu: the server with replacement-style edits
         // must not advertise a safe category edit; new category remains available.
@@ -14902,6 +14961,97 @@ private slots:
         QCOMPARE(server.commandsFor("/api/v2/torrents/recheck"), 1);
         QCOMPARE(server.commandsFor("/api/v2/torrents/reannounce"), 1);
         QVERIFY(table->selectionModel()->hasSelection());
+    }
+
+    void mixedHistoricalTorrentControlWorkflows()
+    {
+        using Command = Remote::RemoteSession::TorrentCommand;
+        using Profile = DemoQbittorrentServer::CapabilityProfile;
+        DemoQbittorrentServer oldServer(true), modernServer(true);
+        oldServer.setCapabilityProfile(Profile::V410);
+        modernServer.setCapabilityProfile(Profile::V514);
+        const QString hash(40, QLatin1Char('a'));
+        const QStringList hashes{hash};
+        const QJsonObject initial{{"torrents", QJsonObject{{hash, QJsonObject{
+            {"name", "Example"}, {"state", "uploading"}, {"progress", 1.0}}}}}};
+        for (auto *server : {&oldServer, &modernServer})
+        {
+            server->setSidebarSnapshot(initial);
+            QVERIFY(server->start());
+        }
+        Remote::RemoteSession legacy, modern;
+        const auto connectServer = [](Remote::RemoteSession &session, DemoQbittorrentServer &server) {
+            Remote::ServerProfile profile;
+            profile.url = server.url();
+            profile.username = "demo";
+            profile.name = "Control compatibility";
+            session.connectToServer(profile, "demo-password");
+        };
+        connectServer(legacy, oldServer);
+        connectServer(modern, modernServer);
+        QTRY_VERIFY_WITH_TIMEOUT(legacy.isConnected() && modern.isConnected(), 10000);
+        QSignalSpy legacyErrors(&legacy, &Remote::RemoteSession::operationFailed);
+        QSignalSpy modernErrors(&modern, &Remote::RemoteSession::operationFailed);
+        const auto state = [&hash](DemoQbittorrentServer &server) {
+            return server.sidebarSnapshot().value("torrents").toObject().value(hash).toObject().value("state").toString();
+        };
+        legacy.commandTorrents(Command::Stop, hashes);
+        modern.commandTorrents(Command::Stop, hashes);
+        QTRY_COMPARE_WITH_TIMEOUT(state(oldServer), QStringLiteral("pausedUP"), 6000);
+        QTRY_COMPARE_WITH_TIMEOUT(state(modernServer), QStringLiteral("stoppedUP"), 6000);
+        legacy.commandTorrents(Command::Start, hashes);
+        modern.commandTorrents(Command::Start, hashes);
+        QTRY_COMPARE_WITH_TIMEOUT(state(oldServer), QStringLiteral("uploading"), 6000);
+        QTRY_COMPARE_WITH_TIMEOUT(state(modernServer), QStringLiteral("uploading"), 6000);
+        QCOMPARE(oldServer.commandsFor("/api/v2/torrents/resume"), 1);
+        QCOMPARE(oldServer.commandsFor("/api/v2/torrents/pause"), 1);
+        QCOMPARE(oldServer.commandsFor("/api/v2/torrents/start"), 0);
+        QCOMPARE(oldServer.commandsFor("/api/v2/torrents/stop"), 0);
+        QCOMPARE(modernServer.commandsFor("/api/v2/torrents/start"), 1);
+        QCOMPARE(modernServer.commandsFor("/api/v2/torrents/stop"), 1);
+        QCOMPARE(modernServer.commandsFor("/api/v2/torrents/resume"), 0);
+        QCOMPARE(modernServer.commandsFor("/api/v2/torrents/pause"), 0);
+        QCOMPARE(legacyErrors.size(), 0);
+        QCOMPARE(modernErrors.size(), 0);
+
+        // Absent operations fail locally; supported controls on the other
+        // authenticated session remain available and are not misrouted.
+        legacy.commandTorrents(Command::ForceReannounce, hashes);
+        legacy.manageTagDefinitions({"New tag"}, true);
+        legacy.changeTorrentTags(hashes, {}, false);
+        legacy.createAndAddTorrentTags(hashes, {"New tag"});
+        legacy.saveCategory("Music", QJsonObject{{"savePath", "/share/Music"}}, true);
+        legacy.saveCategory("Music", QJsonObject{{"savePath", "/share/Music"}}, false);
+        legacy.setTorrentSavePath(hashes, "/share/Music");
+        legacy.setTorrentDownloadPath(hashes, "/share/Incomplete");
+        legacy.requestTorrentExport(hash);
+        QCOMPARE(legacyErrors.size(), 9);
+        for (const auto *route : {"/api/v2/torrents/reannounce", "/api/v2/torrents/createTags",
+             "/api/v2/torrents/removeTags", "/api/v2/torrents/editCategory", "/api/v2/torrents/createCategory",
+             "/api/v2/torrents/setSavePath", "/api/v2/torrents/setDownloadPath"})
+            QCOMPARE(oldServer.commandsFor(route), 0);
+        QSignalSpy uncertain(&legacy, &Remote::RemoteSession::operationOutcomeUncertain);
+        legacy.setTorrentLocation(hashes, "/share/possibly-missing");
+        QTRY_COMPARE_WITH_TIMEOUT(uncertain.size(), 1, 6000);
+        QCOMPARE(oldServer.commandsFor("/api/v2/torrents/setLocation"), 1);
+        QVERIFY(uncertain.first().at(1).toString().contains("nonexistent"));
+        legacy.saveCategory("Music", {}, false);
+        QTRY_COMPARE_WITH_TIMEOUT(oldServer.commandsFor("/api/v2/torrents/createCategory"), 1, 6000);
+        modern.manageTagDefinitions({"New tag"}, true);
+        QTRY_COMPARE_WITH_TIMEOUT(modernServer.commandsFor("/api/v2/torrents/createTags"), 1, 6000);
+        modern.commandTorrents(Command::ForceReannounce, hashes);
+        QTRY_COMPARE_WITH_TIMEOUT(modernServer.commandsFor("/api/v2/torrents/reannounce"), 1, 6000);
+        modern.saveCategory("Music", QJsonObject{{"savePath", "/share/Music"}}, true);
+        QCOMPARE(modernErrors.size(), 1);
+        QCOMPARE(modernServer.commandsFor("/api/v2/torrents/editCategory"), 0);
+        modern.saveCategory("Music", QJsonObject{{"savePath", "/share/Music"},
+            {"downloadPathEnabled", "true"}, {"downloadPath", "/share/Incomplete"}}, true);
+        QTRY_COMPARE_WITH_TIMEOUT(modernServer.commandsFor("/api/v2/torrents/editCategory"), 1, 6000);
+        const QUrlQuery submitted(QString::fromUtf8(modernServer.lastCommandBody("/api/v2/torrents/editCategory")));
+        QCOMPARE(submitted.queryItemValue("savePath"), QStringLiteral("/share/Music"));
+        QCOMPARE(submitted.queryItemValue("downloadPathEnabled"), QStringLiteral("true"));
+        QCOMPARE(submitted.queryItemValue("downloadPath"), QStringLiteral("/share/Incomplete"));
+        QVERIFY(legacy.isConnected() && modern.isConnected());
     }
 
     void rejectedTorrentActionDoesNotDisconnectServer()

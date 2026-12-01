@@ -1866,8 +1866,11 @@ void MainWindow::updateTorrentActionState()
     m_ui->actionResumeSession->setVisible(paused);
     m_ui->actionResumeSession->setEnabled(sessionSupported && paused);
     m_ui->actionOpenDestinationFolder->setEnabled(selected);
-    for (QAction *action : {m_ui->actionDelete, m_ui->actionStart, m_ui->actionStop})
-        action->setEnabled(selected);
+    m_ui->actionDelete->setEnabled(selected);
+    const bool startStopSupported = ready && server->session->capabilities().status(
+        Remote::ServerCapabilities::Feature::TorrentStartStop) == Remote::ServerCapabilities::Status::Supported;
+    for (QAction *action : {m_ui->actionStart, m_ui->actionStop})
+        action->setEnabled(selected && startStopSupported);
     const bool queueing = ready && server->pane->queueingEnabled();
     bool incomplete = false;
     if (queueing && selected)
@@ -3337,8 +3340,15 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
                 QMessageBox::Yes | QMessageBox::No, QMessageBox::No) != QMessageBox::Yes)
                 return;
         }
-        if (groupValid())
-            session->saveCategory(dialog.categoryName(), fields, edit, initialSelection);
+        if (!groupValid()) return;
+        if (edit && !fields.isEmpty() && session->capabilities().categoryEditReplacesPaths()
+            && connection->pane->categoryDefinitions().value(name).toObject() != definition)
+        {
+            QMessageBox::warning(this, tr("Category changed"),
+                tr("The server updated this category while the dialog was open. Reopen it to avoid overwriting current paths."));
+            return;
+        }
+        session->saveCategory(dialog.categoryName(), fields, edit, initialSelection);
     };
     connect(connection->pane, &ServerPane::torrentNewCategoryRequested, this,
         [this, categoryEditor]() { categoryEditor(tr("New Category"), false, true); });
@@ -3697,6 +3707,11 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
             const auto &capabilities = connection->session->capabilities();
             connection->pane->sidebar()->setCategoryEditingReason(
                 capabilities.unavailableReason(Feature::SafeCategoryEditing));
+            connection->pane->setTorrentControlReasons(
+                capabilities.unavailableReason(Feature::TorrentStartStop),
+                capabilities.unavailableReason(Feature::TorrentReannounce),
+                capabilities.unavailableReason(Feature::TorrentTags),
+                capabilities.unavailableReason(Feature::TorrentExport));
             connection->pane->setLegacyV1TorrentId(capabilities.legacyV1TorrentId());
             connection->pane->setTrackerUrlEditingSupported(
                 connection->session->supportsTrackerUrlEditing(),
