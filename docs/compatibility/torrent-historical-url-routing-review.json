@@ -1,0 +1,1110 @@
+{
+  "schema": 1,
+  "status": "source-reviewed-partial",
+  "scope": "All 61 pre-5.2 locked releases, 27 distinct torrent controllers, 39 pre-5.0 session blobs and four historical standalone add managers (cross-linked from prior downloader review). All controllers inspected for direct add routing; all 39 session sources inspected for callback/submit references, transition bodies and all nine 4.1 session URL submit bodies. Four application anchor sources inspected for native versus headless routing; not exhaustive application/GUI override or downstream Qt scheduling coverage.",
+  "counts": {
+    "releases": 61,
+    "controller_blobs": 27,
+    "legacy_session_blobs": 39,
+    "add_manager_blobs": 4,
+    "application_samples": 4
+  },
+  "releases": [
+    {
+      "version": "4.1.0",
+      "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+      "controller_blob": "e4bd35d786a1b7ebb76a357483e90424b4ef8143",
+      "session_blob": "b8189d1266fcbd2ff90d2d000b1f9474715452a0",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.1.1",
+      "commit": "ea5a29018fba738223d0f1143ac97722e3ee9b5f",
+      "controller_blob": "2e991256f118fb94d1e24a22739c9dc37f58a91c",
+      "session_blob": "d5b8cdd0ce49644cdc43a200d6dbfaaf2451a0da",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.1.2",
+      "commit": "d1ebbcb35d8833dabcb5130609f2d37dec1b4f66",
+      "controller_blob": "cdb5fd0045a203cff46f35f42bb45e5f321b4739",
+      "session_blob": "3d8d8040ae5a0287805e858478266b7dd6d67867",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.1.3",
+      "commit": "a574c4a70a5a3293d2f6135952c301d930d23627",
+      "controller_blob": "0b23e1e948c9436f2990e7fdfd1daa2167918a85",
+      "session_blob": "441c0e5760e4d74ed95ce6bcb7c24e96821c83a4",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.1.4",
+      "commit": "0061b752001e2d5c60b88f736e46685a64ea6bb9",
+      "controller_blob": "660bcab8cb05b718eb4663c74d900b6b21af0680",
+      "session_blob": "d3f00b02b616bef8dd4f4000bdcf057d0b2ac7a5",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.1.5",
+      "commit": "3f0e0a319a6f4833b238842744ed1f37104fcd4c",
+      "controller_blob": "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+      "session_blob": "08ef4ec604e5c73d8a683774343c7a628d765c93",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.1.6",
+      "commit": "ea7e47d11328f408ba435bafaf618b483851c651",
+      "controller_blob": "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+      "session_blob": "2594d9b3c5d5cf2d3c1b0ca8f791d6301f177e66",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.1.7",
+      "commit": "05a82afeb6c927bfc0cda4fe8fb25ecc3faecd86",
+      "controller_blob": "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+      "session_blob": "3c2367150495516825a7d5c8db65fd4affa13cae",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.1.8",
+      "commit": "359b4649583564407628ebdac234a71c2f25e4dc",
+      "controller_blob": "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+      "session_blob": "3c2367150495516825a7d5c8db65fd4affa13cae",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.1.9",
+      "commit": "7825d8627f8be4682167bbe091870edad9dc33b6",
+      "controller_blob": "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+      "session_blob": "9bc5125ef7aeebd17cd52d97fe4c581ff307ff39",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.1.9.1",
+      "commit": "eea38e7c9ecb1e1df5e889cb42fc93d3f79d429f",
+      "controller_blob": "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+      "session_blob": "9bc5125ef7aeebd17cd52d97fe4c581ff307ff39",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.2.0",
+      "commit": "912b0767071f564646e9ced06a8382b0d67423b8",
+      "controller_blob": "cd7535344c1a5c33e3c44db03c73ffb608a7d0d6",
+      "session_blob": "1c4e854de919987b2843920ed2c44d99f996eb89",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.2.1",
+      "commit": "118af03534e5ded6d3c8323b5dbeeff57b177193",
+      "controller_blob": "258039465a6ee33a9fc0ceb905e5adaa8a87daca",
+      "session_blob": "a4cf15107b6c16158f7cdc1fc0548b4fd1a60a6a",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.2.2",
+      "commit": "3c17ad566c94a92b6beefae119db3da5cb26456e",
+      "controller_blob": "d5b92a57cff2f69c0be67a2c4f7a3b4b94f2cbb6",
+      "session_blob": "0115c232c5383f28c34eeff8a0241faba70a9d7b",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.2.3",
+      "commit": "29e9594859151b774ee5f2f18a989a91d541b6f2",
+      "controller_blob": "d5b92a57cff2f69c0be67a2c4f7a3b4b94f2cbb6",
+      "session_blob": "3b31b97e08e88da7ab91907b8599ed00d3a6debf",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.2.4",
+      "commit": "50f676c30507ece9fca6cc2bf61cf5fe79cf46c2",
+      "controller_blob": "d5b92a57cff2f69c0be67a2c4f7a3b4b94f2cbb6",
+      "session_blob": "9995f649d50cdd88e3ec3043aa00742021b3d528",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.2.5",
+      "commit": "2c65b796401f924d6889aadde958de3d2846bb4b",
+      "controller_blob": "d5b92a57cff2f69c0be67a2c4f7a3b4b94f2cbb6",
+      "session_blob": "1a3aaa33287f3c5b06961c8cc63581c548bde800",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.3.0",
+      "commit": "b925cffddb386b2ca10e58fc9c55d99721cfa2ff",
+      "controller_blob": "d969428b1fabdc9943f221b182c3e34ed876cd73",
+      "session_blob": "6c44bb8aa0b7a34fee506ac4dfcfcd5b35305d78",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.3.0.1",
+      "commit": "f09ee1b3986e51b9e0a63cefd361e9702a108a24",
+      "controller_blob": "d969428b1fabdc9943f221b182c3e34ed876cd73",
+      "session_blob": "6c44bb8aa0b7a34fee506ac4dfcfcd5b35305d78",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.3.1",
+      "commit": "587688634561b17229a6f5951478cbdd5ae0c128",
+      "controller_blob": "0ca427db36e2e4050de15ebbda553d8391efb139",
+      "session_blob": "81c61df5df688ec1f9176fce45bf7441a01cef0d",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.3.2",
+      "commit": "abb854a1e6309bec8ddbcccd7c550cd07c13c16e",
+      "controller_blob": "5e93fb4b334facea3e0b80bfb79ba5a563d63e30",
+      "session_blob": "dec17fafc5adeff0e16c287738a9ac9682ada49e",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.3.3",
+      "commit": "da0b276d5fc4582f40e6fc8f17883083d2662316",
+      "controller_blob": "e8149dd5b0e8cf8d8de256ffb813aaed6617b30e",
+      "session_blob": "087c0d34c92a0fbc393671070c9a1ed7f5f8092d",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.3.4",
+      "commit": "f7e6b964931c305c4a341c75e4b32e4e7b1443ce",
+      "controller_blob": "45edc13e194ae349585ca4bdb34289c730d5c417",
+      "session_blob": "99439a36050b272f7ee16f852ab6a3e7aec6cd3f",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.3.4.1",
+      "commit": "332b173e080aa2deb2933eb848298fd98b71514b",
+      "controller_blob": "45edc13e194ae349585ca4bdb34289c730d5c417",
+      "session_blob": "99439a36050b272f7ee16f852ab6a3e7aec6cd3f",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.3.5",
+      "commit": "063844ed44bffd3fbf2ac2792590ba47bf3fb78e",
+      "controller_blob": "98f65895c0338614e1cee2bf3f084cbb82b14f18",
+      "session_blob": "99439a36050b272f7ee16f852ab6a3e7aec6cd3f",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.3.6",
+      "commit": "ac8105c304b84c77b7b72fbf4547e7ad977d44fc",
+      "controller_blob": "98f65895c0338614e1cee2bf3f084cbb82b14f18",
+      "session_blob": "bd804bddf4e0f08fba3c7b9ce08597dc6adeafdf",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.3.7",
+      "commit": "0415c0c6f87d0093811f03c99d0e8cefe6945347",
+      "controller_blob": "8596b112f56ed92f7269d788cd7f2a4d4e4748fd",
+      "session_blob": "4cce40e92d52d9d700c48d9e5ea5fdb59192b76d",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.3.8",
+      "commit": "9392ce436db5e9ed4e5ce68d9fe1f279f0b89b9f",
+      "controller_blob": "8596b112f56ed92f7269d788cd7f2a4d4e4748fd",
+      "session_blob": "19aad6868007748bd86894b8b192f587af0994d6",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.3.9",
+      "commit": "01519b5e77d2a1e577ebc0c4291611fc37df0d4a",
+      "controller_blob": "8596b112f56ed92f7269d788cd7f2a4d4e4748fd",
+      "session_blob": "19aad6868007748bd86894b8b192f587af0994d6",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.4.0",
+      "commit": "b9164adb7ae933e81c278cd40d2c529848494e22",
+      "controller_blob": "46dc235281de29303f29b924e79bd47335d2fac5",
+      "session_blob": "20adfecb985c17fa424c5fb92d0a18f70332998e",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.4.1",
+      "commit": "4cb386af35bc81ff911c78a5b612857703f4af81",
+      "controller_blob": "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+      "session_blob": "eaf18588fa113b92fc67d8499c76f8a30e41d155",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.4.2",
+      "commit": "ede7c8acbb79c1c6627fa03e8402b89f47711f70",
+      "controller_blob": "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+      "session_blob": "d3cfcab3f7ff7c54c49327725c34723b59d3018d",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.4.3",
+      "commit": "9ed9ffcaf22f281b426cf0ccc524218631bf9bf1",
+      "controller_blob": "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+      "session_blob": "6aa665fcc95dd12e529a1cd52b1406e6556bc5a5",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.4.3.1",
+      "commit": "6c546df70bbbb5602ddb91fbbd0e3762e75472c3",
+      "controller_blob": "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+      "session_blob": "6aa665fcc95dd12e529a1cd52b1406e6556bc5a5",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.4.4",
+      "commit": "4a56c3f5df344c4984900352a800deefb504ae67",
+      "controller_blob": "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+      "session_blob": "ece6f6ee8c12a614c5eaac85f7af2e9cff148d89",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.4.5",
+      "commit": "f9811ec3b0f727562c6fa5376e8a43ca8c8c8fa3",
+      "controller_blob": "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+      "session_blob": "c19d68348c978cb4b612f043c6dd43bbd50dd901",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.5.0",
+      "commit": "480e3f02cae0ad7b2463e7e188867d747487c0bb",
+      "controller_blob": "72483e09d92c465ed797193bd8b822d0519e92be",
+      "session_blob": "9a5b3f44363208e7991e7327b6afcaf7a81fd7af",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.5.1",
+      "commit": "927732f1900efcc7a6102c605c513e9f4b7f6454",
+      "controller_blob": "6ede337e5f088f049ebe9aaf6473c936823e2aff",
+      "session_blob": "25a8adfa57451ac5c3900d48b572ae0140033207",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.5.2",
+      "commit": "97853f31f25bd427b7f821f16c8b1d7131842db8",
+      "controller_blob": "6080febeae322ea3a468711cea6c54fad3af14cf",
+      "session_blob": "59a1eec9d28a59f52d402f3419853a0b433132ac",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.5.3",
+      "commit": "04bd33e5b3754c7e070a9fa0cb5df294ac57b219",
+      "controller_blob": "6080febeae322ea3a468711cea6c54fad3af14cf",
+      "session_blob": "944322d9063727eedde3d775e8aa8d6208717ddb",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.5.4",
+      "commit": "c8763f08da080cd9a9ea22caafff999ee54cbaa2",
+      "controller_blob": "6080febeae322ea3a468711cea6c54fad3af14cf",
+      "session_blob": "944322d9063727eedde3d775e8aa8d6208717ddb",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.5.5",
+      "commit": "7d7097b024788814cf74b05ca6857d074467285e",
+      "controller_blob": "6080febeae322ea3a468711cea6c54fad3af14cf",
+      "session_blob": "6680ff95ada774285346df8ca663ac833b60bb10",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.6.0",
+      "commit": "7bc49423c7e6a69554a27b75fdc2f4ea7606ad84",
+      "controller_blob": "57799f9e4227fd14f66d5fda6c6bd756d1588fd0",
+      "session_blob": "aeaa546985c47759d085a194593a9b6ae2eff22c",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.6.1",
+      "commit": "92f810873a2ae2387ddcd82e657c7ba1741b0efe",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "session_blob": "e1011777c0573d8bd71e461534db944d5c173455",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.6.2",
+      "commit": "1773b1ea05d60ccdb2c5185e48410267c5245632",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "session_blob": "725ad773580e7ed1573169d5d28092a815b5df84",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.6.3",
+      "commit": "cfa7a6db46e8376273ec9ae833cf637fe7670b4e",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "session_blob": "730738dd24e2854fb84c0e9efb54a9b04e2ecd0a",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.6.4",
+      "commit": "785320e7f6a5e228caf817b01dca69da0b83a012",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "session_blob": "7ef150c0acbe05fc891ddee2ca563b3b989e3fb3",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.6.5",
+      "commit": "5e81347933adec219dab27a503f8dc9c4a1c522d",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "session_blob": "7ef150c0acbe05fc891ddee2ca563b3b989e3fb3",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.6.6",
+      "commit": "c01265c4cffe98db2ee2fba651f7f254ca8afbec",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "session_blob": "7ef150c0acbe05fc891ddee2ca563b3b989e3fb3",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.6.7",
+      "commit": "839bc696d066aca34ebd994ee1673c4b2d5afd7b",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "session_blob": "7ef150c0acbe05fc891ddee2ca563b3b989e3fb3",
+      "add_manager_blob": null
+    },
+    {
+      "version": "5.0.0",
+      "commit": "cce295faeb27ebf9d57498ac5e35490c845b9d4f",
+      "controller_blob": "74272921be72db88ea4bbe5f9c7764862b160fc1",
+      "session_blob": "17c704442871aefd83b1f2110985c92fead1f438",
+      "add_manager_blob": "a094dbd85acc15cffdf70b6f4059856a577532b0"
+    },
+    {
+      "version": "5.0.1",
+      "commit": "94136262a84293da0d8504724e7143df0d0baa12",
+      "controller_blob": "74272921be72db88ea4bbe5f9c7764862b160fc1",
+      "session_blob": "492bfac3b0421cae61e84c1188fe80fd00a7ce6a",
+      "add_manager_blob": "a4bfe8047b26477de3bb49030ef03fda17564728"
+    },
+    {
+      "version": "5.0.2",
+      "commit": "15b60912610d5a1e6712013079d3b2db4b78b85d",
+      "controller_blob": "74272921be72db88ea4bbe5f9c7764862b160fc1",
+      "session_blob": "295b6434b94a39a1b9f47aa7064d0321edee64f8",
+      "add_manager_blob": "ce446a72b7392b691d0d49cf9d7fd07b0e9b9ea4"
+    },
+    {
+      "version": "5.0.3",
+      "commit": "0188e11dd7ece1ee8b6004145c4437d7455745d4",
+      "controller_blob": "74272921be72db88ea4bbe5f9c7764862b160fc1",
+      "session_blob": "edd6cc69607b4c582e0c1bafced78f7b4c8dd1f1",
+      "add_manager_blob": "ce446a72b7392b691d0d49cf9d7fd07b0e9b9ea4"
+    },
+    {
+      "version": "5.0.4",
+      "commit": "100ee5dbe0eacfff30147ad1ee666d5c5eb35eb5",
+      "controller_blob": "0a0bc884c41c56c7692dfe2fb0796d606a399fe6",
+      "session_blob": "edd6cc69607b4c582e0c1bafced78f7b4c8dd1f1",
+      "add_manager_blob": "ce446a72b7392b691d0d49cf9d7fd07b0e9b9ea4"
+    },
+    {
+      "version": "5.0.5",
+      "commit": "4b794a9930435a8c011601365667b9f7de9d1e64",
+      "controller_blob": "0a0bc884c41c56c7692dfe2fb0796d606a399fe6",
+      "session_blob": "edd6cc69607b4c582e0c1bafced78f7b4c8dd1f1",
+      "add_manager_blob": "ce446a72b7392b691d0d49cf9d7fd07b0e9b9ea4"
+    },
+    {
+      "version": "5.1.0",
+      "commit": "da87be2b12893dfb769df8124afeb064f099dc71",
+      "controller_blob": "324bb89d6fbad27e72809d87099018d9ea8b2e1c",
+      "session_blob": "4dee5a91142ffdb08f5b0e871fd0a41a65439159",
+      "add_manager_blob": "ce446a72b7392b691d0d49cf9d7fd07b0e9b9ea4"
+    },
+    {
+      "version": "5.1.1",
+      "commit": "ea9f3800ce70ded6db66b2c9f0d2f0513399e969",
+      "controller_blob": "39e536867fd72613fe2ee502294cca770ad4ffee",
+      "session_blob": "da1419f49a19c3aab38723979c08f0400bf5b7ad",
+      "add_manager_blob": "14332098a45b311da7a9a8b274da38486e11f4b0"
+    },
+    {
+      "version": "5.1.2",
+      "commit": "202ff8a099cfc1ca9421e7d30944b3c58a4a47cd",
+      "controller_blob": "39e536867fd72613fe2ee502294cca770ad4ffee",
+      "session_blob": "da1419f49a19c3aab38723979c08f0400bf5b7ad",
+      "add_manager_blob": "14332098a45b311da7a9a8b274da38486e11f4b0"
+    },
+    {
+      "version": "5.1.3",
+      "commit": "6ede4e49ff1432ade8a75d37daf076b6000e2a57",
+      "controller_blob": "39e536867fd72613fe2ee502294cca770ad4ffee",
+      "session_blob": "b18c4ee8b7eea3976099e55c8d8b00db2cedd1c4",
+      "add_manager_blob": "14332098a45b311da7a9a8b274da38486e11f4b0"
+    },
+    {
+      "version": "5.1.4",
+      "commit": "33e5e772200b5e2f9d23af8870ce7436ec216faa",
+      "controller_blob": "39e536867fd72613fe2ee502294cca770ad4ffee",
+      "session_blob": "b18c4ee8b7eea3976099e55c8d8b00db2cedd1c4",
+      "add_manager_blob": "14332098a45b311da7a9a8b274da38486e11f4b0"
+    }
+  ],
+  "sources": {
+    "controller": [
+      {
+        "blob": "e4bd35d786a1b7ebb76a357483e90424b4ef8143",
+        "add_action": [
+          453,
+          519
+        ],
+        "url_submit": 501,
+        "upload_submit": 512,
+        "url_target": "session"
+      },
+      {
+        "blob": "2e991256f118fb94d1e24a22739c9dc37f58a91c",
+        "add_action": [
+          455,
+          521
+        ],
+        "url_submit": 503,
+        "upload_submit": 514,
+        "url_target": "session"
+      },
+      {
+        "blob": "cdb5fd0045a203cff46f35f42bb45e5f321b4739",
+        "add_action": [
+          455,
+          521
+        ],
+        "url_submit": 503,
+        "upload_submit": 514,
+        "url_target": "session"
+      },
+      {
+        "blob": "0b23e1e948c9436f2990e7fdfd1daa2167918a85",
+        "add_action": [
+          455,
+          521
+        ],
+        "url_submit": 503,
+        "upload_submit": 514,
+        "url_target": "session"
+      },
+      {
+        "blob": "660bcab8cb05b718eb4663c74d900b6b21af0680",
+        "add_action": [
+          457,
+          523
+        ],
+        "url_submit": 505,
+        "upload_submit": 516,
+        "url_target": "session"
+      },
+      {
+        "blob": "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+        "add_action": [
+          527,
+          595
+        ],
+        "url_submit": 577,
+        "upload_submit": 588,
+        "url_target": "session"
+      },
+      {
+        "blob": "cd7535344c1a5c33e3c44db03c73ffb608a7d0d6",
+        "add_action": [
+          537,
+          605
+        ],
+        "url_submit": 587,
+        "upload_submit": 598,
+        "url_target": "session"
+      },
+      {
+        "blob": "258039465a6ee33a9fc0ceb905e5adaa8a87daca",
+        "add_action": [
+          537,
+          605
+        ],
+        "url_submit": 587,
+        "upload_submit": 598,
+        "url_target": "session"
+      },
+      {
+        "blob": "d5b92a57cff2f69c0be67a2c4f7a3b4b94f2cbb6",
+        "add_action": [
+          537,
+          605
+        ],
+        "url_submit": 587,
+        "upload_submit": 598,
+        "url_target": "session"
+      },
+      {
+        "blob": "d969428b1fabdc9943f221b182c3e34ed876cd73",
+        "add_action": [
+          539,
+          607
+        ],
+        "url_submit": 589,
+        "upload_submit": 600,
+        "url_target": "session"
+      },
+      {
+        "blob": "0ca427db36e2e4050de15ebbda553d8391efb139",
+        "add_action": [
+          559,
+          634
+        ],
+        "url_submit": 614,
+        "upload_submit": 627,
+        "url_target": "session"
+      },
+      {
+        "blob": "5e93fb4b334facea3e0b80bfb79ba5a563d63e30",
+        "add_action": [
+          601,
+          682
+        ],
+        "url_submit": 662,
+        "upload_submit": 675,
+        "url_target": "session"
+      },
+      {
+        "blob": "e8149dd5b0e8cf8d8de256ffb813aaed6617b30e",
+        "add_action": [
+          600,
+          680
+        ],
+        "url_submit": 660,
+        "upload_submit": 673,
+        "url_target": "session"
+      },
+      {
+        "blob": "45edc13e194ae349585ca4bdb34289c730d5c417",
+        "add_action": [
+          603,
+          688
+        ],
+        "url_submit": 668,
+        "upload_submit": 681,
+        "url_target": "session"
+      },
+      {
+        "blob": "98f65895c0338614e1cee2bf3f084cbb82b14f18",
+        "add_action": [
+          632,
+          717
+        ],
+        "url_submit": 697,
+        "upload_submit": 710,
+        "url_target": "session"
+      },
+      {
+        "blob": "8596b112f56ed92f7269d788cd7f2a4d4e4748fd",
+        "add_action": [
+          629,
+          714
+        ],
+        "url_submit": 694,
+        "upload_submit": 707,
+        "url_target": "session"
+      },
+      {
+        "blob": "46dc235281de29303f29b924e79bd47335d2fac5",
+        "add_action": [
+          640,
+          729
+        ],
+        "url_submit": 709,
+        "upload_submit": 722,
+        "url_target": "session"
+      },
+      {
+        "blob": "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+        "add_action": [
+          640,
+          729
+        ],
+        "url_submit": 709,
+        "upload_submit": 722,
+        "url_target": "session"
+      },
+      {
+        "blob": "72483e09d92c465ed797193bd8b822d0519e92be",
+        "add_action": [
+          647,
+          743
+        ],
+        "url_submit": 722,
+        "upload_submit": 736,
+        "url_target": "session"
+      },
+      {
+        "blob": "6ede337e5f088f049ebe9aaf6473c936823e2aff",
+        "add_action": [
+          656,
+          752
+        ],
+        "url_submit": 731,
+        "upload_submit": 745,
+        "url_target": "session"
+      },
+      {
+        "blob": "6080febeae322ea3a468711cea6c54fad3af14cf",
+        "add_action": [
+          656,
+          752
+        ],
+        "url_submit": 731,
+        "upload_submit": 745,
+        "url_target": "session"
+      },
+      {
+        "blob": "57799f9e4227fd14f66d5fda6c6bd756d1588fd0",
+        "add_action": [
+          656,
+          756
+        ],
+        "url_submit": 735,
+        "upload_submit": 749,
+        "url_target": "session"
+      },
+      {
+        "blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+        "add_action": [
+          661,
+          761
+        ],
+        "url_submit": 740,
+        "upload_submit": 754,
+        "url_target": "session"
+      },
+      {
+        "blob": "74272921be72db88ea4bbe5f9c7764862b160fc1",
+        "add_action": [
+          693,
+          806
+        ],
+        "url_submit": 785,
+        "upload_submit": 794,
+        "url_target": "application-add-manager"
+      },
+      {
+        "blob": "0a0bc884c41c56c7692dfe2fb0796d606a399fe6",
+        "add_action": [
+          693,
+          806
+        ],
+        "url_submit": 785,
+        "upload_submit": 794,
+        "url_target": "application-add-manager"
+      },
+      {
+        "blob": "324bb89d6fbad27e72809d87099018d9ea8b2e1c",
+        "add_action": [
+          811,
+          906
+        ],
+        "url_submit": 885,
+        "upload_submit": 894,
+        "url_target": "application-add-manager"
+      },
+      {
+        "blob": "39e536867fd72613fe2ee502294cca770ad4ffee",
+        "add_action": [
+          811,
+          906
+        ],
+        "url_submit": 885,
+        "upload_submit": 894,
+        "url_target": "application-add-manager"
+      }
+    ],
+    "session": [
+      {
+        "blob": "b8189d1266fcbd2ff90d2d000b1f9474715452a0",
+        "completion": 1842,
+        "download": 2077,
+        "store_params": 2081,
+        "separate_failure": 1831,
+        "profile": "legacy-temp-file",
+        "early_url_false": true
+      },
+      {
+        "blob": "d5b8cdd0ce49644cdc43a200d6dbfaaf2451a0da",
+        "completion": 1847,
+        "download": 2082,
+        "store_params": 2087,
+        "separate_failure": 1836,
+        "profile": "legacy-temp-file",
+        "early_url_false": true
+      },
+      {
+        "blob": "3d8d8040ae5a0287805e858478266b7dd6d67867",
+        "completion": 1852,
+        "download": 2093,
+        "store_params": 2098,
+        "separate_failure": 1841,
+        "profile": "legacy-byte-signals",
+        "early_url_false": true
+      },
+      {
+        "blob": "441c0e5760e4d74ed95ce6bcb7c24e96821c83a4",
+        "completion": 1844,
+        "download": 2093,
+        "store_params": 2098,
+        "separate_failure": 1833,
+        "profile": "legacy-byte-signals",
+        "early_url_false": true
+      },
+      {
+        "blob": "d3f00b02b616bef8dd4f4000bdcf057d0b2ac7a5",
+        "completion": 1848,
+        "download": 2097,
+        "store_params": 2102,
+        "separate_failure": 1837,
+        "profile": "legacy-byte-signals",
+        "early_url_false": false
+      },
+      {
+        "blob": "08ef4ec604e5c73d8a683774343c7a628d765c93",
+        "completion": 1854,
+        "download": 2103,
+        "store_params": 2108,
+        "separate_failure": 1843,
+        "profile": "legacy-byte-signals",
+        "early_url_false": false
+      },
+      {
+        "blob": "2594d9b3c5d5cf2d3c1b0ca8f791d6301f177e66",
+        "completion": 1854,
+        "download": 2103,
+        "store_params": 2108,
+        "separate_failure": 1843,
+        "profile": "legacy-byte-signals",
+        "early_url_false": false
+      },
+      {
+        "blob": "3c2367150495516825a7d5c8db65fd4affa13cae",
+        "completion": 1854,
+        "download": 2109,
+        "store_params": 2114,
+        "separate_failure": 1843,
+        "profile": "legacy-byte-signals",
+        "early_url_false": false
+      },
+      {
+        "blob": "9bc5125ef7aeebd17cd52d97fe4c581ff307ff39",
+        "completion": 1854,
+        "download": 2109,
+        "store_params": 2114,
+        "separate_failure": 1843,
+        "profile": "legacy-byte-signals",
+        "early_url_false": false
+      },
+      {
+        "blob": "1c4e854de919987b2843920ed2c44d99f996eb89",
+        "completion": 1685,
+        "download": 1941,
+        "store_params": 1943,
+        "separate_failure": null,
+        "profile": "unified-result-impl",
+        "early_url_false": false
+      },
+      {
+        "blob": "a4cf15107b6c16158f7cdc1fc0548b4fd1a60a6a",
+        "completion": 1692,
+        "download": 1948,
+        "store_params": 1950,
+        "separate_failure": null,
+        "profile": "unified-result-impl",
+        "early_url_false": false
+      },
+      {
+        "blob": "0115c232c5383f28c34eeff8a0241faba70a9d7b",
+        "completion": 1704,
+        "download": 1971,
+        "store_params": 1973,
+        "separate_failure": null,
+        "profile": "unified-result-impl",
+        "early_url_false": false
+      },
+      {
+        "blob": "3b31b97e08e88da7ab91907b8599ed00d3a6debf",
+        "completion": 1770,
+        "download": 2037,
+        "store_params": 2039,
+        "separate_failure": null,
+        "profile": "unified-result-impl",
+        "early_url_false": false
+      },
+      {
+        "blob": "9995f649d50cdd88e3ec3043aa00742021b3d528",
+        "completion": 1764,
+        "download": 2036,
+        "store_params": 2038,
+        "separate_failure": null,
+        "profile": "unified-result-impl",
+        "early_url_false": false
+      },
+      {
+        "blob": "1a3aaa33287f3c5b06961c8cc63581c548bde800",
+        "completion": 1767,
+        "download": 2039,
+        "store_params": 2041,
+        "separate_failure": null,
+        "profile": "unified-result-impl",
+        "early_url_false": false
+      },
+      {
+        "blob": "6c44bb8aa0b7a34fee506ac4dfcfcd5b35305d78",
+        "completion": 1672,
+        "download": 1935,
+        "store_params": 1937,
+        "separate_failure": null,
+        "profile": "unified-result-overload",
+        "early_url_false": false
+      },
+      {
+        "blob": "81c61df5df688ec1f9176fce45bf7441a01cef0d",
+        "completion": 1751,
+        "download": 2037,
+        "store_params": 2039,
+        "separate_failure": null,
+        "profile": "unified-result-overload",
+        "early_url_false": false
+      },
+      {
+        "blob": "dec17fafc5adeff0e16c287738a9ac9682ada49e",
+        "completion": 1708,
+        "download": 2019,
+        "store_params": 2021,
+        "separate_failure": null,
+        "profile": "unified-result-overload",
+        "early_url_false": false
+      },
+      {
+        "blob": "087c0d34c92a0fbc393671070c9a1ed7f5f8092d",
+        "completion": 1707,
+        "download": 2018,
+        "store_params": 2020,
+        "separate_failure": null,
+        "profile": "unified-result-overload",
+        "early_url_false": false
+      },
+      {
+        "blob": "99439a36050b272f7ee16f852ab6a3e7aec6cd3f",
+        "completion": 1716,
+        "download": 2045,
+        "store_params": 2047,
+        "separate_failure": null,
+        "profile": "unified-result-overload",
+        "early_url_false": false
+      },
+      {
+        "blob": "bd804bddf4e0f08fba3c7b9ce08597dc6adeafdf",
+        "completion": 1714,
+        "download": 2043,
+        "store_params": 2045,
+        "separate_failure": null,
+        "profile": "unified-result-overload",
+        "early_url_false": false
+      },
+      {
+        "blob": "4cce40e92d52d9d700c48d9e5ea5fdb59192b76d",
+        "completion": 1714,
+        "download": 2043,
+        "store_params": 2045,
+        "separate_failure": null,
+        "profile": "unified-result-overload",
+        "early_url_false": false
+      },
+      {
+        "blob": "19aad6868007748bd86894b8b192f587af0994d6",
+        "completion": 1717,
+        "download": 2046,
+        "store_params": 2048,
+        "separate_failure": null,
+        "profile": "unified-result-overload",
+        "early_url_false": false
+      },
+      {
+        "blob": "20adfecb985c17fa424c5fb92d0a18f70332998e",
+        "completion": 1694,
+        "download": 2015,
+        "store_params": 2017,
+        "separate_failure": null,
+        "profile": "checked-parse",
+        "early_url_false": false
+      },
+      {
+        "blob": "eaf18588fa113b92fc67d8499c76f8a30e41d155",
+        "completion": 1708,
+        "download": 2029,
+        "store_params": 2031,
+        "separate_failure": null,
+        "profile": "checked-parse",
+        "early_url_false": false
+      },
+      {
+        "blob": "d3cfcab3f7ff7c54c49327725c34723b59d3018d",
+        "completion": 1707,
+        "download": 2028,
+        "store_params": 2030,
+        "separate_failure": null,
+        "profile": "checked-parse",
+        "early_url_false": false
+      },
+      {
+        "blob": "6aa665fcc95dd12e529a1cd52b1406e6556bc5a5",
+        "completion": 1708,
+        "download": 2029,
+        "store_params": 2031,
+        "separate_failure": null,
+        "profile": "checked-parse",
+        "early_url_false": false
+      },
+      {
+        "blob": "ece6f6ee8c12a614c5eaac85f7af2e9cff148d89",
+        "completion": 1708,
+        "download": 2029,
+        "store_params": 2031,
+        "separate_failure": null,
+        "profile": "checked-parse",
+        "early_url_false": false
+      },
+      {
+        "blob": "c19d68348c978cb4b612f043c6dd43bbd50dd901",
+        "completion": 1708,
+        "download": 2029,
+        "store_params": 2031,
+        "separate_failure": null,
+        "profile": "checked-parse",
+        "early_url_false": false
+      },
+      {
+        "blob": "9a5b3f44363208e7991e7327b6afcaf7a81fd7af",
+        "completion": 2131,
+        "download": 2493,
+        "store_params": 2495,
+        "separate_failure": null,
+        "profile": "checked-parse",
+        "early_url_false": false
+      },
+      {
+        "blob": "25a8adfa57451ac5c3900d48b572ae0140033207",
+        "completion": 2128,
+        "download": 2466,
+        "store_params": 2468,
+        "separate_failure": null,
+        "profile": "checked-parse",
+        "early_url_false": false
+      },
+      {
+        "blob": "59a1eec9d28a59f52d402f3419853a0b433132ac",
+        "completion": 2104,
+        "download": 2440,
+        "store_params": 2442,
+        "separate_failure": null,
+        "profile": "checked-parse",
+        "early_url_false": false
+      },
+      {
+        "blob": "944322d9063727eedde3d775e8aa8d6208717ddb",
+        "completion": 2106,
+        "download": 2442,
+        "store_params": 2444,
+        "separate_failure": null,
+        "profile": "checked-parse",
+        "early_url_false": false
+      },
+      {
+        "blob": "6680ff95ada774285346df8ca663ac833b60bb10",
+        "completion": 2106,
+        "download": 2442,
+        "store_params": 2444,
+        "separate_failure": null,
+        "profile": "checked-parse",
+        "early_url_false": false
+      },
+      {
+        "blob": "aeaa546985c47759d085a194593a9b6ae2eff22c",
+        "completion": 2279,
+        "download": 2621,
+        "store_params": 2623,
+        "separate_failure": null,
+        "profile": "checked-parse-configurable-limit",
+        "early_url_false": false
+      },
+      {
+        "blob": "e1011777c0573d8bd71e461534db944d5c173455",
+        "completion": 2279,
+        "download": 2626,
+        "store_params": 2628,
+        "separate_failure": null,
+        "profile": "checked-parse-configurable-limit",
+        "early_url_false": false
+      },
+      {
+        "blob": "725ad773580e7ed1573169d5d28092a815b5df84",
+        "completion": 2281,
+        "download": 2628,
+        "store_params": 2630,
+        "separate_failure": null,
+        "profile": "checked-parse-configurable-limit",
+        "early_url_false": false
+      },
+      {
+        "blob": "730738dd24e2854fb84c0e9efb54a9b04e2ecd0a",
+        "completion": 2281,
+        "download": 2628,
+        "store_params": 2630,
+        "separate_failure": null,
+        "profile": "checked-parse-configurable-limit",
+        "early_url_false": false
+      },
+      {
+        "blob": "7ef150c0acbe05fc891ddee2ca563b3b989e3fb3",
+        "completion": 2281,
+        "download": 2628,
+        "store_params": 2630,
+        "separate_failure": null,
+        "profile": "checked-parse-configurable-limit",
+        "early_url_false": false
+      }
+    ]
+  },
+  "application_samples": [
+    {
+      "version": "4.1.0",
+      "blob": "c92146c7d7caa1c79132da6c7aea4de454162580",
+      "session_submit": 477
+    },
+    {
+      "version": "4.6.7",
+      "blob": "3026b69b1a358cdc2b01a90029af2baa984051cb",
+      "session_submit": 765
+    },
+    {
+      "version": "5.0.0",
+      "blob": "1d10731ed44a983b4a7e6ae57d7941cdeb7fd375",
+      "gui_submit": 803,
+      "nox_submit": 806,
+      "manager_create": 871
+    },
+    {
+      "version": "5.1.4",
+      "blob": "cfb0dbd18b0e797b85906e987d12fb0594e2891a",
+      "gui_submit": 826,
+      "nox_submit": 829,
+      "manager_create": 894
+    }
+  ],
+  "findings": [
+    "All 23 pre-5.0 torrent controllers call Session::instance()->addTorrent for URL and uploaded descriptors and aggregate immediate boolean results. All four 5.0–5.1 controller blobs instead route URL through app()->addTorrentManager()->addTorrent while upload still invokes Session directly. Native application anchor sources show headless direct session submission in the earlier examples and manager creation plus separate GUI and nox submit branches in 5.0/5.1. The direct Web API path does not request a native GUI add dialog; full GUI override bodies are not established.",
+    "Critical historical exception: 4.1.0–4.1.3 URL branches start the downloader, connect completion callbacks, store add parameters, then fall through to return false. 4.1.4–4.1.9.1 explicitly return true after scheduling. Every distinct 4.1 session URL add body was inspected. A recognized URL-only add on 4.1.0–4.1.3 can therefore return HTTP 200 Fails. while the daemon is downloading and may add the torrent later. Magnet and multipart branches have separate return behavior. Mixed source response is aggregate. This is source-established, not a live reproduction.",
+    "4.1.0–4.1.1 receive temporary file path, call addTorrent_impl and explicitly forceRemove the temporary file; 4.1.2 switches to byte completion. Separate failure signal only emits downloadFromUrlFailed in inspected transition bodies, without taking pending map entry. 4.2 unified result dispatch consumes parameters for successful bytes or magnet, emits failure for ordinary error, and 4.3.0 routes through addTorrent overloads and emits download-finished for magnet too. 4.4.0 adds explicit checked descriptor parsing, logs parse failure, and takes the map entry only on valid load. 4.6.0 uses configured torrent-file size limit and proxy preference. Callback source-map bookkeeping does not itself guarantee an accepted transfer.",
+    "Repeated same-source requests can overwrite pending parameters because legacy URL branches store by URL and do not distinguish generation. Failure or parse-failure can leave a map entry in reviewed bodies. Do not infer race reproduction or safe retries. The standalone modern manager takes parameters before switching status; 5.2.4 pending duplicate guard was reviewed previously.",
+    "Current client RemoteSession.cpp at audited master 2da2b9a108acba13c8c66a4d58f59ddff6b4c3f1 lines 1094–1097 rejects every 200 Fails. add response with no-new-torrents-accepted text. This is too definitive for the source-proven 4.1.0–4.1.3 URL branch. Follow-up runtime fix should be narrow, version/source aware, preserve rejection for multipart/magnet and newer servers, distinguish uncertain outcome from success, and exercise functional workflows. Do not change runtime in this evidence checkpoint."
+  ],
+  "client_policy": [
+    "Never automatically retry a URL add based only on legacy Fails. or transport uncertainty. For affected server versions surface ambiguous submission outcome and reconcile transfer sync before offering retry.",
+    "Do not claim actual addition based on URL download-finished signal, aggregate Ok. or HTTP acceptance. Preserve local original files unless confirmed and explicitly authorized.",
+    "Maintain per-server capability and independent TLS verification; keep unsupported metadata preflight distinct from ordinary URL submission."
+  ],
+  "pending": [
+    "Implement and test narrowly scoped legacy URL-add ambiguity handling in client (4.1.0–4.1.3) before closing this subsystem; live isolated 4.1.0 URL-only Fails. fixture remains pending.",
+    "Full historical native GUI override and application branch audit, exact Qt callback order, remaining source map cleanup paths and live compatibility verification. No runtime changes in this checkpoint."
+  ]
+}
