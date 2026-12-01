@@ -1,0 +1,821 @@
+{
+  "schema": 1,
+  "status": "source-reviewed-partial",
+  "scope": "All 61 pre-5.2 locked releases, in ascending order; tree identities for manager, handler (including relocated private implementation), and standalone AddTorrentManager. All 19 distinct manager, 12 handler and four standalone add manager sources inspected for direct entry, SSL, redirect, size and completion references; selected method bodies reviewed for transitions. Not a complete transitive Qt network or legacy Web API-to-session callback audit.",
+  "paths": {
+    "manager": "src/base/net/downloadmanager.cpp",
+    "add_manager": "src/base/addtorrentmanager.cpp"
+  },
+  "counts": {
+    "releases": 61,
+    "manager_blobs": 19,
+    "handler_blobs": 12,
+    "add_manager_blobs": 4
+  },
+  "releases": [
+    {
+      "version": "4.1.0",
+      "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+      "manager_blob": "7abc7ebcc4917d84e2d6529e13d23136f73420e2",
+      "handler_blob": "e6c25b370099e9ad7b27851ef4a198c9bb2e59cd",
+      "handler_path": "src/base/net/downloadhandler.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.1.1",
+      "commit": "ea5a29018fba738223d0f1143ac97722e3ee9b5f",
+      "manager_blob": "5194deaaece14eb7fd50ca633a1eced3173e16b6",
+      "handler_blob": "d03e1b696c6fbe354e58361420902b1072e9a48c",
+      "handler_path": "src/base/net/downloadhandler.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.1.2",
+      "commit": "d1ebbcb35d8833dabcb5130609f2d37dec1b4f66",
+      "manager_blob": "92a038a7feaab911713e03ac36fae92fcd639b2c",
+      "handler_blob": "7cce44e2a6636f4641f38882185bb2352cbec778",
+      "handler_path": "src/base/net/downloadhandler.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.1.3",
+      "commit": "a574c4a70a5a3293d2f6135952c301d930d23627",
+      "manager_blob": "66a74bcc1b551144c1221c423bf6be7e59dbbf36",
+      "handler_blob": "7cce44e2a6636f4641f38882185bb2352cbec778",
+      "handler_path": "src/base/net/downloadhandler.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.1.4",
+      "commit": "0061b752001e2d5c60b88f736e46685a64ea6bb9",
+      "manager_blob": "66a74bcc1b551144c1221c423bf6be7e59dbbf36",
+      "handler_blob": "7cce44e2a6636f4641f38882185bb2352cbec778",
+      "handler_path": "src/base/net/downloadhandler.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.1.5",
+      "commit": "3f0e0a319a6f4833b238842744ed1f37104fcd4c",
+      "manager_blob": "a61e102cd2f368b024b0a124f89b3077be3b8e64",
+      "handler_blob": "7cce44e2a6636f4641f38882185bb2352cbec778",
+      "handler_path": "src/base/net/downloadhandler.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.1.6",
+      "commit": "ea7e47d11328f408ba435bafaf618b483851c651",
+      "manager_blob": "a61e102cd2f368b024b0a124f89b3077be3b8e64",
+      "handler_blob": "7cce44e2a6636f4641f38882185bb2352cbec778",
+      "handler_path": "src/base/net/downloadhandler.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.1.7",
+      "commit": "05a82afeb6c927bfc0cda4fe8fb25ecc3faecd86",
+      "manager_blob": "a34fa7f1b31a8a29e054f8c535444665e1473a0d",
+      "handler_blob": "7cce44e2a6636f4641f38882185bb2352cbec778",
+      "handler_path": "src/base/net/downloadhandler.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.1.8",
+      "commit": "359b4649583564407628ebdac234a71c2f25e4dc",
+      "manager_blob": "a34fa7f1b31a8a29e054f8c535444665e1473a0d",
+      "handler_blob": "7cce44e2a6636f4641f38882185bb2352cbec778",
+      "handler_path": "src/base/net/downloadhandler.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.1.9",
+      "commit": "7825d8627f8be4682167bbe091870edad9dc33b6",
+      "manager_blob": "a34fa7f1b31a8a29e054f8c535444665e1473a0d",
+      "handler_blob": "7cce44e2a6636f4641f38882185bb2352cbec778",
+      "handler_path": "src/base/net/downloadhandler.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.1.9.1",
+      "commit": "eea38e7c9ecb1e1df5e889cb42fc93d3f79d429f",
+      "manager_blob": "a34fa7f1b31a8a29e054f8c535444665e1473a0d",
+      "handler_blob": "7cce44e2a6636f4641f38882185bb2352cbec778",
+      "handler_path": "src/base/net/downloadhandler.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.2.0",
+      "commit": "912b0767071f564646e9ced06a8382b0d67423b8",
+      "manager_blob": "ad6725a94ab9f34dbd9e8abaa06c698d405f71b0",
+      "handler_blob": "5f76b1db75568825be1c2f8dc76d583e69d63f93",
+      "handler_path": "src/base/net/private/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.2.1",
+      "commit": "118af03534e5ded6d3c8323b5dbeeff57b177193",
+      "manager_blob": "ad6725a94ab9f34dbd9e8abaa06c698d405f71b0",
+      "handler_blob": "5f76b1db75568825be1c2f8dc76d583e69d63f93",
+      "handler_path": "src/base/net/private/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.2.2",
+      "commit": "3c17ad566c94a92b6beefae119db3da5cb26456e",
+      "manager_blob": "0b90edc363200b4544afe6d635a2e0d828f6225f",
+      "handler_blob": "faf88363a11ea2ae4b87b6a531628f79a8b7a06a",
+      "handler_path": "src/base/net/private/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.2.3",
+      "commit": "29e9594859151b774ee5f2f18a989a91d541b6f2",
+      "manager_blob": "0b90edc363200b4544afe6d635a2e0d828f6225f",
+      "handler_blob": "699392381e797119e52b6bcfbdfdc9314fd66b3f",
+      "handler_path": "src/base/net/private/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.2.4",
+      "commit": "50f676c30507ece9fca6cc2bf61cf5fe79cf46c2",
+      "manager_blob": "f25e71a159b5211c800b7cf461440c56888ff063",
+      "handler_blob": "699392381e797119e52b6bcfbdfdc9314fd66b3f",
+      "handler_path": "src/base/net/private/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.2.5",
+      "commit": "2c65b796401f924d6889aadde958de3d2846bb4b",
+      "manager_blob": "f25e71a159b5211c800b7cf461440c56888ff063",
+      "handler_blob": "699392381e797119e52b6bcfbdfdc9314fd66b3f",
+      "handler_path": "src/base/net/private/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.3.0",
+      "commit": "b925cffddb386b2ca10e58fc9c55d99721cfa2ff",
+      "manager_blob": "a14540530757bbc263a3b255d4b07d14c999d172",
+      "handler_blob": "699392381e797119e52b6bcfbdfdc9314fd66b3f",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.3.0.1",
+      "commit": "f09ee1b3986e51b9e0a63cefd361e9702a108a24",
+      "manager_blob": "a14540530757bbc263a3b255d4b07d14c999d172",
+      "handler_blob": "699392381e797119e52b6bcfbdfdc9314fd66b3f",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.3.1",
+      "commit": "587688634561b17229a6f5951478cbdd5ae0c128",
+      "manager_blob": "71fbf9f1218703f259afe377042cd5e1bf583782",
+      "handler_blob": "b5b9a2ed0a72187412e88699b8790c6bcc5d17bc",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.3.2",
+      "commit": "abb854a1e6309bec8ddbcccd7c550cd07c13c16e",
+      "manager_blob": "71fbf9f1218703f259afe377042cd5e1bf583782",
+      "handler_blob": "b5b9a2ed0a72187412e88699b8790c6bcc5d17bc",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.3.3",
+      "commit": "da0b276d5fc4582f40e6fc8f17883083d2662316",
+      "manager_blob": "71fbf9f1218703f259afe377042cd5e1bf583782",
+      "handler_blob": "b5b9a2ed0a72187412e88699b8790c6bcc5d17bc",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.3.4",
+      "commit": "f7e6b964931c305c4a341c75e4b32e4e7b1443ce",
+      "manager_blob": "71fbf9f1218703f259afe377042cd5e1bf583782",
+      "handler_blob": "b5b9a2ed0a72187412e88699b8790c6bcc5d17bc",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.3.4.1",
+      "commit": "332b173e080aa2deb2933eb848298fd98b71514b",
+      "manager_blob": "71fbf9f1218703f259afe377042cd5e1bf583782",
+      "handler_blob": "b5b9a2ed0a72187412e88699b8790c6bcc5d17bc",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.3.5",
+      "commit": "063844ed44bffd3fbf2ac2792590ba47bf3fb78e",
+      "manager_blob": "71fbf9f1218703f259afe377042cd5e1bf583782",
+      "handler_blob": "b5b9a2ed0a72187412e88699b8790c6bcc5d17bc",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.3.6",
+      "commit": "ac8105c304b84c77b7b72fbf4547e7ad977d44fc",
+      "manager_blob": "71fbf9f1218703f259afe377042cd5e1bf583782",
+      "handler_blob": "b5b9a2ed0a72187412e88699b8790c6bcc5d17bc",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.3.7",
+      "commit": "0415c0c6f87d0093811f03c99d0e8cefe6945347",
+      "manager_blob": "71fbf9f1218703f259afe377042cd5e1bf583782",
+      "handler_blob": "b5b9a2ed0a72187412e88699b8790c6bcc5d17bc",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.3.8",
+      "commit": "9392ce436db5e9ed4e5ce68d9fe1f279f0b89b9f",
+      "manager_blob": "71fbf9f1218703f259afe377042cd5e1bf583782",
+      "handler_blob": "b5b9a2ed0a72187412e88699b8790c6bcc5d17bc",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.3.9",
+      "commit": "01519b5e77d2a1e577ebc0c4291611fc37df0d4a",
+      "manager_blob": "71fbf9f1218703f259afe377042cd5e1bf583782",
+      "handler_blob": "b5b9a2ed0a72187412e88699b8790c6bcc5d17bc",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.4.0",
+      "commit": "b9164adb7ae933e81c278cd40d2c529848494e22",
+      "manager_blob": "aaf8089f95a91ef0a5ab94a3d38b357285f7c38a",
+      "handler_blob": "75a0318bd976d8a9e24e470961b56e9de974e2b0",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.4.1",
+      "commit": "4cb386af35bc81ff911c78a5b612857703f4af81",
+      "manager_blob": "aaf8089f95a91ef0a5ab94a3d38b357285f7c38a",
+      "handler_blob": "75a0318bd976d8a9e24e470961b56e9de974e2b0",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.4.2",
+      "commit": "ede7c8acbb79c1c6627fa03e8402b89f47711f70",
+      "manager_blob": "aaf8089f95a91ef0a5ab94a3d38b357285f7c38a",
+      "handler_blob": "75a0318bd976d8a9e24e470961b56e9de974e2b0",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.4.3",
+      "commit": "9ed9ffcaf22f281b426cf0ccc524218631bf9bf1",
+      "manager_blob": "aaf8089f95a91ef0a5ab94a3d38b357285f7c38a",
+      "handler_blob": "75a0318bd976d8a9e24e470961b56e9de974e2b0",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.4.3.1",
+      "commit": "6c546df70bbbb5602ddb91fbbd0e3762e75472c3",
+      "manager_blob": "aaf8089f95a91ef0a5ab94a3d38b357285f7c38a",
+      "handler_blob": "75a0318bd976d8a9e24e470961b56e9de974e2b0",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.4.4",
+      "commit": "4a56c3f5df344c4984900352a800deefb504ae67",
+      "manager_blob": "37f56988ad657188b7d5255becd328f1c1f86a03",
+      "handler_blob": "7528fc1c4eae19dcf12dcc08e6dbdce0f326fdd8",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.4.5",
+      "commit": "f9811ec3b0f727562c6fa5376e8a43ca8c8c8fa3",
+      "manager_blob": "37f56988ad657188b7d5255becd328f1c1f86a03",
+      "handler_blob": "7528fc1c4eae19dcf12dcc08e6dbdce0f326fdd8",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.5.0",
+      "commit": "480e3f02cae0ad7b2463e7e188867d747487c0bb",
+      "manager_blob": "da5c80c43a9b88d4667c21696d5dd83016bb7d31",
+      "handler_blob": "deac598c950e70d31e4619c6953bfa3f3b6b3e1f",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.5.1",
+      "commit": "927732f1900efcc7a6102c605c513e9f4b7f6454",
+      "manager_blob": "da5c80c43a9b88d4667c21696d5dd83016bb7d31",
+      "handler_blob": "deac598c950e70d31e4619c6953bfa3f3b6b3e1f",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.5.2",
+      "commit": "97853f31f25bd427b7f821f16c8b1d7131842db8",
+      "manager_blob": "da5c80c43a9b88d4667c21696d5dd83016bb7d31",
+      "handler_blob": "deac598c950e70d31e4619c6953bfa3f3b6b3e1f",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.5.3",
+      "commit": "04bd33e5b3754c7e070a9fa0cb5df294ac57b219",
+      "manager_blob": "da5c80c43a9b88d4667c21696d5dd83016bb7d31",
+      "handler_blob": "deac598c950e70d31e4619c6953bfa3f3b6b3e1f",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.5.4",
+      "commit": "c8763f08da080cd9a9ea22caafff999ee54cbaa2",
+      "manager_blob": "da5c80c43a9b88d4667c21696d5dd83016bb7d31",
+      "handler_blob": "deac598c950e70d31e4619c6953bfa3f3b6b3e1f",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.5.5",
+      "commit": "7d7097b024788814cf74b05ca6857d074467285e",
+      "manager_blob": "da5c80c43a9b88d4667c21696d5dd83016bb7d31",
+      "handler_blob": "deac598c950e70d31e4619c6953bfa3f3b6b3e1f",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.6.0",
+      "commit": "7bc49423c7e6a69554a27b75fdc2f4ea7606ad84",
+      "manager_blob": "ea57d15cfe440ea9dea277d04fc3f80ed575dde4",
+      "handler_blob": "58648714bd8d1b6a3f58affc52cb337887f2eb2f",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.6.1",
+      "commit": "92f810873a2ae2387ddcd82e657c7ba1741b0efe",
+      "manager_blob": "ea57d15cfe440ea9dea277d04fc3f80ed575dde4",
+      "handler_blob": "58648714bd8d1b6a3f58affc52cb337887f2eb2f",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.6.2",
+      "commit": "1773b1ea05d60ccdb2c5185e48410267c5245632",
+      "manager_blob": "ea57d15cfe440ea9dea277d04fc3f80ed575dde4",
+      "handler_blob": "58648714bd8d1b6a3f58affc52cb337887f2eb2f",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.6.3",
+      "commit": "cfa7a6db46e8376273ec9ae833cf637fe7670b4e",
+      "manager_blob": "ea57d15cfe440ea9dea277d04fc3f80ed575dde4",
+      "handler_blob": "58648714bd8d1b6a3f58affc52cb337887f2eb2f",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.6.4",
+      "commit": "785320e7f6a5e228caf817b01dca69da0b83a012",
+      "manager_blob": "ea57d15cfe440ea9dea277d04fc3f80ed575dde4",
+      "handler_blob": "58648714bd8d1b6a3f58affc52cb337887f2eb2f",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.6.5",
+      "commit": "5e81347933adec219dab27a503f8dc9c4a1c522d",
+      "manager_blob": "ea57d15cfe440ea9dea277d04fc3f80ed575dde4",
+      "handler_blob": "58648714bd8d1b6a3f58affc52cb337887f2eb2f",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.6.6",
+      "commit": "c01265c4cffe98db2ee2fba651f7f254ca8afbec",
+      "manager_blob": "993e6e0bc8c08ed0bec06dac15c5c0eaede54e8a",
+      "handler_blob": "58648714bd8d1b6a3f58affc52cb337887f2eb2f",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "4.6.7",
+      "commit": "839bc696d066aca34ebd994ee1673c4b2d5afd7b",
+      "manager_blob": "993e6e0bc8c08ed0bec06dac15c5c0eaede54e8a",
+      "handler_blob": "58648714bd8d1b6a3f58affc52cb337887f2eb2f",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": null
+    },
+    {
+      "version": "5.0.0",
+      "commit": "cce295faeb27ebf9d57498ac5e35490c845b9d4f",
+      "manager_blob": "6b6eba17b94accc133a3765a095c8e4b4a592805",
+      "handler_blob": "370347946c1f0741e2ecff0f0bd0e8e637982007",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": "a094dbd85acc15cffdf70b6f4059856a577532b0"
+    },
+    {
+      "version": "5.0.1",
+      "commit": "94136262a84293da0d8504724e7143df0d0baa12",
+      "manager_blob": "b84006f6ff65257cc98bbff37429d4fa785b0ec5",
+      "handler_blob": "370347946c1f0741e2ecff0f0bd0e8e637982007",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": "a4bfe8047b26477de3bb49030ef03fda17564728"
+    },
+    {
+      "version": "5.0.2",
+      "commit": "15b60912610d5a1e6712013079d3b2db4b78b85d",
+      "manager_blob": "b84006f6ff65257cc98bbff37429d4fa785b0ec5",
+      "handler_blob": "370347946c1f0741e2ecff0f0bd0e8e637982007",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": "ce446a72b7392b691d0d49cf9d7fd07b0e9b9ea4"
+    },
+    {
+      "version": "5.0.3",
+      "commit": "0188e11dd7ece1ee8b6004145c4437d7455745d4",
+      "manager_blob": "b84006f6ff65257cc98bbff37429d4fa785b0ec5",
+      "handler_blob": "370347946c1f0741e2ecff0f0bd0e8e637982007",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": "ce446a72b7392b691d0d49cf9d7fd07b0e9b9ea4"
+    },
+    {
+      "version": "5.0.4",
+      "commit": "100ee5dbe0eacfff30147ad1ee666d5c5eb35eb5",
+      "manager_blob": "b84006f6ff65257cc98bbff37429d4fa785b0ec5",
+      "handler_blob": "370347946c1f0741e2ecff0f0bd0e8e637982007",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": "ce446a72b7392b691d0d49cf9d7fd07b0e9b9ea4"
+    },
+    {
+      "version": "5.0.5",
+      "commit": "4b794a9930435a8c011601365667b9f7de9d1e64",
+      "manager_blob": "b84006f6ff65257cc98bbff37429d4fa785b0ec5",
+      "handler_blob": "370347946c1f0741e2ecff0f0bd0e8e637982007",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": "ce446a72b7392b691d0d49cf9d7fd07b0e9b9ea4"
+    },
+    {
+      "version": "5.1.0",
+      "commit": "da87be2b12893dfb769df8124afeb064f099dc71",
+      "manager_blob": "2d75de73c179162f32bda00fd383da64183d3e2f",
+      "handler_blob": "370347946c1f0741e2ecff0f0bd0e8e637982007",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": "ce446a72b7392b691d0d49cf9d7fd07b0e9b9ea4"
+    },
+    {
+      "version": "5.1.1",
+      "commit": "ea9f3800ce70ded6db66b2c9f0d2f0513399e969",
+      "manager_blob": "2d75de73c179162f32bda00fd383da64183d3e2f",
+      "handler_blob": "370347946c1f0741e2ecff0f0bd0e8e637982007",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": "14332098a45b311da7a9a8b274da38486e11f4b0"
+    },
+    {
+      "version": "5.1.2",
+      "commit": "202ff8a099cfc1ca9421e7d30944b3c58a4a47cd",
+      "manager_blob": "2d75de73c179162f32bda00fd383da64183d3e2f",
+      "handler_blob": "370347946c1f0741e2ecff0f0bd0e8e637982007",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": "14332098a45b311da7a9a8b274da38486e11f4b0"
+    },
+    {
+      "version": "5.1.3",
+      "commit": "6ede4e49ff1432ade8a75d37daf076b6000e2a57",
+      "manager_blob": "2d75de73c179162f32bda00fd383da64183d3e2f",
+      "handler_blob": "370347946c1f0741e2ecff0f0bd0e8e637982007",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": "14332098a45b311da7a9a8b274da38486e11f4b0"
+    },
+    {
+      "version": "5.1.4",
+      "commit": "33e5e772200b5e2f9d23af8870ce7436ec216faa",
+      "manager_blob": "2d75de73c179162f32bda00fd383da64183d3e2f",
+      "handler_blob": "370347946c1f0741e2ecff0f0bd0e8e637982007",
+      "handler_path": "src/base/net/downloadhandlerimpl.cpp",
+      "add_manager_blob": "14332098a45b311da7a9a8b274da38486e11f4b0"
+    }
+  ],
+  "sources": {
+    "manager": [
+      {
+        "blob": "7abc7ebcc4917d84e2d6529e13d23136f73420e2",
+        "entry": 140,
+        "ssl_ignore": 228,
+        "redirect_setting": null,
+        "transfer_timeout": null,
+        "ssl_preference": null
+      },
+      {
+        "blob": "5194deaaece14eb7fd50ca633a1eced3173e16b6",
+        "entry": 140,
+        "ssl_ignore": 228,
+        "redirect_setting": null,
+        "transfer_timeout": null,
+        "ssl_preference": null
+      },
+      {
+        "blob": "92a038a7feaab911713e03ac36fae92fcd639b2c",
+        "entry": 159,
+        "ssl_ignore": 265,
+        "redirect_setting": null,
+        "transfer_timeout": null,
+        "ssl_preference": null
+      },
+      {
+        "blob": "66a74bcc1b551144c1221c423bf6be7e59dbbf36",
+        "entry": 159,
+        "ssl_ignore": 265,
+        "redirect_setting": null,
+        "transfer_timeout": null,
+        "ssl_preference": null
+      },
+      {
+        "blob": "a61e102cd2f368b024b0a124f89b3077be3b8e64",
+        "entry": 160,
+        "ssl_ignore": 266,
+        "redirect_setting": null,
+        "transfer_timeout": null,
+        "ssl_preference": null
+      },
+      {
+        "blob": "a34fa7f1b31a8a29e054f8c535444665e1473a0d",
+        "entry": 160,
+        "ssl_ignore": 266,
+        "redirect_setting": null,
+        "transfer_timeout": null,
+        "ssl_preference": null
+      },
+      {
+        "blob": "ad6725a94ab9f34dbd9e8abaa06c698d405f71b0",
+        "entry": 166,
+        "ssl_ignore": 292,
+        "redirect_setting": 128,
+        "transfer_timeout": null,
+        "ssl_preference": null
+      },
+      {
+        "blob": "0b90edc363200b4544afe6d635a2e0d828f6225f",
+        "entry": 161,
+        "ssl_ignore": 287,
+        "redirect_setting": 125,
+        "transfer_timeout": null,
+        "ssl_preference": null
+      },
+      {
+        "blob": "f25e71a159b5211c800b7cf461440c56888ff063",
+        "entry": 161,
+        "ssl_ignore": 287,
+        "redirect_setting": 125,
+        "transfer_timeout": null,
+        "ssl_preference": null
+      },
+      {
+        "blob": "a14540530757bbc263a3b255d4b07d14c999d172",
+        "entry": 161,
+        "ssl_ignore": 287,
+        "redirect_setting": 125,
+        "transfer_timeout": null,
+        "ssl_preference": null
+      },
+      {
+        "blob": "71fbf9f1218703f259afe377042cd5e1bf583782",
+        "entry": 165,
+        "ssl_ignore": 299,
+        "redirect_setting": 129,
+        "transfer_timeout": null,
+        "ssl_preference": null
+      },
+      {
+        "blob": "aaf8089f95a91ef0a5ab94a3d38b357285f7c38a",
+        "entry": 165,
+        "ssl_ignore": 299,
+        "redirect_setting": 129,
+        "transfer_timeout": null,
+        "ssl_preference": null
+      },
+      {
+        "blob": "37f56988ad657188b7d5255becd328f1c1f86a03",
+        "entry": 169,
+        "ssl_ignore": 303,
+        "redirect_setting": 133,
+        "transfer_timeout": null,
+        "ssl_preference": null
+      },
+      {
+        "blob": "da5c80c43a9b88d4667c21696d5dd83016bb7d31",
+        "entry": 169,
+        "ssl_ignore": 303,
+        "redirect_setting": 133,
+        "transfer_timeout": null,
+        "ssl_preference": null
+      },
+      {
+        "blob": "ea57d15cfe440ea9dea277d04fc3f80ed575dde4",
+        "entry": 156,
+        "ssl_ignore": 130,
+        "redirect_setting": 300,
+        "transfer_timeout": null,
+        "ssl_preference": null
+      },
+      {
+        "blob": "993e6e0bc8c08ed0bec06dac15c5c0eaede54e8a",
+        "entry": 156,
+        "ssl_ignore": 130,
+        "redirect_setting": 300,
+        "transfer_timeout": null,
+        "ssl_preference": null
+      },
+      {
+        "blob": "6b6eba17b94accc133a3765a095c8e4b4a592805",
+        "entry": 180,
+        "ssl_ignore": 154,
+        "redirect_setting": 328,
+        "transfer_timeout": 330,
+        "ssl_preference": null
+      },
+      {
+        "blob": "b84006f6ff65257cc98bbff37429d4fa785b0ec5",
+        "entry": 190,
+        "ssl_ignore": 161,
+        "redirect_setting": 338,
+        "transfer_timeout": 340,
+        "ssl_preference": 153
+      },
+      {
+        "blob": "2d75de73c179162f32bda00fd383da64183d3e2f",
+        "entry": 190,
+        "ssl_ignore": 161,
+        "redirect_setting": 335,
+        "transfer_timeout": 337,
+        "ssl_preference": 153
+      }
+    ],
+    "handler": [
+      {
+        "blob": "e6c25b370099e9ad7b27851ef4a198c9bb2e59cd",
+        "completion": 74,
+        "size_check": 116,
+        "redirect": 171,
+        "redirect_limit_line": null,
+        "profile": "legacy-reply-replacement"
+      },
+      {
+        "blob": "d03e1b696c6fbe354e58361420902b1072e9a48c",
+        "completion": 74,
+        "size_check": 116,
+        "redirect": 171,
+        "redirect_limit_line": null,
+        "profile": "legacy-reply-replacement"
+      },
+      {
+        "blob": "7cce44e2a6636f4641f38882185bb2352cbec778",
+        "completion": 96,
+        "size_check": 138,
+        "redirect": 158,
+        "redirect_limit_line": null,
+        "profile": "legacy-signal-forwarding"
+      },
+      {
+        "blob": "5f76b1db75568825be1c2f8dc76d583e69d63f93",
+        "completion": 104,
+        "size_check": 133,
+        "redirect": 150,
+        "redirect_limit_line": null,
+        "profile": "qt-managed"
+      },
+      {
+        "blob": "faf88363a11ea2ae4b87b6a531628f79a8b7a06a",
+        "completion": 105,
+        "size_check": 141,
+        "redirect": 158,
+        "redirect_limit_line": 39,
+        "profile": "manual-result-forwarding"
+      },
+      {
+        "blob": "699392381e797119e52b6bcfbdfdc9314fd66b3f",
+        "completion": 101,
+        "size_check": 137,
+        "redirect": 154,
+        "redirect_limit_line": 39,
+        "profile": "manual-result-forwarding"
+      },
+      {
+        "blob": "b5b9a2ed0a72187412e88699b8790c6bcc5d17bc",
+        "completion": 103,
+        "size_check": 142,
+        "redirect": 161,
+        "redirect_limit_line": 39,
+        "profile": "manual-result-forwarding"
+      },
+      {
+        "blob": "75a0318bd976d8a9e24e470961b56e9de974e2b0",
+        "completion": 101,
+        "size_check": 152,
+        "redirect": 171,
+        "redirect_limit_line": 41,
+        "profile": "manual-result-forwarding"
+      },
+      {
+        "blob": "7528fc1c4eae19dcf12dcc08e6dbdce0f326fdd8",
+        "completion": 104,
+        "size_check": 159,
+        "redirect": 178,
+        "redirect_limit_line": 44,
+        "profile": "manual-result-forwarding"
+      },
+      {
+        "blob": "deac598c950e70d31e4619c6953bfa3f3b6b3e1f",
+        "completion": 104,
+        "size_check": 159,
+        "redirect": 178,
+        "redirect_limit_line": 44,
+        "profile": "manual-result-forwarding"
+      },
+      {
+        "blob": "58648714bd8d1b6a3f58affc52cb337887f2eb2f",
+        "completion": 111,
+        "size_check": 166,
+        "redirect": 185,
+        "redirect_limit_line": 44,
+        "profile": "manual-result-forwarding"
+      },
+      {
+        "blob": "370347946c1f0741e2ecff0f0bd0e8e637982007",
+        "completion": 116,
+        "size_check": 189,
+        "redirect": 208,
+        "redirect_limit_line": 49,
+        "profile": "manual-result-forwarding"
+      }
+    ],
+    "add_manager": [
+      {
+        "blob": "a094dbd85acc15cffdf70b6f4059856a577532b0",
+        "completion": [
+          108,
+          130
+        ],
+        "source_take": 111,
+        "success_parse": 116,
+        "magnet_parse": 122,
+        "error": 128
+      },
+      {
+        "blob": "a4bfe8047b26477de3bb49030ef03fda17564728",
+        "completion": [
+          108,
+          130
+        ],
+        "source_take": 111,
+        "success_parse": 116,
+        "magnet_parse": 122,
+        "error": 128
+      },
+      {
+        "blob": "ce446a72b7392b691d0d49cf9d7fd07b0e9b9ea4",
+        "completion": [
+          108,
+          130
+        ],
+        "source_take": 111,
+        "success_parse": 116,
+        "magnet_parse": 122,
+        "error": 128
+      },
+      {
+        "blob": "14332098a45b311da7a9a8b274da38486e11f4b0",
+        "completion": [
+          108,
+          130
+        ],
+        "source_take": 111,
+        "success_parse": 116,
+        "magnet_parse": 122,
+        "error": 128
+      }
+    ]
+  },
+  "findings": [
+    "4.1.0 and 4.1.1 use downloadUrl with separate success/failure/magnet signals; 4.1.2 switches to DownloadRequest and child signal forwarding with original request URL. 4.2.0 relocates handler implementation to private/ and unifies result completion. Qt-managed redirect handling with configured maximum 20 is present in 4.2.0–4.2.1. 4.2.2 introduces manual redirect chaining and explicit counter; 4.2.3 updates handler body. The implementation path relocates again in 4.3.0 without a new handler blob. No equivalent explicit redirect counter was found in the three 4.1 handler redirect bodies; do not infer an exact effective Qt network limit.",
+    "The inspected handler references check reply error before processing redirect or result bytes and include size checks. The 4.1 magnet branch depends on the request flag and otherwise emits failure; the 4.2+ reviewed handler emits a RedirectedToMagnet result. Manual redirect implementations preserve original URL when forwarding the result. The earlier 4.2.0 Qt-managed path uses redirectAllowed; its final timing and failure semantics are not assumed equivalent to manual chaining.",
+    "4.6.0 manager entry adds explicit useProxy argument and connects completion to manager scheduling, with manual redirect policy. 5.0.0 introduces Qt transfer timeout and a standalone AddTorrentManager. The four pre-5.2 standalone completion bodies take parameters by result URL, load bytes or parse magnet redirect, and explicitly report failure. No public mutation success is established by this internal callback.",
+    "All manager sources through 5.0.0 contain an unconditional ignoreSslErrors call within the inspected SSL error callback (subject to compiled TLS support and actual callback execution). Starting at 5.0.1 the callback consults isIgnoreSSLErrors before ignoring errors. This is a daemon outbound downloader source boundary, not a desktop transport rule. No assertion about the setting's default is made here.",
+    "Compared with prior modern evidence, explicit redirect scheme and downgrade guards are 5.2.1 and 5.3.0 respectively. The historical source mapping does not certify transport security or grant permission to use any unsupported scheme. The exact Qt implementation and package build can affect behavior."
+  ],
+  "client_policy": [
+    "Keep independent per-profile TLS verification on desktop-to-daemon connections, never inherit the daemon downloader's SSL policy.",
+    "Treat URL add as potentially asynchronous even when the historical endpoint responds successfully. Do not automatically retry unknown mutation outcome; reconcile via sync and validated identity.",
+    "Do not implement local download fallbacks that silently change origin, credentials, network policy or torrent options. Use bounded waits and explicit user retry."
+  ],
+  "pending": [
+    "Full pre-5.0 Web API controller-to-application/session downloader call routing and completion bodies (including GUI versus nox), build-conditional network semantics, and live representative failure/redirect/TLS fixtures.",
+    "Remaining guard consumers, source identity and historical daemon lifecycle details, and other API subsystem review. No daemon behavior reproduced in this checkpoint."
+  ]
+}
