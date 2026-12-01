@@ -710,6 +710,39 @@
         "historicalRssPreferencesAndApiKeyDispatch",
         "webUIDynamicDNSAndAPIKeyManagement"
       ]
+    },
+    {
+      "id": "category-share-create-dispatch",
+      "scope": "Category creation and edit dialog, direct category mutation",
+      "status": "source-reviewed-partial",
+      "findings": "5.2.4 createCategory and editCategory construct CategoryOptions from paths only; share-limit parameters are ignored. 5.3.0 calls applyShareLimitsParams for both, with sparse parameters and explicit validation. 5.3.1 retains behavior. Category creation on supported servers must not depend on having existing categories in sync; initialized defaults are appropriate for a new category. Existing category edits require observed configured limits before showing enabled share editors. Reject unsupported share-limit writes in RemoteSession, including direct creation. API-v2 and daemon boundary checked independently; do not infer support from category definition fields alone.",
+      "evidence": [
+        {
+          "release": "5.2.4",
+          "commit": "a1e4649cb8ae581925acc161dbab5cbc6584c542",
+          "path": "src/webui/api/torrentscontroller.cpp",
+          "lines": "1876–1927"
+        },
+        {
+          "release": "5.3.0",
+          "commit": "9213075dd5f7b352208361c6a84c1c115efc898e",
+          "path": "src/webui/api/torrentscontroller.cpp",
+          "lines": "205–263,1948–2024"
+        },
+        {
+          "release": "5.3.1",
+          "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+          "path": "src/webui/api/torrentscontroller.cpp",
+          "lines": "1948–2024"
+        }
+      ],
+      "live_status": "unverified",
+      "regression_tests": [
+        "lockedReleaseCapabilityPolicy",
+        "categoryShareLimitsAtCreationBoundary",
+        "historicalCategorySynchronization",
+        "mixedHistoricalCapabilityDispatch"
+      ]
     }
   ],
   "adjacent_status": [

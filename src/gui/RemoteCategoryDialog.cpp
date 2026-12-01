@@ -190,8 +190,17 @@ void RemoteCategoryDialog::configurePathBrowsing(QSettings &settings, const QStr
         m_ui->groupBox->setEnabled(downloadSupported);
         m_ui->groupBox->setToolTip(downloadSupported ? QString()
             : capabilities.unavailableReason(Caps::Feature::TorrentPaths));
-        if (m_legacyReplacement)
-            m_ui->torrentShareLimitsBox->setEnabled(false);
+        const bool shareSupported = capabilities.status(Caps::Feature::CategoryShareLimits)
+            == Caps::Status::Supported;
+        // An empty category list is not evidence of an unsupported feature.
+        // Creation has known defaults; editing must not invent missing data.
+        const bool shareEditable = shareSupported
+            && (!m_edit || capabilities.validTorrentShareLimits(m_original));
+        m_ui->torrentShareLimitsBox->setEnabled(shareEditable);
+        m_ui->torrentShareLimitsBox->setToolTip(!shareSupported
+            ? capabilities.unavailableReason(Caps::Feature::CategoryShareLimits)
+            : shareEditable ? QString()
+            : tr("The server has not provided the category's configured share limits."));
     }
     for (auto *field : {m_ui->comboSavePath, m_ui->comboDownloadPath})
         field->configureDirectoryBrowse(settings, profileId, serverName, session, m_mappings);
