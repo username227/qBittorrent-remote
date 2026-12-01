@@ -705,7 +705,7 @@ void RemoteAddTorrentDialog::configurePathBrowsing()
             const auto *session = m_sessionForServer ? m_sessionForServer(m_server.id) : nullptr;
             const QString mapped = Remote::PathMappingStore::toLocal(resolveServerPath(target), entries);
             return RemoteFileSystemPathComboEdit::BrowseAvailability{
-                session && session->isConnected(), !entries.isEmpty(),
+                session && session->supportsDirectoryListing(), !entries.isEmpty(),
                 !mapped.isEmpty() && QFileInfo(mapped).isDir()};
         });
     }
@@ -731,7 +731,7 @@ void RemoteAddTorrentDialog::browseMappedPath(RemoteFileSystemPathComboEdit *tar
     QString remote;
     if (mode == BrowseMode::Remote)
     {
-        if (!session || !session->isConnected()) return;
+        if (!session || !session->supportsDirectoryListing()) return;
         RemoteFileDialog dialog(session.data(), m_server.name, m_server.id, m_settings,
             current, RemoteFileDialog::Mode::Directory, this);
         if (dialog.exec() != QDialog::Accepted) return;

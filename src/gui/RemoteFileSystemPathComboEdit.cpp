@@ -177,7 +177,7 @@ void RemoteFilesystemBrowseButton::configurePath(QSettings &settings,
     configure(settings, [context] { return context().profileId; }, [context] {
         const auto ctx = context();
         const QString local = Remote::PathMappingStore::toLocal(ctx.current, ctx.mappings);
-        return BrowseAvailability{ctx.session && ctx.session->isConnected(), !ctx.mappings.isEmpty(),
+        return BrowseAvailability{ctx.session && ctx.session->supportsDirectoryListing(), !ctx.mappings.isEmpty(),
             !local.isEmpty() && QFileInfo(local).exists()};
     }, [this, &settings, context, selected](BrowseMode mode) {
         const auto ctx = context();
@@ -194,7 +194,7 @@ void RemoteFilesystemBrowseButton::configurePath(QSettings &settings,
         }
         if (mode == BrowseMode::Remote)
         {
-            if (!session || !session->isConnected()) return;
+            if (!session || !session->supportsDirectoryListing()) return;
             const QString initial = ctx.directory ? ctx.current : RemoteFileDialog::parentDirectory(ctx.current);
             RemoteFileDialog picker(session.data(), ctx.serverName, ctx.profileId, settings, initial,
                 ctx.directory ? RemoteFileDialog::Mode::Directory : RemoteFileDialog::Mode::File, window());

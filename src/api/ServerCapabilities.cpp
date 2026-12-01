@@ -114,6 +114,12 @@ ServerCapabilities::Status ServerCapabilities::status(Feature feature) const noe
     case Feature::WebSeedEditing: return sinceDaemon(5, 1, 0);
     case Feature::FileRename: return sinceDaemon(4, 2, 1);
     case Feature::ContentPathRename: return sinceDaemon(4, 3, 3);
+    case Feature::SessionPause: return sinceDaemon(5, 3, 0);
+    case Feature::AlternativeSpeedMode: return sinceDaemon(4, 1, 0);
+    case Feature::ExplicitSpeedMode: return sinceDaemon(4, 5, 0);
+    case Feature::DirectoryListing: case Feature::TestEmail: return sinceDaemon(5, 0, 0);
+    case Feature::DirectoryMetadata: return sinceDaemon(5, 2, 0);
+    case Feature::NetworkInterfaceListing: return sinceDaemon(4, 2, 0);
     case Feature::SafeCategoryEditing:
         if (sinceDaemon(4, 1, 3) != Status::Supported)
             return sinceDaemon(4, 1, 3);

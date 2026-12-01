@@ -139,6 +139,9 @@ public:
     void requestTrackerHealth(const QString &hash, ArrayResult received, PreferencesError failed);
     void requestDirectoryContent(const QString &path, bool directories, ArrayResult received, PreferencesError failed);
     bool supportsPathFreeSpace() const noexcept { return m_connected && m_capabilities.pathFreeSpace(); }
+    bool supportsDirectoryListing() const noexcept
+    { return m_connected && m_capabilities.status(ServerCapabilities::Feature::DirectoryListing)
+        != ServerCapabilities::Status::Unsupported; }
     void requestPathFreeSpace(const QString &path, std::function<void(qint64)> received, PreferencesError failed);
     void requestCookies(ArrayResult received, PreferencesError failed);
     void setCookies(const QJsonArray &cookies, std::function<void()> accepted, PreferencesError failed);
@@ -227,6 +230,8 @@ private:
     void requestApiVersion(const QString &version);
     void requestMainData();
     void pumpOperations();
+    void readAlternativeSpeedMode(std::function<void(bool)> received, PreferencesError rejected,
+                                  bool prioritize = false);
     void queueOperation(const QString &endpoint, const QByteArray &body,
                         const QByteArray &contentType,
                         const QString &description, bool checkAccepted = false,
@@ -277,6 +282,7 @@ private:
     QString m_tlsFailure;
     CertificateConfirmation m_confirmation;
     bool m_connected = false;
+    bool m_legacySpeedModeBusy = false;
     ServerCapabilities m_capabilities;
     bool m_detailTrackersKnown = false;
     QStringList m_detailTrackerUrls;

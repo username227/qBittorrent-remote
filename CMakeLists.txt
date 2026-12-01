@@ -451,6 +451,7 @@ if(BUILD_TESTING)
 
     add_remote_workflow_group(remote_preferences_workflow 60
         remotePreferencesReadApplyVerifyAndCancelOnSelectedServer
+        historicalPreferencesFilesystemAndSessionContracts
         rejectedAndIgnoredRemotePreferenceWritesKeepEditsStaged
     )
 

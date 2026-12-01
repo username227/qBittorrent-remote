@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "gui/RemoteTorrentOptionsDialog.h"
+#include "api/ServerPath.h"
 
 #include "api/RemoteSession.h"
 #include "gui/RemoteFileSystemPathComboEdit.h"
@@ -205,11 +206,7 @@ void RemoteTorrentOptionsDialog::accept()
         const QString translated = Remote::PathMappingStore::toRemote(raw, m_mappings);
         return translated.isEmpty() ? raw.trimmed() : translated;
     };
-    const auto validPath = [](const QString &path) {
-        return path.startsWith(QLatin1Char('/')) && path != QLatin1String("/")
-            && !path.contains(QLatin1Char('\\')) && !path.contains(QLatin1Char('\r'))
-            && !path.contains(QLatin1Char('\n'));
-    };
+    const auto validPath = Remote::ServerPath::isNonRootAbsolute;
     const QString save = remote(m_ui->savePath->currentText());
     const QString download = m_ui->checkUseDownloadPath->isChecked()
         ? remote(m_ui->downloadPath->currentText()) : QString();

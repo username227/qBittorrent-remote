@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Adapted from qBittorrent's torrentcategorydialog.cpp (Vladimir Golovnev, 2017-2026).
 #include "gui/RemoteCategoryDialog.h"
+#include "api/ServerPath.h"
 #include "api/RemoteSession.h"
 #include "gui/RemoteFileSystemPathComboEdit.h"
 #include "gui/RemoteTorrentShareLimitsWidget.h"
@@ -149,11 +150,17 @@ void RemoteCategoryDialog::accept()
     {
         if (!values.contains(key)) continue;
         const QString path = values.value(key).toString();
-        if (path.contains(QLatin1Char('\\')) || path.contains(QLatin1Char('\r'))
-            || path.contains(QLatin1Char('\n')) || path.contains(QChar::Null)
-            || (path.size() >= 2 && path.at(0).isLetter() && path.at(1) == QLatin1Char(':')))
+        // Category paths may also be relative to the server's save root.
+        // Permit absolute Windows paths without treating drive-relative
+        // or malformed UNC/device paths as ordinary relative names.
+        const bool absoluteLike = path.startsWith(QLatin1Char('/'))
+            || Remote::ServerPath::windows(path)
+            || (path.size() >= 2 && path.at(1) == QLatin1Char(':'));
+        if ((absoluteLike && !Remote::ServerPath::isAbsolute(path))
+            || (!absoluteLike && (path.contains(QLatin1Char('\\')) || path.contains(QLatin1Char('\r'))
+                || path.contains(QLatin1Char('\n')) || path.contains(QChar::Null))))
         {
-            QMessageBox::warning(this, tr("Invalid server path"), tr("Enter a remote POSIX path, or browse a mapped directory."));
+            QMessageBox::warning(this, tr("Invalid server path"), tr("Enter a valid server path, or browse a mapped directory."));
             return;
         }
     }

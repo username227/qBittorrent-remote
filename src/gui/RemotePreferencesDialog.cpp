@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "gui/RemotePreferencesDialog.h"
+#include "api/ServerPath.h"
 #include "gui/DatePresentation.h"
 #include "gui/RemoteBanListDialog.h"
 #include "gui/RemoteRssDialog.h"
@@ -266,7 +267,7 @@ bool mappingEditor(QWidget *parent, Remote::PathMapping &mapping, QSettings &set
     remoteBrowse->setObjectName(QStringLiteral("mappingBrowseRemote"));
     remoteLayout->addWidget(remoteBrowse);
     const QPointer<Remote::RemoteSession> connection(session);
-    remoteBrowse->setEnabled(connection && connection->isConnected());
+    remoteBrowse->setEnabled(connection && connection->supportsDirectoryListing());
     remoteBrowse->setToolTip(remoteBrowse->isEnabled()
         ? QObject::tr("Browse the selected server's filesystem")
         : QObject::tr("Connect to this saved server to browse its filesystem. Manual entry remains available."));
@@ -275,8 +276,8 @@ bool mappingEditor(QWidget *parent, Remote::PathMapping &mapping, QSettings &set
         QObject::connect(connection.data(), &QObject::destroyed, remoteBrowse, [remoteBrowse] {
             remoteBrowse->setEnabled(false);
         });
-        QObject::connect(connection.data(), &Remote::RemoteSession::connected, remoteBrowse, [remoteBrowse] {
-            remoteBrowse->setEnabled(true);
+        QObject::connect(connection.data(), &Remote::RemoteSession::connected, remoteBrowse, [remoteBrowse, connection] {
+            remoteBrowse->setEnabled(connection && connection->supportsDirectoryListing());
             remoteBrowse->setToolTip(QObject::tr("Browse the selected server's filesystem"));
         });
         QObject::connect(connection.data(), &Remote::RemoteSession::disconnected, remoteBrowse, [remoteBrowse] {
@@ -286,7 +287,7 @@ bool mappingEditor(QWidget *parent, Remote::PathMapping &mapping, QSettings &set
     }
     QObject::connect(remoteBrowse, &QPushButton::clicked, &dialog,
         [&dialog, &settings, remote, connection, profileId, serverName, remoteBrowse] {
-            if (!connection || !connection->isConnected())
+            if (!connection || !connection->supportsDirectoryListing())
             {
                 remoteBrowse->setEnabled(false);
                 return;
@@ -1834,9 +1835,8 @@ bool RemotePreferencesDialog::validateIPFilterChanges(const QJsonObject &changes
     // Empty dormant paths are allowed; enabling a filter requires a file.
     if (path.isEmpty() && !m_ui->checkIPFilter->isChecked())
         return true;
-    if (!path.startsWith(QLatin1Char('/')) || path.endsWith(QLatin1Char('/'))
-        || path.contains(QLatin1Char('\\')) || path.contains(QLatin1Char('\n'))
-        || path.contains(QLatin1Char('\r')) || path.contains(QChar::Null))
+    if (!Remote::ServerPath::isNonRootAbsolute(path)
+        || path.endsWith(QLatin1Char('/')) || path.endsWith(QLatin1Char('\\')))
     {
         QMessageBox::warning(this, tr("Invalid filter path"),
             tr("Enter an absolute server file path, or choose a mapped local NAS filter file."));
@@ -2075,11 +2075,15 @@ void RemotePreferencesDialog::refreshNotificationControls()
     m_ui->labelSMTPEncryptionPortInfo->setVisible(modern || legacy);
     const bool dirty = hasPendingMailChanges();
     const bool available = m_remoteSession && m_remoteSession->isConnected()
+        && m_remoteSession->capabilities().status(Remote::ServerCapabilities::Feature::TestEmail)
+            == Remote::ServerCapabilities::Status::Supported
         && remoteFieldAvailable("mail_notification_enabled") && m_ui->groupMailNotification->isChecked()
         && remoteFieldAvailable("mail_notification_sender") && remoteFieldAvailable("mail_notification_email")
         && remoteFieldAvailable("mail_notification_smtp");
     m_ui->sendTestEmail->setEnabled(available && !m_remoteBusy && !dirty);
-    m_ui->sendTestEmail->setToolTip(dirty
+    const QString reason = m_remoteSession && m_remoteSession->isConnected()
+        ? m_remoteSession->capabilities().unavailableReason(Remote::ServerCapabilities::Feature::TestEmail) : QString();
+    m_ui->sendTestEmail->setToolTip(!reason.isEmpty() ? reason : dirty
         ? tr("Apply the changed email settings before sending a test email.")
         : tr("Ask the connected server to send a test email using its saved settings."));
 }
@@ -2164,11 +2168,7 @@ void RemotePreferencesDialog::bindBackupAndWatchedFolders()
         [](const QJsonValue &value) {
             if (!value.isObject()) return false;
             const auto folders = value.toObject();
-            const auto validPath = [](const QString &path) {
-                return path.startsWith(QLatin1Char('/')) && !path.contains(QLatin1Char('\\'))
-                    && !path.contains(QLatin1Char('\n')) && !path.contains(QLatin1Char('\r'))
-                    && !path.contains(QChar::Null);
-            };
+            const auto validPath = Remote::ServerPath::isAbsolute;
             for (auto it = folders.begin(); it != folders.end(); ++it)
                 if (!validPath(it.key()) || !(it.value() == QJsonValue(0) || it.value() == QJsonValue(1)
                     || (it.value().isString() && validPath(it.value().toString()))))
@@ -2293,16 +2293,8 @@ void RemotePreferencesDialog::editWatchedFolder(bool existing)
     auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dialog);
     layout->addRow(buttons);
     connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
-    const auto cleanPath = [](QString path) {
-        while (path.size() > 1 && path.endsWith(QLatin1Char('/'))) path.chop(1);
-        return path;
-    };
-    const auto valid = [](const QString &path) {
-        return path.startsWith(QLatin1Char('/')) && !path.contains(QLatin1Char('\\'))
-            && !path.contains(QLatin1Char('\n')) && !path.contains(QLatin1Char('\r'))
-            && !path.contains(QChar::Null)
-            && QDir::cleanPath(path) == path;
-    };
+    const auto cleanPath = Remote::ServerPath::normalized;
+    const auto valid = Remote::ServerPath::isAbsolute;
     connect(buttons, &QDialogButtonBox::accepted, &dialog, [&]() {
         const QString path = existing ? original : cleanPath(folder->text());
         const QString custom = cleanPath(destination->text());
@@ -2311,7 +2303,7 @@ void RemotePreferencesDialog::editWatchedFolder(bool existing)
             || (choice == 2 && !valid(custom)))
         {
             QMessageBox::warning(&dialog, tr("Invalid server directory"),
-                tr("Enter an absolute POSIX directory without relative components, and do not duplicate an existing watched folder."));
+                tr("Enter an absolute server directory without relative components, and do not duplicate an existing watched folder."));
             return;
         }
         if (existing && previous != QJsonValue(1) && choice == 1) return;
@@ -2409,8 +2401,8 @@ bool RemotePreferencesDialog::validateDownloadChanges(const QJsonObject &changes
             != QMessageBox::Yes)
         return false;
 
-    // This client supports absolute POSIX NAS paths. Do not resolve relative
-    // text against the desktop filesystem, guess a mapping, or require a mount.
+    // Absolute server paths are lexical, not paths on the desktop OS.
+    // Do not guess mappings, resolve symlinks, or require a mount.
     for (const QString &key : {QStringLiteral("save_path"), QStringLiteral("temp_path"),
          QStringLiteral("torrent_files_backup_dir"), QStringLiteral("torrent_files_finished_backup_dir"),
          QStringLiteral("export_dir"), QStringLiteral("export_dir_fin")})
@@ -2422,12 +2414,10 @@ bool RemotePreferencesDialog::validateDownloadChanges(const QJsonObject &changes
         const bool legacyExport = key == QLatin1String("export_dir") || key == QLatin1String("export_dir_fin");
         if (legacyExport && value.isString() && path.isEmpty())
             continue; // Unchecked: disable the legacy copy destination.
-        if (!path.startsWith(QLatin1Char('/')) || path.contains(QLatin1Char('\\'))
-            || path.contains(QLatin1Char('\n')) || path.contains(QLatin1Char('\r'))
-            || path.contains(QChar::Null))
+        if (!Remote::ServerPath::isAbsolute(path))
         {
             QMessageBox::warning(this, tr("Invalid server directory"),
-                tr("Enter an absolute POSIX directory on the connected server, "
+                tr("Enter an absolute directory on the connected server, "
                    "or choose a mapped local NAS directory."));
             return false;
         }
@@ -2646,11 +2636,6 @@ void RemotePreferencesDialog::populateRemoteFields(const QJsonObject &values,
 QJsonObject RemotePreferencesDialog::remoteChanges() const
 {
     QJsonObject changes;
-    const auto withoutTrailingSlash = [](QString path) {
-        while (path.size() > 1 && path.endsWith(QLatin1Char('/')))
-            path.chop(1);
-        return path;
-    };
     for (const auto &field : m_remoteFields)
     {
         if (field.baseline.isUndefined())
@@ -2670,9 +2655,9 @@ QJsonObject RemotePreferencesDialog::remoteChanges() const
             || field.key == QLatin1String("torrent_files_finished_backup_dir")
             || field.key == QLatin1String("export_dir") || field.key == QLatin1String("export_dir_fin"))
             && value.isString() && field.baseline.isString()
-            && value.toString().startsWith(QLatin1Char('/'))
-            && field.baseline.toString().startsWith(QLatin1Char('/'))
-            && withoutTrailingSlash(value.toString()) == withoutTrailingSlash(field.baseline.toString()))
+            && Remote::ServerPath::isAbsolute(value.toString())
+            && Remote::ServerPath::isAbsolute(field.baseline.toString())
+            && Remote::ServerPath::normalized(value.toString()) == Remote::ServerPath::normalized(field.baseline.toString()))
             continue;
         changes.insert(field.key, value);
     }
@@ -2792,17 +2777,17 @@ void RemotePreferencesDialog::verifyRemoteChanges(const QJsonObject &changes)
             {
                 const QJsonValue returned = normalizedConnectionLimit(it.key(), values.value(it.key()));
                 // qBittorrent can canonicalize directory spelling (for
-                // example, remove a trailing slash). Accept equivalent POSIX
-                // paths without claiming that the remote filesystem exists.
+                // example, remove a trailing slash). Accept lexical path
+                // equivalence without claiming that the filesystem exists.
                 const bool pathKey = it.key() == QLatin1String("save_path")
                     || it.key() == QLatin1String("temp_path")
                     || it.key() == QLatin1String("torrent_files_backup_dir")
                     || it.key() == QLatin1String("torrent_files_finished_backup_dir")
                     || it.key() == QLatin1String("export_dir") || it.key() == QLatin1String("export_dir_fin");
                 const bool equivalentPath = pathKey && returned.isString() && it.value().isString()
-                    && returned.toString().startsWith(QLatin1Char('/'))
-                    && it.value().toString().startsWith(QLatin1Char('/'))
-                    && QDir::cleanPath(returned.toString()) == QDir::cleanPath(it.value().toString());
+                    && Remote::ServerPath::isAbsolute(returned.toString())
+                    && Remote::ServerPath::isAbsolute(it.value().toString())
+                    && Remote::ServerPath::normalized(returned.toString()) == Remote::ServerPath::normalized(it.value().toString());
                 if (returned != it.value() && !equivalentPath)
                     unapplied.insert(it.key(), it.value());
             }
