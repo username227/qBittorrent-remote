@@ -42,6 +42,9 @@ public:
     void setContentInteraction(bool doubleClickRename, bool openByEnter);
     QString contentFilterFormat() const { return m_contentFilterFormat; }
     void setContentFilterFormat(const QString &format);
+    void setDetailOperationReasons(const QString &removeTracker, const QString &reannounce,
+                                   const QString &peers, const QString &webSeeds,
+                                   const QString &fileRename, const QString &pathRename);
     void setTrackerUrlEditingSupported(bool supported, const QString &reason = {});
     void setTrackerTierEditingSupported(bool supported, const QString &reason = {});
     void setSelectedTrackerReannounceSupported(bool supported, const QString &reason = {});
@@ -131,6 +134,8 @@ private:
     QLabel *m_error = nullptr;
     QString m_hash;
     QString m_pendingTrackerTierHash;
+    QString m_removeTrackerReason, m_reannounceReason, m_peerManagementReason,
+        m_webSeedEditingReason, m_fileRenameReason, m_contentPathRenameReason;
     bool m_trackerUrlEditingSupported = false;
     QString m_trackerUrlEditingReason;
     bool m_trackerTierSupported = false;

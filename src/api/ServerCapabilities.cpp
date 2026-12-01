@@ -109,6 +109,11 @@ ServerCapabilities::Status ServerCapabilities::status(Feature feature) const noe
     case Feature::CategorySavePath: return sinceDaemon(4, 1, 3);
     case Feature::TorrentPaths: return sinceDaemon(4, 4, 0);
     case Feature::TorrentExport: return sinceDaemon(4, 5, 0);
+    case Feature::TrackerRemoval: return sinceDaemon(4, 1, 5);
+    case Feature::PeerManagement: return sinceDaemon(4, 2, 0);
+    case Feature::WebSeedEditing: return sinceDaemon(5, 1, 0);
+    case Feature::FileRename: return sinceDaemon(4, 2, 1);
+    case Feature::ContentPathRename: return sinceDaemon(4, 3, 3);
     case Feature::SafeCategoryEditing:
         if (sinceDaemon(4, 1, 3) != Status::Supported)
             return sinceDaemon(4, 1, 3);

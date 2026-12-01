@@ -474,8 +474,20 @@ public:
                                 const QString hash = QUrlQuery(QString::fromLatin1(
                                     path.mid(path.indexOf('?') + 1)))
                                     .queryItemValue(QStringLiteral("hash"));
-                                response = QJsonDocument(m_contentEntries.value(hash))
-                                    .toJson(QJsonDocument::Compact);
+                                auto files = m_contentEntries.value(hash);
+                                const auto version = QVersionNumber::fromString(QString::fromUtf8(m_reportedQbtVersion).mid(1));
+                                if (version < QVersionNumber(4, 4, 0))
+                                {
+                                    QJsonArray implicit;
+                                    for (const auto &entry : files)
+                                    {
+                                        auto row = entry.toObject();
+                                        row.remove(QStringLiteral("index"));
+                                        implicit.append(row);
+                                    }
+                                    files = implicit;
+                                }
+                                response = QJsonDocument(files).toJson(QJsonDocument::Compact);
                             }
                             else if (path.startsWith("/api/v2/torrents/pieceStates?"))
                             {
@@ -959,7 +971,9 @@ public:
                                     const auto hash = get(QStringLiteral("hash"));
                                     for (const auto &encoded : get(QStringLiteral("urls")).split(QLatin1Char('|')))
                                     {
-                                        const auto url = QUrl::fromPercentEncoding(encoded.toUtf8());
+                                        const auto version = QVersionNumber::fromString(QString::fromUtf8(m_reportedQbtVersion).mid(1));
+                                        const auto url = version >= QVersionNumber(5, 0, 4)
+                                            ? QUrl::fromPercentEncoding(encoded.toUtf8()) : encoded;
                                         QJsonArray remaining;
                                         for (const auto &member : trackers.value(url).toArray())
                                             if (member.toString() != hash) remaining.append(member);
@@ -979,7 +993,10 @@ public:
                                 && path == "/api/v2/torrents/filePrio")
                             {
                                 const QString hash = form.queryItemValue("hash");
-                                const auto ids = form.queryItemValue("id", QUrl::FullyDecoded).split(QLatin1Char('|'));
+                                const auto version = QVersionNumber::fromString(QString::fromUtf8(m_reportedQbtVersion).mid(1));
+                                const auto idParam = form.queryItemValue("id", QUrl::FullyDecoded);
+                                const auto ids = version < QVersionNumber(4, 1, 5)
+                                    ? QStringList{QString::number(idParam.toInt())} : idParam.split(QLatin1Char('|'));
                                 const int priority = form.queryItemValue("priority").toInt();
                                 QJsonArray updated;
                                 for (const auto &value : m_contentEntries.value(hash))
@@ -997,10 +1014,24 @@ public:
                             {
                                 const bool folder = path == "/api/v2/torrents/renameFolder";
                                 const QString hash = form.queryItemValue(QStringLiteral("hash"));
-                                const QString before = form.queryItemValue(
+                                QString before = form.queryItemValue(
                                     QStringLiteral("oldPath"), QUrl::FullyDecoded);
-                                const QString after = form.queryItemValue(
+                                QString after = form.queryItemValue(
                                     QStringLiteral("newPath"), QUrl::FullyDecoded);
+                                const auto version = QVersionNumber::fromString(QString::fromUtf8(m_reportedQbtVersion).mid(1));
+                                if (version >= QVersionNumber(4, 2, 1) && version < QVersionNumber(4, 3, 3) && !folder)
+                                {
+                                    bool ok = false;
+                                    const int index = form.queryItemValue("id").toInt(&ok);
+                                    const QString name = form.queryItemValue("name", QUrl::FullyDecoded);
+                                    if (ok && !name.isEmpty())
+                                        for (const auto &v : m_contentEntries.value(hash))
+                                            if (v.toObject().value("index").toInt(-1) == index)
+                                            {
+                                                before = v.toObject().value("name").toString();
+                                                after = before.left(before.lastIndexOf(QLatin1Char('/')) + 1) + name;
+                                            }
+                                }
                                 QJsonArray updated;
                                 bool found = false;
                                 for (const QJsonValue &v : m_contentEntries.value(hash))
@@ -1135,10 +1166,10 @@ public:
                                 else if (path == "/api/v2/torrents/removeTrackers")
                                 {
                                     QSet<QString> removed;
-                                    for (const QString &part : urls.split(QLatin1Char('|'),
-                                                                           Qt::SkipEmptyParts))
-                                        removed.insert(QUrl::fromPercentEncoding(
-                                            part.toUtf8()));
+                                    const auto version = QVersionNumber::fromString(QString::fromUtf8(m_reportedQbtVersion).mid(1));
+                                    for (const QString &part : urls.split(QLatin1Char('|'), Qt::SkipEmptyParts))
+                                        removed.insert(version >= QVersionNumber(5, 0, 4)
+                                            ? QUrl::fromPercentEncoding(part.toUtf8()) : part);
                                     QJsonArray kept;
                                     for (const QJsonValue &item : current)
                                         if (!removed.contains(item.toObject()
@@ -2021,6 +2052,16 @@ private slots:
             QCOMPARE(caps.status(Feature::CategorySavePath), v < QVersionNumber(4, 1, 3) ? Status::Unsupported : Status::Supported);
             QCOMPARE(caps.status(Feature::TorrentPaths), v < QVersionNumber(4, 4, 0) ? Status::Unsupported : Status::Supported);
             QCOMPARE(caps.status(Feature::TorrentExport), v < QVersionNumber(4, 5, 0) ? Status::Unsupported : Status::Supported);
+            QCOMPARE(caps.status(Feature::TrackerRemoval), v < QVersionNumber(4, 1, 5) ? Status::Unsupported : Status::Supported);
+            QCOMPARE(caps.status(Feature::PeerManagement), v < QVersionNumber(4, 2, 0) ? Status::Unsupported : Status::Supported);
+            QCOMPARE(caps.status(Feature::WebSeedEditing), v < QVersionNumber(5, 1, 0) ? Status::Unsupported : Status::Supported);
+            QCOMPARE(caps.status(Feature::FileRename), v < QVersionNumber(4, 2, 1) ? Status::Unsupported : Status::Supported);
+            QCOMPARE(caps.status(Feature::ContentPathRename), v < QVersionNumber(4, 3, 3) ? Status::Unsupported : Status::Supported);
+            QCOMPARE(caps.legacySingleFilePriority(), v < QVersionNumber(4, 1, 5));
+            QCOMPARE(caps.legacyImplicitFileIndexes(), v < QVersionNumber(4, 4, 0));
+            QCOMPARE(caps.legacyFileRename(), v >= QVersionNumber(4, 2, 1) && v < QVersionNumber(4, 3, 3));
+            QCOMPARE(caps.trackerRemovalDecodesUrls(), v >= QVersionNumber(5, 0, 4));
+            QCOMPARE(caps.trackerAddPreservesTiers(), v >= QVersionNumber(4, 5, 0));
             QCOMPARE(caps.status(Feature::SafeCategoryEditing), (v < QVersionNumber(4, 1, 3) || (modern && !newest)) ? Status::Unsupported : Status::Supported);
             QCOMPARE(caps.status(Feature::BuildInfo), version.startsWith("4.1.")
                 ? Status::Unsupported : Status::Supported);
@@ -10791,6 +10832,86 @@ private slots:
             QCOMPARE(server.trackerEntries(privateHash).first().toObject().value("url").toString(), original);
             QCOMPARE(server.prohibitedCapabilityRequests(), 0);
         }
+    }
+
+    void historicalDetailMutationContracts()
+    {
+        const QString hash(40, QLatin1Char('a'));
+        const QString url = QStringLiteral("https://tracker.example/announce?pass=a%2Bb&x=+");
+        const QJsonArray trackers{QJsonObject{{"url", url}, {"tier", 0}}};
+        const auto start = [](DemoQbittorrentServer &server, Remote::RemoteSession &session,
+                              const QString &version, const QString &api) {
+            server.setReportedVersions(version, api);
+            server.enableRemoteContentAndOptionsDemo();
+            server.enableDetailsDemo();
+            server.enableStatefulTrackerEditingDemo();
+            if (!server.start()) return false;
+            Remote::ServerProfile profile;
+            profile.url = server.url();
+            profile.username = "demo";
+            profile.name = "Detail compatibility";
+            session.connectToServer(profile, "demo-password");
+            return true;
+        };
+        DemoQbittorrentServer oldest(true), legacy(true), singleDecode(true), doubleDecode(true);
+        Remote::RemoteSession oldSession, legacySession, singleSession, doubleSession;
+        QVERIFY(start(oldest, oldSession, "v4.1.0", "2.0"));
+        QVERIFY(start(legacy, legacySession, "v4.2.1", "2.4.0"));
+        QVERIFY(start(singleDecode, singleSession, "v5.0.3", "2.11.2"));
+        QVERIFY(start(doubleDecode, doubleSession, "v5.0.4", "2.11.2"));
+        QTRY_VERIFY_WITH_TIMEOUT(oldSession.isConnected() && legacySession.isConnected()
+            && singleSession.isConnected() && doubleSession.isConnected(), 10000);
+        QSignalSpy oldDetails(&oldSession, &Remote::RemoteSession::torrentDetailsReceived);
+        QSignalSpy legacyDetails(&legacySession, &Remote::RemoteSession::torrentDetailsReceived);
+        oldSession.requestTorrentDetails(hash, 4);
+        legacySession.requestTorrentDetails(hash, 4);
+        QTRY_VERIFY_WITH_TIMEOUT(!oldDetails.isEmpty() && !legacyDetails.isEmpty(), 6000);
+        const auto rows = oldDetails.last().at(2).value<QJsonValue>().toArray();
+        QCOMPARE(rows.size(), 2);
+        QCOMPARE(rows.at(0).toObject().value("index").toInt(-1), 0);
+        QCOMPARE(rows.at(1).toObject().value("index").toInt(-1), 1);
+        oldSession.setFilePriority(hash, {0, 1}, 6);
+        QTRY_COMPARE_WITH_TIMEOUT(oldest.commandsFor("/api/v2/torrents/filePrio"), 2, 6000);
+        for (const auto &row : oldest.contentEntries(hash))
+            QCOMPARE(row.toObject().value("priority").toInt(-1), 6);
+        QSignalSpy oldErrors(&oldSession, &Remote::RemoteSession::operationFailed);
+        oldSession.setFilePriority(hash, {1, 99}, 1);
+        QCOMPARE(oldErrors.size(), 1);
+        QCOMPARE(oldest.commandsFor("/api/v2/torrents/filePrio"), 2);
+        legacySession.renameTorrentContentItem(hash, "music/song-two.flac", "music/renamed.flac", false);
+        QTRY_COMPARE_WITH_TIMEOUT(legacy.commandsFor("/api/v2/torrents/renameFile"), 1, 6000);
+        QCOMPARE(legacy.contentEntries(hash).at(1).toObject().value("name").toString(),
+            QStringLiteral("music/renamed.flac"));
+        const QUrlQuery rename(QString::fromUtf8(legacy.lastCommandBody("/api/v2/torrents/renameFile")));
+        QCOMPARE(rename.queryItemValue("id"), QStringLiteral("1"));
+        QCOMPARE(rename.queryItemValue("name"), QStringLiteral("renamed.flac"));
+        QVERIFY(!rename.hasQueryItem("oldPath"));
+        QSignalSpy legacyErrors(&legacySession, &Remote::RemoteSession::operationFailed);
+        legacySession.renameTorrentContentItem(hash, "music", "renamed", true);
+        QCOMPARE(legacyErrors.size(), 1);
+        QCOMPARE(legacy.commandsFor("/api/v2/torrents/renameFolder"), 0);
+
+        singleDecode.setTrackerEntries(hash, trackers);
+        doubleDecode.setTrackerEntries(hash, trackers);
+        singleSession.removeTorrentTrackers(hash, {url});
+        doubleSession.removeTorrentTrackers(hash, {url});
+        QTRY_COMPARE_WITH_TIMEOUT(singleDecode.commandsFor("/api/v2/torrents/removeTrackers"), 1, 6000);
+        QTRY_COMPARE_WITH_TIMEOUT(doubleDecode.commandsFor("/api/v2/torrents/removeTrackers"), 1, 6000);
+        const QUrlQuery single(QString::fromUtf8(singleDecode.lastCommandBody("/api/v2/torrents/removeTrackers")));
+        const QUrlQuery twice(QString::fromUtf8(doubleDecode.lastCommandBody("/api/v2/torrents/removeTrackers")));
+        QCOMPARE(single.queryItemValue("urls", QUrl::FullyDecoded), url);
+        QCOMPARE(QUrl::fromPercentEncoding(twice.queryItemValue("urls", QUrl::FullyDecoded).toLatin1()), url);
+        QCOMPARE(singleDecode.trackerEntries(hash).size(), 0);
+        QCOMPARE(doubleDecode.trackerEntries(hash).size(), 0);
+        oldSession.removeTorrentTrackers(hash, {url});
+        oldSession.addTorrentPeers(hash, {"192.0.2.1:6881"});
+        oldSession.banTorrentPeers(hash, {"192.0.2.1:6881"});
+        oldSession.changeWebSeeds(hash, Remote::WebSeedAction::Add, {"https://mirror.example/file"}, {});
+        oldSession.renameTorrentContentItem(hash, "music/song-one.flac", "music/other.flac", false);
+        QCOMPARE(oldErrors.size(), 6);
+        for (const auto *route : {"/api/v2/torrents/removeTrackers", "/api/v2/torrents/addPeers",
+             "/api/v2/transfer/banPeers", "/api/v2/torrents/addWebSeeds", "/api/v2/torrents/renameFile"})
+            QCOMPARE(oldest.commandsFor(route), 0);
     }
 
     void webSeedsUseNativeActionsAndServerReadback()

@@ -280,6 +280,7 @@ private:
     ServerCapabilities m_capabilities;
     bool m_detailTrackersKnown = false;
     QStringList m_detailTrackerUrls;
+    QJsonArray m_detailFiles;
     QString m_detailHash;
     int m_detailPage = -1;
     bool m_detailAvailability = false;
