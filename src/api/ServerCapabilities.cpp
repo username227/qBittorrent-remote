@@ -103,7 +103,15 @@ ServerCapabilities::Status ServerCapabilities::status(Feature feature) const noe
         break;
     case Feature::BuildInfo: return sinceDaemon(4, 2, 0);
     case Feature::ProcessInfo: return sinceDaemon(5, 2, 0);
+    case Feature::TorrentStartStop: return sinceDaemon(4, 1, 0);
+    case Feature::TorrentReannounce: return sinceDaemon(4, 1, 2);
+    case Feature::TorrentTags: return sinceDaemon(4, 2, 0);
+    case Feature::CategorySavePath: return sinceDaemon(4, 1, 3);
+    case Feature::TorrentPaths: return sinceDaemon(4, 4, 0);
+    case Feature::TorrentExport: return sinceDaemon(4, 5, 0);
     case Feature::SafeCategoryEditing:
+        if (sinceDaemon(4, 1, 3) != Status::Supported)
+            return sinceDaemon(4, 1, 3);
         // 5.2.x editCategory creates a fresh CategoryOptions, resetting
         // category-specific share limits without accepting those parameters.
         // Before 5.2 there are no category share limits to preserve; 5.3
@@ -188,7 +196,8 @@ bool ServerCapabilities::validTorrentShareLimits(const QJsonObject &record) cons
 
 QString ServerCapabilities::unavailableReason(Feature feature) const
 {
-    if (feature == Feature::SafeCategoryEditing && status(feature) == Status::Unsupported)
+    if (feature == Feature::SafeCategoryEditing && status(feature) == Status::Unsupported
+        && sinceDaemon(4, 1, 3) == Status::Supported)
         return QCoreApplication::translate("ServerCapabilities",
             "Editing categories on qBittorrent %1 can reset their share limits. "
             "Use the server's native interface or upgrade the server to 5.3 or later.").arg(m_daemonText);

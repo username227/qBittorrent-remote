@@ -1328,6 +1328,56 @@ class EvidenceTests(unittest.TestCase):
         self.assertTrue(review["disposition"]["phase4_requirements"])
         self.assertNotEqual(review["status"], "live-verified")
 
+    def test_torrent_controls_release_matrix(self):
+        review = json.loads((ROOT / "torrent-controls-categories-tags-review.json").read_text(encoding="utf-8"))
+        lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
+        history = json.loads((ROOT / "action-history.json").read_text(encoding="utf-8"))
+        lifecycle = json.loads((ROOT / "torrent-metadata-add-lifecycle-review.json").read_text(encoding="utf-8"))
+        rows = review["releases"]
+        self.assertEqual([(r["version"], r["commit"]) for r in rows],
+                         [(r["version"], r["commit"]) for r in lock["releases"]])
+        self.assertEqual([r["controller_blob"] for r in rows],
+                         [r["controller_blob"] for r in lifecycle["releases"]])
+        self.assertEqual(review["counts"], {"releases": 68, "adjacent_pairs": 67,
+                         "controller_blobs": 31, "actions": len(review["actions"])})
+        self.assertEqual(len(review["adjacent"]), 67)
+        self.assertEqual(len(review["sources"]), 31)
+        self.assertEqual({s["blob"] for s in review["sources"]}, {r["controller_blob"] for r in rows})
+        actions = set(review["actions"])
+        known = set()
+        for i, (row, historical) in enumerate(zip(rows, history["releases"])):
+            self.assertEqual(row["version"], historical["version"])
+            known.difference_update(historical["removed"])
+            known.update(historical["added"])
+            present = {n.split("::", 1)[1] for n in known if n.startswith("TorrentsController::")}
+            self.assertEqual(set(row["actions"]), present & actions)
+            v = tuple(map(int, row["version"].split(".")))
+            self.assertEqual({"start", "stop"} <= present, v >= (5, 0, 0))
+            self.assertEqual({"resume", "pause"} <= present, v < (5, 0, 0))
+            self.assertEqual("reannounce" in present, v >= (4, 1, 2))
+            self.assertEqual("editCategory" in present, v >= (4, 1, 3))
+            self.assertEqual("categories" in present, v >= (4, 1, 4))
+            self.assertEqual({"tags", "createTags", "deleteTags", "addTags", "removeTags"} <= present, v >= (4, 2, 0))
+            self.assertEqual({"setSavePath", "setDownloadPath"} <= present, v >= (4, 4, 0))
+            self.assertEqual("export" in present, v >= (4, 5, 0))
+            self.assertEqual("setTags" in present, v >= (5, 1, 0))
+            if i:
+                previous = rows[i-1]
+                delta = review["adjacent"][i-1]
+                self.assertEqual(delta, {"from": previous["version"], "to": row["version"],
+                    "controller_changed": previous["controller_blob"] != row["controller_blob"],
+                    "added": sorted(set(row["actions"]) - set(previous["actions"])),
+                    "removed": sorted(set(previous["actions"]) - set(row["actions"]))})
+        by_version = {r["version"]: r for r in rows}
+        for source in review["sources"]:
+            row = by_version[source["representative"]]
+            self.assertEqual((source["blob"], source["commit"], source["actions"]),
+                             (row["controller_blob"], row["commit"], row["actions"]))
+        for anchor in review["anchors"]:
+            self.assertEqual(anchor["commit"], by_version[anchor["version"]]["commit"])
+        for filename in review["existing_evidence"]:
+            self.assertTrue((ROOT / filename).is_file(), filename)
+
     def test_empty_4_1_0_live_evidence(self):
         evidence = json.loads((ROOT / "evidence/qbt-4.1.0-baseline.json").read_text(encoding="utf-8"))
         self.assertEqual(evidence["expected_daemon"], "4.1.0")

@@ -663,7 +663,10 @@ void ServerPane::applySync(const QJsonObject &payload)
         if (!it.value().isObject())
             continue;
         QJsonObject definition = m_categoryDefinitions.value(it.key()).toObject();
-        const auto patch = it.value().toObject();
+        auto patch = it.value().toObject();
+        // 4.4.0 emits the internal save_path key instead of savePath.
+        if (!patch.contains(QStringLiteral("savePath")) && patch.value(QStringLiteral("save_path")).isString())
+            patch.insert(QStringLiteral("savePath"), patch.value(QStringLiteral("save_path")));
         for (auto field = patch.constBegin(); field != patch.constEnd(); ++field)
             definition.insert(field.key(), field.value());
         m_categoryDefinitions.insert(it.key(), definition);
@@ -870,6 +873,7 @@ void ServerPane::showTorrentContextMenu(const QPoint &position)
 
     QMenu menu(m_table);
     menu.setObjectName(QStringLiteral("torrentListContextMenu"));
+    menu.setToolTipsVisible(true);
     const auto icon = [](const char *name) {
         // Reuse the original qBittorrent SVG icons already embedded in the
         // native GUI resource collection. No dependency on an OS icon theme.
@@ -932,6 +936,8 @@ void ServerPane::showTorrentContextMenu(const QPoint &position)
         QAction *start = menu.addAction(icon("torrent-start"), tr("Start"));
         start->setIconVisibleInMenu(true);
         start->setObjectName(QStringLiteral("torrentContextStart"));
+        start->setEnabled(m_startStopReason.isEmpty());
+        start->setToolTip(m_startStopReason);
         connect(start, &QAction::triggered, this, [this]() {
             emit torrentContextActionRequested(TorrentContextAction::Start);
         });
@@ -941,6 +947,8 @@ void ServerPane::showTorrentContextMenu(const QPoint &position)
         QAction *stop = menu.addAction(icon("torrent-stop"), tr("Stop"));
         stop->setIconVisibleInMenu(true);
         stop->setObjectName(QStringLiteral("torrentContextStop"));
+        stop->setEnabled(m_startStopReason.isEmpty());
+        stop->setToolTip(m_startStopReason);
         connect(stop, &QAction::triggered, this, [this]() {
             emit torrentContextActionRequested(TorrentContextAction::Stop);
         });
@@ -1041,6 +1049,8 @@ void ServerPane::showTorrentContextMenu(const QPoint &position)
     tagsMenu->setObjectName(QStringLiteral("torrentContextTagsMenu"));
     tagsMenu->menuAction()->setObjectName(QStringLiteral("torrentContextTagsMenu"));
     tagsMenu->menuAction()->setIconVisibleInMenu(true);
+    tagsMenu->setEnabled(m_tagsReason.isEmpty());
+    tagsMenu->menuAction()->setToolTip(m_tagsReason);
     QAction *addTags = tagsMenu->addAction(icon("list-add"), tr("Add..."));
     addTags->setObjectName(QStringLiteral("torrentTagsAdd"));
     connect(addTags, &QAction::triggered, this,
@@ -1163,8 +1173,10 @@ void ServerPane::showTorrentContextMenu(const QPoint &position)
     QAction *reannounce = menu.addAction(icon("reannounce"), tr("Force Reannounce"));
     reannounce->setObjectName(QStringLiteral("torrentContextForceReannounce"));
     reannounce->setIconVisibleInMenu(true);
-    reannounce->setEnabled(canReannounce);
-    if (!canReannounce)
+    reannounce->setEnabled(canReannounce && m_reannounceReason.isEmpty());
+    if (!m_reannounceReason.isEmpty())
+        reannounce->setToolTip(m_reannounceReason);
+    else if (!canReannounce)
         reannounce->setToolTip(tr("Cannot reannounce stopped, queued, errored or checking torrents."));
     connect(reannounce, &QAction::triggered, this, [this]() {
         emit torrentContextActionRequested(TorrentContextAction::ForceReannounce);
@@ -1266,6 +1278,8 @@ void ServerPane::showTorrentContextMenu(const QPoint &position)
     QAction *exportTorrent = menu.addAction(icon("edit-copy"), tr("Export .torrent..."));
     exportTorrent->setObjectName(QStringLiteral("torrentContextExportTorrent"));
     exportTorrent->setIconVisibleInMenu(true);
+    exportTorrent->setEnabled(m_exportReason.isEmpty());
+    exportTorrent->setToolTip(m_exportReason);
     connect(exportTorrent, &QAction::triggered, this, [this]() {
         emit torrentContextActionRequested(TorrentContextAction::ExportTorrent);
     });
@@ -1273,6 +1287,16 @@ void ServerPane::showTorrentContextMenu(const QPoint &position)
     // Every displayed action works; values not present in /sync/maindata
     // remain disabled rather than guessing metadata or local file paths.
     menu.exec(m_table->viewport()->mapToGlobal(position));
+}
+
+void ServerPane::setTorrentControlReasons(const QString &startStop, const QString &reannounce,
+                                          const QString &tags, const QString &exportTorrent)
+{
+    m_startStopReason = startStop;
+    m_reannounceReason = reannounce;
+    m_tagsReason = tags;
+    m_exportReason = exportTorrent;
+    m_sidebar->setTorrentControlReasons(startStop, tags);
 }
 
 void ServerPane::updateSelectedTorrent()

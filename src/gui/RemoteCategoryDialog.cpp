@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Adapted from qBittorrent's torrentcategorydialog.cpp (Vladimir Golovnev, 2017-2026).
 #include "gui/RemoteCategoryDialog.h"
+#include "api/RemoteSession.h"
 #include "gui/RemoteFileSystemPathComboEdit.h"
 #include "gui/RemoteTorrentShareLimitsWidget.h"
 #include "ui_remotetorrentcategorydialog.h"
@@ -76,15 +77,17 @@ QJsonObject RemoteCategoryDialog::fields() const
 {
     QJsonObject result;
     const QString save = m_ui->comboSavePath->currentText();
-    if (!m_edit || save != m_original.value(QStringLiteral("savePath")).toString())
+    if (m_ui->comboSavePath->isEnabled()
+        && (!m_edit || save != m_original.value(QStringLiteral("savePath")).toString()))
         result.insert(QStringLiteral("savePath"), save);
     if (m_ui->groupBox->isEnabled())
     {
         const int mode = m_ui->comboUseDownloadPath->currentIndex();
         const QJsonValue desired = mode == 0 ? QJsonValue(QJsonValue::Null)
             : mode == 1 ? QJsonValue(m_ui->comboDownloadPath->currentText()) : QJsonValue(false);
-        if (desired != m_original.value(QStringLiteral("download_path"))
-            && (m_edit || mode != 0))
+        auto original = m_original.value(QStringLiteral("download_path"));
+        if (original.isUndefined()) original = QJsonValue(QJsonValue::Null);
+        if (desired != original && (m_edit || mode != 0))
         {
             result.insert(QStringLiteral("downloadPathEnabled"),
                 mode == 0 ? QStringLiteral("") : mode == 1 ? QStringLiteral("true") : QStringLiteral("false"));
@@ -105,6 +108,20 @@ QJsonObject RemoteCategoryDialog::fields() const
         for (auto it = changes.constBegin(); it != changes.constEnd(); ++it)
             if (!m_edit || it.value() != m_original.value(it.key()))
                 result.insert(names.value(it.key()), it.value());
+    }
+    // Before 5.3 editCategory replaces paths, even if only one field changed.
+    // Preserve the other value from the same category dialog snapshot.
+    if (m_edit && m_legacyReplacement && !result.isEmpty())
+    {
+        result.insert(QStringLiteral("savePath"), save);
+        if (m_ui->groupBox->isEnabled())
+        {
+            const int mode = m_ui->comboUseDownloadPath->currentIndex();
+            result.insert(QStringLiteral("downloadPathEnabled"),
+                mode == 0 ? QStringLiteral("") : mode == 1 ? QStringLiteral("true") : QStringLiteral("false"));
+            if (mode == 1)
+                result.insert(QStringLiteral("downloadPath"), m_ui->comboDownloadPath->currentText());
+        }
     }
     return result;
 }
@@ -151,6 +168,24 @@ void RemoteCategoryDialog::accept()
 void RemoteCategoryDialog::configurePathBrowsing(QSettings &settings, const QString &profileId,
     const QString &serverName, Remote::RemoteSession *session)
 {
+    using Caps = Remote::ServerCapabilities;
+    if (session)
+    {
+        const auto &capabilities = session->capabilities();
+        m_legacyReplacement = capabilities.categoryEditReplacesPaths();
+        const bool saveSupported = capabilities.status(Caps::Feature::CategorySavePath) == Caps::Status::Supported;
+        m_ui->comboSavePath->setEnabled(saveSupported);
+        if (!saveSupported)
+            m_ui->comboSavePath->setToolTip(capabilities.unavailableReason(Caps::Feature::CategorySavePath));
+        const bool downloadSupported = capabilities.status(Caps::Feature::TorrentPaths) == Caps::Status::Supported;
+        // Older CategoryOptions::toJSON represents inheritance with an
+        // absent/undefined value; endpoint presence is known by release.
+        m_ui->groupBox->setEnabled(downloadSupported);
+        m_ui->groupBox->setToolTip(downloadSupported ? QString()
+            : capabilities.unavailableReason(Caps::Feature::TorrentPaths));
+        if (m_legacyReplacement)
+            m_ui->torrentShareLimitsBox->setEnabled(false);
+    }
     for (auto *field : {m_ui->comboSavePath, m_ui->comboDownloadPath})
         field->configureDirectoryBrowse(settings, profileId, serverName, session, m_mappings);
 }

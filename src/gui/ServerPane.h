@@ -88,6 +88,8 @@ public:
     void finishContentRename(const QString &hash, const QString &oldPath, bool success, const QString &reason);
     bool contentBatchSelectionValid(const QString &hash, quint64 generation) const;
     void setLegacyV1TorrentId(bool legacy);
+    void setTorrentControlReasons(const QString &startStop, const QString &reannounce,
+                                  const QString &tags, const QString &exportTorrent);
     void setTrackerUrlEditingSupported(bool supported, const QString &reason = {});
     void setTrackerTierEditingSupported(bool supported, const QString &reason = {});
     void setSelectedTrackerReannounceSupported(bool supported, const QString &reason = {});
@@ -134,6 +136,7 @@ private:
     void updateSelectedTorrent();
     void requestSelectedDetails();
     void updateQueueColumn();
+    QString m_startStopReason, m_reannounceReason, m_tagsReason, m_exportReason;
     bool m_queueColumnWanted = true;
     QSettings *m_layoutSettings = nullptr;
     QString m_layoutPrefix;

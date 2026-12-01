@@ -731,6 +731,12 @@ void FilterSidebar::showGroupOptions(QListWidget *list, Group group, const QPoin
         auto *entry = menu.addAction(QIcon(QStringLiteral(":/icons/") + QString::fromLatin1(icon)
             + QStringLiteral(".svg")), label);
         entry->setObjectName(QString::fromLatin1(name));
+        if (tag && !m_tagsReason.isEmpty())
+        {
+            entry->setEnabled(false);
+            entry->setToolTip(m_tagsReason);
+            menu.setToolTipsVisible(true);
+        }
         connect(entry, &QAction::triggered, this, [this, group, key, action]() {
             emit groupActionRequested(group, key, action);
         });
@@ -773,7 +779,13 @@ void FilterSidebar::appendTorrentActions(QMenu &menu, Group group, const QString
         auto *entry = menu.addAction(QIcon(QStringLiteral(":/icons/") + QString::fromLatin1(icon)
             + QStringLiteral(".svg")), label);
         entry->setObjectName(QString::fromLatin1(name));
-        entry->setEnabled(m_groupActionsEnabled);
+        const bool startStop = action == GroupAction::Start || action == GroupAction::Stop;
+        entry->setEnabled(m_groupActionsEnabled && (!startStop || m_startStopReason.isEmpty()));
+        if (startStop && !m_startStopReason.isEmpty())
+        {
+            entry->setToolTip(m_startStopReason);
+            menu.setToolTipsVisible(true);
+        }
         connect(entry, &QAction::triggered, this, [this, group, key, action]() {
             emit groupActionRequested(group, key, action);
         });

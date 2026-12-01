@@ -107,21 +107,30 @@ RemoteTorrentOptionsDialog::RemoteTorrentOptionsDialog(
         [this, browse]() { browse(m_ui->savePath, QStringLiteral("save")); });
     connect(m_ui->downloadPath, &RemoteFileSystemPathComboEdit::browseRequested, this,
         [this, browse]() { browse(m_ui->downloadPath, QStringLiteral("download")); });
+    using Caps = Remote::ServerCapabilities;
+    const bool pathsSupported = m_session && m_session->capabilities().status(Caps::Feature::TorrentPaths) == Caps::Status::Supported;
     connect(m_ui->checkUseDownloadPath, &QCheckBox::clicked, this,
-        [this](bool enabled) {
+        [this, pathsSupported](bool enabled) {
             m_touched.insert(QStringLiteral("downloadEnable"));
-            m_ui->downloadPath->setEnabled(enabled && !m_ui->checkAutoTMM->isChecked());
+            m_ui->downloadPath->setEnabled(pathsSupported && enabled && !m_ui->checkAutoTMM->isChecked());
         });
-    connect(m_ui->checkAutoTMM, &QCheckBox::clicked, this, [this](bool enabled) {
-        m_ui->savePath->setEnabled(!enabled);
-        m_ui->checkUseDownloadPath->setEnabled(!enabled);
-        m_ui->downloadPath->setEnabled(!enabled
+    connect(m_ui->checkAutoTMM, &QCheckBox::clicked, this, [this, pathsSupported](bool enabled) {
+        m_ui->savePath->setEnabled(pathsSupported && !enabled);
+        m_ui->checkUseDownloadPath->setEnabled(pathsSupported && !enabled);
+        m_ui->downloadPath->setEnabled(pathsSupported && !enabled
             && m_ui->checkUseDownloadPath->isChecked());
     });
     const bool automatic = m_ui->checkAutoTMM->isChecked();
-    m_ui->savePath->setEnabled(!automatic);
-    m_ui->checkUseDownloadPath->setEnabled(!automatic);
-    m_ui->downloadPath->setEnabled(!automatic && usesDownloadPath);
+    m_ui->savePath->setEnabled(pathsSupported && !automatic);
+    m_ui->checkUseDownloadPath->setEnabled(pathsSupported && !automatic);
+    m_ui->downloadPath->setEnabled(pathsSupported && !automatic && usesDownloadPath);
+    if (!pathsSupported && m_session)
+    {
+        const QString reason = m_session->capabilities().unavailableReason(Caps::Feature::TorrentPaths);
+        m_ui->savePath->setToolTip(reason);
+        m_ui->checkUseDownloadPath->setToolTip(reason);
+        m_ui->downloadPath->setToolTip(reason);
+    }
 
     m_ui->comboCategory->addItem(QString());
     for (const QString &category : std::as_const(m_categories))
