@@ -1,0 +1,586 @@
+{
+  "schema": 1,
+  "status": "source-reviewed-partial",
+  "scope": "All 18 locked releases from 5.0.0 through 5.3.1 with standalone AddTorrentManager. Tree identities mapped for seven GUI implementations, seven Application implementations, three GUI headers, three application headers, six base manager headers, three IApplication headers, five API controller headers and five API controller sources. GUI transition bodies and source references inspected; application component base header checked at endpoints. Historical pre-5.0 native GUI and live daemon/Qt behavior remain separate.",
+  "counts": {
+    "releases": 18,
+    "gui_blobs": 7,
+    "application_blobs": 7,
+    "gui_header_blobs": 3,
+    "application_header_blobs": 3,
+    "base_header_blobs": 6,
+    "interface_blobs": 3,
+    "api_header_blobs": 5,
+    "api_controller_blobs": 5
+  },
+  "paths": {
+    "gui": "src/gui/guiaddtorrentmanager.cpp",
+    "application": "src/app/application.cpp",
+    "gui_header": "src/gui/guiaddtorrentmanager.h",
+    "application_header": "src/app/application.h",
+    "base_header": "src/base/addtorrentmanager.h",
+    "interface": "src/base/interfaces/iapplication.h",
+    "api_header": "src/webui/api/apicontroller.h",
+    "api_controller": "src/webui/api/apicontroller.cpp"
+  },
+  "releases": [
+    {
+      "version": "5.0.0",
+      "commit": "cce295faeb27ebf9d57498ac5e35490c845b9d4f",
+      "controller_blob": "74272921be72db88ea4bbe5f9c7764862b160fc1",
+      "add_manager_blob": "a094dbd85acc15cffdf70b6f4059856a577532b0",
+      "gui_blob": "2fbebef6818eedbc8501cbf2e6978d9499a52a75",
+      "application_blob": "1d10731ed44a983b4a7e6ae57d7941cdeb7fd375",
+      "gui_header_blob": "fa48dda30b5195a73a03015a33a7ecaff420a38f",
+      "application_header_blob": "ca683fbff495c6859f8ae872fbfe49376970493e",
+      "base_header_blob": "ef31ae4da12f79755a59b8949eb1f78873316466",
+      "interface_blob": "9a34c2fef18be49aeb8abba5abffa22d572fec99",
+      "api_header_blob": "2d29e3f2e9ff788d12e1c522b4eca15ca15d63ed",
+      "api_controller_blob": "3792029a7731a58d53a94dccf94bf86fe611dc69"
+    },
+    {
+      "version": "5.0.1",
+      "commit": "94136262a84293da0d8504724e7143df0d0baa12",
+      "controller_blob": "74272921be72db88ea4bbe5f9c7764862b160fc1",
+      "add_manager_blob": "a4bfe8047b26477de3bb49030ef03fda17564728",
+      "gui_blob": "c99d4afce6e58d50fa1f36d0a2ca7e3849e5fca0",
+      "application_blob": "1d10731ed44a983b4a7e6ae57d7941cdeb7fd375",
+      "gui_header_blob": "fa48dda30b5195a73a03015a33a7ecaff420a38f",
+      "application_header_blob": "ca683fbff495c6859f8ae872fbfe49376970493e",
+      "base_header_blob": "9f1f610397ae4d255fe39e7ae540a4f9481a14fc",
+      "interface_blob": "9a34c2fef18be49aeb8abba5abffa22d572fec99",
+      "api_header_blob": "2d29e3f2e9ff788d12e1c522b4eca15ca15d63ed",
+      "api_controller_blob": "3792029a7731a58d53a94dccf94bf86fe611dc69"
+    },
+    {
+      "version": "5.0.2",
+      "commit": "15b60912610d5a1e6712013079d3b2db4b78b85d",
+      "controller_blob": "74272921be72db88ea4bbe5f9c7764862b160fc1",
+      "add_manager_blob": "ce446a72b7392b691d0d49cf9d7fd07b0e9b9ea4",
+      "gui_blob": "d600a4e17c890d428e2db200564404dab82f3659",
+      "application_blob": "1d10731ed44a983b4a7e6ae57d7941cdeb7fd375",
+      "gui_header_blob": "fa48dda30b5195a73a03015a33a7ecaff420a38f",
+      "application_header_blob": "ca683fbff495c6859f8ae872fbfe49376970493e",
+      "base_header_blob": "0e2fc6f497b6456fc97282f45e3e7371367368f0",
+      "interface_blob": "9a34c2fef18be49aeb8abba5abffa22d572fec99",
+      "api_header_blob": "2d29e3f2e9ff788d12e1c522b4eca15ca15d63ed",
+      "api_controller_blob": "3792029a7731a58d53a94dccf94bf86fe611dc69"
+    },
+    {
+      "version": "5.0.3",
+      "commit": "0188e11dd7ece1ee8b6004145c4437d7455745d4",
+      "controller_blob": "74272921be72db88ea4bbe5f9c7764862b160fc1",
+      "add_manager_blob": "ce446a72b7392b691d0d49cf9d7fd07b0e9b9ea4",
+      "gui_blob": "d600a4e17c890d428e2db200564404dab82f3659",
+      "application_blob": "1d10731ed44a983b4a7e6ae57d7941cdeb7fd375",
+      "gui_header_blob": "fa48dda30b5195a73a03015a33a7ecaff420a38f",
+      "application_header_blob": "ca683fbff495c6859f8ae872fbfe49376970493e",
+      "base_header_blob": "0e2fc6f497b6456fc97282f45e3e7371367368f0",
+      "interface_blob": "9a34c2fef18be49aeb8abba5abffa22d572fec99",
+      "api_header_blob": "2d29e3f2e9ff788d12e1c522b4eca15ca15d63ed",
+      "api_controller_blob": "3792029a7731a58d53a94dccf94bf86fe611dc69"
+    },
+    {
+      "version": "5.0.4",
+      "commit": "100ee5dbe0eacfff30147ad1ee666d5c5eb35eb5",
+      "controller_blob": "0a0bc884c41c56c7692dfe2fb0796d606a399fe6",
+      "add_manager_blob": "ce446a72b7392b691d0d49cf9d7fd07b0e9b9ea4",
+      "gui_blob": "d600a4e17c890d428e2db200564404dab82f3659",
+      "application_blob": "1d10731ed44a983b4a7e6ae57d7941cdeb7fd375",
+      "gui_header_blob": "fa48dda30b5195a73a03015a33a7ecaff420a38f",
+      "application_header_blob": "ca683fbff495c6859f8ae872fbfe49376970493e",
+      "base_header_blob": "0e2fc6f497b6456fc97282f45e3e7371367368f0",
+      "interface_blob": "9a34c2fef18be49aeb8abba5abffa22d572fec99",
+      "api_header_blob": "2d29e3f2e9ff788d12e1c522b4eca15ca15d63ed",
+      "api_controller_blob": "3792029a7731a58d53a94dccf94bf86fe611dc69"
+    },
+    {
+      "version": "5.0.5",
+      "commit": "4b794a9930435a8c011601365667b9f7de9d1e64",
+      "controller_blob": "0a0bc884c41c56c7692dfe2fb0796d606a399fe6",
+      "add_manager_blob": "ce446a72b7392b691d0d49cf9d7fd07b0e9b9ea4",
+      "gui_blob": "90ca669ab32aea6684593fcd8a6514163d1a4931",
+      "application_blob": "c3c6434194a40b073c5edade20b159c891770c5a",
+      "gui_header_blob": "fa48dda30b5195a73a03015a33a7ecaff420a38f",
+      "application_header_blob": "ca683fbff495c6859f8ae872fbfe49376970493e",
+      "base_header_blob": "0e2fc6f497b6456fc97282f45e3e7371367368f0",
+      "interface_blob": "9a34c2fef18be49aeb8abba5abffa22d572fec99",
+      "api_header_blob": "2d29e3f2e9ff788d12e1c522b4eca15ca15d63ed",
+      "api_controller_blob": "3792029a7731a58d53a94dccf94bf86fe611dc69"
+    },
+    {
+      "version": "5.1.0",
+      "commit": "da87be2b12893dfb769df8124afeb064f099dc71",
+      "controller_blob": "324bb89d6fbad27e72809d87099018d9ea8b2e1c",
+      "add_manager_blob": "ce446a72b7392b691d0d49cf9d7fd07b0e9b9ea4",
+      "gui_blob": "ed137d218f1bc3a3dd6176761fd288404ef6c653",
+      "application_blob": "e82df1168998ada3d0396a72f5b453deb32a54a5",
+      "gui_header_blob": "2c756e3130afa5dc57b43fd6bc7155e9c2e569f4",
+      "application_header_blob": "ca683fbff495c6859f8ae872fbfe49376970493e",
+      "base_header_blob": "0e2fc6f497b6456fc97282f45e3e7371367368f0",
+      "interface_blob": "9a34c2fef18be49aeb8abba5abffa22d572fec99",
+      "api_header_blob": "edcfc16fc3d79ab65d217c6faf3f170cdea36c01",
+      "api_controller_blob": "ca2c318f42beb01e6a5a0626af14284eeb068a6a"
+    },
+    {
+      "version": "5.1.1",
+      "commit": "ea9f3800ce70ded6db66b2c9f0d2f0513399e969",
+      "controller_blob": "39e536867fd72613fe2ee502294cca770ad4ffee",
+      "add_manager_blob": "14332098a45b311da7a9a8b274da38486e11f4b0",
+      "gui_blob": "ed137d218f1bc3a3dd6176761fd288404ef6c653",
+      "application_blob": "cfb0dbd18b0e797b85906e987d12fb0594e2891a",
+      "gui_header_blob": "2c756e3130afa5dc57b43fd6bc7155e9c2e569f4",
+      "application_header_blob": "ca683fbff495c6859f8ae872fbfe49376970493e",
+      "base_header_blob": "0621be7a2d06c4e84314934861398d918d200161",
+      "interface_blob": "9a34c2fef18be49aeb8abba5abffa22d572fec99",
+      "api_header_blob": "edcfc16fc3d79ab65d217c6faf3f170cdea36c01",
+      "api_controller_blob": "ca2c318f42beb01e6a5a0626af14284eeb068a6a"
+    },
+    {
+      "version": "5.1.2",
+      "commit": "202ff8a099cfc1ca9421e7d30944b3c58a4a47cd",
+      "controller_blob": "39e536867fd72613fe2ee502294cca770ad4ffee",
+      "add_manager_blob": "14332098a45b311da7a9a8b274da38486e11f4b0",
+      "gui_blob": "ed137d218f1bc3a3dd6176761fd288404ef6c653",
+      "application_blob": "cfb0dbd18b0e797b85906e987d12fb0594e2891a",
+      "gui_header_blob": "2c756e3130afa5dc57b43fd6bc7155e9c2e569f4",
+      "application_header_blob": "ca683fbff495c6859f8ae872fbfe49376970493e",
+      "base_header_blob": "0621be7a2d06c4e84314934861398d918d200161",
+      "interface_blob": "9a34c2fef18be49aeb8abba5abffa22d572fec99",
+      "api_header_blob": "edcfc16fc3d79ab65d217c6faf3f170cdea36c01",
+      "api_controller_blob": "ca2c318f42beb01e6a5a0626af14284eeb068a6a"
+    },
+    {
+      "version": "5.1.3",
+      "commit": "6ede4e49ff1432ade8a75d37daf076b6000e2a57",
+      "controller_blob": "39e536867fd72613fe2ee502294cca770ad4ffee",
+      "add_manager_blob": "14332098a45b311da7a9a8b274da38486e11f4b0",
+      "gui_blob": "ed137d218f1bc3a3dd6176761fd288404ef6c653",
+      "application_blob": "cfb0dbd18b0e797b85906e987d12fb0594e2891a",
+      "gui_header_blob": "2c756e3130afa5dc57b43fd6bc7155e9c2e569f4",
+      "application_header_blob": "ca683fbff495c6859f8ae872fbfe49376970493e",
+      "base_header_blob": "0621be7a2d06c4e84314934861398d918d200161",
+      "interface_blob": "9a34c2fef18be49aeb8abba5abffa22d572fec99",
+      "api_header_blob": "edcfc16fc3d79ab65d217c6faf3f170cdea36c01",
+      "api_controller_blob": "ca2c318f42beb01e6a5a0626af14284eeb068a6a"
+    },
+    {
+      "version": "5.1.4",
+      "commit": "33e5e772200b5e2f9d23af8870ce7436ec216faa",
+      "controller_blob": "39e536867fd72613fe2ee502294cca770ad4ffee",
+      "add_manager_blob": "14332098a45b311da7a9a8b274da38486e11f4b0",
+      "gui_blob": "ed137d218f1bc3a3dd6176761fd288404ef6c653",
+      "application_blob": "cfb0dbd18b0e797b85906e987d12fb0594e2891a",
+      "gui_header_blob": "2c756e3130afa5dc57b43fd6bc7155e9c2e569f4",
+      "application_header_blob": "ca683fbff495c6859f8ae872fbfe49376970493e",
+      "base_header_blob": "0621be7a2d06c4e84314934861398d918d200161",
+      "interface_blob": "9a34c2fef18be49aeb8abba5abffa22d572fec99",
+      "api_header_blob": "edcfc16fc3d79ab65d217c6faf3f170cdea36c01",
+      "api_controller_blob": "ca2c318f42beb01e6a5a0626af14284eeb068a6a"
+    },
+    {
+      "version": "5.2.0",
+      "commit": "b2270f7f6fec1b10117564f642b961621ae0058a",
+      "controller_blob": "5a529eb6691696149d6c777fb226a23d6630c0cc",
+      "add_manager_blob": "bce47d6ab615fb5892375bcc8ccc8bf00dc5f8c2",
+      "gui_blob": "62353a2fdac91b8308b3e74d030640ceed95751e",
+      "application_blob": "62da9eb24f8c711f1eb2d73d2d3e9de2a36705ef",
+      "gui_header_blob": "2c756e3130afa5dc57b43fd6bc7155e9c2e569f4",
+      "application_header_blob": "2557f50ffed6040cbf14672e7ea5b153e90b05e9",
+      "base_header_blob": "c0044be650576850c29e07148ac34606301c1e88",
+      "interface_blob": "1c42ef6d89e748b088349133917fea27dd29b753",
+      "api_header_blob": "898ad3fdced9a11db5d3a1afe6cdef0f4dd8f191",
+      "api_controller_blob": "c3382f70598b9ebec32095b6b552fbb2e8a4ea8a"
+    },
+    {
+      "version": "5.2.1",
+      "commit": "7e8db603f207fec1ee5dc192cacf44fed264452c",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "add_manager_blob": "bce47d6ab615fb5892375bcc8ccc8bf00dc5f8c2",
+      "gui_blob": "62353a2fdac91b8308b3e74d030640ceed95751e",
+      "application_blob": "62da9eb24f8c711f1eb2d73d2d3e9de2a36705ef",
+      "gui_header_blob": "2c756e3130afa5dc57b43fd6bc7155e9c2e569f4",
+      "application_header_blob": "2557f50ffed6040cbf14672e7ea5b153e90b05e9",
+      "base_header_blob": "c0044be650576850c29e07148ac34606301c1e88",
+      "interface_blob": "1c42ef6d89e748b088349133917fea27dd29b753",
+      "api_header_blob": "e5dfe561a370eeb5346ed6067fae29c9e06334aa",
+      "api_controller_blob": "ced5e92630cfc000c42508fc8ca9eebd07e0feca"
+    },
+    {
+      "version": "5.2.2",
+      "commit": "89aad1aad9fc7d819a28db3dc01f19c6b1f1be8c",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "add_manager_blob": "bce47d6ab615fb5892375bcc8ccc8bf00dc5f8c2",
+      "gui_blob": "62353a2fdac91b8308b3e74d030640ceed95751e",
+      "application_blob": "62da9eb24f8c711f1eb2d73d2d3e9de2a36705ef",
+      "gui_header_blob": "2c756e3130afa5dc57b43fd6bc7155e9c2e569f4",
+      "application_header_blob": "2557f50ffed6040cbf14672e7ea5b153e90b05e9",
+      "base_header_blob": "c0044be650576850c29e07148ac34606301c1e88",
+      "interface_blob": "1c42ef6d89e748b088349133917fea27dd29b753",
+      "api_header_blob": "e5dfe561a370eeb5346ed6067fae29c9e06334aa",
+      "api_controller_blob": "ced5e92630cfc000c42508fc8ca9eebd07e0feca"
+    },
+    {
+      "version": "5.2.3",
+      "commit": "0b63c3d17373f6132ea211c9dcd4241284ccdfaf",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "add_manager_blob": "bce47d6ab615fb5892375bcc8ccc8bf00dc5f8c2",
+      "gui_blob": "62353a2fdac91b8308b3e74d030640ceed95751e",
+      "application_blob": "62da9eb24f8c711f1eb2d73d2d3e9de2a36705ef",
+      "gui_header_blob": "2c756e3130afa5dc57b43fd6bc7155e9c2e569f4",
+      "application_header_blob": "2557f50ffed6040cbf14672e7ea5b153e90b05e9",
+      "base_header_blob": "c0044be650576850c29e07148ac34606301c1e88",
+      "interface_blob": "1c42ef6d89e748b088349133917fea27dd29b753",
+      "api_header_blob": "e5dfe561a370eeb5346ed6067fae29c9e06334aa",
+      "api_controller_blob": "ced5e92630cfc000c42508fc8ca9eebd07e0feca"
+    },
+    {
+      "version": "5.2.4",
+      "commit": "a1e4649cb8ae581925acc161dbab5cbc6584c542",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "add_manager_blob": "c4e69dd07ac28a28352ca93f2b1aeeda36ad784c",
+      "gui_blob": "9c70f2e9d80d402ae6f63424b46622a0c2401238",
+      "application_blob": "428ab3f2c433f26cd49c7bee356b619fa49e7f68",
+      "gui_header_blob": "e1ed103b3df1818908aecd037b46bf6d7456d686",
+      "application_header_blob": "2557f50ffed6040cbf14672e7ea5b153e90b05e9",
+      "base_header_blob": "c0044be650576850c29e07148ac34606301c1e88",
+      "interface_blob": "1c42ef6d89e748b088349133917fea27dd29b753",
+      "api_header_blob": "e5dfe561a370eeb5346ed6067fae29c9e06334aa",
+      "api_controller_blob": "ced5e92630cfc000c42508fc8ca9eebd07e0feca"
+    },
+    {
+      "version": "5.3.0",
+      "commit": "9213075dd5f7b352208361c6a84c1c115efc898e",
+      "controller_blob": "e5c17d3e1ba754d3e09fc70e8845d3c68b0803cd",
+      "add_manager_blob": "c9668dcde9a4ea6d260d2f8bd3c292ad4c85025c",
+      "gui_blob": "9c70f2e9d80d402ae6f63424b46622a0c2401238",
+      "application_blob": "68baa43d6a4896e913b405a150f868c2ff33a2b7",
+      "gui_header_blob": "e1ed103b3df1818908aecd037b46bf6d7456d686",
+      "application_header_blob": "5d9b3904715fc68470eef3e1bec1349c06b236e7",
+      "base_header_blob": "acc37b1ddd0c240b2a57ea1254249a59e3d2927e",
+      "interface_blob": "b934bdd0110dcf6434abeeca20f74ed03abc1ca5",
+      "api_header_blob": "891aeea4991b92e35a5917c359dd438cab116fe1",
+      "api_controller_blob": "0ac4ff99922ff5374d3a5828b73ff47af80b7413"
+    },
+    {
+      "version": "5.3.1",
+      "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+      "controller_blob": "3bcc486ea07d312c821071c89500e5f3070c2bcc",
+      "add_manager_blob": "c9668dcde9a4ea6d260d2f8bd3c292ad4c85025c",
+      "gui_blob": "9c70f2e9d80d402ae6f63424b46622a0c2401238",
+      "application_blob": "68baa43d6a4896e913b405a150f868c2ff33a2b7",
+      "gui_header_blob": "e1ed103b3df1818908aecd037b46bf6d7456d686",
+      "application_header_blob": "5d9b3904715fc68470eef3e1bec1349c06b236e7",
+      "base_header_blob": "acc37b1ddd0c240b2a57ea1254249a59e3d2927e",
+      "interface_blob": "b934bdd0110dcf6434abeeca20f74ed03abc1ca5",
+      "api_header_blob": "891aeea4991b92e35a5917c359dd438cab116fe1",
+      "api_controller_blob": "0ac4ff99922ff5374d3a5828b73ff47af80b7413"
+    }
+  ],
+  "sources": {
+    "gui": [
+      {
+        "blob": "2fbebef6818eedbc8501cbf2e6978d9499a52a75",
+        "entry": 85,
+        "completion": 141,
+        "metadata": 165,
+        "process": 178,
+        "submit": 232,
+        "release": 237,
+        "rejected": null,
+        "destructor": null,
+        "pending": null,
+        "dialog_reuse": null
+      },
+      {
+        "blob": "c99d4afce6e58d50fa1f36d0a2ca7e3849e5fca0",
+        "entry": 85,
+        "completion": 141,
+        "metadata": 165,
+        "process": 178,
+        "submit": 240,
+        "release": 245,
+        "rejected": null,
+        "destructor": null,
+        "pending": null,
+        "dialog_reuse": null
+      },
+      {
+        "blob": "d600a4e17c890d428e2db200564404dab82f3659",
+        "entry": 85,
+        "completion": 141,
+        "metadata": 165,
+        "process": 178,
+        "submit": 246,
+        "release": 242,
+        "rejected": 248,
+        "destructor": null,
+        "pending": null,
+        "dialog_reuse": null
+      },
+      {
+        "blob": "90ca669ab32aea6684593fcd8a6514163d1a4931",
+        "entry": 85,
+        "completion": 141,
+        "metadata": 165,
+        "process": 178,
+        "submit": 253,
+        "release": 249,
+        "rejected": 255,
+        "destructor": null,
+        "pending": null,
+        "dialog_reuse": null
+      },
+      {
+        "blob": "ed137d218f1bc3a3dd6176761fd288404ef6c653",
+        "entry": 94,
+        "completion": 150,
+        "metadata": 174,
+        "process": 187,
+        "submit": 262,
+        "release": 258,
+        "rejected": 264,
+        "destructor": 85,
+        "pending": null,
+        "dialog_reuse": null
+      },
+      {
+        "blob": "62353a2fdac91b8308b3e74d030640ceed95751e",
+        "entry": 96,
+        "completion": 152,
+        "metadata": 176,
+        "process": 189,
+        "submit": 264,
+        "release": 260,
+        "rejected": 266,
+        "destructor": 84,
+        "pending": null,
+        "dialog_reuse": null
+      },
+      {
+        "blob": "9c70f2e9d80d402ae6f63424b46622a0c2401238",
+        "entry": 96,
+        "completion": 155,
+        "metadata": 179,
+        "process": 192,
+        "submit": 279,
+        "release": 275,
+        "rejected": 281,
+        "destructor": 84,
+        "pending": 113,
+        "dialog_reuse": 198
+      }
+    ],
+    "application": [
+      {
+        "blob": "1d10731ed44a983b4a7e6ae57d7941cdeb7fd375",
+        "gui_submit": 803,
+        "nox_submit": 806,
+        "create": 871,
+        "accessor": 1396
+      },
+      {
+        "blob": "c3c6434194a40b073c5edade20b159c891770c5a",
+        "gui_submit": 826,
+        "nox_submit": 829,
+        "create": 894,
+        "accessor": 1419
+      },
+      {
+        "blob": "e82df1168998ada3d0396a72f5b453deb32a54a5",
+        "gui_submit": 826,
+        "nox_submit": 829,
+        "create": 894,
+        "accessor": 1419
+      },
+      {
+        "blob": "cfb0dbd18b0e797b85906e987d12fb0594e2891a",
+        "gui_submit": 826,
+        "nox_submit": 829,
+        "create": 894,
+        "accessor": 1419
+      },
+      {
+        "blob": "62da9eb24f8c711f1eb2d73d2d3e9de2a36705ef",
+        "gui_submit": 845,
+        "nox_submit": 848,
+        "create": 913,
+        "accessor": 1461
+      },
+      {
+        "blob": "428ab3f2c433f26cd49c7bee356b619fa49e7f68",
+        "gui_submit": 846,
+        "nox_submit": 849,
+        "create": 914,
+        "accessor": 1462
+      },
+      {
+        "blob": "68baa43d6a4896e913b405a150f868c2ff33a2b7",
+        "gui_submit": 885,
+        "nox_submit": 888,
+        "create": 958,
+        "accessor": 1528
+      }
+    ],
+    "gui_header": [
+      {
+        "blob": "fa48dda30b5195a73a03015a33a7ecaff420a38f",
+        "entry": 65
+      },
+      {
+        "blob": "2c756e3130afa5dc57b43fd6bc7155e9c2e569f4",
+        "entry": 66
+      },
+      {
+        "blob": "e1ed103b3df1818908aecd037b46bf6d7456d686",
+        "entry": 66
+      }
+    ],
+    "application_header": [
+      {
+        "blob": "ca683fbff495c6859f8ae872fbfe49376970493e",
+        "gui_alias": 76,
+        "nox_alias": 84,
+        "accessor": 160
+      },
+      {
+        "blob": "2557f50ffed6040cbf14672e7ea5b153e90b05e9",
+        "gui_alias": 76,
+        "nox_alias": 84,
+        "accessor": 162
+      },
+      {
+        "blob": "5d9b3904715fc68470eef3e1bec1349c06b236e7",
+        "gui_alias": 75,
+        "nox_alias": 83,
+        "accessor": 163
+      }
+    ],
+    "base_header": [
+      {
+        "blob": "ef31ae4da12f79755a59b8949eb1f78873316466",
+        "entry": 65,
+        "release": 77,
+        "release_returns_guard": false,
+        "virtual_add": false
+      },
+      {
+        "blob": "9f1f610397ae4d255fe39e7ae540a4f9481a14fc",
+        "entry": 65,
+        "release": 77,
+        "release_returns_guard": false,
+        "virtual_add": false
+      },
+      {
+        "blob": "0e2fc6f497b6456fc97282f45e3e7371367368f0",
+        "entry": 65,
+        "release": 77,
+        "release_returns_guard": true,
+        "virtual_add": false
+      },
+      {
+        "blob": "0621be7a2d06c4e84314934861398d918d200161",
+        "entry": 66,
+        "release": 78,
+        "release_returns_guard": true,
+        "virtual_add": false
+      },
+      {
+        "blob": "c0044be650576850c29e07148ac34606301c1e88",
+        "entry": 66,
+        "release": 78,
+        "release_returns_guard": true,
+        "virtual_add": false
+      },
+      {
+        "blob": "acc37b1ddd0c240b2a57ea1254249a59e3d2927e",
+        "entry": 65,
+        "release": 78,
+        "release_returns_guard": true,
+        "virtual_add": false
+      }
+    ],
+    "interface": [
+      {
+        "blob": "9a34c2fef18be49aeb8abba5abffa22d572fec99",
+        "accessor": 93,
+        "return_type": "AddTorrentManager *"
+      },
+      {
+        "blob": "1c42ef6d89e748b088349133917fea27dd29b753",
+        "accessor": 96,
+        "return_type": "AddTorrentManager *"
+      },
+      {
+        "blob": "b934bdd0110dcf6434abeeca20f74ed03abc1ca5",
+        "accessor": 98,
+        "return_type": "AddTorrentManager *"
+      }
+    ],
+    "api_header": [
+      {
+        "blob": "2d29e3f2e9ff788d12e1c522b4eca15ca15d63ed"
+      },
+      {
+        "blob": "edcfc16fc3d79ab65d217c6faf3f170cdea36c01"
+      },
+      {
+        "blob": "898ad3fdced9a11db5d3a1afe6cdef0f4dd8f191"
+      },
+      {
+        "blob": "e5dfe561a370eeb5346ed6067fae29c9e06334aa"
+      },
+      {
+        "blob": "891aeea4991b92e35a5917c359dd438cab116fe1"
+      }
+    ],
+    "api_controller": [
+      {
+        "blob": "3792029a7731a58d53a94dccf94bf86fe611dc69",
+        "constructor": 47
+      },
+      {
+        "blob": "ca2c318f42beb01e6a5a0626af14284eeb068a6a",
+        "constructor": 47
+      },
+      {
+        "blob": "c3382f70598b9ebec32095b6b552fbb2e8a4ea8a",
+        "constructor": 49
+      },
+      {
+        "blob": "ced5e92630cfc000c42508fc8ca9eebd07e0feca",
+        "constructor": 42
+      },
+      {
+        "blob": "0ac4ff99922ff5374d3a5828b73ff47af80b7413",
+        "constructor": 43
+      }
+    ]
+  },
+  "component_anchor": {
+    "path": "src/base/applicationcomponent.h",
+    "blob": "2a762ab89ab57245c558092f813e1c7896ea2196",
+    "versions": [
+      "5.0.0",
+      "5.3.1"
+    ],
+    "app_return": 45
+  },
+  "findings": [
+    "Application selects GUIAddTorrentManager or AddTorrentManager at compile time, instantiates the alias, and provides a covariant accessor. IApplication exposes the base AddTorrentManager pointer in all three inspected interface headers. APIController uses ApplicationComponent with IApplication; endpoint component header anchors expose IApplication *app(). Base addTorrent is a nonvirtual two-argument method; GUI addTorrent is a distinct three-argument method with default dialog option. Therefore ordinary Web API calls through IApplication select base addition even on a graphical build, rather than invoking the native confirmation dialog. Native command-line/application submission can choose default, show or skip dialog; the nox path uses the base method.",
+    "GUI direct addition checks empty source and skips dialog when requested or when default preference disables it, delegating to base. Otherwise it downloads URL with configured proxy/size limit, stores source parameters, and processes descriptor/magnet after completion. Opening a native dialog returns true before actual torrent submission. Metadata callbacks match hashes and update dialogs. This path is not a remote Web API preflight guarantee.",
+    "5.0.0 direct GUI duplicate handling attaches available metadata, checks privacy and optionally prompts to merge. 5.0.1 changes confirm-merge branching, and with confirmation disabled calls base duplicate handler. All later inspected GUI process bodies preserve the conditional privacy checks and prompt path. Native GUI confirmation is distinct from Web API daemon-side merging and the desktop client's own confirmation.",
+    "5.0.0–5.0.1 GUI finished handler releases the guard if do-not-delete checked but does not explicitly disable removal. Starting 5.0.2 the guard accessor returns a shared pointer, and acceptance checks do-not-delete before session submit, disables auto-remove, and rejection releases the guard. This source-level change is not a proof of actual filesystem deletion on earlier versions; remaining references and configured guard policy affect destruction.",
+    "5.1.0 adds explicit GUI manager destructor that disconnects, rejects and deletes tracked dialogs before core components disappear. 5.2.4 adds pending same-source URL guard and existing exact-infohash dialog reuse with optional metadata update and raise; those paths return true without necessarily starting another download or adding a torrent. Prior versions do not show these explicit checks in the inspected GUI implementations. 5.0.5 adds optional attached native dialog except on macOS. These are native interface differences, not Web API feature availability.",
+    "PR #162 corrected the separate 4.1.0–4.1.3 ambiguous URL failure handling; merged master includes distinct uncertainty notification and CTest registration. Both Linux and Windows full CI passed at e957328b9fc584990c0bd8cb5b32f55b4fe51f20. Actual isolated historical daemon reproduction remains pending."
+  ],
+  "client_policy": [
+    "Keep native dialog behavior distinct from Web API behavior; never assume remote server will display or require confirmation. Retain client-side explicit confirmation and remote identity checks.",
+    "Do not infer completed addition from successful scheduling, existing-dialog reuse, HTTP acceptance or native signal names. Preserve local file deletion safeguards independently of daemon-side guards.",
+    "Do not treat GUI pending URL deduplication as a guarantee for remote calls; retain bounded reconciliation and explicit retry."
+  ],
+  "pending": [
+    "Pre-5.0 native application/main-window paths, full guard map replacement and release/destructor behavior including duplicate GUI dialogs, underlying metadata cancel behavior, live tests on graphical and nox builds.",
+    "Remaining compatibility subsystems and end-to-end release certification. This checkpoint does not introduce runtime changes."
+  ]
+}
