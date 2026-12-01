@@ -107,14 +107,29 @@ void RemoteExecutionLogWidget::append(bool peers, const QJsonArray &entries)
         if (id <= cursor) continue;
         if (!o.value("timestamp").isDouble() || (peers ? !o.value("ip").isString() : !o.value("message").isString())) continue;
         const qint64 timestamp = o.value("timestamp").toInteger();
-        const QDateTime date = timestamp > 100000000000LL
-            ? QDateTime::fromMSecsSinceEpoch(timestamp) : QDateTime::fromSecsSinceEpoch(timestamp);
+        const auto unit = m_session->capabilities().logSecondsSinceEpoch();
+        const bool millis = unit == Remote::ServerCapabilities::Status::Unsupported
+            || (unit == Remote::ServerCapabilities::Status::Unknown && timestamp > 100000000000LL);
+        const QDateTime date = millis ? QDateTime::fromMSecsSinceEpoch(timestamp)
+                                     : QDateTime::fromSecsSinceEpoch(timestamp);
         const QString time = QLocale().toString(date, QLocale::ShortFormat);
         const int type = peers ? 1 : o.value("type").toInt(1);
+        const auto logText = [this](QString text) {
+            if (m_session->capabilities().legacyLogEscapedText())
+            {
+                // Upstream escaped these four characters before 4.2.4.
+                // Decode exactly once; preserve literal entity-like text.
+                text.replace(QStringLiteral("&quot;"), QStringLiteral("\""));
+                text.replace(QStringLiteral("&lt;"), QStringLiteral("<"));
+                text.replace(QStringLiteral("&gt;"), QStringLiteral(">"));
+                text.replace(QStringLiteral("&amp;"), QStringLiteral("&"));
+            }
+            return text;
+        };
         const QString msg = peers
-            ? (o.value("blocked").toBool() ? tr("%1 was blocked. Reason: %2.").arg(o.value("ip").toString(), o.value("reason").toString())
-                : tr("%1 was banned").arg(o.value("ip").toString()))
-            : o.value("message").toString();
+            ? (o.value("blocked").toBool() ? tr("%1 was blocked. Reason: %2.").arg(logText(o.value("ip").toString()), logText(o.value("reason").toString()))
+                : tr("%1 was banned").arg(logText(o.value("ip").toString())))
+            : logText(o.value("message").toString());
         auto *item = new QListWidgetItem(time + QStringLiteral(" - ") + msg);
         item->setData(Qt::UserRole, type);
         const bool dark = list->palette().color(QPalette::Base).lightness() < 128;

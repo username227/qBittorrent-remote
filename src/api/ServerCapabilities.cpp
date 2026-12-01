@@ -120,6 +120,15 @@ ServerCapabilities::Status ServerCapabilities::status(Feature feature) const noe
     case Feature::DirectoryListing: case Feature::TestEmail: return sinceDaemon(5, 0, 0);
     case Feature::DirectoryMetadata: return sinceDaemon(5, 2, 0);
     case Feature::NetworkInterfaceListing: return sinceDaemon(4, 2, 0);
+    case Feature::DownloadCookies: return sinceDaemon(5, 1, 0);
+    case Feature::RssBasic: return sinceDaemon(4, 1, 0);
+    case Feature::RssRefresh: return sinceDaemon(4, 1, 8);
+    case Feature::RssMarkRead: case Feature::RssMatchingArticles: return sinceDaemon(4, 2, 5);
+    case Feature::RssFeedUrl: case Feature::RssRulePriority: return sinceDaemon(4, 6, 0);
+    case Feature::RssFeedRefreshInterval: case Feature::CreatorEncodedUrls: return sinceDaemon(5, 2, 0);
+    case Feature::RssRuleTransfer: case Feature::CreatorIgnoreDotfiles: return sinceDaemon(5, 3, 0);
+    case Feature::TorrentCreator: return sinceDaemon(5, 0, 0);
+    case Feature::CreatorIndependentSource: return sinceDaemon(5, 0, 3);
     case Feature::SafeCategoryEditing:
         if (sinceDaemon(4, 1, 3) != Status::Supported)
             return sinceDaemon(4, 1, 3);
@@ -147,6 +156,18 @@ ServerCapabilities::Status ServerCapabilities::status(Feature feature) const noe
         return sinceDaemon(5, 3, 0);
     }
     return Status::Unknown;
+}
+
+ServerCapabilities::Feature ServerCapabilities::rssActionFeature(const QString &action) const noexcept
+{
+    if (action == QLatin1String("refreshItem")) return Feature::RssRefresh;
+    if (action == QLatin1String("markAsRead")) return Feature::RssMarkRead;
+    if (action == QLatin1String("matchingArticles")) return Feature::RssMatchingArticles;
+    if (action == QLatin1String("setFeedURL")) return Feature::RssFeedUrl;
+    if (action == QLatin1String("setFeedRefreshInterval")) return Feature::RssFeedRefreshInterval;
+    if (action == QLatin1String("cloneRule") || action == QLatin1String("importRules")
+        || action == QLatin1String("exportRules")) return Feature::RssRuleTransfer;
+    return Feature::RssBasic; // callers independently restrict allowed action names
 }
 
 QStringList ServerCapabilities::torrentShareLimitFields() const

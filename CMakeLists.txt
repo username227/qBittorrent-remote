@@ -362,6 +362,7 @@ if(BUILD_TESTING)
         queueControlsFollowSelectedServerCapability
         nativeCookiesEditOnlySelectedServer
         nativeExecutionLogUsesIndependentCursorsAndFilters
+        historicalRssAndLogGuiCompatibility
         optionalTabCloseButtonsAndServerOrderStaySynchronized
     )
 
@@ -411,6 +412,7 @@ if(BUILD_TESTING)
 
     add_remote_workflow_group(remote_torrent_creator_workflow 75
         nativeTorrentCreatorUsesSelectedRemoteServer
+        historicalCookieAndCreatorApiCompatibility
     )
 
     add_remote_workflow_group(remote_content_workflow 75

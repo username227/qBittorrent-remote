@@ -921,6 +921,12 @@ void RemoteSession::requestPathFreeSpace(const QString &path, std::function<void
 
 void RemoteSession::requestCookies(ArrayResult received, PreferencesError rejected)
 {
+    const auto feature = ServerCapabilities::Feature::DownloadCookies;
+    if (m_capabilities.status(feature) != ServerCapabilities::Status::Supported)
+    {
+        if (rejected) rejected(m_capabilities.unavailableReason(feature));
+        return;
+    }
     if (!m_connected || !m_address)
     {
         if (rejected) rejected(tr("The selected server is not connected."));
@@ -939,8 +945,38 @@ void RemoteSession::requestCookies(ArrayResult received, PreferencesError reject
 
 void RemoteSession::setCookies(const QJsonArray &cookies, std::function<void()> accepted, PreferencesError rejected)
 {
+    const auto feature = ServerCapabilities::Feature::DownloadCookies;
+    if (m_capabilities.status(feature) != ServerCapabilities::Status::Supported)
+    {
+        if (rejected) rejected(m_capabilities.unavailableReason(feature));
+        return;
+    }
+    // The reader uses Latin-1 for raw cookie bytes; the writer uses UTF-8 for
+    // values. Refuse a lossy replacement rather than corrupt an opaque token.
+    QJsonArray wire;
+    for (const auto &entry : cookies)
+    {
+        auto cookie = entry.toObject();
+        const auto ascii = [](const QString &value) {
+            return std::all_of(value.cbegin(), value.cend(),
+                [](QChar ch) { return ch.unicode() < 128; });
+        };
+        if (!entry.isObject() || !cookie.value("name").isString() || !cookie.value("value").isString()
+            || !ascii(cookie.value("name").toString()) || !ascii(cookie.value("value").toString()))
+        {
+            if (rejected) rejected(tr("This cookie list cannot be replaced without risking a change to non-ASCII cookie bytes."));
+            return;
+        }
+        // All audited cookie readers serialize an invalid (session) expiry
+        // as -1, but the writer converts a present -1 into a valid past date.
+        // Omitting the field keeps QNetworkCookie's invalid/session expiry.
+        if (cookie.value("expirationDate").isDouble()
+            && cookie.value("expirationDate").toInteger() == -1)
+            cookie.remove("expirationDate");
+        wire.append(cookie);
+    }
     const QByteArray body = QByteArrayLiteral("cookies=") + QUrl::toPercentEncoding(
-        QString::fromUtf8(QJsonDocument(cookies).toJson(QJsonDocument::Compact)));
+        QString::fromUtf8(QJsonDocument(wire).toJson(QJsonDocument::Compact)));
     queueOperation(QStringLiteral("api/v2/app/setCookies"), body,
         QByteArrayLiteral("application/x-www-form-urlencoded"), tr("Update remote download cookies"),
         true, std::move(accepted), std::move(rejected), false);
@@ -1012,6 +1048,12 @@ QByteArray rssForm(const QMap<QString, QString> &params)
 void RemoteSession::createTorrentTask(const QMap<QString, QString> &params,
                                      PreferencesResult received, PreferencesError rejected)
 {
+    const auto feature = ServerCapabilities::Feature::TorrentCreator;
+    if (m_capabilities.status(feature) != ServerCapabilities::Status::Supported)
+    {
+        if (rejected) rejected(m_capabilities.unavailableReason(feature));
+        return;
+    }
     if (!m_connected || !m_address)
     {
         if (rejected) rejected(tr("The selected server is not connected."));
@@ -1019,7 +1061,26 @@ void RemoteSession::createTorrentTask(const QMap<QString, QString> &params,
     }
     QueuedOperation request;
     request.endpoint = QStringLiteral("api/v2/torrentcreator/addTask");
-    request.body = rssForm(params);
+    auto wire = params;
+    if (m_capabilities.status(ServerCapabilities::Feature::CreatorIndependentSource)
+            != ServerCapabilities::Status::Supported
+        && params.value("source") != params.value("comment"))
+    {
+        if (rejected) rejected(tr("This server incorrectly copies the comment into the source field. Use identical values for both, or upgrade qBittorrent."));
+        return;
+    }
+    if (m_capabilities.status(ServerCapabilities::Feature::CreatorEncodedUrls)
+            == ServerCapabilities::Status::Supported)
+    {
+        for (const auto &key : {QStringLiteral("trackers"), QStringLiteral("urlSeeds")})
+        {
+            if (!wire.contains(key)) continue;
+            auto urls = wire.value(key).split(QLatin1Char('|'));
+            for (auto &url : urls) url = QString::fromLatin1(QUrl::toPercentEncoding(url));
+            wire.insert(key, urls.join(QLatin1Char('|')));
+        }
+    }
+    request.body = rssForm(wire);
     request.contentType = QByteArrayLiteral("application/x-www-form-urlencoded");
     request.description = tr("Create torrent on server");
     request.jsonObjectRequest = true;
@@ -1034,6 +1095,12 @@ void RemoteSession::createTorrentTask(const QMap<QString, QString> &params,
 void RemoteSession::requestTorrentCreationStatus(const QString &taskId,
                                                 ArrayResult received, PreferencesError rejected)
 {
+    const auto feature = ServerCapabilities::Feature::TorrentCreator;
+    if (m_capabilities.status(feature) != ServerCapabilities::Status::Supported)
+    {
+        if (rejected) rejected(m_capabilities.unavailableReason(feature));
+        return;
+    }
     if (!m_connected || !m_address)
     {
         if (rejected) rejected(tr("The selected server is not connected."));
@@ -1054,6 +1121,12 @@ void RemoteSession::requestTorrentCreationStatus(const QString &taskId,
 void RemoteSession::downloadCreatedTorrent(const QString &taskId,
                                            BytesResult received, PreferencesError rejected)
 {
+    const auto feature = ServerCapabilities::Feature::TorrentCreator;
+    if (m_capabilities.status(feature) != ServerCapabilities::Status::Supported)
+    {
+        if (rejected) rejected(m_capabilities.unavailableReason(feature));
+        return;
+    }
     if (!m_connected || !m_address || taskId.isEmpty())
     {
         if (rejected) rejected(tr("The torrent creation task is unavailable."));
@@ -1074,6 +1147,12 @@ void RemoteSession::downloadCreatedTorrent(const QString &taskId,
 void RemoteSession::deleteTorrentCreationTask(const QString &taskId,
                                                std::function<void()> accepted, PreferencesError rejected)
 {
+    const auto feature = ServerCapabilities::Feature::TorrentCreator;
+    if (m_capabilities.status(feature) != ServerCapabilities::Status::Supported)
+    {
+        if (rejected) rejected(m_capabilities.unavailableReason(feature));
+        return;
+    }
     if (taskId.isEmpty())
     {
         if (rejected) rejected(tr("No torrent creation task was selected."));
@@ -1096,6 +1175,12 @@ void RemoteSession::requestRss(const QString &action, const QMap<QString, QStrin
         return;
     }
     QueuedOperation request;
+    const auto feature = m_capabilities.rssActionFeature(action);
+    if (m_capabilities.status(feature) != ServerCapabilities::Status::Supported)
+    {
+        if (rejected) rejected(m_capabilities.unavailableReason(feature));
+        return;
+    }
     request.endpoint = QStringLiteral("api/v2/rss/") + action;
     if (!params.isEmpty()) request.endpoint += QLatin1Char('?') + QString::fromLatin1(rssForm(params));
     request.description = tr("Read RSS data");
@@ -1117,6 +1202,12 @@ void RemoteSession::changeRss(const QString &action, const QMap<QString, QString
     if (!allowed.contains(action))
     {
         if (rejected) rejected(tr("Unsupported RSS operation."));
+        return;
+    }
+    const auto feature = m_capabilities.rssActionFeature(action);
+    if (m_capabilities.status(feature) != ServerCapabilities::Status::Supported)
+    {
+        if (rejected) rejected(m_capabilities.unavailableReason(feature));
         return;
     }
     queueOperation(QStringLiteral("api/v2/rss/") + action, rssForm(params),

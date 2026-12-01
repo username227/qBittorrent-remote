@@ -1850,9 +1850,15 @@ void MainWindow::updateTorrentActionState()
 
     m_ui->actionOpen->setEnabled(ready);
     m_ui->actionDownloadFromURL->setEnabled(ready);
-    m_ui->actionCreateTorrent->setEnabled(ready);
+    using Feature = Remote::ServerCapabilities::Feature;
+    const auto gate = [ready, &server](QAction *action, Feature feature) {
+        action->setEnabled(ready && server->session->capabilities().status(feature)
+            == Remote::ServerCapabilities::Status::Supported);
+        action->setToolTip(ready ? server->session->capabilities().unavailableReason(feature) : QString());
+    };
+    gate(m_ui->actionCreateTorrent, Feature::TorrentCreator);
     m_ui->actionStatistics->setEnabled(ready);
-    m_ui->actionManageCookies->setEnabled(ready);
+    gate(m_ui->actionManageCookies, Feature::DownloadCookies);
     const auto sessionState = ready ? server->pane->serverState().value("session_state") : QJsonValue();
     const bool sessionSupported = ready && sessionState.isBool()
         && server->session->capabilities().status(Remote::ServerCapabilities::Feature::SessionPause)

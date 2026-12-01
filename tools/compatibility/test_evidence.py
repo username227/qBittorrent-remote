@@ -1503,6 +1503,59 @@ class EvidenceTests(unittest.TestCase):
         }.items():
             self.assertEqual(review["first_present"][action], version)
 
+    def test_rss_logs_cookies_creator_release_matrix(self):
+        read = lambda name: json.loads((ROOT / name).read_text(encoding="utf-8"))
+        review = read("rss-logs-cookies-creator-review.json")
+        locked = read("releases.lock.json")["releases"]
+        history = read("action-history.json")["releases"]
+        rows = review["releases"]
+        self.assertEqual(len(rows), 68)
+        self.assertEqual(review["counts"]["adjacent_pairs"], 67)
+        self.assertEqual(review["counts"]["releases"], len(rows))
+        self.assertEqual([(r["version"], r["commit"], r["declared_api_version"]) for r in rows],
+                         [(r["version"], r["commit"], r["declared_api_version"]) for r in locked])
+        def selected(action):
+            controller, name = action.split("::", 1)
+            return (controller in ("RSSController", "LogController", "SearchController", "TorrentCreatorController")
+                    or (controller == "AppController" and name in ("cookies", "setCookies"))
+                    or (controller == "TorrentsController" and name in
+                        ("fetchMetadata", "parseMetadata", "saveMetadata", "downloadFile")))
+        actions = set()
+        keys = set(rows[0]["sources"])
+        for i, row in enumerate(rows):
+            self.assertEqual(row["version"], history[i]["version"])
+            self.assertEqual(set(row["sources"]), keys)
+            for key, blob in row["sources"].items():
+                if blob is None:
+                    self.assertIn(key, ("search_controller", "creator_controller"))
+                else:
+                    self.assertRegex(blob, r"^[0-9a-f]{40}$")
+            self.assertEqual(row["added_actions"], [a for a in history[i]["added"] if selected(a)])
+            self.assertEqual(row["removed_actions"], [a for a in history[i]["removed"] if selected(a)])
+            actions.update(row["added_actions"])
+            actions.difference_update(row["removed_actions"])
+            self.assertEqual(row["available_actions"], sorted(actions))
+            if i:
+                self.assertEqual(set(row["changed_sources"]),
+                                 {k for k in keys if row["sources"][k] != rows[i - 1]["sources"][k]})
+            else:
+                self.assertIsNone(row["changed_sources"])
+        self.assertEqual(review["counts"]["distinct_sources"],
+                         {k: len({r["sources"][k] for r in rows if r["sources"][k]}) for k in keys})
+        for action, version in {
+            "RSSController::refreshItem": "4.1.8",
+            "RSSController::markAsRead": "4.2.5",
+            "RSSController::matchingArticles": "4.2.5",
+            "RSSController::setFeedURL": "4.6.0",
+            "RSSController::setFeedRefreshInterval": "5.2.0",
+            "RSSController::cloneRule": "5.3.0",
+            "AppController::cookies": "5.1.0",
+            "AppController::setCookies": "5.1.0",
+            "TorrentCreatorController::addTask": "5.0.0",
+            "SearchController::start": "4.1.4",
+        }.items():
+            self.assertEqual(next(r["version"] for r in rows if action in r["available_actions"]), version)
+
     def test_empty_4_1_0_live_evidence(self):
         evidence = json.loads((ROOT / "evidence/qbt-4.1.0-baseline.json").read_text(encoding="utf-8"))
         self.assertEqual(evidence["expected_daemon"], "4.1.0")
