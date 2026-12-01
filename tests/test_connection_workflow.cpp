@@ -725,6 +725,14 @@ public:
                                         m_preferences.insert("add_trackers_enabled", updates.value("add_trackers_enabled").toBool());
                                         m_preferences.insert("add_trackers", updates.value("add_trackers").toString());
                                     }
+                                    if (version == QVersionNumber(4, 1, 0))
+                                    {
+                                        // 4.1.0 assigns these even when omitted.
+                                        m_preferences.insert("RSSRefreshInterval", updates.value("RSSRefreshInterval").toInt());
+                                        m_preferences.insert("RSSMaxArticlesPerFeed", updates.value("RSSMaxArticlesPerFeed").toInt());
+                                        m_preferences.insert("RSSProcessingEnabled", updates.value("RSSProcessingEnabled").toBool());
+                                        m_preferences.insert("RSSAutoDownloadingEnabled", updates.value("RSSAutoDownloadingEnabled").toBool());
+                                    }
                                     if (m_webUITransitionDemo)
                                     {
                                         if (updates.contains("web_ui_username"))
@@ -2103,6 +2111,41 @@ private slots:
             QCOMPARE(caps.status(Feature::DirectoryMetadata), v < QVersionNumber(5, 2, 0) ? Status::Unsupported : Status::Supported);
             QCOMPARE(caps.status(Feature::NetworkInterfaceListing), v < QVersionNumber(4, 2, 0) ? Status::Unsupported : Status::Supported);
             QCOMPARE(caps.status(Feature::TestEmail), v < QVersionNumber(5, 0, 0) ? Status::Unsupported : Status::Supported);
+            const auto since = [&](int major, int minor, int patch) {
+                return v < QVersionNumber(major, minor, patch) ? Status::Unsupported : Status::Supported;
+            };
+            QCOMPARE(caps.status(Feature::DownloadCookies), since(5, 1, 0));
+            QCOMPARE(caps.status(Feature::WebUIApiKey), since(5, 2, 0));
+            QCOMPARE(caps.status(Feature::RssBasic), Status::Supported);
+            QCOMPARE(caps.status(Feature::RssRefresh), since(4, 1, 8));
+            QCOMPARE(caps.status(Feature::RssMarkRead), since(4, 2, 5));
+            QCOMPARE(caps.status(Feature::RssMatchingArticles), since(4, 2, 5));
+            QCOMPARE(caps.status(Feature::RssFeedUrl), since(4, 6, 0));
+            QCOMPARE(caps.status(Feature::RssRulePriority), since(4, 6, 0));
+            QCOMPARE(caps.status(Feature::RssFeedRefreshInterval), since(5, 2, 0));
+            QCOMPARE(caps.status(Feature::RssRuleTransfer), since(5, 3, 0));
+            QCOMPARE(caps.status(Feature::TorrentCreator), since(5, 0, 0));
+            QCOMPARE(caps.status(Feature::CreatorEncodedUrls), since(5, 2, 0));
+            QCOMPARE(caps.status(Feature::CreatorIgnoreDotfiles), since(5, 3, 0));
+            QCOMPARE(caps.status(Feature::CreatorIndependentSource), since(5, 0, 3));
+            QCOMPARE(caps.legacyUnconditionalRssPreferences(), v < QVersionNumber(4, 1, 1));
+            QCOMPARE(caps.legacyRssFeedWithoutUid(), v < QVersionNumber(4, 1, 2));
+            QCOMPARE(caps.legacyLogEscapedText(), v < QVersionNumber(4, 2, 4));
+            QCOMPARE(caps.logSecondsSinceEpoch(), since(4, 5, 0));
+            QCOMPARE(caps.addStartAndLayoutDefaults(), since(4, 1, 5));
+            QCOMPARE(caps.addAutoTMM(), since(4, 1, 5));
+            QCOMPARE(caps.addTagsAndContentLayout(), since(4, 3, 2));
+            QCOMPARE(caps.addDownloadPath(), since(4, 4, 0));
+            QCOMPARE(caps.addStopCondition(), since(4, 5, 0));
+            QCOMPARE(caps.addQueueTop(), since(4, 6, 0));
+            QCOMPARE(caps.addStoppedSyntax(), since(5, 0, 0));
+            QCOMPARE(caps.addSeedModeSyntax(), since(5, 3, 0));
+            QCOMPARE(caps.duplicateMetadataAttachment(), since(4, 5, 0));
+            QCOMPARE(caps.legacyV1TorrentId(), v < QVersionNumber(4, 3, 4));
+            QCOMPARE(caps.hasLegacyGlobalShareLimitActions(), v < QVersionNumber(4, 2, 0));
+            QCOMPARE(caps.hasAmbiguousLegacyUrlAddFailure(), v < QVersionNumber(4, 1, 4));
+            QCOMPARE(caps.hasLegacyShareLimitBounds(), v < QVersionNumber(5, 1, 1));
+            QCOMPARE(caps.categoryEditReplacesPaths(), v < QVersionNumber(5, 3, 0));
             QCOMPARE(caps.legacyUnconditionalTrackerPreferences(), v < QVersionNumber(4, 3, 1));
             QCOMPARE(caps.legacySingleFilePriority(), v < QVersionNumber(4, 1, 5));
             QCOMPARE(caps.legacyImplicitFileIndexes(), v < QVersionNumber(4, 4, 0));
@@ -2459,7 +2502,15 @@ private slots:
         const auto start = [&initial](DemoQbittorrentServer &server, Remote::RemoteSession &session,
                                       const QString &version, const QString &api) {
             server.setReportedVersions(version, api);
-            server.setServerPreferences(initial);
+            auto values = initial;
+            if (version == QLatin1String("v4.1.0"))
+            {
+                values.insert("RSSRefreshInterval", 37);
+                values.insert("RSSMaxArticlesPerFeed", 123);
+                values.insert("RSSProcessingEnabled", true);
+                values.insert("RSSAutoDownloadingEnabled", true);
+            }
+            server.setServerPreferences(values);
             if (!server.start()) return false;
             Remote::ServerProfile profile;
             profile.url = server.url();
@@ -2495,6 +2546,11 @@ private slots:
         };
         QCOMPARE(payload(old).value("add_trackers").toString(), tracker);
         QCOMPARE(payload(old).value("add_trackers_enabled").toBool(), true);
+        QCOMPARE(payload(old).value("RSSRefreshInterval").toInt(), 37);
+        QCOMPARE(payload(old).value("RSSMaxArticlesPerFeed").toInt(), 123);
+        QCOMPARE(payload(old).value("RSSProcessingEnabled").toBool(), true);
+        QCOMPARE(payload(old).value("RSSAutoDownloadingEnabled").toBool(), true);
+        QVERIFY(!payload(old).contains("rss_processing_enabled"));
         const int boundaryReads = boundary.preferenceReads();
         boundarySession.setPreferences({{"up_limit", 2048}}, accept, reject);
         QTRY_COMPARE_WITH_TIMEOUT(accepted, 2, 6000);
@@ -2580,6 +2636,85 @@ private slots:
         QCOMPARE(old.commandsFor("/api/v2/transfer/pauseSession"), 0);
         QCOMPARE(rejected, 5);
         QCOMPARE(accepted, 3);
+    }
+
+    void historicalRssPreferencesAndApiKeyDispatch()
+    {
+        DemoQbittorrentServer old(true), next(true), keyServer(true);
+        Remote::RemoteSession oldSession, nextSession, keySession;
+        const QJsonObject oldValues{{"up_limit", 100}, {"add_trackers_enabled", true}, {"add_trackers", "https://tracker.example/announce"},
+            {"RSSRefreshInterval", 37}, {"RSSMaxArticlesPerFeed", 123}, {"RSSProcessingEnabled", true}, {"RSSAutoDownloadingEnabled", true}};
+        const QJsonObject nextValues{{"up_limit", 100}, {"add_trackers_enabled", true}, {"add_trackers", "https://tracker.example/announce"},
+            {"rss_refresh_interval", 41}, {"rss_max_articles_per_feed", 99}, {"rss_processing_enabled", true}, {"rss_auto_downloading_enabled", false}};
+        const auto start = [](DemoQbittorrentServer &server, Remote::RemoteSession &session,
+            const QString &version, const QString &api, const QJsonObject &values) {
+            server.setReportedVersions(version, api);
+            server.setServerPreferences(values);
+            if (!server.start()) return false;
+            Remote::ServerProfile profile;
+            profile.url = server.url();
+            profile.username = "demo";
+            profile.name = version;
+            session.connectToServer(profile, "demo-password");
+            return true;
+        };
+        keyServer.enableModernResponses();
+        QVERIFY(start(old, oldSession, "v4.1.0", "2.0", oldValues));
+        QVERIFY(start(next, nextSession, "v4.1.1", "2.0.1", nextValues));
+        QVERIFY(start(keyServer, keySession, "v5.2.0", "2.15.1", {{"web_ui_api_key", QString()}}));
+        QTRY_VERIFY_WITH_TIMEOUT(oldSession.isConnected() && nextSession.isConnected() && keySession.isConnected(), 10000);
+        int accepted = 0, rejected = 0;
+        const auto accept = [&] { ++accepted; };
+        const auto reject = [&](const QString &reason) { QVERIFY(!reason.isEmpty()); ++rejected; };
+        QJsonObject normalized;
+        oldSession.requestPreferences([&](const QJsonObject &values) { normalized = values; }, reject);
+        QTRY_VERIFY_WITH_TIMEOUT(!normalized.isEmpty(), 6000);
+        QCOMPARE(normalized.value("rss_refresh_interval").toInt(), 37);
+        QCOMPARE(normalized.value("rss_max_articles_per_feed").toInt(), 123);
+        QCOMPARE(normalized.value("rss_processing_enabled").toBool(), true);
+        QCOMPARE(normalized.value("rss_auto_downloading_enabled").toBool(), true);
+        QVERIFY(!normalized.contains("RSSRefreshInterval"));
+        oldSession.setPreferences({{"rss_refresh_interval", 52}, {"rss_auto_downloading_enabled", false}}, accept, reject);
+        nextSession.setPreferences({{"rss_refresh_interval", 53}}, accept, reject);
+        QTRY_COMPARE_WITH_TIMEOUT(accepted, 2, 6000);
+        QCOMPARE(rejected, 0);
+        auto expected = oldValues;
+        expected.insert("RSSRefreshInterval", 52);
+        expected.insert("RSSAutoDownloadingEnabled", false);
+        QCOMPARE(old.serverPreferences(), expected);
+        auto expectedNext = nextValues;
+        expectedNext.insert("rss_refresh_interval", 53);
+        QCOMPARE(next.serverPreferences(), expectedNext);
+        const QByteArray route("/api/v2/app/setPreferences");
+        const QUrlQuery nextForm(QString::fromUtf8(next.lastCommandBody(route)));
+        const auto nextWire = QJsonDocument::fromJson(nextForm.queryItemValue("json", QUrl::FullyDecoded).toUtf8()).object();
+        QVERIFY(!nextWire.contains("RSSRefreshInterval"));
+        QVERIFY(!nextWire.contains("rss_auto_downloading_enabled"));
+        oldSession.setPreferences({{"rss_refresh_interval", 1.5}}, accept, reject);
+        oldSession.setPreferences({{"RSSProcessingEnabled", false}}, accept, reject);
+        QCOMPARE(rejected, 2);
+        expected.remove("RSSMaxArticlesPerFeed");
+        old.setServerPreferences(expected);
+        oldSession.setPreferences({{"up_limit", 200}}, accept, reject);
+        QTRY_COMPARE_WITH_TIMEOUT(rejected, 3, 6000);
+        QCOMPARE(old.commandsFor(route), 1);
+        QCOMPARE(old.serverPreferences().value("up_limit").toInt(), 100);
+
+        oldSession.rotateWebUIAPIKey([&](const QJsonObject &) { ++accepted; }, reject);
+        nextSession.deleteWebUIAPIKey(accept, reject);
+        QCOMPARE(rejected, 5);
+        QCOMPARE(old.commandsFor("/api/v2/app/rotateAPIKey"), 0);
+        QCOMPARE(next.commandsFor("/api/v2/app/deleteAPIKey"), 0);
+        keySession.rotateWebUIAPIKey([&](const QJsonObject &response) {
+            QCOMPARE(response.value("apiKey").toString(), QStringLiteral("test-key-1"));
+            ++accepted;
+        }, reject);
+        QTRY_COMPARE_WITH_TIMEOUT(accepted, 3, 6000);
+        keySession.deleteWebUIAPIKey(accept, reject);
+        QTRY_COMPARE_WITH_TIMEOUT(accepted, 4, 6000);
+        QCOMPARE(keyServer.commandsFor("/api/v2/app/rotateAPIKey"), 1);
+        QCOMPARE(keyServer.commandsFor("/api/v2/app/deleteAPIKey"), 1);
+        QCOMPARE(rejected, 5);
     }
 
     void nativeTrayMenuControlsRemoteSessionAndSpeedLimitsWhileHidden()
@@ -7446,7 +7581,12 @@ private slots:
                 QVERIFY(nav && dns && service && domain && user && password && registration && group && key && copy && rotate && remove && apply);
                 nav->setCurrentRow(8);
                 QTRY_VERIFY_WITH_TIMEOUT(dns->isEnabled(), 6000);
-                QCOMPARE(group->isVisible(), modernServer);
+                QVERIFY(group->isVisible());
+                if (!modernServer)
+                {
+                    QVERIFY(!copy->isEnabled() && !rotate->isEnabled() && !remove->isEnabled());
+                    QVERIFY(!rotate->toolTip().isEmpty());
+                }
                 QVERIFY(!dns->isChecked() && !domain->isEnabled() && !registration->isEnabled());
                 QCOMPARE(password->echoMode(), QLineEdit::Password);
                 dns->setChecked(true);
@@ -7769,7 +7909,8 @@ private slots:
                 QVERIFY(!port->isEnabled() && !user->isEnabled() && !password->isEnabled());
                 QVERIFY(password->text().isEmpty());
                 QCOMPARE(sessions->isVisible(), modernServer);
-                QCOMPARE(key->isVisible(), modernServer);
+                QVERIFY(key->isVisible());
+                QCOMPARE(key->isEnabled(), modernServer);
                 auto *https = dlg->findChild<QGroupBox *>("checkWebUIHttps");
                 auto *certificate = dlg->findChild<QLineEdit *>("textWebUIHttpsCert");
                 auto *keyPath = dlg->findChild<QLineEdit *>("textWebUIHttpsKey");

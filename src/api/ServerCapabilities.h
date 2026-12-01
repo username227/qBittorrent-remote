@@ -28,7 +28,8 @@ public:
         NetworkInterfaceListing, TestEmail,
         DownloadCookies, RssBasic, RssRefresh, RssMarkRead, RssMatchingArticles,
         RssFeedUrl, RssFeedRefreshInterval, RssRulePriority, RssRuleTransfer,
-        TorrentCreator, CreatorEncodedUrls, CreatorIgnoreDotfiles, CreatorIndependentSource
+        TorrentCreator, CreatorEncodedUrls, CreatorIgnoreDotfiles, CreatorIndependentSource,
+        WebUIApiKey
     };
     enum class TrackerEditSyntax { Unknown, Unsupported, LegacyOrigUrl, ModernUrl };
 
@@ -85,6 +86,7 @@ public:
     { return sinceDaemon(4, 3, 1) == Status::Unsupported; }
     Status status(Feature feature) const noexcept;
     Feature rssActionFeature(const QString &action) const noexcept;
+    bool legacyUnconditionalRssPreferences() const noexcept { return sinceDaemon(4, 1, 1) == Status::Unsupported; }
     bool legacyRssFeedWithoutUid() const noexcept { return sinceDaemon(4, 1, 2) == Status::Unsupported; }
     bool legacyLogEscapedText() const noexcept { return sinceDaemon(4, 2, 4) == Status::Unsupported; }
     Status logSecondsSinceEpoch() const noexcept { return sinceDaemon(4, 5, 0); }

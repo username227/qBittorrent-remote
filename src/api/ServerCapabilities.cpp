@@ -121,6 +121,7 @@ ServerCapabilities::Status ServerCapabilities::status(Feature feature) const noe
     case Feature::DirectoryMetadata: return sinceDaemon(5, 2, 0);
     case Feature::NetworkInterfaceListing: return sinceDaemon(4, 2, 0);
     case Feature::DownloadCookies: return sinceDaemon(5, 1, 0);
+    case Feature::WebUIApiKey: return sinceDaemon(5, 2, 0);
     case Feature::RssBasic: return sinceDaemon(4, 1, 0);
     case Feature::RssRefresh: return sinceDaemon(4, 1, 8);
     case Feature::RssMarkRead: case Feature::RssMatchingArticles: return sinceDaemon(4, 2, 5);

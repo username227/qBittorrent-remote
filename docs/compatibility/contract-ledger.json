@@ -63,7 +63,7 @@
       "id": "4.1.1-rss-preferences",
       "scope": "app/preferences and app/setPreferences",
       "status": "source-reviewed-partial",
-      "findings": "4.1.0 uses RSSRefreshInterval, RSSMaxArticlesPerFeed, RSSProcessingEnabled, RSSAutoDownloadingEnabled and unconditionally passes their values to setters even when absent. 4.1.1 replaces them with rss_refresh_interval, rss_max_articles_per_feed, rss_processing_enabled, rss_auto_downloading_enabled and guards setters by presence. Unrelated sparse writes on 4.1.0 risk RSS changes; preserve all four original values or gate the operation if preservation cannot be guaranteed. Backend effects still need review and isolated live testing.",
+      "findings": "4.1.0 uses RSSRefreshInterval, RSSMaxArticlesPerFeed, RSSProcessingEnabled, RSSAutoDownloadingEnabled and unconditionally passes their values to setters even when absent. 4.1.1 replaces them with rss_refresh_interval, rss_max_articles_per_feed, rss_processing_enabled, rss_auto_downloading_enabled and guards setters by presence. Unrelated sparse writes on 4.1.0 risk RSS changes; preserve all four original values or gate the operation if preservation cannot be guaranteed. Backend effects still need review and isolated live testing. Client normalizes the four names on reads and preserves required historical fields in one authenticated read before sparse writes; missing or malformed values prevent mutation. Read/modify/write is non-atomic.",
       "evidence": [
         {
           "release": "4.1.0",
@@ -78,7 +78,12 @@
           "lines": "216-219,497-505"
         }
       ],
-      "live_status": "unverified"
+      "live_status": "unverified",
+      "regression_tests": [
+        "lockedReleaseCapabilityPolicy",
+        "historicalPreferencesFilesystemAndSessionContracts",
+        "historicalRssPreferencesAndApiKeyDispatch"
+      ]
     },
     {
       "id": "4.1.1-torrent-hashes",
@@ -679,6 +684,32 @@
         }
       ],
       "live_status": "unverified; authenticated simulated workflow extended, CI required"
+    },
+    {
+      "id": "webui-api-key-dispatch",
+      "scope": "app/rotateAPIKey and app/deleteAPIKey",
+      "status": "source-reviewed-partial",
+      "findings": "The pinned action inventory introduces both actions in 5.2.0. Require the per-session release capability in the GUI and dispatch; a preference field alone cannot authorize a mutation. Keep unavailable controls visible.",
+      "evidence": [
+        {
+          "release": "5.1.4",
+          "commit": "33e5e772200b5e2f9d23af8870ce7436ec216faa",
+          "path": "src/webui/api/appcontroller.cpp",
+          "lines": "action inventory (presence/absence)"
+        },
+        {
+          "release": "5.2.0",
+          "commit": "b2270f7f6fec1b10117564f642b961621ae0058a",
+          "path": "src/webui/api/appcontroller.cpp",
+          "lines": "action inventory (presence/absence)"
+        }
+      ],
+      "live_status": "unverified",
+      "regression_tests": [
+        "lockedReleaseCapabilityPolicy",
+        "historicalRssPreferencesAndApiKeyDispatch",
+        "webUIDynamicDNSAndAPIKeyManagement"
+      ]
     }
   ],
   "adjacent_status": [

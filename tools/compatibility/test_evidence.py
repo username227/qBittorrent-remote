@@ -51,6 +51,30 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(changes, history["counts"]["changed_tree_entries"])
         self.assertEqual((history["releases"][0]["action_count"], len(actions)), (61, 132))
 
+    def test_complete_release_action_matrix(self):
+        from release_matrix import generate
+        rows = generate()
+        history = json.loads((ROOT / "action-history.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(rows), 68)
+        self.assertEqual(len(rows[0]["actions"]), history["counts"]["distinct_actions"])
+        for row, delta in zip(rows, history["releases"]):
+            self.assertEqual(sum(a["source_presence"] for a in row["actions"].values()), delta["action_count"])
+            self.assertEqual(set(row["actions"]), set(rows[0]["actions"]))
+        by_version = {row["version"]: row["actions"] for row in rows}
+        for action, before, at in (
+            ("AppController::rotateAPIKey", "5.1.4", "5.2.0"),
+            ("AppController::deleteAPIKey", "5.1.4", "5.2.0"),
+            ("RSSController::markAsRead", "4.2.4", "4.2.5"),
+            ("TorrentsController::start", "4.6.7", "5.0.0"),
+        ):
+            self.assertFalse(by_version[before][action]["source_presence"])
+            self.assertTrue(by_version[at][action]["source_presence"])
+        self.assertTrue(by_version["4.6.7"]["TorrentsController::resume"]["source_presence"])
+        self.assertFalse(by_version["5.0.0"]["TorrentsController::resume"]["source_presence"])
+        self.assertEqual(by_version["5.3.1"]["TorrentsController::downloadFile"]["client_scope"], "future-phase-5")
+        self.assertEqual(by_version["5.3.1"]["AppController::shutdown"]["client_scope"], "excluded")
+        self.assertEqual(by_version["5.3.1"]["AppController::rotateAPIKey"]["client_scope"], "client-route-identified")
+
     def test_connection_controller_review_covers_release_lock(self):
         lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
         review = json.loads((ROOT / "connection-controller-review.json").read_text(encoding="utf-8"))
