@@ -429,6 +429,7 @@ if(BUILD_TESTING)
         userOpensMappedRemoteTorrentLocationInDesktopFileManager
         userSetsRemoteLocationUsingActualTorrentContextMenu
         nativeManageContentAndTorrentOptionsChangeServerState
+        historicalRateOptionAvailability
         remoteTorrentExportReturnsActualMetadata
     )
 

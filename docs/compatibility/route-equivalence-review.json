@@ -1,0 +1,569 @@
+{
+  "schema": 1,
+  "scope": "Checkpoint 7 disposition of the 18 previously ambiguous API routes. Representative pinned controller/backend evidence plus existing per-release inventories; not complete adjacent backend semantic certification. Distinguish workflow alternatives, architecture decisions and actual client gaps. No claim of real-daemon certification.",
+  "release_count": 68,
+  "entries": [
+    {
+      "action": "AppController::defaultSavePath",
+      "first_present": "4.1.0",
+      "decision": "existing-workflow-alternative",
+      "workflow": "Add Torrent and Downloads preferences use app/preferences.save_path",
+      "rationale": "The dedicated read returns the same server default directory as the preferences getter; no additional request is needed.",
+      "limitations": "Legacy native separators versus normalized modern server paths are already covered by the path contract review. Missing preference is not proof of an empty server path.",
+      "evidence": [
+        {
+          "version": "4.1.0",
+          "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+          "path": "src/webui/api/appcontroller.cpp",
+          "lines": "87,503–506"
+        },
+        {
+          "version": "5.3.1",
+          "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+          "path": "src/webui/api/appcontroller.cpp",
+          "lines": "191,1282–1285"
+        }
+      ],
+      "regression_tests": [
+        "nativeAddTorrentOptionsUseAuthenticatedServerApi",
+        "historicalAddOptionsRespectServerVersion"
+      ],
+      "verification": "selected source contracts and existing/new simulated workflows; actual daemon verification pending"
+    },
+    {
+      "action": "ClientDataController::load",
+      "first_present": "5.2.0",
+      "decision": "not-applicable-local-client-data",
+      "workflow": "Native client UI and connection preferences are local QSettings",
+      "rationale": "The API reads/writes generic server-side client-data storage, rather than daemon torrent settings. Native desktop UI persistence is deliberately local.",
+      "limitations": "Not interchangeable with server preferences; do not import browser settings, place local secrets in server client-data storage, or claim generic API access. Revisit only if an explicit cross-device settings feature is requested.",
+      "evidence": [
+        {
+          "version": "5.2.0",
+          "commit": "b2270f7f6fec1b10117564f642b961621ae0058a",
+          "path": "src/webui/api/clientdatacontroller.cpp",
+          "lines": "47–73"
+        },
+        {
+          "version": "5.3.1",
+          "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+          "path": "src/webui/api/clientdatacontroller.cpp",
+          "lines": "47–73"
+        }
+      ],
+      "regression_tests": [
+        "mainWindowAndEachServerRestoreNativeLayout"
+      ],
+      "verification": "selected source contracts and existing/new simulated workflows; actual daemon verification pending"
+    },
+    {
+      "action": "ClientDataController::store",
+      "first_present": "5.2.0",
+      "decision": "not-applicable-local-client-data",
+      "workflow": "Native client UI and connection preferences are local QSettings",
+      "rationale": "The API reads/writes generic server-side client-data storage, rather than daemon torrent settings. Native desktop UI persistence is deliberately local.",
+      "limitations": "Not interchangeable with server preferences; do not import browser settings, place local secrets in server client-data storage, or claim generic API access. Revisit only if an explicit cross-device settings feature is requested.",
+      "evidence": [
+        {
+          "version": "5.2.0",
+          "commit": "b2270f7f6fec1b10117564f642b961621ae0058a",
+          "path": "src/webui/api/clientdatacontroller.cpp",
+          "lines": "75–89"
+        },
+        {
+          "version": "5.3.1",
+          "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+          "path": "src/webui/api/clientdatacontroller.cpp",
+          "lines": "75–89"
+        }
+      ],
+      "regression_tests": [
+        "mainWindowAndEachServerRestoreNativeLayout"
+      ],
+      "verification": "selected source contracts and existing/new simulated workflows; actual daemon verification pending"
+    },
+    {
+      "action": "TorrentsController::categories",
+      "first_present": "4.1.4",
+      "decision": "existing-workflow-alternative",
+      "workflow": "Authenticated sync/maindata category definitions",
+      "rationale": "The separate read returns category-name-to-definition mapping; the existing full and incremental sync supplies category collections.",
+      "limitations": "4.1.0–4.1.2 only supply a name array; do not invent save paths. Existing normalization and category-specific mutation gates remain authoritative.",
+      "evidence": [
+        {
+          "version": "4.1.0",
+          "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+          "path": "src/webui/api/synccontroller.cpp",
+          "lines": "400–406"
+        },
+        {
+          "version": "4.1.4",
+          "commit": "0061b752001e2d5c60b88f736e46685a64ea6bb9",
+          "path": "src/webui/api/torrentscontroller.cpp",
+          "lines": "862–875"
+        },
+        {
+          "version": "5.3.1",
+          "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+          "path": "src/webui/api/torrentscontroller.cpp",
+          "lines": "2036–2053"
+        }
+      ],
+      "regression_tests": [
+        "historicalCategorySynchronization",
+        "historicalSyncMembershipAndRollover"
+      ],
+      "verification": "selected source contracts and existing/new simulated workflows; actual daemon verification pending"
+    },
+    {
+      "action": "TorrentsController::count",
+      "first_present": "4.6.1",
+      "decision": "existing-workflow-alternative",
+      "workflow": "MainWindow status bar counts the complete synchronized model and filtered proxy",
+      "rationale": "Dedicated count returns the daemon torrent count; after successful full sync and subsequent valid deltas the model count serves the same native workflow.",
+      "limitations": "Not an independent instantaneous server query; model count may lag until the next update. No count should be claimed before full sync.",
+      "evidence": [
+        {
+          "version": "4.6.1",
+          "commit": "92f810873a2ae2387ddcd82e657c7ba1741b0efe",
+          "path": "src/webui/api/torrentscontroller.cpp",
+          "lines": "235–238"
+        },
+        {
+          "version": "5.3.1",
+          "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+          "path": "src/webui/api/torrentscontroller.cpp",
+          "lines": "627–630"
+        },
+        {
+          "version": "4.1.0",
+          "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+          "path": "src/webui/api/synccontroller.cpp",
+          "lines": "380–400"
+        }
+      ],
+      "regression_tests": [
+        "liveTorrentRowsFollowFullUpdatesPatchesAndRemovals",
+        "historicalSyncMembershipAndRollover"
+      ],
+      "verification": "selected source contracts and existing/new simulated workflows; actual daemon verification pending"
+    },
+    {
+      "action": "TorrentsController::downloadLimit",
+      "first_present": "4.1.0",
+      "decision": "existing-workflow-alternative",
+      "workflow": "Torrent Options reads dl_limit from synchronized torrent record; explicit per-torrent setter is already implemented",
+      "rationale": "Both dedicated getter and torrent serializer read torrent rate-limit values; existing model supports editing selected torrents without redundant per-hash GETs.",
+      "limitations": "Dedicated getter returns -1 for nonexistent torrents too; do not treat a missing record as unlimited. Guard missing, malformed, mixed and unrepresentable selected fields. Whole-KiB editing rounds display up only, never writes untouched rates.",
+      "evidence": [
+        {
+          "version": "4.1.0",
+          "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+          "path": "src/webui/api/torrentscontroller.cpp",
+          "lines": "585–599"
+        },
+        {
+          "version": "5.3.1",
+          "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+          "path": "src/webui/api/torrentscontroller.cpp",
+          "lines": "1581–1597"
+        },
+        {
+          "version": "4.1.0",
+          "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+          "path": "src/webui/api/synccontroller.cpp",
+          "lines": "384–400"
+        }
+      ],
+      "regression_tests": [
+        "historicalRateOptionAvailability",
+        "nativeManageContentAndTorrentOptionsChangeServerState"
+      ],
+      "verification": "selected source contracts and existing/new simulated workflows; actual daemon verification pending"
+    },
+    {
+      "action": "TorrentsController::info",
+      "first_present": "4.1.0",
+      "decision": "existing-workflow-alternative",
+      "workflow": "sync/maindata for transfers plus selected torrent detail reads; local sorting and filtering",
+      "rationale": "Both baseline list and sync serialize torrent state; native UI uses incremental updates instead of full polling.",
+      "limitations": "Not a generic replacement for all query parameters. Modern includeFiles/includeTrackers and historical filtering/pagination are not needed by the current native workflow; preserve distinct detail requests and selection scope.",
+      "evidence": [
+        {
+          "version": "4.1.0",
+          "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+          "path": "src/webui/api/torrentscontroller.cpp",
+          "lines": "157–192"
+        },
+        {
+          "version": "4.1.0",
+          "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+          "path": "src/webui/api/synccontroller.cpp",
+          "lines": "384–400"
+        },
+        {
+          "version": "5.3.1",
+          "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+          "path": "src/webui/api/torrentscontroller.cpp",
+          "lines": "665–706"
+        }
+      ],
+      "regression_tests": [
+        "liveTorrentRowsFollowFullUpdatesPatchesAndRemovals",
+        "nativeTorrentDetailsUseSelectedRemoteServerAndFilePriorityApis"
+      ],
+      "verification": "selected source contracts and existing/new simulated workflows; actual daemon verification pending"
+    },
+    {
+      "action": "TorrentsController::pieceHashes",
+      "first_present": "4.1.0",
+      "decision": "client-gap-review",
+      "workflow": "No native raw piece-hash inspection action currently implemented",
+      "rationale": "The endpoint returns hexadecimal hashes, distinct from pieceStates or pieceAvailability. Modern response is empty when metadata is unavailable.",
+      "limitations": "Explicit API-only client gap; not a server limitation and not equivalent to a piece graph. Decide whether a diagnostic/export UI belongs in final parity scope; do not add a network request to normal property polling.",
+      "evidence": [
+        {
+          "version": "4.1.0",
+          "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+          "path": "src/webui/api/torrentscontroller.cpp",
+          "lines": "406–420"
+        },
+        {
+          "version": "5.3.1",
+          "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+          "path": "src/webui/api/torrentscontroller.cpp",
+          "lines": "1071–1087"
+        }
+      ],
+      "regression_tests": [],
+      "verification": "selected source contracts and existing/new simulated workflows; actual daemon verification pending"
+    },
+    {
+      "action": "TorrentsController::setTags",
+      "first_present": "5.1.0",
+      "decision": "client-gap-review",
+      "workflow": "Existing native tag add/remove/clear actions cover ordinary editing",
+      "rationale": "The newer endpoint replaces the entire set of memberships; add/remove/clear do not provide one arbitrary replacement request.",
+      "limitations": "Explicit client gap for a distinct full-replacement workflow. Existing native operations remain supported; never simulate replacement by clearing first or report multi-write replacement as atomic.",
+      "evidence": [
+        {
+          "version": "5.1.0",
+          "commit": "da87be2b12893dfb769df8124afeb064f099dc71",
+          "path": "src/webui/api/torrentscontroller.cpp",
+          "lines": "1499–1518"
+        },
+        {
+          "version": "5.3.1",
+          "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+          "path": "src/webui/api/torrentscontroller.cpp",
+          "lines": "2073–2092"
+        }
+      ],
+      "regression_tests": [
+        "mixedHistoricalTorrentControlWorkflows"
+      ],
+      "verification": "selected source contracts and existing/new simulated workflows; actual daemon verification pending"
+    },
+    {
+      "action": "TorrentsController::tags",
+      "first_present": "4.2.0",
+      "decision": "existing-workflow-alternative",
+      "workflow": "ServerPane accumulates global tag definitions from full and incremental sync",
+      "rationale": "Dedicated endpoint lists global tags; sync supplies definitions independently from torrent membership.",
+      "limitations": "4.1.x tag operations are unavailable. Keep global definitions distinct from memberships; remove tags through explicit server operations.",
+      "evidence": [
+        {
+          "version": "4.2.0",
+          "commit": "912b0767071f564646e9ced06a8382b0d67423b8",
+          "path": "src/webui/api/torrentscontroller.cpp",
+          "lines": "1150–1156"
+        },
+        {
+          "version": "5.3.1",
+          "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+          "path": "src/webui/api/torrentscontroller.cpp",
+          "lines": "2143–2149"
+        }
+      ],
+      "regression_tests": [
+        "historicalSyncMembershipAndRollover",
+        "mixedHistoricalTorrentControlWorkflows"
+      ],
+      "verification": "selected source contracts and existing/new simulated workflows; actual daemon verification pending"
+    },
+    {
+      "action": "TorrentsController::uploadLimit",
+      "first_present": "4.1.0",
+      "decision": "existing-workflow-alternative",
+      "workflow": "Torrent Options reads up_limit from synchronized torrent record; explicit per-torrent setter is already implemented",
+      "rationale": "Both dedicated getter and torrent serializer read torrent rate-limit values; existing model supports editing selected torrents without redundant per-hash GETs.",
+      "limitations": "Dedicated getter returns -1 for nonexistent torrents too; do not treat a missing record as unlimited. Guard missing, malformed, mixed and unrepresentable selected fields. Whole-KiB editing rounds display up only, never writes untouched rates.",
+      "evidence": [
+        {
+          "version": "4.1.0",
+          "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+          "path": "src/webui/api/torrentscontroller.cpp",
+          "lines": "568–582"
+        },
+        {
+          "version": "5.3.1",
+          "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+          "path": "src/webui/api/torrentscontroller.cpp",
+          "lines": "1563–1579"
+        },
+        {
+          "version": "4.1.0",
+          "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+          "path": "src/webui/api/synccontroller.cpp",
+          "lines": "384–400"
+        }
+      ],
+      "regression_tests": [
+        "historicalRateOptionAvailability",
+        "nativeManageContentAndTorrentOptionsChangeServerState"
+      ],
+      "verification": "selected source contracts and existing/new simulated workflows; actual daemon verification pending"
+    },
+    {
+      "action": "TransferController::downloadLimit",
+      "first_present": "4.1.0",
+      "decision": "existing-workflow-alternative",
+      "workflow": "Selected server status bar uses sync/maindata.server_state.dl_rate_limit",
+      "rationale": "Dedicated GET and synchronized state report the currently effective speed limit, not the configured normal-mode preference.",
+      "limitations": "Unavailable telemetry is not unlimited; mode can change between samples. Do not substitute configured rates for effective rates.",
+      "evidence": [
+        {
+          "version": "4.1.0",
+          "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+          "path": "src/webui/api/transfercontroller.cpp",
+          "lines": "81–84"
+        },
+        {
+          "version": "4.1.0",
+          "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+          "path": "src/webui/api/synccontroller.cpp",
+          "lines": "109–114"
+        },
+        {
+          "version": "5.3.1",
+          "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+          "path": "src/webui/api/transfercontroller.cpp",
+          "lines": "99–102"
+        }
+      ],
+      "regression_tests": [
+        "nativeStatusBarShowsSelectedServerTotalsLimitsAndExternalAddresses"
+      ],
+      "verification": "selected source contracts and existing/new simulated workflows; actual daemon verification pending"
+    },
+    {
+      "action": "TransferController::getSpeedLimits",
+      "first_present": "5.3.0",
+      "decision": "existing-workflow-alternative",
+      "workflow": "Native Global Speed Limits dialog reads four configured app/preferences fields",
+      "rationale": "The four configured getters are also used by preferences; baseline API already exposes all four fields in bytes per second.",
+      "limitations": "No extra modern endpoint is required. Validate and display fields independently; missing or invalid data remains unavailable.",
+      "evidence": [
+        {
+          "version": "4.1.0",
+          "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+          "path": "src/webui/api/appcontroller.cpp",
+          "lines": "148–154"
+        },
+        {
+          "version": "5.3.0",
+          "commit": "9213075dd5f7b352208361c6a84c1c115efc898e",
+          "path": "src/webui/api/transfercontroller.cpp",
+          "lines": "126–138"
+        },
+        {
+          "version": "5.3.1",
+          "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+          "path": "src/webui/api/appcontroller.cpp",
+          "lines": "291–294"
+        }
+      ],
+      "regression_tests": [
+        "nativeTrayMenuControlsRemoteSessionAndSpeedLimitsWhileHidden",
+        "historicalRateOptionAvailability"
+      ],
+      "verification": "selected source contracts and existing/new simulated workflows; actual daemon verification pending"
+    },
+    {
+      "action": "TransferController::info",
+      "first_present": "4.1.0",
+      "decision": "existing-workflow-alternative",
+      "workflow": "Selected server synchronized transfer rates, session totals, limits, connection status, DHT and other telemetry",
+      "rationale": "Baseline sync reads the same underlying payload rates, totals, effective limits and listening status as transfer/info.",
+      "limitations": "Only claim user-visible fields actually present in sync; external addresses and other metrics have independent historical availability. Do not claim byte-for-byte equality.",
+      "evidence": [
+        {
+          "version": "4.1.0",
+          "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+          "path": "src/webui/api/transfercontroller.cpp",
+          "lines": "55–74"
+        },
+        {
+          "version": "4.1.0",
+          "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+          "path": "src/webui/api/synccontroller.cpp",
+          "lines": "109–114,139–143"
+        },
+        {
+          "version": "5.3.1",
+          "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+          "path": "src/webui/api/transfercontroller.cpp",
+          "lines": "70–92"
+        }
+      ],
+      "regression_tests": [
+        "historicalStatisticsAvailability",
+        "nativeStatusBarShowsSelectedServerTotalsLimitsAndExternalAddresses"
+      ],
+      "verification": "selected source contracts and existing/new simulated workflows; actual daemon verification pending"
+    },
+    {
+      "action": "TransferController::setDownloadLimit",
+      "first_present": "4.1.0",
+      "decision": "existing-workflow-alternative",
+      "workflow": "Native Global Speed Limits and Preferences edit configured normal and alternative dl_limit independently",
+      "rationale": "The dedicated setter targets the currently active speed mode, whereas the native dialog intentionally sets a named configured limit via app/setPreferences. This satisfies the native editor without racing the active-mode toggle.",
+      "limitations": "Not wire-equivalent to an active-mode-only setter. A future direct active-mode command must have its own contract; do not silently change both modes.",
+      "evidence": [
+        {
+          "version": "4.1.0",
+          "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+          "path": "src/webui/api/transfercontroller.cpp",
+          "lines": "95–102"
+        },
+        {
+          "version": "4.1.0",
+          "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+          "path": "src/base/bittorrent/session.cpp",
+          "lines": "2621–2634"
+        },
+        {
+          "version": "5.3.1",
+          "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+          "path": "src/webui/api/transfercontroller.cpp",
+          "lines": "115–124"
+        },
+        {
+          "version": "4.1.0",
+          "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+          "path": "src/webui/api/appcontroller.cpp",
+          "lines": "364–377"
+        }
+      ],
+      "regression_tests": [
+        "historicalRateOptionAvailability",
+        "nativeTrayMenuControlsRemoteSessionAndSpeedLimitsWhileHidden"
+      ],
+      "verification": "selected source contracts and existing/new simulated workflows; actual daemon verification pending"
+    },
+    {
+      "action": "TransferController::setSpeedLimits",
+      "first_present": "5.3.0",
+      "decision": "existing-workflow-alternative",
+      "workflow": "Native four-limit editor uses sparse app/setPreferences",
+      "rationale": "5.3.0 dedicated setter requires all four configured fields and invokes the same configured speed setters as app/setPreferences. Sparse preferences avoid overwriting untouched modes.",
+      "limitations": "No atomic guarantee; on 4.1.0 legacy preservation is required. A reported accepted mutation is not certification of an actual daemon's clamping behavior.",
+      "evidence": [
+        {
+          "version": "4.1.0",
+          "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+          "path": "src/webui/api/appcontroller.cpp",
+          "lines": "364–377"
+        },
+        {
+          "version": "5.3.0",
+          "commit": "9213075dd5f7b352208361c6a84c1c115efc898e",
+          "path": "src/webui/api/transfercontroller.cpp",
+          "lines": "140–151"
+        },
+        {
+          "version": "5.3.1",
+          "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+          "path": "src/webui/api/appcontroller.cpp",
+          "lines": "827–834"
+        }
+      ],
+      "regression_tests": [
+        "historicalRateOptionAvailability",
+        "nativeTrayMenuControlsRemoteSessionAndSpeedLimitsWhileHidden"
+      ],
+      "verification": "selected source contracts and existing/new simulated workflows; actual daemon verification pending"
+    },
+    {
+      "action": "TransferController::setUploadLimit",
+      "first_present": "4.1.0",
+      "decision": "existing-workflow-alternative",
+      "workflow": "Native Global Speed Limits and Preferences edit configured normal and alternative up_limit independently",
+      "rationale": "The dedicated setter targets the currently active speed mode, whereas the native dialog intentionally sets a named configured limit via app/setPreferences. This satisfies the native editor without racing the active-mode toggle.",
+      "limitations": "Not wire-equivalent to an active-mode-only setter. A future direct active-mode command must have its own contract; do not silently change both modes.",
+      "evidence": [
+        {
+          "version": "4.1.0",
+          "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+          "path": "src/webui/api/transfercontroller.cpp",
+          "lines": "86–93"
+        },
+        {
+          "version": "4.1.0",
+          "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+          "path": "src/base/bittorrent/session.cpp",
+          "lines": "2636–2649"
+        },
+        {
+          "version": "5.3.1",
+          "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+          "path": "src/webui/api/transfercontroller.cpp",
+          "lines": "104–113"
+        },
+        {
+          "version": "4.1.0",
+          "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+          "path": "src/webui/api/appcontroller.cpp",
+          "lines": "364–377"
+        }
+      ],
+      "regression_tests": [
+        "historicalRateOptionAvailability",
+        "nativeTrayMenuControlsRemoteSessionAndSpeedLimitsWhileHidden"
+      ],
+      "verification": "selected source contracts and existing/new simulated workflows; actual daemon verification pending"
+    },
+    {
+      "action": "TransferController::uploadLimit",
+      "first_present": "4.1.0",
+      "decision": "existing-workflow-alternative",
+      "workflow": "Selected server status bar uses sync/maindata.server_state.up_rate_limit",
+      "rationale": "Dedicated GET and synchronized state report the currently effective speed limit, not the configured normal-mode preference.",
+      "limitations": "Unavailable telemetry is not unlimited; mode can change between samples. Do not substitute configured rates for effective rates.",
+      "evidence": [
+        {
+          "version": "4.1.0",
+          "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+          "path": "src/webui/api/transfercontroller.cpp",
+          "lines": "76–79"
+        },
+        {
+          "version": "4.1.0",
+          "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+          "path": "src/webui/api/synccontroller.cpp",
+          "lines": "109–114"
+        },
+        {
+          "version": "5.3.1",
+          "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+          "path": "src/webui/api/transfercontroller.cpp",
+          "lines": "94–97"
+        }
+      ],
+      "regression_tests": [
+        "nativeStatusBarShowsSelectedServerTotalsLimitsAndExternalAddresses"
+      ],
+      "verification": "selected source contracts and existing/new simulated workflows; actual daemon verification pending"
+    }
+  ]
+}

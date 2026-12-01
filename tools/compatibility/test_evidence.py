@@ -75,6 +75,51 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(by_version["5.3.1"]["AppController::shutdown"]["client_scope"], "excluded")
         self.assertEqual(by_version["5.3.1"]["AppController::rotateAPIKey"]["client_scope"], "client-route-identified")
 
+    def test_route_equivalence_dispositions(self):
+        def read(name):
+            return json.loads((ROOT / name).read_text(encoding="utf-8"))
+        lock = {r["version"]: r["commit"] for r in read("releases.lock.json")["releases"]}
+        history = read("action-history.json")["releases"]
+        scope = read("action-classification.json")["actions"]
+        review = read("route-equivalence-review.json")
+        self.assertEqual(review["release_count"], len(lock))
+        self.assertEqual(len(review["entries"]), 18)
+        actions = {r["action"]: r for r in review["entries"]}
+        self.assertEqual(len(actions), 18)
+        decisions = {"existing-workflow-alternative", "not-applicable-local-client-data", "client-gap-review"}
+        self.assertEqual(set(actions), {a for a, k in scope.items() if k in decisions})
+        self.assertNotIn("no-separate-route-equivalent-or-review", scope.values())
+        self.assertEqual({a for a, r in actions.items() if r["decision"] == "client-gap-review"},
+                         {"TorrentsController::pieceHashes", "TorrentsController::setTags"})
+        self.assertEqual({a for a, r in actions.items() if r["decision"] == "not-applicable-local-client-data"},
+                         {"ClientDataController::load", "ClientDataController::store"})
+        first = {}
+        for delta in history:
+            for action in delta["added"]:
+                first.setdefault(action, delta["version"])
+        registration = (ROOT.parents[1] / "CMakeLists.txt").read_text(encoding="utf-8")
+        for action, row in actions.items():
+            self.assertEqual(row["decision"], scope[action])
+            self.assertEqual(row["first_present"], first[action])
+            for key in ("workflow", "rationale", "limitations", "verification"):
+                self.assertTrue(row[key], (action, key))
+            self.assertTrue(row["evidence"], action)
+            for evidence in row["evidence"]:
+                self.assertEqual(evidence["commit"], lock[evidence["version"]])
+                self.assertTrue(evidence["path"] and evidence["lines"], action)
+            if row["decision"] == "existing-workflow-alternative":
+                self.assertTrue(row["regression_tests"], action)
+            for name in row["regression_tests"]:
+                self.assertIn(name, registration)
+        # Every pinned serializer retains the selected rate-limit and path
+        # fields in the lexical inventory. Presence does not imply validity.
+        serializers = read("torrent-serializer-review.json")["releases"]
+        fields = set()
+        self.assertEqual([r["version"] for r in serializers], list(lock))
+        for row in serializers:
+            fields = (fields - set(row["removed"])) | set(row["added"])
+            self.assertTrue({"dl_limit", "up_limit", "save_path"} <= fields, row["version"])
+
     def test_connection_controller_review_covers_release_lock(self):
         lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
         review = json.loads((ROOT / "connection-controller-review.json").read_text(encoding="utf-8"))

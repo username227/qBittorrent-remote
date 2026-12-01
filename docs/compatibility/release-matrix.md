@@ -10,3 +10,9 @@ Corrections in this checkpoint:
 - Extend the all-release capability policy test to the RSS, cookie, creator, Add Torrent and historical response boundaries added during previous checkpoints. Test adjacent 4.1.0/4.1.1 RSS wire contracts and API-key dispatch on old and supported servers.
 
 Remaining before sign-off: resolve outstanding route equivalence and any existing GUI/alternate dispatch gaps; complete field and backend semantic review, verify the full Linux/Windows CTest results, run representative actual daemons including 4.1.0 and 5.3.1, and document verified support rather than promoting the inventory to a compatibility guarantee.
+
+## Checkpoint 7 — outstanding route dispositions
+
+All 18 formerly ambiguous routes have a recorded disposition in `route-equivalence-review.json`: 14 native workflow alternatives, two local-client-data operations not applicable to current desktop persistence, and two explicit API-only client gaps (raw piece hashes and arbitrary complete tag replacement). These last two require a final scope decision; neither is falsely called server-unsupported. Current workflow alternatives are not generic endpoint aliases. For example, active-mode rate setters differ from the named normal/alternative speed editor.
+
+Native rate controls distinguish unavailable or malformed state from genuine unlimited and mixed state. Positive sub-KiB values are not shown as infinity; edits use whole KiB/s, with exact wire values in tooltips where necessary. Unavailable torrent flags cannot mutate a subset of a multi-selection. Global speed editor preserves missing fields, scopes its read callback to the originating dialog, and retains legacy sparse-write preservation. Tests exercise old and current simulated servers and verify selected-server state and exact request fields. Actual daemons and complete backend/GUI review remain outstanding.

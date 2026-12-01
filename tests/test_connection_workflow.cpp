@@ -2717,6 +2717,145 @@ private slots:
         QCOMPARE(rejected, 5);
     }
 
+    void historicalRateOptionAvailability_data()
+    {
+        QTest::addColumn<QString>("version");
+        QTest::addColumn<QString>("api");
+        QTest::newRow("4.1.0") << QString("4.1.0") << QString("2.0");
+        QTest::newRow("5.3.1") << QString("5.3.1") << QString("2.16.2");
+    }
+
+    void historicalRateOptionAvailability()
+    {
+        QFETCH(QString, version);
+        QFETCH(QString, api);
+        DemoQbittorrentServer server(true);
+        server.enableRemoteContentAndOptionsDemo();
+        server.setReportedVersions("v" + version, api);
+        if (version == QLatin1String("5.3.1")) server.enableModernResponses();
+        // The two settings are deliberately absent/malformed, not zero.
+        QJsonObject prefs{{"up_limit", 50 * 1024}, {"alt_up_limit", 20 * 1024},
+            {"alt_dl_limit", QString("invalid")}};
+        if (version == QLatin1String("4.1.0"))
+        {
+            prefs.insert("add_trackers_enabled", true);
+            prefs.insert("add_trackers", "https://tracker.example/announce");
+            prefs.insert("RSSRefreshInterval", 37);
+            prefs.insert("RSSMaxArticlesPerFeed", 123);
+            prefs.insert("RSSProcessingEnabled", true);
+            prefs.insert("RSSAutoDownloadingEnabled", true);
+        }
+        server.setServerPreferences(prefs);
+        QVERIFY(server.start());
+        Remote::RemoteSession session;
+        Remote::ServerProfile profile;
+        profile.url = server.url();
+        profile.username = "demo";
+        profile.name = "Rate compatibility";
+        session.connectToServer(profile, "demo-password");
+        QTRY_VERIFY_WITH_TIMEOUT(session.isConnected(), 6000);
+        {
+            RemoteSpeedLimitsDialog dialog(&session);
+            dialog.show();
+            auto *up = dialog.findChild<QSpinBox *>("spinUploadLimit");
+            auto *down = dialog.findChild<QSpinBox *>("spinDownloadLimit");
+            auto *altDown = dialog.findChild<QSpinBox *>("spinAltDownloadLimit");
+            auto *altUp = dialog.findChild<QSpinBox *>("spinAltUploadLimit");
+            auto *slider = dialog.findChild<QSlider *>("sliderDownloadLimit");
+            auto *buttons = dialog.findChild<QDialogButtonBox *>("buttonBox");
+            QVERIFY(up && down && altDown && altUp && slider && buttons);
+            QTRY_VERIFY_WITH_TIMEOUT(up->isEnabled(), 6000);
+            QCOMPARE(up->value(), 50);
+            QCOMPARE(altUp->value(), 20);
+            QVERIFY(!down->isEnabled() && !altDown->isEnabled() && !slider->isEnabled());
+            QCOMPARE(down->specialValueText(), QStringLiteral("Unavailable"));
+            QCOMPARE(altDown->specialValueText(), QStringLiteral("Unavailable"));
+            QVERIFY(!down->toolTip().isEmpty());
+            down->setValue(999); // programmatic changes must not bypass gating
+            altDown->setValue(888);
+            up->setValue(57);
+            buttons->button(QDialogButtonBox::Ok)->click();
+        }
+        QTRY_COMPARE_WITH_TIMEOUT(server.serverPreferences().value("up_limit").toInt(), 57 * 1024, 6000);
+        auto expectedPrefs = prefs;
+        expectedPrefs.insert("up_limit", 57 * 1024);
+        QCOMPARE(server.serverPreferences(), expectedPrefs);
+        const QByteArray prefsRoute("/api/v2/app/setPreferences");
+        QCOMPARE(server.commandsFor(prefsRoute), 1);
+        const QUrlQuery form(QString::fromUtf8(server.lastCommandBody(prefsRoute)));
+        const auto wire = QJsonDocument::fromJson(form.queryItemValue("json", QUrl::FullyDecoded).toUtf8()).object();
+        QVERIFY(!wire.contains("dl_limit") && !wire.contains("alt_dl_limit") && !wire.contains("alt_up_limit"));
+        if (version == QLatin1String("4.1.0"))
+        {
+            QCOMPARE(wire.value("RSSRefreshInterval").toInt(), 37);
+            QCOMPARE(wire.value("RSSAutoDownloadingEnabled").toBool(), true);
+        }
+        const QString first(40, QLatin1Char('a')), second(40, QLatin1Char('b'));
+        const auto initialFirst = server.optionState(first);
+        const auto initialSecond = server.optionState(second);
+        auto firstSnapshot = initialFirst;
+        auto secondSnapshot = initialSecond;
+        // Partial selection: neither absent nor ill-typed values imply unlimited
+        // or a mixed setting. Do not toggle only the known subset.
+        firstSnapshot.remove("up_limit");
+        secondSnapshot.insert("up_limit", QString("invalid"));
+        firstSnapshot.remove("f_l_piece_prio");
+        secondSnapshot.remove("auto_tmm");
+        {
+            RemoteTorrentOptionsDialog dialog(&session, {{first, firstSnapshot}, {second, secondSnapshot}},
+                {}, {}, [] { return true; });
+            dialog.show();
+            auto *up = dialog.findChild<QSpinBox *>("spinUploadLimit");
+            auto *down = dialog.findChild<QSpinBox *>("spinDownloadLimit");
+            auto *upSlider = dialog.findChild<QSlider *>("sliderUploadLimit");
+            auto *firstLast = dialog.findChild<QCheckBox *>("checkFirstLastPieces");
+            auto *autoTmm = dialog.findChild<QCheckBox *>("checkAutoTMM");
+            auto *sequential = dialog.findChild<QCheckBox *>("checkSequential");
+            auto *buttons = dialog.findChild<QDialogButtonBox *>("buttonBox");
+            QVERIFY(up && down && upSlider && firstLast && autoTmm && sequential && buttons);
+            QVERIFY(!up->isEnabled() && !upSlider->isEnabled() && down->isEnabled());
+            QCOMPARE(up->specialValueText(), QStringLiteral("Unavailable"));
+            QVERIFY(!up->toolTip().isEmpty());
+            QVERIFY(!firstLast->isEnabled() && !autoTmm->isEnabled() && sequential->isEnabled());
+            up->setValue(999);
+            firstLast->click();
+            autoTmm->click();
+            down->setValue(321);
+            sequential->click();
+            buttons->button(QDialogButtonBox::Ok)->click();
+        }
+        for (const QString &hash : {first, second})
+        {
+            QTRY_COMPARE_WITH_TIMEOUT(server.optionState(hash).value("dl_limit").toInt(), 321 * 1024, 6000);
+            QTRY_VERIFY_WITH_TIMEOUT(server.optionState(hash).value("seq_dl").toBool(), 6000);
+        }
+        QCOMPARE(server.optionState(first).value("up_limit"), initialFirst.value("up_limit"));
+        QCOMPARE(server.optionState(second).value("up_limit"), initialSecond.value("up_limit"));
+        QCOMPARE(server.commandsFor("/api/v2/torrents/setUploadLimit"), 0);
+        QCOMPARE(server.commandsFor("/api/v2/torrents/toggleFirstLastPiecePrio"), 0);
+        QCOMPARE(server.commandsFor("/api/v2/torrents/setAutoManagement"), 0);
+        QCOMPARE(server.commandsFor("/api/v2/torrents/setDownloadLimit"), 1);
+        QCOMPARE(server.commandsFor("/api/v2/torrents/toggleSequentialDownload"), 1);
+
+        // A valid sub-KiB limit is not infinity; preserve it when untouched.
+        auto exact = server.optionState(first);
+        exact.insert("up_limit", 500);
+        exact.insert("dl_limit", -1);
+        RemoteTorrentOptionsDialog dialog(&session, {{first, exact}}, {}, {}, [] { return true; });
+        dialog.show();
+        auto *up = dialog.findChild<QSpinBox *>("spinUploadLimit");
+        auto *down = dialog.findChild<QSpinBox *>("spinDownloadLimit");
+        auto *buttons = dialog.findChild<QDialogButtonBox *>("buttonBox");
+        QVERIFY(up && down && buttons);
+        QVERIFY(up->isEnabled() && down->isEnabled());
+        QCOMPARE(up->value(), 1);
+        QVERIFY(up->toolTip().contains("500 B/s"));
+        QCOMPARE(down->value(), 0);
+        buttons->button(QDialogButtonBox::Ok)->click();
+        QCOMPARE(server.commandsFor("/api/v2/torrents/setUploadLimit"), 0);
+        QCOMPARE(server.commandsFor("/api/v2/torrents/setDownloadLimit"), 1);
+    }
+
     void nativeTrayMenuControlsRemoteSessionAndSpeedLimitsWhileHidden()
     {
         DemoQbittorrentServer server(true);

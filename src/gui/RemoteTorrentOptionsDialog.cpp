@@ -17,6 +17,7 @@
 #include <QSlider>
 #include <QSpinBox>
 #include <algorithm>
+#include <cmath>
 #include <utility>
 
 RemoteTorrentOptionsDialog::RemoteTorrentOptionsDialog(
@@ -45,15 +46,20 @@ RemoteTorrentOptionsDialog::RemoteTorrentOptionsDialog(
     };
     const auto check = [this, &first, &allSame](
         QCheckBox *widget, const QString &source, const QString &touch) {
-        if (allSame(source) && first.value(source).isBool())
+        const bool known = std::all_of(m_torrents.cbegin(), m_torrents.cend(),
+            [&source](const auto &torrent) { return torrent.second.value(source).isBool(); });
+        if (known && allSame(source))
             widget->setChecked(first.value(source).toBool());
         else
         {
             widget->setTristate(true);
             widget->setCheckState(Qt::PartiallyChecked);
         }
+        widget->setEnabled(known);
+        if (!known)
+            widget->setToolTip(tr("The server did not provide this setting for every selected torrent."));
         connect(widget, &QCheckBox::clicked, this,
-            [this, touch](bool) { m_touched.insert(touch); });
+            [this, touch, widget](bool) { if (widget->isEnabled()) m_touched.insert(touch); });
     };
     check(m_ui->checkAutoTMM, QStringLiteral("auto_tmm"), QStringLiteral("auto"));
     check(m_ui->checkSequential, QStringLiteral("seq_dl"), QStringLiteral("seq"));
@@ -110,6 +116,7 @@ RemoteTorrentOptionsDialog::RemoteTorrentOptionsDialog(
         [this, browse]() { browse(m_ui->downloadPath, QStringLiteral("download")); });
     using Caps = Remote::ServerCapabilities;
     const bool pathsSupported = m_session && m_session->capabilities().status(Caps::Feature::TorrentPaths) == Caps::Status::Supported;
+    const bool pathsEditable = pathsSupported && m_ui->checkAutoTMM->isEnabled();
     connect(m_ui->checkUseDownloadPath, &QCheckBox::clicked, this,
         [this, pathsSupported](bool enabled) {
             m_touched.insert(QStringLiteral("downloadEnable"));
@@ -122,12 +129,14 @@ RemoteTorrentOptionsDialog::RemoteTorrentOptionsDialog(
             && m_ui->checkUseDownloadPath->isChecked());
     });
     const bool automatic = m_ui->checkAutoTMM->isChecked();
-    m_ui->savePath->setEnabled(pathsSupported && !automatic);
-    m_ui->checkUseDownloadPath->setEnabled(pathsSupported && !automatic);
-    m_ui->downloadPath->setEnabled(pathsSupported && !automatic && usesDownloadPath);
-    if (!pathsSupported && m_session)
+    m_ui->savePath->setEnabled(pathsEditable && !automatic);
+    m_ui->checkUseDownloadPath->setEnabled(pathsEditable && !automatic);
+    m_ui->downloadPath->setEnabled(pathsEditable && !automatic && usesDownloadPath);
+    if (!pathsEditable && m_session)
     {
-        const QString reason = m_session->capabilities().unavailableReason(Caps::Feature::TorrentPaths);
+        const QString reason = !pathsSupported
+            ? m_session->capabilities().unavailableReason(Caps::Feature::TorrentPaths)
+            : tr("The server did not provide the automatic management setting for every selected torrent.");
         m_ui->savePath->setToolTip(reason);
         m_ui->checkUseDownloadPath->setToolTip(reason);
         m_ui->downloadPath->setToolTip(reason);
@@ -150,7 +159,31 @@ RemoteTorrentOptionsDialog::RemoteTorrentOptionsDialog(
 
     const auto speed = [this, &first, &allSame](QSpinBox *spin, QSlider *slider,
                                                 const QString &key, const QString &touch) {
-        const int initial = qMax(0, first.value(key).toInt() / 1024);
+        const bool known = std::all_of(m_torrents.cbegin(), m_torrents.cend(),
+            [&key, spin](const auto &torrent) {
+                const auto raw = torrent.second.value(key);
+                if (!raw.isDouble()) return false;
+                const double n = raw.toDouble();
+                return std::isfinite(n) && n == std::floor(n) && n >= -1
+                    && n <= spin->maximum() * 1024.0;
+            });
+        if (!known)
+        {
+            // Missing, malformed or unrepresentable is not unlimited.
+            spin->setMinimum(-1);
+            spin->setSpecialValueText(tr("Unavailable"));
+            spin->setValue(-1);
+            spin->setEnabled(false);
+            slider->setEnabled(false);
+            const QString reason = tr("The server did not provide a usable rate limit for every selected torrent.");
+            spin->setToolTip(reason);
+            slider->setToolTip(reason);
+            return;
+        }
+        const auto raw = first.value(key).toDouble();
+        // Round positive sub-KiB rates up, never to the unlimited sentinel.
+        // Untouched values are never submitted back to the server.
+        const int initial = raw <= 0 ? 0 : static_cast<int>(std::ceil(raw / 1024.0));
         spin->setValue(initial);
         slider->setMaximum(qMax(10000, initial));
         slider->setValue(initial);
@@ -160,10 +193,19 @@ RemoteTorrentOptionsDialog::RemoteTorrentOptionsDialog(
             spin->setSpecialValueText(QStringLiteral("≠"));
             spin->setValue(-1);
         }
+        else if (raw > 0 && raw != initial * 1024.0)
+        {
+            const QString reason = tr("Current server limit: %1 B/s. Editing uses whole KiB/s.").arg(static_cast<qint64>(raw));
+            spin->setToolTip(reason);
+            slider->setToolTip(reason);
+        }
         connect(spin, QOverload<int>::of(&QSpinBox::valueChanged), this,
-            [this, touch](int) { m_touched.insert(touch); });
-        connect(spin, QOverload<int>::of(&QSpinBox::valueChanged),
-            slider, &QSlider::setValue);
+            [this, touch, spin](int) { if (spin->isEnabled()) m_touched.insert(touch); });
+        connect(spin, QOverload<int>::of(&QSpinBox::valueChanged), slider,
+            [slider](int value) {
+                if (value > slider->maximum()) slider->setMaximum(value);
+                slider->setValue(value);
+            });
         connect(slider, &QSlider::valueChanged, spin, &QSpinBox::setValue);
     };
     speed(m_ui->spinUploadLimit, m_ui->sliderUploadLimit, QStringLiteral("up_limit"),
@@ -219,7 +261,7 @@ void RemoteTorrentOptionsDialog::accept()
             tr("Enter a valid absolute directory on the remote server."));
         return;
     }
-    if (m_touched.contains(QStringLiteral("auto")))
+    if (m_ui->checkAutoTMM->isEnabled() && m_touched.contains(QStringLiteral("auto")))
         m_session->setTorrentAutoManagement(hashes, automatic);
     if (!automatic)
     {
@@ -237,9 +279,11 @@ void RemoteTorrentOptionsDialog::accept()
         else
             m_session->createAndAssignTorrentCategory(hashes, category);
     }
-    if (m_touched.contains(QStringLiteral("up")) && m_ui->spinUploadLimit->value() >= 0)
+    if (m_ui->spinUploadLimit->isEnabled() && m_touched.contains(QStringLiteral("up"))
+        && m_ui->spinUploadLimit->value() >= 0)
         m_session->setTorrentRateLimit(hashes, true, m_ui->spinUploadLimit->value() * 1024);
-    if (m_touched.contains(QStringLiteral("down")) && m_ui->spinDownloadLimit->value() >= 0)
+    if (m_ui->spinDownloadLimit->isEnabled() && m_touched.contains(QStringLiteral("down"))
+        && m_ui->spinDownloadLimit->value() >= 0)
         m_session->setTorrentRateLimit(hashes, false, m_ui->spinDownloadLimit->value() * 1024);
     const QJsonObject shareChanges = m_ui->torrentShareLimitsWidget->changes();
     if (!shareChanges.isEmpty())
@@ -254,11 +298,11 @@ void RemoteTorrentOptionsDialog::accept()
         qMakePair(QStringLiteral("seq"), QStringLiteral("seq_dl")),
         qMakePair(QStringLiteral("firstlast"), QStringLiteral("f_l_piece_prio"))})
     {
-        if (!m_touched.contains(mode.first))
+        const auto *widget = (mode.first == QLatin1String("seq"))
+            ? m_ui->checkSequential : m_ui->checkFirstLastPieces;
+        if (!widget->isEnabled() || !m_touched.contains(mode.first))
             continue;
-        const bool enabled = (mode.first == QLatin1String("seq"))
-            ? m_ui->checkSequential->isChecked()
-            : m_ui->checkFirstLastPieces->isChecked();
+        const bool enabled = widget->isChecked();
         QStringList changed;
         for (const auto &torrent : std::as_const(m_torrents))
         {
