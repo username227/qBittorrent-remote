@@ -766,7 +766,13 @@ void FilterSidebar::showGroupOptions(QListWidget *list, Group group, const QPoin
     }
     else if (tracker && named)
     {
-        add("edit-clear", tr("Remove tracker"), "sidebarGroupRemove", GroupAction::Remove);
+        auto *remove = add("edit-clear", tr("Remove tracker"), "sidebarGroupRemove", GroupAction::Remove);
+        if (!m_trackerRemovalReason.isEmpty())
+        {
+            remove->setEnabled(false);
+            remove->setToolTip(m_trackerRemovalReason);
+            menu.setToolTipsVisible(true);
+        }
         menu.addSeparator();
     }
     appendTorrentActions(menu, group, key);

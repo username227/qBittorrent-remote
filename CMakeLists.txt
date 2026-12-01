@@ -417,6 +417,7 @@ if(BUILD_TESTING)
         torrentCommentsUseSelectedServerAndRespectCapability
         trackerTabActionsRespectServerVersionAndPrivateMetadata
         webSeedsUseNativeActionsAndServerReadback
+        historicalDetailMutationContracts
         nativeTorrentDetailsUseSelectedRemoteServerAndFilePriorityApis
         contentRefreshPreservesUserFolderExpansion
         contentDragPreferenceIsEnabledAndControlsNativeDragMode

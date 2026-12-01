@@ -22,7 +22,8 @@ public:
         PieceAvailability, CommentEditing, PathFreeSpace,
         AdvancedModernPreferences, BanRanges, BuildInfo, ProcessInfo,
         SafeCategoryEditing, TorrentStartStop, TorrentReannounce, TorrentTags,
-        CategorySavePath, TorrentPaths, TorrentExport
+        CategorySavePath, TorrentPaths, TorrentExport,
+        TrackerRemoval, PeerManagement, WebSeedEditing, FileRename, ContentPathRename
     };
     enum class TrackerEditSyntax { Unknown, Unsupported, LegacyOrigUrl, ModernUrl };
 
@@ -65,6 +66,16 @@ public:
     { return sinceDaemon(4, 1, 2) == Status::Unsupported; }
     bool categoryEditReplacesPaths() const noexcept
     { return sinceDaemon(5, 3, 0) == Status::Unsupported; }
+    bool legacySingleFilePriority() const noexcept
+    { return sinceDaemon(4, 1, 5) == Status::Unsupported; }
+    bool legacyImplicitFileIndexes() const noexcept
+    { return sinceDaemon(4, 4, 0) == Status::Unsupported; }
+    bool legacyFileRename() const noexcept
+    { return sinceDaemon(4, 2, 1) == Status::Supported && sinceDaemon(4, 3, 3) == Status::Unsupported; }
+    bool trackerRemovalDecodesUrls() const noexcept
+    { return sinceDaemon(5, 0, 4) == Status::Supported; }
+    bool trackerAddPreservesTiers() const noexcept
+    { return sinceDaemon(4, 5, 0) == Status::Supported; }
     Status status(Feature feature) const noexcept;
     TrackerEditSyntax trackerEditSyntax() const noexcept;
     QString unavailableReason(Feature feature) const;

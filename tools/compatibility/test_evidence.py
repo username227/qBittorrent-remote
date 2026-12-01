@@ -1378,6 +1378,64 @@ class EvidenceTests(unittest.TestCase):
         for filename in review["existing_evidence"]:
             self.assertTrue((ROOT / filename).is_file(), filename)
 
+    def test_torrent_details_release_matrix(self):
+        review = json.loads((ROOT / "torrent-details-consolidated-review.json").read_text(encoding="utf-8"))
+        lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
+        history = json.loads((ROOT / "action-history.json").read_text(encoding="utf-8"))
+        lifecycle = json.loads((ROOT / "torrent-metadata-add-lifecycle-review.json").read_text(encoding="utf-8"))
+        peer = json.loads((ROOT / "peer-sync-review.json").read_text(encoding="utf-8"))
+        props = json.loads((ROOT / "torrent-metadata-share-review.json").read_text(encoding="utf-8"))
+        rows = review["releases"]
+        self.assertEqual([(r["version"], r["commit"]) for r in rows],
+                         [(r["version"], r["commit"]) for r in lock["releases"]])
+        self.assertEqual(len(rows), 68)
+        self.assertEqual(len(review["adjacent"]), 67)
+        self.assertEqual([r["controller_blob"] for r in rows], [r["controller_blob"] for r in lifecycle["releases"]])
+        self.assertEqual([r["sync_controller_blob"] for r in rows], [r["sync_controller_blob"] for r in peer["releases"]])
+        self.assertEqual([r["backend_blob"] for r in rows], [r["backend_blob"] for r in props["releases"]])
+        self.assertEqual(len(review["sources"]), 31)
+        self.assertEqual(len(review["actions"]), 21)
+        self.assertEqual({s["blob"] for s in review["sources"]}, {r["controller_blob"] for r in rows})
+        known = set()
+        for i, (row, historical) in enumerate(zip(rows, history["releases"])):
+            self.assertEqual(row["version"], historical["version"])
+            known.difference_update(historical["removed"])
+            known.update(historical["added"])
+            self.assertEqual(set(row["actions"]), known & set(review["actions"]))
+            v = tuple(map(int, row["version"].split(".")))
+            for action, boundary in {
+                "TorrentsController::reannounce": (4, 1, 2),
+                "TorrentsController::removeTrackers": (4, 1, 5),
+                "TorrentsController::editTracker": (4, 1, 5),
+                "TorrentsController::addPeers": (4, 2, 0),
+                "TransferController::banPeers": (4, 2, 0),
+                "TorrentsController::renameFile": (4, 2, 1),
+                "TorrentsController::renameFolder": (4, 3, 3),
+                "TorrentsController::addWebSeeds": (5, 1, 0),
+                "TorrentsController::editWebSeed": (5, 1, 0),
+                "TorrentsController::removeWebSeeds": (5, 1, 0),
+                "TorrentsController::pieceAvailability": (5, 2, 0),
+                "TorrentsController::setComment": (5, 2, 0),
+            }.items():
+                self.assertEqual(action in known, v >= boundary)
+            if i:
+                prev = rows[i-1]
+                self.assertEqual(review["adjacent"][i-1], {
+                    "from": prev["version"], "to": row["version"],
+                    "controller_changed": prev["controller_blob"] != row["controller_blob"],
+                    "peer_sync_changed": prev["sync_controller_blob"] != row["sync_controller_blob"],
+                    "added": sorted(set(row["actions"]) - set(prev["actions"])),
+                    "removed": sorted(set(prev["actions"]) - set(row["actions"]))})
+        by_version = {r["version"]: r for r in rows}
+        for source in review["sources"]:
+            row = by_version[source["version"]]
+            self.assertEqual((source["blob"], source["commit"]), (row["controller_blob"], row["commit"]))
+            self.assertEqual(source["actions"], [n for n in row["actions"] if n.startswith("TorrentsController::")])
+        for anchor in review["anchors"]:
+            self.assertEqual(anchor["commit"], by_version[anchor["version"]]["commit"])
+        for filename in review["existing_evidence"]:
+            self.assertTrue((ROOT / filename).is_file(), filename)
+
     def test_empty_4_1_0_live_evidence(self):
         evidence = json.loads((ROOT / "evidence/qbt-4.1.0-baseline.json").read_text(encoding="utf-8"))
         self.assertEqual(evidence["expected_daemon"], "4.1.0")

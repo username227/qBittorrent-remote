@@ -2944,7 +2944,8 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
                     && connection->pane->model()->torrents().contains(hash)
                     && connection->pane->contentBatchSelectionValid(hash, generation);
             };
-            if (ids.isEmpty() || !valid()) return;
+            if (ids.isEmpty() || !valid() || connection->session->capabilities().status(
+                Remote::ServerCapabilities::Feature::ContentPathRename) != Remote::ServerCapabilities::Status::Supported) return;
             RemoteTorrentContentLayoutDialog dialog(connection->session, hash, valid, this,
                 QSet<int>(ids.cbegin(), ids.cend()));
             trackDialogGeometry(dialog, QStringLiteral("ManageTorrentContent"));
@@ -3091,6 +3092,8 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
         }
         case ServerPane::TorrentContextAction::ManageContent:
         {
+            if (connection->session->capabilities().status(Remote::ServerCapabilities::Feature::ContentPathRename)
+                != Remote::ServerCapabilities::Status::Supported) break;
             const QStringList hashes = selectedTorrentHashes();
             if (hashes.size() != 1)
                 break;
@@ -3444,6 +3447,8 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
         }
         if (tracker && action == Action::Remove && named)
         {
+            if (session->capabilities().status(Remote::ServerCapabilities::Feature::TrackerRemoval)
+                != Remote::ServerCapabilities::Status::Supported) return;
             if (name == QLatin1String("(unknown tracker)")) return;
             if ((m_settings->value(QStringLiteral("Preferences/Advanced/ConfirmRemoveTrackerFromAllTorrents"), true).toBool()
                 && QMessageBox::question(this, tr("Removal confirmation"),
@@ -3712,6 +3717,13 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
                 capabilities.unavailableReason(Feature::TorrentReannounce),
                 capabilities.unavailableReason(Feature::TorrentTags),
                 capabilities.unavailableReason(Feature::TorrentExport));
+            connection->pane->setDetailOperationReasons(
+                capabilities.unavailableReason(Feature::TrackerRemoval),
+                capabilities.unavailableReason(Feature::TorrentReannounce),
+                capabilities.unavailableReason(Feature::PeerManagement),
+                capabilities.unavailableReason(Feature::WebSeedEditing),
+                capabilities.unavailableReason(Feature::FileRename),
+                capabilities.unavailableReason(Feature::ContentPathRename));
             connection->pane->setLegacyV1TorrentId(capabilities.legacyV1TorrentId());
             connection->pane->setTrackerUrlEditingSupported(
                 connection->session->supportsTrackerUrlEditing(),

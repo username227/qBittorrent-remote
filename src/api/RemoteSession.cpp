@@ -36,6 +36,16 @@ QByteArray trackerUrlEditBody(Remote::ServerCapabilities::TrackerEditSyntax synt
         + QByteArrayLiteral("&newUrl=") + QUrl::toPercentEncoding(replacement);
 }
 
+// Older controllers split the decoded form directly; 5.0.4 introduced
+// an explicit per-URL second decode. Preserve percent escapes in both.
+QByteArray trackerRemovalBody(const Remote::ServerCapabilities &caps, const QString &hash,
+                              const QStringList &urls)
+{
+    return QByteArrayLiteral("hash=") + QUrl::toPercentEncoding(hash)
+        + QByteArrayLiteral("&urls=") + (caps.trackerRemovalDecodesUrls()
+            ? Remote::encodeWebSeedUrls(urls) : QUrl::toPercentEncoding(urls.join(QLatin1Char('|'))));
+}
+
 // Only issuer trust and endpoint-name errors are eligible for explicit
 // endpoint-scoped certificate pinning. Expiry, revocation, invalid
 // signatures, weak keys and all other reported errors remain fatal.
@@ -308,6 +318,7 @@ void RemoteSession::connectToServer(const ServerProfile &profile,
     m_detailPage = -1;
     m_detailTrackersKnown = false;
     m_detailTrackerUrls.clear();
+    m_detailFiles = {};
     m_detailAvailability = false;
     m_peerRid = 0;
     m_peerPrivacyKnown = false;
@@ -1214,11 +1225,40 @@ void RemoteSession::pumpOperations()
                     || (expectsObject && !json.isObject())
                     || (!expectsObject && !json.isArray()))
                 {
+                    if (operation.detailTab == 4) m_detailFiles = {};
                     if (operation.detailTab == 2) m_peerRid = 0;
                     if (operation.detailTab == 8) m_peerPrivacyKnown = false;
                     if (operation.detailTab == 1) m_detailTrackersKnown = false;
                     emit torrentDetailsFailed(operation.detailHash, operation.detailTab,
                                               tr("Unexpected torrent-details response."));
+                    return;
+                }
+                if (operation.detailTab == 4)
+                {
+                    // Before 4.4 filesAction returns every file in native
+                    // index order without an explicit index. Never infer
+                    // indices from a sorted GUI table or an unknown server.
+                    QJsonArray files;
+                    QSet<int> indexes;
+                    bool valid = true;
+                    const auto entries = json.array();
+                    for (qsizetype i = 0; i < entries.size(); ++i)
+                    {
+                        auto file = entries.at(i).toObject();
+                        if (!entries.at(i).isObject()) { valid = false; break; }
+                        if (!file.contains(QStringLiteral("index")) && m_capabilities.legacyImplicitFileIndexes())
+                            file.insert(QStringLiteral("index"), static_cast<qint64>(i));
+                        const int index = file.value(QStringLiteral("index")).toInt(-1);
+                        if (index < 0 || indexes.contains(index)
+                            || !file.value(QStringLiteral("name")).isString()) { valid = false; break; }
+                        indexes.insert(index);
+                        files.append(file);
+                    }
+                    m_detailFiles = valid ? files : QJsonArray{};
+                    if (!valid)
+                        emit torrentDetailsFailed(operation.detailHash, 4, tr("Invalid or missing file indexes."));
+                    else
+                        emit torrentDetailsReceived(operation.detailHash, 4, files);
                     return;
                 }
                 if (operation.detailTab == 1)
@@ -1234,9 +1274,24 @@ void RemoteSession::pumpOperations()
                 }
                 if (operation.detailTab == 8)
                 {
-                    const auto privacy = json.object().value(QStringLiteral("private"));
+                    const auto properties = json.object();
+                    auto privacy = properties.value(QStringLiteral("private"));
+                    const auto metadata = properties.value(QStringLiteral("has_metadata"));
+                    if (metadata.isBool() && !metadata.toBool())
+                        privacy = QJsonValue(QJsonValue::Null);
+                    else if (privacy.isUndefined() && m_capabilities.hasKnownRelease())
+                    {
+                        const auto legacy = properties.value(QStringLiteral("is_private"));
+                        if (legacy.isBool() && (legacy.toBool() || metadata.toBool()
+                            || properties.value(QStringLiteral("pieces_num")).toInteger(-1) >= 0))
+                            privacy = legacy;
+                    }
                     m_peerPrivacyKnown = privacy.isBool();
                     m_peerPrivate = !m_peerPrivacyKnown || privacy.toBool();
+                    QJsonObject normalized = properties;
+                    normalized.insert(QStringLiteral("private"), m_peerPrivacyKnown ? privacy : QJsonValue(QJsonValue::Null));
+                    emit torrentDetailsReceived(operation.detailHash, 8, normalized);
+                    return;
                 }
                 if (operation.detailTab == 2)
                 {
@@ -1300,6 +1355,7 @@ void RemoteSession::pumpOperations()
             {
                 if (operation.detailGeneration == m_detailGeneration)
                 {
+                    if (operation.detailTab == 4) m_detailFiles = {};
                     if (operation.detailTab == 2) m_peerRid = 0;
                     if (operation.detailTab == 8) m_peerPrivacyKnown = false;
                     if (operation.detailTab == 1) m_detailTrackersKnown = false;
@@ -1354,6 +1410,7 @@ void RemoteSession::requestTorrentDetails(const QString &hash, int tab, bool ava
         m_peerPrivate = true;
         m_detailTrackersKnown = false;
         m_detailTrackerUrls.clear();
+        m_detailFiles = {};
         m_detailHash = selected;
         m_detailPage = page;
         m_detailAvailability = availability;
@@ -1411,14 +1468,40 @@ void RemoteSession::setFilePriority(const QString &hash, const QList<int> &fileI
         }
         ids.append(QString::number(id));
     }
-    QUrlQuery form;
-    form.addQueryItem(QStringLiteral("hash"), hash);
-    form.addQueryItem(QStringLiteral("id"), ids.join(QLatin1Char('|')));
-    form.addQueryItem(QStringLiteral("priority"), QString::number(priority));
-    queueOperation(QStringLiteral("api/v2/torrents/filePrio"),
-                   form.toString(QUrl::FullyEncoded).toUtf8(),
-                   QByteArrayLiteral("application/x-www-form-urlencoded"),
-                   tr("Set file priorities"), true);
+    ids.removeDuplicates();
+    const auto send = [this, &hash, priority](const QString &id) {
+        QUrlQuery form;
+        form.addQueryItem(QStringLiteral("hash"), hash);
+        form.addQueryItem(QStringLiteral("id"), id);
+        form.addQueryItem(QStringLiteral("priority"), QString::number(priority));
+        queueOperation(QStringLiteral("api/v2/torrents/filePrio"),
+                       form.toString(QUrl::FullyEncoded).toUtf8(),
+                       QByteArrayLiteral("application/x-www-form-urlencoded"),
+                       tr("Set file priorities"), true);
+    };
+    if (m_capabilities.legacySingleFilePriority())
+    {
+        // QString::toInt on a pipe-delimited list silently yields zero.
+        // Validate the complete selection before sending any single-ID writes.
+        if (hash != m_detailHash || m_detailPage != 4 || m_detailFiles.isEmpty())
+        {
+            emit operationFailed(tr("Set file priorities"), tr("Refresh the selected torrent's file list first."));
+            return;
+        }
+        QSet<int> current;
+        for (const auto &file : m_detailFiles) current.insert(file.toObject().value(QStringLiteral("index")).toInt(-1));
+        for (const int id : fileIds)
+            if (!current.contains(id))
+            {
+                emit operationFailed(tr("Set file priorities"), tr("The selected file index is no longer available."));
+                return;
+            }
+        for (const auto &id : ids) send(id);
+    }
+    else if (m_capabilities.hasKnownRelease() && m_capabilities.hasWebApiV2())
+        send(ids.join(QLatin1Char('|')));
+    else
+        emit operationFailed(tr("Set file priorities"), tr("The server's file-priority contract is unknown."));
 }
 
 void RemoteSession::commandTorrents(TorrentCommand command,
@@ -1806,9 +1889,47 @@ void RemoteSession::renameTorrentContentItem(const QString &hash, const QString 
         emit torrentContentRenameFinished(hash, oldPath, false, tr("Invalid file path."));
         return;
     }
-    const QByteArray form = QByteArrayLiteral("hash=") + QUrl::toPercentEncoding(hash)
-        + QByteArrayLiteral("&oldPath=") + QUrl::toPercentEncoding(oldPath)
-        + QByteArrayLiteral("&newPath=") + QUrl::toPercentEncoding(newPath);
+    using Feature = ServerCapabilities::Feature;
+    const auto required = folder ? Feature::ContentPathRename : Feature::FileRename;
+    const auto reject = [this, hash, oldPath, description](const QString &reason) {
+        emit operationFailed(description, reason);
+        emit torrentContentRenameFinished(hash, oldPath, false, reason);
+    };
+    if (m_capabilities.status(required) != ServerCapabilities::Status::Supported)
+    {
+        reject(m_capabilities.unavailableReason(required));
+        return;
+    }
+    QByteArray form = QByteArrayLiteral("hash=") + QUrl::toPercentEncoding(hash);
+    if (m_capabilities.legacyFileRename())
+    {
+        const auto oldSeparator = oldPath.lastIndexOf(QLatin1Char('/'));
+        const auto newSeparator = newPath.lastIndexOf(QLatin1Char('/'));
+        const QString name = newPath.mid(newSeparator + 1);
+        int index = -1;
+        if (hash == m_detailHash && m_detailPage == 4 && !folder
+            && oldPath.left(oldSeparator + 1) == newPath.left(newSeparator + 1)
+            && name == name.trimmed())
+        {
+            for (const auto &file : m_detailFiles)
+                if (file.toObject().value(QStringLiteral("name")).toString() == oldPath)
+                {
+                    if (index >= 0) { index = -1; break; }
+                    index = file.toObject().value(QStringLiteral("index")).toInt(-1);
+                }
+        }
+        if (index < 0)
+        {
+            reject(tr("This server only supports renaming one known file within its original directory."));
+            return;
+        }
+        form += QByteArrayLiteral("&id=") + QByteArray::number(index)
+            + QByteArrayLiteral("&name=") + QUrl::toPercentEncoding(name);
+        m_detailFiles = {};
+    }
+    else
+        form += QByteArrayLiteral("&oldPath=") + QUrl::toPercentEncoding(oldPath)
+            + QByteArrayLiteral("&newPath=") + QUrl::toPercentEncoding(newPath);
     queueOperation(folder ? QStringLiteral("api/v2/torrents/renameFolder")
                           : QStringLiteral("api/v2/torrents/renameFile"),
         form,
@@ -1963,6 +2084,11 @@ void RemoteSession::addTorrentPeers(const QString &hash, const QStringList &peer
         emit torrentPeerActionFinished(hash, {});
         emit operationFailed(tr("Add peers"), reason);
     };
+    if (m_capabilities.status(ServerCapabilities::Feature::PeerManagement) != ServerCapabilities::Status::Supported)
+    {
+        reject(m_capabilities.unavailableReason(ServerCapabilities::Feature::PeerManagement));
+        return;
+    }
     if (!m_connected || !m_address || hash.isEmpty() || hash != m_detailHash
         || m_detailPage != 2 || !m_peerPrivacyKnown || m_peerPrivate || endpoints.isEmpty())
     {
@@ -1997,6 +2123,12 @@ void RemoteSession::addTorrentPeers(const QString &hash, const QStringList &peer
 void RemoteSession::banTorrentPeers(const QString &hash, const QStringList &peers)
 {
     const auto endpoints = normalizedPeerEndpoints(peers);
+    if (m_capabilities.status(ServerCapabilities::Feature::PeerManagement) != ServerCapabilities::Status::Supported)
+    {
+        emit torrentPeerActionFinished(hash, {});
+        emit operationFailed(tr("Ban peers"), m_capabilities.unavailableReason(ServerCapabilities::Feature::PeerManagement));
+        return;
+    }
     if (!m_connected || hash.isEmpty() || hash != m_detailHash
         || m_detailPage != 2 || endpoints.isEmpty())
     {
@@ -2019,6 +2151,12 @@ void RemoteSession::changeWebSeeds(const QString &hash, WebSeedAction action,
         emit webSeedActionFinished(hash);
         emit operationFailed(tr("Change web seeds"), tr("Invalid torrent selection or web seed URL."));
     };
+    if (m_capabilities.status(ServerCapabilities::Feature::WebSeedEditing) != ServerCapabilities::Status::Supported)
+    {
+        emit webSeedActionFinished(hash);
+        emit operationFailed(tr("Change web seeds"), m_capabilities.unavailableReason(ServerCapabilities::Feature::WebSeedEditing));
+        return;
+    }
     if (!m_connected || hash.isEmpty() || hash != m_detailHash || m_detailPage != 3
         || urls.isEmpty() || !std::all_of(urls.cbegin(), urls.cend(), validWebSeedUrl)
         || (action == WebSeedAction::Edit && (urls.size() != 1 || !validWebSeedUrl(replacement))))
@@ -2386,6 +2524,17 @@ void RemoteSession::changeDetailTrackers(const QString &hash, TrackerDetailActio
         reject(tr("Invalid or duplicate replacement tracker."));
         return;
     }
+    using Feature = ServerCapabilities::Feature;
+    if (action == TrackerDetailAction::Remove && m_capabilities.status(Feature::TrackerRemoval) != ServerCapabilities::Status::Supported)
+    {
+        reject(m_capabilities.unavailableReason(Feature::TrackerRemoval));
+        return;
+    }
+    if (all && m_capabilities.status(Feature::TorrentReannounce) != ServerCapabilities::Status::Supported)
+    {
+        reject(m_capabilities.unavailableReason(Feature::TorrentReannounce));
+        return;
+    }
     if (action == TrackerDetailAction::Edit && !supportsTrackerUrlEditing())
     {
         reject(m_capabilities.unavailableReason(ServerCapabilities::Feature::TrackerUrlEditing));
@@ -2413,9 +2562,11 @@ void RemoteSession::changeDetailTrackers(const QString &hash, TrackerDetailActio
         body = trackerUrlEditBody(m_capabilities.trackerEditSyntax(), hash, unique.first(), replacement);
         break;
     case TrackerDetailAction::Remove:
+        endpoint = QStringLiteral("removeTrackers");
+        body = trackerRemovalBody(m_capabilities, hash, unique);
+        break;
     case TrackerDetailAction::ReannounceSelected:
-        endpoint = action == TrackerDetailAction::Remove ? QStringLiteral("removeTrackers") : QStringLiteral("reannounce");
-        // These endpoints split on '|' then percent-decode each URL.
+        endpoint = QStringLiteral("reannounce");
         body += QByteArrayLiteral("&urls=") + encodeWebSeedUrls(unique);
         break;
     case TrackerDetailAction::ReannounceAll:
@@ -2499,7 +2650,12 @@ void RemoteSession::removeTorrentTrackers(const QString &hash, const QStringList
         emit operationFailed(tr("Remove torrent trackers"), tr("Invalid torrent or tracker list."));
         return;
     }
-    QStringList encoded;
+    if (m_capabilities.status(ServerCapabilities::Feature::TrackerRemoval) != ServerCapabilities::Status::Supported)
+    {
+        emit operationFailed(tr("Remove torrent trackers"), m_capabilities.unavailableReason(ServerCapabilities::Feature::TrackerRemoval));
+        return;
+    }
+    QStringList unique;
     for (const QString &url : urls)
     {
         if (!validEditableTrackerUrl(url))
@@ -2507,17 +2663,10 @@ void RemoteSession::removeTorrentTrackers(const QString &hash, const QStringList
             emit operationFailed(tr("Remove torrent trackers"), tr("Invalid tracker URL."));
             return;
         }
-        // removeTrackers decodes each URL after it has parsed the form data.
-        // Preserve tracker query parameters/passkeys across both decodings.
-        const QString item = QString::fromLatin1(QUrl::toPercentEncoding(url));
-        if (!encoded.contains(item))
-            encoded.append(item);
+        if (!unique.contains(url)) unique.append(url);
     }
-    QUrlQuery form;
-    form.addQueryItem(QStringLiteral("hash"), hash);
-    form.addQueryItem(QStringLiteral("urls"), encoded.join(QLatin1Char('|')));
     queueOperation(QStringLiteral("api/v2/torrents/removeTrackers"),
-                   form.toString(QUrl::FullyEncoded).toUtf8(),
+                   trackerRemovalBody(m_capabilities, hash, unique),
                    QByteArrayLiteral("application/x-www-form-urlencoded"),
                    tr("Remove torrent trackers"), true,
                    [this, hash]() { emit torrentTrackersChanged(hash); });
@@ -2582,6 +2731,22 @@ void RemoteSession::replaceTorrentTrackers(const QString &hash,
         return;
     }
 
+    if (!existing.isEmpty() && m_capabilities.status(ServerCapabilities::Feature::TrackerRemoval) != ServerCapabilities::Status::Supported)
+    {
+        emit operationFailed(tr("Replace torrent trackers"), m_capabilities.unavailableReason(ServerCapabilities::Feature::TrackerRemoval));
+        return;
+    }
+    // Before 4.5 addTrackers ignores tier separators. Do not remove existing
+    // trackers if their groups cannot be faithfully restored on failure.
+    const auto hasTierGroups = [](const QString &text) {
+        return text.startsWith(QLatin1Char('\n')) || text.trimmed().contains(QStringLiteral("\n\n"));
+    };
+    if (!m_capabilities.trackerAddPreservesTiers()
+        && (hasTierGroups(previousEntries) || hasTierGroups(replacementEntries)))
+    {
+        emit operationFailed(tr("Replace torrent trackers"), tr("This server cannot preserve tracker tier groups during replacement."));
+        return;
+    }
     // The server parses blank lines as tier boundaries. Preserve the exact
     // grouped text rather than flattening it into a single tier.
     const QString newText = replacementEntries;
@@ -2629,14 +2794,8 @@ void RemoteSession::replaceTorrentTrackers(const QString &hash,
             return;
         }
 
-        QStringList encoded;
-        for (const QString &url : current)
-            encoded.append(QString::fromLatin1(QUrl::toPercentEncoding(url)));
-        QUrlQuery remove;
-        remove.addQueryItem(QStringLiteral("hash"), hash);
-        remove.addQueryItem(QStringLiteral("urls"), encoded.join(QLatin1Char('|')));
         queueOperation(QStringLiteral("api/v2/torrents/removeTrackers"),
-            remove.toString(QUrl::FullyEncoded).toUtf8(),
+            trackerRemovalBody(m_capabilities, hash, current),
             QByteArrayLiteral("application/x-www-form-urlencoded"),
             tr("Replace torrent trackers"), true, sendReplacement,
             [undoEdit](const QString &) {

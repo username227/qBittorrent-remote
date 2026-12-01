@@ -29,6 +29,7 @@ public:
     Q_ENUM(GroupAction)
     void setGroupActionsEnabled(bool enabled) { m_groupActionsEnabled = enabled; }
     void setCategoryEditingReason(const QString &reason) { m_categoryEditingReason = reason; }
+    void setTrackerRemovalReason(const QString &reason) { m_trackerRemovalReason = reason; }
     void setTorrentControlReasons(const QString &startStop, const QString &tags)
     { m_startStopReason = startStop; m_tagsReason = tags; }
 
@@ -62,7 +63,7 @@ private:
     void showGroupOptions(QListWidget *list, Group group, const QPoint &position);
     void appendTorrentActions(QMenu &menu, Group group, const QString &key);
     bool m_groupActionsEnabled = false;
-    QString m_categoryEditingReason, m_startStopReason, m_tagsReason;
+    QString m_categoryEditingReason, m_startStopReason, m_tagsReason, m_trackerRemovalReason;
 
     QListWidget *m_status = nullptr;
     QListWidget *m_categories = nullptr;

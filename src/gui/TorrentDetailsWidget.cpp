@@ -651,8 +651,9 @@ TorrentDetailsWidget::TorrentDetailsWidget(QWidget *parent)
         if (!m_trackerUrlEditingSupported)
             edit->setToolTip(m_trackerUrlEditingReason.isEmpty()
                 ? tr("Tracker URL editing is unavailable.") : m_trackerUrlEditingReason);
-        action("removeDetailTrackers", tr("Remove tracker"), "list-remove",
-            canChangeTrackers() && !selected.isEmpty(), [this]() { removeTrackers(); });
+        auto *remove = action("removeDetailTrackers", tr("Remove tracker"), "list-remove",
+            m_removeTrackerReason.isEmpty() && canChangeTrackers() && !selected.isEmpty(), [this]() { removeTrackers(); });
+        remove->setToolTip(m_removeTrackerReason);
         action("copyDetailTrackers", tr("Copy tracker URL"), "edit-copy",
             !selected.isEmpty(), [this]() { copyTrackers(); });
         auto *announce = action("reannounceSelectedTrackers", tr("Force reannounce to selected trackers"), "reannounce",
@@ -662,8 +663,9 @@ TorrentDetailsWidget::TorrentDetailsWidget(QWidget *parent)
             announce->setToolTip(m_selectedTrackerReannounceReason.isEmpty()
                 ? tr("Requires qBittorrent 5.2 or newer.") : m_selectedTrackerReannounceReason);
         menu.addSeparator();
-        action("reannounceAllTrackers", tr("Force reannounce to all trackers"), "reannounce",
+        auto *all = action("reannounceAllTrackers", tr("Force reannounce to all trackers"), "reannounce",
             canReannounceTrackers(), [this]() { reannounceTrackers(false); });
+        all->setToolTip(m_reannounceReason);
         menu.exec(m_trackers->viewport()->mapToGlobal(pos));
     });
     const auto trackerShortcut = [this](const QKeySequence &key, auto slot) {
@@ -738,7 +740,8 @@ TorrentDetailsWidget::TorrentDetailsWidget(QWidget *parent)
         auto *add = menu.addAction(QIcon(QStringLiteral(":/icons/peers-add.svg")), tr("Add peers..."));
         add->setObjectName(QStringLiteral("addTorrentPeers"));
         add->setEnabled(canAddPeers());
-        add->setToolTip(tr("Requires a non-private torrent that is not queued or checking."));
+        add->setToolTip(m_peerManagementReason.isEmpty()
+            ? tr("Requires a non-private torrent that is not queued or checking.") : m_peerManagementReason);
         connect(add, &QAction::triggered, this, &TorrentDetailsWidget::addPeers);
         auto *copy = menu.addAction(QIcon(QStringLiteral(":/icons/edit-copy.svg")), tr("Copy IP:port"));
         copy->setObjectName(QStringLiteral("copySelectedPeers"));
@@ -747,8 +750,9 @@ TorrentDetailsWidget::TorrentDetailsWidget(QWidget *parent)
         menu.addSeparator();
         auto *ban = menu.addAction(QIcon(QStringLiteral(":/icons/peers-remove.svg")), tr("Ban peer permanently"));
         ban->setObjectName(QStringLiteral("banTorrentPeers"));
-        ban->setEnabled(!m_hash.isEmpty() && m_pendingPeerHash.isEmpty()
+        ban->setEnabled(m_peerManagementReason.isEmpty() && !m_hash.isEmpty() && m_pendingPeerHash.isEmpty()
             && !selectedPeerEndpoints().isEmpty());
+        ban->setToolTip(m_peerManagementReason);
         connect(ban, &QAction::triggered, this, &TorrentDetailsWidget::banSelectedPeers);
         menu.setToolTipsVisible(true);
         menu.exec(m_peers->viewport()->mapToGlobal(pos));
@@ -796,10 +800,12 @@ TorrentDetailsWidget::TorrentDetailsWidget(QWidget *parent)
         auto *add = menu.addAction(QIcon(QStringLiteral(":/icons/list-add.svg")), tr("Add web seed..."));
         add->setObjectName(QStringLiteral("addWebSeed"));
         add->setEnabled(canEditWebSeeds());
+        add->setToolTip(m_webSeedEditingReason);
         connect(add, &QAction::triggered, this, &TorrentDetailsWidget::addWebSeed);
         auto *remove = menu.addAction(QIcon(QStringLiteral(":/icons/list-remove.svg")), tr("Remove web seed"));
         remove->setObjectName(QStringLiteral("removeWebSeeds"));
         remove->setEnabled(canEditWebSeeds() && !selected.isEmpty());
+        remove->setToolTip(m_webSeedEditingReason);
         connect(remove, &QAction::triggered, this, &TorrentDetailsWidget::removeWebSeeds);
         menu.addSeparator();
         auto *copy = menu.addAction(QIcon(QStringLiteral(":/icons/edit-copy.svg")), tr("Copy web seed URL"));
@@ -809,6 +815,7 @@ TorrentDetailsWidget::TorrentDetailsWidget(QWidget *parent)
         auto *edit = menu.addAction(QIcon(QStringLiteral(":/icons/edit-rename.svg")), tr("Edit web seed URL..."));
         edit->setObjectName(QStringLiteral("editWebSeed"));
         edit->setEnabled(canEditWebSeeds() && selected.size() == 1);
+        edit->setToolTip(m_webSeedEditingReason);
         connect(edit, &QAction::triggered, this, &TorrentDetailsWidget::editWebSeed);
         menu.exec(sources->viewport()->mapToGlobal(pos));
     });
@@ -891,7 +898,11 @@ TorrentDetailsWidget::TorrentDetailsWidget(QWidget *parent)
         auto *rename = menu.addAction(QIcon(QStringLiteral(":/icons/edit-rename.svg")), tr("Rename..."));
         rename->setObjectName(QStringLiteral("contentRenameItem"));
         rename->setIconVisibleInMenu(true);
-        rename->setEnabled(!selectedContentPath().isEmpty());
+        const bool folder = m_ui->filesList->selectedItems().size() == 1
+            && !m_ui->filesList->selectedItems().first()->data(0, Qt::UserRole).isValid();
+        const QString reason = folder ? m_contentPathRenameReason : m_fileRenameReason;
+        rename->setEnabled(reason.isEmpty() && !selectedContentPath().isEmpty());
+        rename->setToolTip(reason);
         connect(rename, &QAction::triggered, this, &TorrentDetailsWidget::renameSelectedContent);
         auto *batchRename = menu.addAction(QIcon(QStringLiteral(":/icons/edit-rename.svg")), tr("Batch rename..."));
         batchRename->setObjectName(QStringLiteral("contentBatchRename"));
@@ -899,7 +910,8 @@ TorrentDetailsWidget::TorrentDetailsWidget(QWidget *parent)
         const QString hash = m_hash;
         const quint64 generation = m_contentSelectionGeneration;
         const QList<int> ids = selectedContentFileIds();
-        batchRename->setEnabled(!ids.isEmpty());
+        batchRename->setEnabled(m_contentPathRenameReason.isEmpty() && !ids.isEmpty());
+        batchRename->setToolTip(m_contentPathRenameReason);
         connect(batchRename, &QAction::triggered, this, [this, hash, generation, ids]() {
             if (hash == m_hash && generation == m_contentSelectionGeneration
                 && ids == selectedContentFileIds())
@@ -1377,6 +1389,18 @@ void TorrentDetailsWidget::finishCommentEdit(const QString &hash)
     updateCommentEditor();
 }
 
+void TorrentDetailsWidget::setDetailOperationReasons(const QString &removeTracker, const QString &reannounce,
+                                                      const QString &peers, const QString &webSeeds,
+                                                      const QString &fileRename, const QString &pathRename)
+{
+    m_removeTrackerReason = removeTracker;
+    m_reannounceReason = reannounce;
+    m_peerManagementReason = peers;
+    m_webSeedEditingReason = webSeeds;
+    m_fileRenameReason = fileRename;
+    m_contentPathRenameReason = pathRename;
+}
+
 void TorrentDetailsWidget::setTrackerUrlEditingSupported(bool supported, const QString &reason)
 {
     m_trackerUrlEditingSupported = supported;
@@ -1473,7 +1497,7 @@ bool TorrentDetailsWidget::canAddTrackers() const
 bool TorrentDetailsWidget::canReannounceTrackers() const
 {
     const auto state = m_summary.value(QStringLiteral("state")).toString();
-    return canChangeTrackers() && !state.isEmpty() && !state.startsWith(QLatin1String("stopped"))
+    return m_reannounceReason.isEmpty() && canChangeTrackers() && !state.isEmpty() && !state.startsWith(QLatin1String("stopped"))
         && !state.startsWith(QLatin1String("paused"));
 }
 
@@ -1523,7 +1547,7 @@ void TorrentDetailsWidget::editTracker()
 void TorrentDetailsWidget::removeTrackers()
 {
     const auto urls = trackerUrls(true);
-    if (!canChangeTrackers() || urls.isEmpty()) return;
+    if (!m_removeTrackerReason.isEmpty() || !canChangeTrackers() || urls.isEmpty()) return;
     m_pendingTrackerTierHash = m_hash;
     updateTrackerTierButtons();
     emit trackerDetailActionRequested(m_hash, Remote::TrackerDetailAction::Remove, urls, {});
@@ -1645,7 +1669,7 @@ QStringList TorrentDetailsWidget::selectedPeerEndpoints() const
 bool TorrentDetailsWidget::canAddPeers() const
 {
     const QString state = m_summary.value(QStringLiteral("state")).toString();
-    return m_currentTab == 2 && !m_hash.isEmpty() && m_pendingPeerHash.isEmpty()
+    return m_peerManagementReason.isEmpty() && m_currentTab == 2 && !m_hash.isEmpty() && m_pendingPeerHash.isEmpty()
         && m_peerPrivacy.isBool() && !m_peerPrivacy.toBool()
         && !state.isEmpty() && !state.startsWith(QLatin1String("checking"))
         && !state.startsWith(QLatin1String("queued"));
@@ -1673,7 +1697,7 @@ void TorrentDetailsWidget::addPeers()
 
 void TorrentDetailsWidget::banSelectedPeers()
 {
-    if (m_currentTab != 2 || m_hash.isEmpty() || !m_pendingPeerHash.isEmpty()) return;
+    if (!m_peerManagementReason.isEmpty() || m_currentTab != 2 || m_hash.isEmpty() || !m_pendingPeerHash.isEmpty()) return;
     const QString hash = m_hash;
     const auto endpoints = selectedPeerEndpoints();
     if (endpoints.isEmpty()) return;
@@ -1835,7 +1859,7 @@ QStringList TorrentDetailsWidget::selectedWebSeeds() const
 
 bool TorrentDetailsWidget::canEditWebSeeds() const
 {
-    return m_currentTab == 3 && !m_hash.isEmpty() && m_webSeedsKnown && m_pendingWebSeedHash.isEmpty();
+    return m_webSeedEditingReason.isEmpty() && m_currentTab == 3 && !m_hash.isEmpty() && m_webSeedsKnown && m_pendingWebSeedHash.isEmpty();
 }
 
 void TorrentDetailsWidget::addWebSeed()
@@ -1995,6 +2019,7 @@ QList<int> TorrentDetailsWidget::selectedContentFileIds() const
 
 void TorrentDetailsWidget::batchRenameSelectedContent()
 {
+    if (!m_contentPathRenameReason.isEmpty()) return;
     const auto ids = selectedContentFileIds();
     if (ids.isEmpty()) return;
     // The originating pane opens the existing modal content-layout editor.
@@ -2010,6 +2035,7 @@ void TorrentDetailsWidget::renameSelectedContent()
     const QString hash = m_hash;
     const quint64 generation = m_contentSelectionGeneration;
     const bool folder = !m_ui->filesList->selectedItems().first()->data(0, Qt::UserRole).isValid();
+    if (!(folder ? m_contentPathRenameReason : m_fileRenameReason).isEmpty()) return;
     const int separator = oldPath.lastIndexOf(QLatin1Char('/'));
     const QString oldName = oldPath.mid(separator + 1);
     // QInputDialog can reset its minimum size when its internal layout

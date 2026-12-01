@@ -990,6 +990,8 @@ void ServerPane::showTorrentContextMenu(const QPoint &position)
         QAction *manage = menu.addAction(icon("edit-rename"), tr("Manage content..."));
         manage->setObjectName(QStringLiteral("torrentContextManageContent"));
         manage->setIconVisibleInMenu(true);
+        manage->setEnabled(m_contentPathRenameReason.isEmpty());
+        manage->setToolTip(m_contentPathRenameReason);
         connect(manage, &QAction::triggered, this, [this]() {
             emit torrentContextActionRequested(TorrentContextAction::ManageContent);
         });
@@ -1000,7 +1002,8 @@ void ServerPane::showTorrentContextMenu(const QPoint &position)
     editTrackers->setIconVisibleInMenu(true);
     // Single torrents use the individual editor; multiple selections open
     // the native qBittorrent tracker-list replacement dialog.
-    editTrackers->setEnabled(!torrents.isEmpty());
+    editTrackers->setEnabled(!torrents.isEmpty() && m_trackerRemovalReason.isEmpty());
+    editTrackers->setToolTip(m_trackerRemovalReason);
     connect(editTrackers, &QAction::triggered, this, [this]() {
         emit torrentContextActionRequested(TorrentContextAction::EditTrackers);
     });
@@ -1353,6 +1356,16 @@ void ServerPane::setLegacyV1TorrentId(bool legacy)
 {
     m_model->setLegacyV1TorrentId(legacy);
     m_details->setLegacyV1TorrentId(legacy);
+}
+
+void ServerPane::setDetailOperationReasons(const QString &removeTracker, const QString &reannounce,
+                                            const QString &peers, const QString &webSeeds,
+                                            const QString &fileRename, const QString &pathRename)
+{
+    m_contentPathRenameReason = pathRename;
+    m_trackerRemovalReason = removeTracker;
+    m_sidebar->setTrackerRemovalReason(removeTracker);
+    m_details->setDetailOperationReasons(removeTracker, reannounce, peers, webSeeds, fileRename, pathRename);
 }
 
 void ServerPane::setTrackerUrlEditingSupported(bool supported, const QString &reason)
