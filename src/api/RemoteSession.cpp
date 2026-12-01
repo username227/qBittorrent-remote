@@ -576,7 +576,8 @@ void RemoteSession::queueOperation(const QString &endpoint, const QByteArray &bo
                                    const QString &description, bool checkAccepted,
                                    std::function<void()> onAccepted,
                                    std::function<void(const QString &)> onRejected,
-                                   bool reportOperation, qsizetype additionCount)
+                                   bool reportOperation, qsizetype additionCount,
+                                   bool containsHttpTorrentUrl)
 {
     if (!m_connected || !m_address)
     {
@@ -592,6 +593,7 @@ void RemoteSession::queueOperation(const QString &endpoint, const QByteArray &bo
     operation.onRejected = std::move(onRejected);
     operation.reportOperation = reportOperation;
     operation.additionCount = additionCount;
+    operation.containsHttpTorrentUrl = containsHttpTorrentUrl;
     m_operations.enqueue(std::move(operation));
     pumpOperations();
 }
@@ -1093,6 +1095,16 @@ void RemoteSession::pumpOperations()
                 }
                 if (status == 200 && body == QByteArrayLiteral("Fails."))
                 {
+                    // Early 4.1 URL retrieval can be scheduled before a false return.
+                    // Do not report success or rejection, authorize cleanup, or retry.
+                    if (operation.containsHttpTorrentUrl
+                        && m_capabilities.hasAmbiguousLegacyUrlAddFailure())
+                    {
+                        emit operationOutcomeUncertain(operation.description,
+                            tr("This qBittorrent version may still download and add a torrent despite returning Fails. "
+                               "Check the synchronized torrent list and allow time for the download before retrying."));
+                        return;
+                    }
                     reject(tr("No new torrents were accepted. An existing torrent may still have received metadata or trackers."));
                     return;
                 }
@@ -2113,6 +2125,7 @@ void RemoteSession::addTorrentUrls(const QString &urls, const AddTorrentOptions 
 {
     const QStringList lines = urls.split(QLatin1Char('\n'));
     QStringList checked;
+    bool containsHttpTorrentUrl = false;
     for (QString line : lines)
     {
         line = line.trimmed();
@@ -2129,6 +2142,7 @@ void RemoteSession::addTorrentUrls(const QString &urls, const AddTorrentOptions 
             emit operationFailed(tr("Add torrent links"), tr("Use valid magnet, HTTP or HTTPS URLs."));
             return;
         }
+        containsHttpTorrentUrl |= (scheme == QLatin1String("http") || scheme == QLatin1String("https"));
         checked.append(line);
     }
     if (checked.isEmpty())
@@ -2148,7 +2162,7 @@ void RemoteSession::addTorrentUrls(const QString &urls, const AddTorrentOptions 
     queueOperation(QStringLiteral("api/v2/torrents/add"),
                    body,
                    QByteArrayLiteral("application/x-www-form-urlencoded"),
-                   tr("Add torrent links"), true, {}, {}, true, checked.size());
+                   tr("Add torrent links"), true, {}, {}, true, checked.size(), containsHttpTorrentUrl);
 }
 
 void RemoteSession::addTorrentTrackers(const QString &hash, const QStringList &urls)

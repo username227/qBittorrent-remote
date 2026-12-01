@@ -12545,6 +12545,78 @@ private slots:
         QTRY_COMPARE_WITH_TIMEOUT(server.commandsFor("/api/v2/torrents/addTrackers"), 1, 6000);
     }
 
+    void historicalUrlAddFailureOutcome_data()
+    {
+        QTest::addColumn<QString>("version");
+        QTest::addColumn<QString>("links");
+        QTest::addColumn<bool>("upload");
+        QTest::addColumn<QByteArray>("response");
+        QTest::addColumn<bool>("uncertain");
+        const QString http = QStringLiteral("http://example.invalid/test.torrent");
+        const QString https = QStringLiteral("https://example.invalid/test.torrent");
+        const QString magnet = QStringLiteral("magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567");
+        QTest::newRow("4.1.0-http") << QString("v4.1.0") << http << false << QByteArray("Fails.") << true;
+        QTest::newRow("4.1.1-https") << QString("v4.1.1") << https << false << QByteArray("Fails.") << true;
+        QTest::newRow("4.1.2-mixed") << QString("v4.1.2") << (magnet + QLatin1Char('\n') + http) << false << QByteArray("Fails.") << true;
+        QTest::newRow("4.1.3-http") << QString("v4.1.3") << http << false << QByteArray("Fails.") << true;
+        QTest::newRow("4.1.4-http") << QString("v4.1.4") << http << false << QByteArray("Fails.") << false;
+        QTest::newRow("5.1.4-http") << QString("v5.1.4") << http << false << QByteArray("Fails.") << false;
+        QTest::newRow("unknown-prerelease") << QString("v4.1.3-beta") << http << false << QByteArray("Fails.") << false;
+        QTest::newRow("4.1.0-magnet") << QString("v4.1.0") << magnet << false << QByteArray("Fails.") << false;
+        QTest::newRow("4.1.0-upload") << QString("v4.1.0") << QString() << true << QByteArray("Fails.") << false;
+        QTest::newRow("4.1.0-ok") << QString("v4.1.0") << http << false << QByteArray("Ok.") << false;
+    }
+
+    void historicalUrlAddFailureOutcome()
+    {
+        QFETCH(QString, version);
+        QFETCH(QString, links);
+        QFETCH(bool, upload);
+        QFETCH(QByteArray, response);
+        QFETCH(bool, uncertain);
+        DemoQbittorrentServer server(true);
+        server.setReportedVersions(version, version == QStringLiteral("v5.1.4")
+            ? QStringLiteral("2.11.4") : QStringLiteral("2.0"));
+        server.setAddResponse(200, response);
+        QVERIFY(server.start());
+        Remote::RemoteSession session;
+        const Remote::ServerProfile profile{{}, "Historical URL response", server.url(), "demo", false, false};
+        QSignalSpy connected(&session, &Remote::RemoteSession::connected);
+        QSignalSpy succeeded(&session, &Remote::RemoteSession::operationSucceeded);
+        QSignalSpy failed(&session, &Remote::RemoteSession::operationFailed);
+        QSignalSpy ambiguity(&session, &Remote::RemoteSession::operationOutcomeUncertain);
+        QSignalSpy synchronized(&session, &Remote::RemoteSession::mainDataUpdated);
+        session.connectToServer(profile, "demo-password");
+        QTRY_COMPARE_WITH_TIMEOUT(connected.count(), 1, 6000);
+        QTRY_VERIFY_WITH_TIMEOUT(synchronized.count() > 0, 6000);
+        bool cleanupAuthorized = false;
+        if (upload)
+            session.addTorrentFiles({{"test.torrent", "metadata"}}, {},
+                [&cleanupAuthorized]() { cleanupAuthorized = true; });
+        else
+            session.addTorrentUrls(links);
+        QTRY_COMPARE_WITH_TIMEOUT(succeeded.count() + failed.count() + ambiguity.count(), 1, 6000);
+        QCOMPARE(ambiguity.count(), uncertain ? 1 : 0);
+        QCOMPARE(succeeded.count(), response == "Ok." ? 1 : 0);
+        QCOMPARE(failed.count(), !uncertain && response == "Fails." ? 1 : 0);
+        QVERIFY(!cleanupAuthorized);
+        if (uncertain)
+        {
+            const QString reason = ambiguity.at(0).at(1).toString();
+            QVERIFY(reason.contains("may still download and add"));
+            QVERIFY(reason.contains("before retrying"));
+        }
+        else if (response == "Fails.")
+            QVERIFY(failed.at(0).at(1).toString().contains("No new torrents"));
+        QCOMPARE(server.commandsFor("/api/v2/torrents/add"), 1);
+        const auto syncCount = synchronized.count();
+        session.setRefreshInterval(250);
+        session.addTorrentTrackers(QString(40, QLatin1Char('b')), {"https://tracker.example/announce"});
+        QTRY_COMPARE_WITH_TIMEOUT(server.commandsFor("/api/v2/torrents/addTrackers"), 1, 6000);
+        QTRY_VERIFY_WITH_TIMEOUT(synchronized.count() > syncCount, 6000);
+        QCOMPARE(server.commandsFor("/api/v2/torrents/add"), 1);
+    }
+
     void torrentFileUploadPreservesBinaryMetadata()
     {
         DemoQbittorrentServer server(true);

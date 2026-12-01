@@ -41,6 +41,10 @@ public:
     // Existing Add Torrent overrides, selected independently per server.
     // 4.1.0–4.1.4 accept paused/root_folder but do not publish their defaults.
     Status addStartAndLayoutDefaults() const noexcept { return sinceDaemon(4, 1, 5); }
+    // 4.1.0–4.1.3 can schedule URL retrieval and still return Fails.
+    bool hasAmbiguousLegacyUrlAddFailure() const noexcept
+    { return sinceDaemon(4, 1, 0) == Status::Supported
+          && sinceDaemon(4, 1, 4) == Status::Unsupported; }
     Status addAutoTMM() const noexcept { return sinceDaemon(4, 1, 5); }
     Status addTagsAndContentLayout() const noexcept { return sinceDaemon(4, 3, 2); }
     Status addDownloadPath() const noexcept { return sinceDaemon(4, 4, 0); }
