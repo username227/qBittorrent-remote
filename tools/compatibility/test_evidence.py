@@ -1263,6 +1263,71 @@ class EvidenceTests(unittest.TestCase):
             app = sources["application"][row["application_blob"]]
             self.assertTrue(0 < app["gui_submit"] < app["nox_submit"] < app["create"] < app["accessor"])
 
+
+    def test_consolidated_addition_source_review(self):
+        lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
+        review = json.loads((ROOT / "torrent-addition-consolidated-review.json").read_text(encoding="utf-8"))
+        historical = json.loads((ROOT / "torrent-historical-url-routing-review.json").read_text(encoding="utf-8"))
+        native = json.loads((ROOT / "torrent-native-add-routing-review.json").read_text(encoding="utf-8"))
+        rows, modern = review["legacy_releases"], review["modern_releases"]
+        self.assertEqual([(r["version"], r["commit"]) for r in rows + modern],
+                         [(r["version"], r["commit"]) for r in lock["releases"]])
+        self.assertEqual(len(rows), 50)
+        self.assertEqual(len(modern), 18)
+        self.assertEqual([(r["controller_blob"], r["session_blob"]) for r in rows],
+                         [(r["controller_blob"], r["session_blob"]) for r in historical["releases"][:50]])
+        keys = ("version", "commit", "controller_blob", "add_manager_blob", "gui_blob")
+        self.assertEqual(modern, [{k: r[k] for k in keys} for r in native["releases"]])
+        for kind in ("dialog", "application", "mainwindow", "guard", "guard_header"):
+            blobs = {r[kind + "_blob"] for r in rows}
+            self.assertEqual(len(blobs), review["counts"][kind + "_blobs"])
+            for blob in blobs:
+                self.assertRegex(blob, r"^[0-9a-f]{40}$")
+        dialogs = {s["blob"]: s for s in review["dialog_sources"]}
+        guards = {s["blob"]: s for s in review["guard_sources"]}
+        managers = {s["blob"]: s for s in review["manager_sources"]}
+        self.assertEqual(len(dialogs), 25)
+        self.assertEqual(set(dialogs), {r["dialog_blob"] for r in rows})
+        self.assertEqual(set(guards), {r["guard_blob"] for r in rows})
+        self.assertEqual(len(guards), 5)
+        self.assertEqual(set(managers), {r["add_manager_blob"] for r in modern})
+        self.assertEqual(len(managers), 7)
+        for r in rows:
+            v = tuple(map(int, r["version"].split(".")))
+            d = dialogs[r["dialog_blob"]]
+            self.assertTrue(0 < d["destructor"] < d["show"] < d["accept"] < d["mark_added"] < d["reject"] < d["auto_remove"])
+            self.assertEqual(bool(d["cancel_load"]), v < (4, 3, 2))
+            self.assertEqual(bool(d["cancel_download"]), v >= (4, 3, 2))
+            self.assertTrue(d["reject"] < (d["cancel_load"] or d["cancel_download"]))
+            if d["download_finished"] is not None:
+                self.assertTrue(d["reject"] < d["download_finished"] < d["auto_remove"])
+            guard = guards[r["guard_blob"]]
+            self.assertTrue(0 < guard["file_destructor"] < guard["remove_call"] < guard["torrent_destructor"] < guard["mark_added"])
+            self.assertTrue(guard["never_default"])
+            self.assertEqual(guard["remove_helper"], "forceRemove" if v < (4, 5, 0) else "removeFile")
+        for r in modern:
+            v = tuple(map(int, r["version"].split(".")))
+            m = managers[r["add_manager_blob"]]
+            self.assertTrue(0 < m["create_guard"] < m["added_take"] < m["failure_take"] < m["emplace"] < m["release"] < m["release_body"])
+            self.assertEqual(m["release_disables_removal"], v < (5, 0, 2))
+            self.assertEqual(bool(m["duplicate_take"]), v >= (5, 3, 0))
+            if m["duplicate_take"]:
+                self.assertTrue(m["added_take"] < m["duplicate_take"] < m["failure_take"])
+        by_version = {r["version"]: r for r in rows}
+        self.assertEqual(len(review["application_samples"]), 6)
+        for sample in review["application_samples"]:
+            row = by_version[sample["version"]]
+            for key in ("application_blob", "mainwindow_blob"):
+                self.assertEqual(sample[key], row[key])
+            self.assertTrue(0 < sample["process_params"] < sample["gui_submit"] < sample["nox_submit"])
+            self.assertTrue(0 < sample["file_dialog"] < sample["file_direct"] < sample["url_dialog"] < sample["url_direct"])
+        for files in review["existing_evidence"].values():
+            for filename in files:
+                self.assertTrue((ROOT / filename).is_file(), filename)
+        self.assertTrue(review["disposition"]["live_verification"])
+        self.assertTrue(review["disposition"]["phase4_requirements"])
+        self.assertNotEqual(review["status"], "live-verified")
+
     def test_empty_4_1_0_live_evidence(self):
         evidence = json.loads((ROOT / "evidence/qbt-4.1.0-baseline.json").read_text(encoding="utf-8"))
         self.assertEqual(evidence["expected_daemon"], "4.1.0")

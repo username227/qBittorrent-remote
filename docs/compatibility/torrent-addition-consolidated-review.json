@@ -1,0 +1,1264 @@
+{
+  "schema": 1,
+  "status": "consolidated-source-review-live-verification-pending",
+  "scope": "Complete historical native-add dialog source identity mapping over all 50 locked pre-5.0 releases; entry, acceptance, cancellation and guard anchors inspected in all 25 distinct dialog implementations; representative application and main-window routing per 4.x family, all five historical guard bodies, and all seven standalone manager guard paths across 18 modern releases. Reconcile previous addition and metadata source evidence into one client-oriented handoff. Not a claim of exhaustive transitive Qt/libtorrent implementation or live compatibility.",
+  "paths": {
+    "dialog": "src/gui/addnewtorrentdialog.cpp",
+    "application": "src/app/application.cpp",
+    "mainwindow": "src/gui/mainwindow.cpp",
+    "guard": "src/base/torrentfileguard.cpp",
+    "guard_header": "src/base/torrentfileguard.h",
+    "manager": "src/base/addtorrentmanager.cpp"
+  },
+  "counts": {
+    "legacy_releases": 50,
+    "modern_releases": 18,
+    "dialog_blobs": 25,
+    "application_blobs": 29,
+    "mainwindow_blobs": 31,
+    "guard_blobs": 5,
+    "guard_header_blobs": 5,
+    "manager_blobs": 7,
+    "application_samples": 6
+  },
+  "legacy_releases": [
+    {
+      "version": "4.1.0",
+      "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+      "controller_blob": "e4bd35d786a1b7ebb76a357483e90424b4ef8143",
+      "session_blob": "b8189d1266fcbd2ff90d2d000b1f9474715452a0",
+      "dialog_blob": "ce465d089e384e8b05087b0c32c7dcfae9f8c16f",
+      "application_blob": "c92146c7d7caa1c79132da6c7aea4de454162580",
+      "mainwindow_blob": "0e9b3c3f087d3e0a8d31ba64f61d16e587e5c248",
+      "guard_blob": "1a39196e586b8d57e246ac46066834dd64c9945b",
+      "guard_header_blob": "30ec3138d525b25a478ac4fca2b3cb43a7e89431"
+    },
+    {
+      "version": "4.1.1",
+      "commit": "ea5a29018fba738223d0f1143ac97722e3ee9b5f",
+      "controller_blob": "2e991256f118fb94d1e24a22739c9dc37f58a91c",
+      "session_blob": "d5b8cdd0ce49644cdc43a200d6dbfaaf2451a0da",
+      "dialog_blob": "76647f44d1123d2c5f3798a5f8cd4d87575cde88",
+      "application_blob": "88076b7f48981e6b93dd8dab7ae524027bf84fb7",
+      "mainwindow_blob": "61e48b19e1b424e51476c1ac0bf4db8df5287715",
+      "guard_blob": "1a39196e586b8d57e246ac46066834dd64c9945b",
+      "guard_header_blob": "57fc765d256681df4ac601bb4fa3b425fc087446"
+    },
+    {
+      "version": "4.1.2",
+      "commit": "d1ebbcb35d8833dabcb5130609f2d37dec1b4f66",
+      "controller_blob": "cdb5fd0045a203cff46f35f42bb45e5f321b4739",
+      "session_blob": "3d8d8040ae5a0287805e858478266b7dd6d67867",
+      "dialog_blob": "cb6cdf42086e13f94e685253e1cec00c7e4b3721",
+      "application_blob": "de322790d3edde331638af763a99891efe0cc53e",
+      "mainwindow_blob": "7bb893e2ad4680f3681267f1f1bf5bb185cf80fc",
+      "guard_blob": "1a39196e586b8d57e246ac46066834dd64c9945b",
+      "guard_header_blob": "57fc765d256681df4ac601bb4fa3b425fc087446"
+    },
+    {
+      "version": "4.1.3",
+      "commit": "a574c4a70a5a3293d2f6135952c301d930d23627",
+      "controller_blob": "0b23e1e948c9436f2990e7fdfd1daa2167918a85",
+      "session_blob": "441c0e5760e4d74ed95ce6bcb7c24e96821c83a4",
+      "dialog_blob": "6b7e62943dd5a5e7c9a6a012b9eb76c5f02ff7d2",
+      "application_blob": "de322790d3edde331638af763a99891efe0cc53e",
+      "mainwindow_blob": "f1b8bc6ab79dbe3491276ac4f509f2280d276a67",
+      "guard_blob": "1a39196e586b8d57e246ac46066834dd64c9945b",
+      "guard_header_blob": "57fc765d256681df4ac601bb4fa3b425fc087446"
+    },
+    {
+      "version": "4.1.4",
+      "commit": "0061b752001e2d5c60b88f736e46685a64ea6bb9",
+      "controller_blob": "660bcab8cb05b718eb4663c74d900b6b21af0680",
+      "session_blob": "d3f00b02b616bef8dd4f4000bdcf057d0b2ac7a5",
+      "dialog_blob": "6b7e62943dd5a5e7c9a6a012b9eb76c5f02ff7d2",
+      "application_blob": "6d4b0a02324bfb262246ae1b2f0f4babe241239c",
+      "mainwindow_blob": "d91e3f29badd88adef4204dd8d644881aae97009",
+      "guard_blob": "1a39196e586b8d57e246ac46066834dd64c9945b",
+      "guard_header_blob": "57fc765d256681df4ac601bb4fa3b425fc087446"
+    },
+    {
+      "version": "4.1.5",
+      "commit": "3f0e0a319a6f4833b238842744ed1f37104fcd4c",
+      "controller_blob": "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+      "session_blob": "08ef4ec604e5c73d8a683774343c7a628d765c93",
+      "dialog_blob": "13220771481906fef0c925e84623b9b547e8c09c",
+      "application_blob": "5640cf1c5b11b669710b8451954c9d740e30c2e1",
+      "mainwindow_blob": "d1fb3710b2fc0720a04c83c9aa46effac183b2ca",
+      "guard_blob": "1a39196e586b8d57e246ac46066834dd64c9945b",
+      "guard_header_blob": "57fc765d256681df4ac601bb4fa3b425fc087446"
+    },
+    {
+      "version": "4.1.6",
+      "commit": "ea7e47d11328f408ba435bafaf618b483851c651",
+      "controller_blob": "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+      "session_blob": "2594d9b3c5d5cf2d3c1b0ca8f791d6301f177e66",
+      "dialog_blob": "7283c5a4c709c24a63bc8b17e52bcc956779de6f",
+      "application_blob": "1f06340e48db1386c5523770ebd9a427350f85f1",
+      "mainwindow_blob": "4c62ba5d901ceef402a962c9fa2dd4b560701947",
+      "guard_blob": "1a39196e586b8d57e246ac46066834dd64c9945b",
+      "guard_header_blob": "57fc765d256681df4ac601bb4fa3b425fc087446"
+    },
+    {
+      "version": "4.1.7",
+      "commit": "05a82afeb6c927bfc0cda4fe8fb25ecc3faecd86",
+      "controller_blob": "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+      "session_blob": "3c2367150495516825a7d5c8db65fd4affa13cae",
+      "dialog_blob": "87754575e4bc2b2fc1a1543c3e63d0bd65d945c8",
+      "application_blob": "9ee888fa981936769fc86feb2921b32520acf210",
+      "mainwindow_blob": "0b8b41ebabb17ebc60e656abe04a5e69ee79a992",
+      "guard_blob": "1a39196e586b8d57e246ac46066834dd64c9945b",
+      "guard_header_blob": "57fc765d256681df4ac601bb4fa3b425fc087446"
+    },
+    {
+      "version": "4.1.8",
+      "commit": "359b4649583564407628ebdac234a71c2f25e4dc",
+      "controller_blob": "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+      "session_blob": "3c2367150495516825a7d5c8db65fd4affa13cae",
+      "dialog_blob": "5034676e19ceadf3724e1ef8fba68e0e26405470",
+      "application_blob": "9ee888fa981936769fc86feb2921b32520acf210",
+      "mainwindow_blob": "0b8b41ebabb17ebc60e656abe04a5e69ee79a992",
+      "guard_blob": "1a39196e586b8d57e246ac46066834dd64c9945b",
+      "guard_header_blob": "57fc765d256681df4ac601bb4fa3b425fc087446"
+    },
+    {
+      "version": "4.1.9",
+      "commit": "7825d8627f8be4682167bbe091870edad9dc33b6",
+      "controller_blob": "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+      "session_blob": "9bc5125ef7aeebd17cd52d97fe4c581ff307ff39",
+      "dialog_blob": "5034676e19ceadf3724e1ef8fba68e0e26405470",
+      "application_blob": "9ee888fa981936769fc86feb2921b32520acf210",
+      "mainwindow_blob": "0b8b41ebabb17ebc60e656abe04a5e69ee79a992",
+      "guard_blob": "1a39196e586b8d57e246ac46066834dd64c9945b",
+      "guard_header_blob": "57fc765d256681df4ac601bb4fa3b425fc087446"
+    },
+    {
+      "version": "4.1.9.1",
+      "commit": "eea38e7c9ecb1e1df5e889cb42fc93d3f79d429f",
+      "controller_blob": "6edbe1d310a66057c0440a1522dd7ee9e16a35c0",
+      "session_blob": "9bc5125ef7aeebd17cd52d97fe4c581ff307ff39",
+      "dialog_blob": "5034676e19ceadf3724e1ef8fba68e0e26405470",
+      "application_blob": "9ee888fa981936769fc86feb2921b32520acf210",
+      "mainwindow_blob": "0b8b41ebabb17ebc60e656abe04a5e69ee79a992",
+      "guard_blob": "1a39196e586b8d57e246ac46066834dd64c9945b",
+      "guard_header_blob": "57fc765d256681df4ac601bb4fa3b425fc087446"
+    },
+    {
+      "version": "4.2.0",
+      "commit": "912b0767071f564646e9ced06a8382b0d67423b8",
+      "controller_blob": "cd7535344c1a5c33e3c44db03c73ffb608a7d0d6",
+      "session_blob": "1c4e854de919987b2843920ed2c44d99f996eb89",
+      "dialog_blob": "f1845b15d25a7540851fe6c7f225ae5f26bf550a",
+      "application_blob": "be915ebbc07088f609a7bb69908405591d9e3aff",
+      "mainwindow_blob": "68bf54e35802658a33c71698b3ad52f22774edf2",
+      "guard_blob": "736123b6d34425677b4f7c86ccbfdaf144a998bb",
+      "guard_header_blob": "f378a01c0d0adfb99faeb6ede60f903bae791b51"
+    },
+    {
+      "version": "4.2.1",
+      "commit": "118af03534e5ded6d3c8323b5dbeeff57b177193",
+      "controller_blob": "258039465a6ee33a9fc0ceb905e5adaa8a87daca",
+      "session_blob": "a4cf15107b6c16158f7cdc1fc0548b4fd1a60a6a",
+      "dialog_blob": "8c924ce1c62387108b411a40cdf95e11f6f0f3cb",
+      "application_blob": "867bd5a0fd685d64ac443ec58e550beda6c51c0b",
+      "mainwindow_blob": "68bf54e35802658a33c71698b3ad52f22774edf2",
+      "guard_blob": "736123b6d34425677b4f7c86ccbfdaf144a998bb",
+      "guard_header_blob": "f378a01c0d0adfb99faeb6ede60f903bae791b51"
+    },
+    {
+      "version": "4.2.2",
+      "commit": "3c17ad566c94a92b6beefae119db3da5cb26456e",
+      "controller_blob": "d5b92a57cff2f69c0be67a2c4f7a3b4b94f2cbb6",
+      "session_blob": "0115c232c5383f28c34eeff8a0241faba70a9d7b",
+      "dialog_blob": "5a93cc697125cf7a0ff7c90ce250e39a3fee3a06",
+      "application_blob": "0fa8b3475a8ced34ea02d1da52c6a50763fe5f84",
+      "mainwindow_blob": "ecf940034ee17f1a7c3614f356252d01786a7bda",
+      "guard_blob": "736123b6d34425677b4f7c86ccbfdaf144a998bb",
+      "guard_header_blob": "f378a01c0d0adfb99faeb6ede60f903bae791b51"
+    },
+    {
+      "version": "4.2.3",
+      "commit": "29e9594859151b774ee5f2f18a989a91d541b6f2",
+      "controller_blob": "d5b92a57cff2f69c0be67a2c4f7a3b4b94f2cbb6",
+      "session_blob": "3b31b97e08e88da7ab91907b8599ed00d3a6debf",
+      "dialog_blob": "5a93cc697125cf7a0ff7c90ce250e39a3fee3a06",
+      "application_blob": "844b7118d19013cd4c8e568345d9eee7baa0a04f",
+      "mainwindow_blob": "02c7a0e2843a7abcf606a96d5578cf4d65f759f0",
+      "guard_blob": "736123b6d34425677b4f7c86ccbfdaf144a998bb",
+      "guard_header_blob": "f378a01c0d0adfb99faeb6ede60f903bae791b51"
+    },
+    {
+      "version": "4.2.4",
+      "commit": "50f676c30507ece9fca6cc2bf61cf5fe79cf46c2",
+      "controller_blob": "d5b92a57cff2f69c0be67a2c4f7a3b4b94f2cbb6",
+      "session_blob": "9995f649d50cdd88e3ec3043aa00742021b3d528",
+      "dialog_blob": "5a93cc697125cf7a0ff7c90ce250e39a3fee3a06",
+      "application_blob": "16d8ea4213560e9c5585694be281430696f828e2",
+      "mainwindow_blob": "f29867daf9a60b87bc4e8853c01b3b738456a3d8",
+      "guard_blob": "736123b6d34425677b4f7c86ccbfdaf144a998bb",
+      "guard_header_blob": "f378a01c0d0adfb99faeb6ede60f903bae791b51"
+    },
+    {
+      "version": "4.2.5",
+      "commit": "2c65b796401f924d6889aadde958de3d2846bb4b",
+      "controller_blob": "d5b92a57cff2f69c0be67a2c4f7a3b4b94f2cbb6",
+      "session_blob": "1a3aaa33287f3c5b06961c8cc63581c548bde800",
+      "dialog_blob": "5a93cc697125cf7a0ff7c90ce250e39a3fee3a06",
+      "application_blob": "16d8ea4213560e9c5585694be281430696f828e2",
+      "mainwindow_blob": "f29867daf9a60b87bc4e8853c01b3b738456a3d8",
+      "guard_blob": "736123b6d34425677b4f7c86ccbfdaf144a998bb",
+      "guard_header_blob": "f378a01c0d0adfb99faeb6ede60f903bae791b51"
+    },
+    {
+      "version": "4.3.0",
+      "commit": "b925cffddb386b2ca10e58fc9c55d99721cfa2ff",
+      "controller_blob": "d969428b1fabdc9943f221b182c3e34ed876cd73",
+      "session_blob": "6c44bb8aa0b7a34fee506ac4dfcfcd5b35305d78",
+      "dialog_blob": "61f575e937ff2893dab3f0f7e917b7b90867d134",
+      "application_blob": "9a8866086f38b322def999ac742873391f992e0d",
+      "mainwindow_blob": "ced14d001c519bb5bcd2707c6a88c92a2808ed01",
+      "guard_blob": "736123b6d34425677b4f7c86ccbfdaf144a998bb",
+      "guard_header_blob": "f378a01c0d0adfb99faeb6ede60f903bae791b51"
+    },
+    {
+      "version": "4.3.0.1",
+      "commit": "f09ee1b3986e51b9e0a63cefd361e9702a108a24",
+      "controller_blob": "d969428b1fabdc9943f221b182c3e34ed876cd73",
+      "session_blob": "6c44bb8aa0b7a34fee506ac4dfcfcd5b35305d78",
+      "dialog_blob": "61f575e937ff2893dab3f0f7e917b7b90867d134",
+      "application_blob": "9a8866086f38b322def999ac742873391f992e0d",
+      "mainwindow_blob": "ced14d001c519bb5bcd2707c6a88c92a2808ed01",
+      "guard_blob": "736123b6d34425677b4f7c86ccbfdaf144a998bb",
+      "guard_header_blob": "f378a01c0d0adfb99faeb6ede60f903bae791b51"
+    },
+    {
+      "version": "4.3.1",
+      "commit": "587688634561b17229a6f5951478cbdd5ae0c128",
+      "controller_blob": "0ca427db36e2e4050de15ebbda553d8391efb139",
+      "session_blob": "81c61df5df688ec1f9176fce45bf7441a01cef0d",
+      "dialog_blob": "ae61834eb2c984dc4481dcc5ced6f1fb0465870e",
+      "application_blob": "1b0ebd683334f22fc2d25ca22cff6c2c911ec55a",
+      "mainwindow_blob": "8cf58d3073a5e97a3ce7e2e99ad2ad31d2216a95",
+      "guard_blob": "736123b6d34425677b4f7c86ccbfdaf144a998bb",
+      "guard_header_blob": "f378a01c0d0adfb99faeb6ede60f903bae791b51"
+    },
+    {
+      "version": "4.3.2",
+      "commit": "abb854a1e6309bec8ddbcccd7c550cd07c13c16e",
+      "controller_blob": "5e93fb4b334facea3e0b80bfb79ba5a563d63e30",
+      "session_blob": "dec17fafc5adeff0e16c287738a9ac9682ada49e",
+      "dialog_blob": "ea8176684354a893d23cf90aaa5d329be36bfbcb",
+      "application_blob": "1b0ebd683334f22fc2d25ca22cff6c2c911ec55a",
+      "mainwindow_blob": "0b777301f08ffb5d36e86f38fb7e2645443d248b",
+      "guard_blob": "736123b6d34425677b4f7c86ccbfdaf144a998bb",
+      "guard_header_blob": "f378a01c0d0adfb99faeb6ede60f903bae791b51"
+    },
+    {
+      "version": "4.3.3",
+      "commit": "da0b276d5fc4582f40e6fc8f17883083d2662316",
+      "controller_blob": "e8149dd5b0e8cf8d8de256ffb813aaed6617b30e",
+      "session_blob": "087c0d34c92a0fbc393671070c9a1ed7f5f8092d",
+      "dialog_blob": "68d549cb0613a3c76763a06c535882299b4ce6da",
+      "application_blob": "eb7db16342d4fbc5dd06818be2bdb9e9710f9632",
+      "mainwindow_blob": "bc865cfdc116992300dc7229dec187146994c876",
+      "guard_blob": "1cb908f0f1595d5065886374957be24411c421ed",
+      "guard_header_blob": "da389b86a67dc6e297f46588c07f52dd2b4fbe9a"
+    },
+    {
+      "version": "4.3.4",
+      "commit": "f7e6b964931c305c4a341c75e4b32e4e7b1443ce",
+      "controller_blob": "45edc13e194ae349585ca4bdb34289c730d5c417",
+      "session_blob": "99439a36050b272f7ee16f852ab6a3e7aec6cd3f",
+      "dialog_blob": "6546a845a41bce06d8f6bb195317d5cbfb7a5b4a",
+      "application_blob": "4cd9101915b8c320fafe7afb0af8b0c9fb760ba8",
+      "mainwindow_blob": "b663dd34b71e3c25a2421deab8d9b6a3d1904626",
+      "guard_blob": "1cb908f0f1595d5065886374957be24411c421ed",
+      "guard_header_blob": "da389b86a67dc6e297f46588c07f52dd2b4fbe9a"
+    },
+    {
+      "version": "4.3.4.1",
+      "commit": "332b173e080aa2deb2933eb848298fd98b71514b",
+      "controller_blob": "45edc13e194ae349585ca4bdb34289c730d5c417",
+      "session_blob": "99439a36050b272f7ee16f852ab6a3e7aec6cd3f",
+      "dialog_blob": "6546a845a41bce06d8f6bb195317d5cbfb7a5b4a",
+      "application_blob": "4cd9101915b8c320fafe7afb0af8b0c9fb760ba8",
+      "mainwindow_blob": "b663dd34b71e3c25a2421deab8d9b6a3d1904626",
+      "guard_blob": "1cb908f0f1595d5065886374957be24411c421ed",
+      "guard_header_blob": "da389b86a67dc6e297f46588c07f52dd2b4fbe9a"
+    },
+    {
+      "version": "4.3.5",
+      "commit": "063844ed44bffd3fbf2ac2792590ba47bf3fb78e",
+      "controller_blob": "98f65895c0338614e1cee2bf3f084cbb82b14f18",
+      "session_blob": "99439a36050b272f7ee16f852ab6a3e7aec6cd3f",
+      "dialog_blob": "6546a845a41bce06d8f6bb195317d5cbfb7a5b4a",
+      "application_blob": "4cd9101915b8c320fafe7afb0af8b0c9fb760ba8",
+      "mainwindow_blob": "2d7c83b1e67bbf79e6e4ca752d93f5c15e7db875",
+      "guard_blob": "1cb908f0f1595d5065886374957be24411c421ed",
+      "guard_header_blob": "da389b86a67dc6e297f46588c07f52dd2b4fbe9a"
+    },
+    {
+      "version": "4.3.6",
+      "commit": "ac8105c304b84c77b7b72fbf4547e7ad977d44fc",
+      "controller_blob": "98f65895c0338614e1cee2bf3f084cbb82b14f18",
+      "session_blob": "bd804bddf4e0f08fba3c7b9ce08597dc6adeafdf",
+      "dialog_blob": "6546a845a41bce06d8f6bb195317d5cbfb7a5b4a",
+      "application_blob": "1945bfdbfa5a1e646cd41ef56c22b41bacb8f9dd",
+      "mainwindow_blob": "f462becda4570a92b4646c690759968623f278c7",
+      "guard_blob": "1cb908f0f1595d5065886374957be24411c421ed",
+      "guard_header_blob": "da389b86a67dc6e297f46588c07f52dd2b4fbe9a"
+    },
+    {
+      "version": "4.3.7",
+      "commit": "0415c0c6f87d0093811f03c99d0e8cefe6945347",
+      "controller_blob": "8596b112f56ed92f7269d788cd7f2a4d4e4748fd",
+      "session_blob": "4cce40e92d52d9d700c48d9e5ea5fdb59192b76d",
+      "dialog_blob": "6546a845a41bce06d8f6bb195317d5cbfb7a5b4a",
+      "application_blob": "1945bfdbfa5a1e646cd41ef56c22b41bacb8f9dd",
+      "mainwindow_blob": "f462becda4570a92b4646c690759968623f278c7",
+      "guard_blob": "1cb908f0f1595d5065886374957be24411c421ed",
+      "guard_header_blob": "da389b86a67dc6e297f46588c07f52dd2b4fbe9a"
+    },
+    {
+      "version": "4.3.8",
+      "commit": "9392ce436db5e9ed4e5ce68d9fe1f279f0b89b9f",
+      "controller_blob": "8596b112f56ed92f7269d788cd7f2a4d4e4748fd",
+      "session_blob": "19aad6868007748bd86894b8b192f587af0994d6",
+      "dialog_blob": "6546a845a41bce06d8f6bb195317d5cbfb7a5b4a",
+      "application_blob": "1945bfdbfa5a1e646cd41ef56c22b41bacb8f9dd",
+      "mainwindow_blob": "f462becda4570a92b4646c690759968623f278c7",
+      "guard_blob": "1cb908f0f1595d5065886374957be24411c421ed",
+      "guard_header_blob": "da389b86a67dc6e297f46588c07f52dd2b4fbe9a"
+    },
+    {
+      "version": "4.3.9",
+      "commit": "01519b5e77d2a1e577ebc0c4291611fc37df0d4a",
+      "controller_blob": "8596b112f56ed92f7269d788cd7f2a4d4e4748fd",
+      "session_blob": "19aad6868007748bd86894b8b192f587af0994d6",
+      "dialog_blob": "6546a845a41bce06d8f6bb195317d5cbfb7a5b4a",
+      "application_blob": "1945bfdbfa5a1e646cd41ef56c22b41bacb8f9dd",
+      "mainwindow_blob": "f462becda4570a92b4646c690759968623f278c7",
+      "guard_blob": "1cb908f0f1595d5065886374957be24411c421ed",
+      "guard_header_blob": "da389b86a67dc6e297f46588c07f52dd2b4fbe9a"
+    },
+    {
+      "version": "4.4.0",
+      "commit": "b9164adb7ae933e81c278cd40d2c529848494e22",
+      "controller_blob": "46dc235281de29303f29b924e79bd47335d2fac5",
+      "session_blob": "20adfecb985c17fa424c5fb92d0a18f70332998e",
+      "dialog_blob": "ed2ad1471e598237a9cf577f05ff9845a91a689f",
+      "application_blob": "a248eb9b0999155dde00ed2a18aa88dac5173653",
+      "mainwindow_blob": "0d7b7ebbf391f0917ae9109f4cfe4171727b7e53",
+      "guard_blob": "1cb908f0f1595d5065886374957be24411c421ed",
+      "guard_header_blob": "da389b86a67dc6e297f46588c07f52dd2b4fbe9a"
+    },
+    {
+      "version": "4.4.1",
+      "commit": "4cb386af35bc81ff911c78a5b612857703f4af81",
+      "controller_blob": "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+      "session_blob": "eaf18588fa113b92fc67d8499c76f8a30e41d155",
+      "dialog_blob": "06a3e36f9531a94111ae5e906c1eec0a341f4cdc",
+      "application_blob": "6e58d352cd546b1dac2b4857383d60678f9e512e",
+      "mainwindow_blob": "cc6bae47eb9f2d264d52d9ff2e6df7400aa8fa34",
+      "guard_blob": "1cb908f0f1595d5065886374957be24411c421ed",
+      "guard_header_blob": "da389b86a67dc6e297f46588c07f52dd2b4fbe9a"
+    },
+    {
+      "version": "4.4.2",
+      "commit": "ede7c8acbb79c1c6627fa03e8402b89f47711f70",
+      "controller_blob": "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+      "session_blob": "d3cfcab3f7ff7c54c49327725c34723b59d3018d",
+      "dialog_blob": "06a3e36f9531a94111ae5e906c1eec0a341f4cdc",
+      "application_blob": "6e104fd32b670d807900538a4305c390ac87b9f0",
+      "mainwindow_blob": "cc6bae47eb9f2d264d52d9ff2e6df7400aa8fa34",
+      "guard_blob": "1cb908f0f1595d5065886374957be24411c421ed",
+      "guard_header_blob": "da389b86a67dc6e297f46588c07f52dd2b4fbe9a"
+    },
+    {
+      "version": "4.4.3",
+      "commit": "9ed9ffcaf22f281b426cf0ccc524218631bf9bf1",
+      "controller_blob": "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+      "session_blob": "6aa665fcc95dd12e529a1cd52b1406e6556bc5a5",
+      "dialog_blob": "06a3e36f9531a94111ae5e906c1eec0a341f4cdc",
+      "application_blob": "40511455501e3fd7ab75212ce6a9e629b1ba4c8b",
+      "mainwindow_blob": "fa660efebf8a6a828bf71e886dc67eb5283d09fa",
+      "guard_blob": "1cb908f0f1595d5065886374957be24411c421ed",
+      "guard_header_blob": "da389b86a67dc6e297f46588c07f52dd2b4fbe9a"
+    },
+    {
+      "version": "4.4.3.1",
+      "commit": "6c546df70bbbb5602ddb91fbbd0e3762e75472c3",
+      "controller_blob": "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+      "session_blob": "6aa665fcc95dd12e529a1cd52b1406e6556bc5a5",
+      "dialog_blob": "06a3e36f9531a94111ae5e906c1eec0a341f4cdc",
+      "application_blob": "40511455501e3fd7ab75212ce6a9e629b1ba4c8b",
+      "mainwindow_blob": "fa660efebf8a6a828bf71e886dc67eb5283d09fa",
+      "guard_blob": "1cb908f0f1595d5065886374957be24411c421ed",
+      "guard_header_blob": "da389b86a67dc6e297f46588c07f52dd2b4fbe9a"
+    },
+    {
+      "version": "4.4.4",
+      "commit": "4a56c3f5df344c4984900352a800deefb504ae67",
+      "controller_blob": "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+      "session_blob": "ece6f6ee8c12a614c5eaac85f7af2e9cff148d89",
+      "dialog_blob": "06a3e36f9531a94111ae5e906c1eec0a341f4cdc",
+      "application_blob": "213fea66a2b71b47f958ee264cbdc4c4eb94411d",
+      "mainwindow_blob": "c50c11abe6c1f17b5b25ef83963d8de2116c7c20",
+      "guard_blob": "1cb908f0f1595d5065886374957be24411c421ed",
+      "guard_header_blob": "da389b86a67dc6e297f46588c07f52dd2b4fbe9a"
+    },
+    {
+      "version": "4.4.5",
+      "commit": "f9811ec3b0f727562c6fa5376e8a43ca8c8c8fa3",
+      "controller_blob": "1449ab1cc1a44c167c598fe917f7e01136b306c4",
+      "session_blob": "c19d68348c978cb4b612f043c6dd43bbd50dd901",
+      "dialog_blob": "06a3e36f9531a94111ae5e906c1eec0a341f4cdc",
+      "application_blob": "213fea66a2b71b47f958ee264cbdc4c4eb94411d",
+      "mainwindow_blob": "c50c11abe6c1f17b5b25ef83963d8de2116c7c20",
+      "guard_blob": "1cb908f0f1595d5065886374957be24411c421ed",
+      "guard_header_blob": "da389b86a67dc6e297f46588c07f52dd2b4fbe9a"
+    },
+    {
+      "version": "4.5.0",
+      "commit": "480e3f02cae0ad7b2463e7e188867d747487c0bb",
+      "controller_blob": "72483e09d92c465ed797193bd8b822d0519e92be",
+      "session_blob": "9a5b3f44363208e7991e7327b6afcaf7a81fd7af",
+      "dialog_blob": "c6049fded6f41c8608b612e1bcbf176234f529cd",
+      "application_blob": "1b1bcfb8553d51dac605ed955456d9c82f42b846",
+      "mainwindow_blob": "6f73e4ce922d32c564f517a430d725e1a032a2c6",
+      "guard_blob": "9c398b3654f51a09d02e32a30a863188d8483ac8",
+      "guard_header_blob": "83e01599501d641289fa982a54201b00d34aa497"
+    },
+    {
+      "version": "4.5.1",
+      "commit": "927732f1900efcc7a6102c605c513e9f4b7f6454",
+      "controller_blob": "6ede337e5f088f049ebe9aaf6473c936823e2aff",
+      "session_blob": "25a8adfa57451ac5c3900d48b572ae0140033207",
+      "dialog_blob": "c6049fded6f41c8608b612e1bcbf176234f529cd",
+      "application_blob": "7908a954041fe9f9576af9c1e2cbad9a07950421",
+      "mainwindow_blob": "5fd86649cb9681520a03a11211bc85f3ae68c6b8",
+      "guard_blob": "9c398b3654f51a09d02e32a30a863188d8483ac8",
+      "guard_header_blob": "83e01599501d641289fa982a54201b00d34aa497"
+    },
+    {
+      "version": "4.5.2",
+      "commit": "97853f31f25bd427b7f821f16c8b1d7131842db8",
+      "controller_blob": "6080febeae322ea3a468711cea6c54fad3af14cf",
+      "session_blob": "59a1eec9d28a59f52d402f3419853a0b433132ac",
+      "dialog_blob": "c6049fded6f41c8608b612e1bcbf176234f529cd",
+      "application_blob": "7908a954041fe9f9576af9c1e2cbad9a07950421",
+      "mainwindow_blob": "5fd86649cb9681520a03a11211bc85f3ae68c6b8",
+      "guard_blob": "9c398b3654f51a09d02e32a30a863188d8483ac8",
+      "guard_header_blob": "83e01599501d641289fa982a54201b00d34aa497"
+    },
+    {
+      "version": "4.5.3",
+      "commit": "04bd33e5b3754c7e070a9fa0cb5df294ac57b219",
+      "controller_blob": "6080febeae322ea3a468711cea6c54fad3af14cf",
+      "session_blob": "944322d9063727eedde3d775e8aa8d6208717ddb",
+      "dialog_blob": "c6049fded6f41c8608b612e1bcbf176234f529cd",
+      "application_blob": "5a74d27a47b288e0d6f20b164f9f4a83f1d9e287",
+      "mainwindow_blob": "5fd86649cb9681520a03a11211bc85f3ae68c6b8",
+      "guard_blob": "9c398b3654f51a09d02e32a30a863188d8483ac8",
+      "guard_header_blob": "83e01599501d641289fa982a54201b00d34aa497"
+    },
+    {
+      "version": "4.5.4",
+      "commit": "c8763f08da080cd9a9ea22caafff999ee54cbaa2",
+      "controller_blob": "6080febeae322ea3a468711cea6c54fad3af14cf",
+      "session_blob": "944322d9063727eedde3d775e8aa8d6208717ddb",
+      "dialog_blob": "c6049fded6f41c8608b612e1bcbf176234f529cd",
+      "application_blob": "5a74d27a47b288e0d6f20b164f9f4a83f1d9e287",
+      "mainwindow_blob": "5fd86649cb9681520a03a11211bc85f3ae68c6b8",
+      "guard_blob": "9c398b3654f51a09d02e32a30a863188d8483ac8",
+      "guard_header_blob": "83e01599501d641289fa982a54201b00d34aa497"
+    },
+    {
+      "version": "4.5.5",
+      "commit": "7d7097b024788814cf74b05ca6857d074467285e",
+      "controller_blob": "6080febeae322ea3a468711cea6c54fad3af14cf",
+      "session_blob": "6680ff95ada774285346df8ca663ac833b60bb10",
+      "dialog_blob": "ed492790b1f79c71db9d029f178a2d2c6cc304aa",
+      "application_blob": "5a74d27a47b288e0d6f20b164f9f4a83f1d9e287",
+      "mainwindow_blob": "40b718ad90f64f73000801d1bcd231c589232ce9",
+      "guard_blob": "9c398b3654f51a09d02e32a30a863188d8483ac8",
+      "guard_header_blob": "83e01599501d641289fa982a54201b00d34aa497"
+    },
+    {
+      "version": "4.6.0",
+      "commit": "7bc49423c7e6a69554a27b75fdc2f4ea7606ad84",
+      "controller_blob": "57799f9e4227fd14f66d5fda6c6bd756d1588fd0",
+      "session_blob": "aeaa546985c47759d085a194593a9b6ae2eff22c",
+      "dialog_blob": "58bbfb216dd2afdf80d8decfbc4fd8ecdef5f57b",
+      "application_blob": "0fb60f83fd705c38535ce2f22657cb0487ead27d",
+      "mainwindow_blob": "8a10f7025bdc75d23a3f1150fb23d8d95e43868f",
+      "guard_blob": "d6c7ad79b0c0bf44ad5a8acf104a93301430b09a",
+      "guard_header_blob": "83e01599501d641289fa982a54201b00d34aa497"
+    },
+    {
+      "version": "4.6.1",
+      "commit": "92f810873a2ae2387ddcd82e657c7ba1741b0efe",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "session_blob": "e1011777c0573d8bd71e461534db944d5c173455",
+      "dialog_blob": "147b90f045f14d61fbd849306a4c6f12c846a523",
+      "application_blob": "e22f2f670ccaa5d33c5900fde68bdad4976b7c1f",
+      "mainwindow_blob": "51a607625f3af665bc47245f538ce3d89f06cfb0",
+      "guard_blob": "d6c7ad79b0c0bf44ad5a8acf104a93301430b09a",
+      "guard_header_blob": "83e01599501d641289fa982a54201b00d34aa497"
+    },
+    {
+      "version": "4.6.2",
+      "commit": "1773b1ea05d60ccdb2c5185e48410267c5245632",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "session_blob": "725ad773580e7ed1573169d5d28092a815b5df84",
+      "dialog_blob": "e9331a6541751d363d8c1273fc66fa2ac6362c97",
+      "application_blob": "e22f2f670ccaa5d33c5900fde68bdad4976b7c1f",
+      "mainwindow_blob": "3edf3f74f8c0735eb435202f04f19af4cd529502",
+      "guard_blob": "d6c7ad79b0c0bf44ad5a8acf104a93301430b09a",
+      "guard_header_blob": "83e01599501d641289fa982a54201b00d34aa497"
+    },
+    {
+      "version": "4.6.3",
+      "commit": "cfa7a6db46e8376273ec9ae833cf637fe7670b4e",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "session_blob": "730738dd24e2854fb84c0e9efb54a9b04e2ecd0a",
+      "dialog_blob": "e9331a6541751d363d8c1273fc66fa2ac6362c97",
+      "application_blob": "e22f2f670ccaa5d33c5900fde68bdad4976b7c1f",
+      "mainwindow_blob": "3edf3f74f8c0735eb435202f04f19af4cd529502",
+      "guard_blob": "d6c7ad79b0c0bf44ad5a8acf104a93301430b09a",
+      "guard_header_blob": "83e01599501d641289fa982a54201b00d34aa497"
+    },
+    {
+      "version": "4.6.4",
+      "commit": "785320e7f6a5e228caf817b01dca69da0b83a012",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "session_blob": "7ef150c0acbe05fc891ddee2ca563b3b989e3fb3",
+      "dialog_blob": "89133e0847eb217654bded3e6720f8efe7176d62",
+      "application_blob": "0244e40f115e7f42e85f1de4356c975e0ef317c2",
+      "mainwindow_blob": "c7e15e40c109b5cc8408ee8a251b5c19f9a89cf7",
+      "guard_blob": "d6c7ad79b0c0bf44ad5a8acf104a93301430b09a",
+      "guard_header_blob": "83e01599501d641289fa982a54201b00d34aa497"
+    },
+    {
+      "version": "4.6.5",
+      "commit": "5e81347933adec219dab27a503f8dc9c4a1c522d",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "session_blob": "7ef150c0acbe05fc891ddee2ca563b3b989e3fb3",
+      "dialog_blob": "a2d9d49dbe3dca7c1a4cf65dd72eed256e015018",
+      "application_blob": "3026b69b1a358cdc2b01a90029af2baa984051cb",
+      "mainwindow_blob": "fb01833f12d2c8433cbdddf47a64a73edaec091a",
+      "guard_blob": "d6c7ad79b0c0bf44ad5a8acf104a93301430b09a",
+      "guard_header_blob": "83e01599501d641289fa982a54201b00d34aa497"
+    },
+    {
+      "version": "4.6.6",
+      "commit": "c01265c4cffe98db2ee2fba651f7f254ca8afbec",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "session_blob": "7ef150c0acbe05fc891ddee2ca563b3b989e3fb3",
+      "dialog_blob": "a2d9d49dbe3dca7c1a4cf65dd72eed256e015018",
+      "application_blob": "3026b69b1a358cdc2b01a90029af2baa984051cb",
+      "mainwindow_blob": "fb01833f12d2c8433cbdddf47a64a73edaec091a",
+      "guard_blob": "d6c7ad79b0c0bf44ad5a8acf104a93301430b09a",
+      "guard_header_blob": "83e01599501d641289fa982a54201b00d34aa497"
+    },
+    {
+      "version": "4.6.7",
+      "commit": "839bc696d066aca34ebd994ee1673c4b2d5afd7b",
+      "controller_blob": "4d20e2727422a567e96043c3c7956cc2e3eb6753",
+      "session_blob": "7ef150c0acbe05fc891ddee2ca563b3b989e3fb3",
+      "dialog_blob": "a2d9d49dbe3dca7c1a4cf65dd72eed256e015018",
+      "application_blob": "3026b69b1a358cdc2b01a90029af2baa984051cb",
+      "mainwindow_blob": "fb01833f12d2c8433cbdddf47a64a73edaec091a",
+      "guard_blob": "d6c7ad79b0c0bf44ad5a8acf104a93301430b09a",
+      "guard_header_blob": "83e01599501d641289fa982a54201b00d34aa497"
+    }
+  ],
+  "modern_releases": [
+    {
+      "version": "5.0.0",
+      "commit": "cce295faeb27ebf9d57498ac5e35490c845b9d4f",
+      "controller_blob": "74272921be72db88ea4bbe5f9c7764862b160fc1",
+      "add_manager_blob": "a094dbd85acc15cffdf70b6f4059856a577532b0",
+      "gui_blob": "2fbebef6818eedbc8501cbf2e6978d9499a52a75"
+    },
+    {
+      "version": "5.0.1",
+      "commit": "94136262a84293da0d8504724e7143df0d0baa12",
+      "controller_blob": "74272921be72db88ea4bbe5f9c7764862b160fc1",
+      "add_manager_blob": "a4bfe8047b26477de3bb49030ef03fda17564728",
+      "gui_blob": "c99d4afce6e58d50fa1f36d0a2ca7e3849e5fca0"
+    },
+    {
+      "version": "5.0.2",
+      "commit": "15b60912610d5a1e6712013079d3b2db4b78b85d",
+      "controller_blob": "74272921be72db88ea4bbe5f9c7764862b160fc1",
+      "add_manager_blob": "ce446a72b7392b691d0d49cf9d7fd07b0e9b9ea4",
+      "gui_blob": "d600a4e17c890d428e2db200564404dab82f3659"
+    },
+    {
+      "version": "5.0.3",
+      "commit": "0188e11dd7ece1ee8b6004145c4437d7455745d4",
+      "controller_blob": "74272921be72db88ea4bbe5f9c7764862b160fc1",
+      "add_manager_blob": "ce446a72b7392b691d0d49cf9d7fd07b0e9b9ea4",
+      "gui_blob": "d600a4e17c890d428e2db200564404dab82f3659"
+    },
+    {
+      "version": "5.0.4",
+      "commit": "100ee5dbe0eacfff30147ad1ee666d5c5eb35eb5",
+      "controller_blob": "0a0bc884c41c56c7692dfe2fb0796d606a399fe6",
+      "add_manager_blob": "ce446a72b7392b691d0d49cf9d7fd07b0e9b9ea4",
+      "gui_blob": "d600a4e17c890d428e2db200564404dab82f3659"
+    },
+    {
+      "version": "5.0.5",
+      "commit": "4b794a9930435a8c011601365667b9f7de9d1e64",
+      "controller_blob": "0a0bc884c41c56c7692dfe2fb0796d606a399fe6",
+      "add_manager_blob": "ce446a72b7392b691d0d49cf9d7fd07b0e9b9ea4",
+      "gui_blob": "90ca669ab32aea6684593fcd8a6514163d1a4931"
+    },
+    {
+      "version": "5.1.0",
+      "commit": "da87be2b12893dfb769df8124afeb064f099dc71",
+      "controller_blob": "324bb89d6fbad27e72809d87099018d9ea8b2e1c",
+      "add_manager_blob": "ce446a72b7392b691d0d49cf9d7fd07b0e9b9ea4",
+      "gui_blob": "ed137d218f1bc3a3dd6176761fd288404ef6c653"
+    },
+    {
+      "version": "5.1.1",
+      "commit": "ea9f3800ce70ded6db66b2c9f0d2f0513399e969",
+      "controller_blob": "39e536867fd72613fe2ee502294cca770ad4ffee",
+      "add_manager_blob": "14332098a45b311da7a9a8b274da38486e11f4b0",
+      "gui_blob": "ed137d218f1bc3a3dd6176761fd288404ef6c653"
+    },
+    {
+      "version": "5.1.2",
+      "commit": "202ff8a099cfc1ca9421e7d30944b3c58a4a47cd",
+      "controller_blob": "39e536867fd72613fe2ee502294cca770ad4ffee",
+      "add_manager_blob": "14332098a45b311da7a9a8b274da38486e11f4b0",
+      "gui_blob": "ed137d218f1bc3a3dd6176761fd288404ef6c653"
+    },
+    {
+      "version": "5.1.3",
+      "commit": "6ede4e49ff1432ade8a75d37daf076b6000e2a57",
+      "controller_blob": "39e536867fd72613fe2ee502294cca770ad4ffee",
+      "add_manager_blob": "14332098a45b311da7a9a8b274da38486e11f4b0",
+      "gui_blob": "ed137d218f1bc3a3dd6176761fd288404ef6c653"
+    },
+    {
+      "version": "5.1.4",
+      "commit": "33e5e772200b5e2f9d23af8870ce7436ec216faa",
+      "controller_blob": "39e536867fd72613fe2ee502294cca770ad4ffee",
+      "add_manager_blob": "14332098a45b311da7a9a8b274da38486e11f4b0",
+      "gui_blob": "ed137d218f1bc3a3dd6176761fd288404ef6c653"
+    },
+    {
+      "version": "5.2.0",
+      "commit": "b2270f7f6fec1b10117564f642b961621ae0058a",
+      "controller_blob": "5a529eb6691696149d6c777fb226a23d6630c0cc",
+      "add_manager_blob": "bce47d6ab615fb5892375bcc8ccc8bf00dc5f8c2",
+      "gui_blob": "62353a2fdac91b8308b3e74d030640ceed95751e"
+    },
+    {
+      "version": "5.2.1",
+      "commit": "7e8db603f207fec1ee5dc192cacf44fed264452c",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "add_manager_blob": "bce47d6ab615fb5892375bcc8ccc8bf00dc5f8c2",
+      "gui_blob": "62353a2fdac91b8308b3e74d030640ceed95751e"
+    },
+    {
+      "version": "5.2.2",
+      "commit": "89aad1aad9fc7d819a28db3dc01f19c6b1f1be8c",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "add_manager_blob": "bce47d6ab615fb5892375bcc8ccc8bf00dc5f8c2",
+      "gui_blob": "62353a2fdac91b8308b3e74d030640ceed95751e"
+    },
+    {
+      "version": "5.2.3",
+      "commit": "0b63c3d17373f6132ea211c9dcd4241284ccdfaf",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "add_manager_blob": "bce47d6ab615fb5892375bcc8ccc8bf00dc5f8c2",
+      "gui_blob": "62353a2fdac91b8308b3e74d030640ceed95751e"
+    },
+    {
+      "version": "5.2.4",
+      "commit": "a1e4649cb8ae581925acc161dbab5cbc6584c542",
+      "controller_blob": "752053b43c45e3039291eec2bf8ae0c278712f81",
+      "add_manager_blob": "c4e69dd07ac28a28352ca93f2b1aeeda36ad784c",
+      "gui_blob": "9c70f2e9d80d402ae6f63424b46622a0c2401238"
+    },
+    {
+      "version": "5.3.0",
+      "commit": "9213075dd5f7b352208361c6a84c1c115efc898e",
+      "controller_blob": "e5c17d3e1ba754d3e09fc70e8845d3c68b0803cd",
+      "add_manager_blob": "c9668dcde9a4ea6d260d2f8bd3c292ad4c85025c",
+      "gui_blob": "9c70f2e9d80d402ae6f63424b46622a0c2401238"
+    },
+    {
+      "version": "5.3.1",
+      "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+      "controller_blob": "3bcc486ea07d312c821071c89500e5f3070c2bcc",
+      "add_manager_blob": "c9668dcde9a4ea6d260d2f8bd3c292ad4c85025c",
+      "gui_blob": "9c70f2e9d80d402ae6f63424b46622a0c2401238"
+    }
+  ],
+  "dialog_sources": [
+    {
+      "blob": "ce465d089e384e8b05087b0c32c7dcfae9f8c16f",
+      "destructor": 158,
+      "show": 234,
+      "accept": 644,
+      "reject": 689,
+      "mark_added": 685,
+      "auto_remove": 830,
+      "cancel_load": 694,
+      "cancel_download": null,
+      "download_finished": 786
+    },
+    {
+      "blob": "76647f44d1123d2c5f3798a5f8cd4d87575cde88",
+      "destructor": 160,
+      "show": 227,
+      "accept": 638,
+      "reject": 682,
+      "mark_added": 678,
+      "auto_remove": 823,
+      "cancel_load": 687,
+      "cancel_download": null,
+      "download_finished": null
+    },
+    {
+      "blob": "cb6cdf42086e13f94e685253e1cec00c7e4b3721",
+      "destructor": 162,
+      "show": 229,
+      "accept": 642,
+      "reject": 689,
+      "mark_added": 685,
+      "auto_remove": 830,
+      "cancel_load": 694,
+      "cancel_download": null,
+      "download_finished": 787
+    },
+    {
+      "blob": "6b7e62943dd5a5e7c9a6a012b9eb76c5f02ff7d2",
+      "destructor": 162,
+      "show": 229,
+      "accept": 642,
+      "reject": 689,
+      "mark_added": 685,
+      "auto_remove": 830,
+      "cancel_load": 694,
+      "cancel_download": null,
+      "download_finished": null
+    },
+    {
+      "blob": "13220771481906fef0c925e84623b9b547e8c09c",
+      "destructor": 163,
+      "show": 230,
+      "accept": 643,
+      "reject": 690,
+      "mark_added": 686,
+      "auto_remove": 831,
+      "cancel_load": 695,
+      "cancel_download": null,
+      "download_finished": null
+    },
+    {
+      "blob": "7283c5a4c709c24a63bc8b17e52bcc956779de6f",
+      "destructor": 163,
+      "show": 230,
+      "accept": 643,
+      "reject": 690,
+      "mark_added": 686,
+      "auto_remove": 831,
+      "cancel_load": 695,
+      "cancel_download": null,
+      "download_finished": null
+    },
+    {
+      "blob": "87754575e4bc2b2fc1a1543c3e63d0bd65d945c8",
+      "destructor": 165,
+      "show": 227,
+      "accept": 514,
+      "reject": 558,
+      "mark_added": 554,
+      "auto_remove": 683,
+      "cancel_load": 562,
+      "cancel_download": null,
+      "download_finished": null
+    },
+    {
+      "blob": "5034676e19ceadf3724e1ef8fba68e0e26405470",
+      "destructor": 165,
+      "show": 227,
+      "accept": 514,
+      "reject": 558,
+      "mark_added": 554,
+      "auto_remove": 683,
+      "cancel_load": 562,
+      "cancel_download": null,
+      "download_finished": null
+    },
+    {
+      "blob": "f1845b15d25a7540851fe6c7f225ae5f26bf550a",
+      "destructor": 162,
+      "show": 224,
+      "accept": 510,
+      "reject": 554,
+      "mark_added": 550,
+      "auto_remove": 686,
+      "cancel_load": 558,
+      "cancel_download": null,
+      "download_finished": 635
+    },
+    {
+      "blob": "8c924ce1c62387108b411a40cdf95e11f6f0f3cb",
+      "destructor": 162,
+      "show": 224,
+      "accept": 510,
+      "reject": 554,
+      "mark_added": 550,
+      "auto_remove": 690,
+      "cancel_load": 558,
+      "cancel_download": null,
+      "download_finished": null
+    },
+    {
+      "blob": "5a93cc697125cf7a0ff7c90ce250e39a3fee3a06",
+      "destructor": 166,
+      "show": 228,
+      "accept": 539,
+      "reject": 583,
+      "mark_added": 579,
+      "auto_remove": 721,
+      "cancel_load": 587,
+      "cancel_download": null,
+      "download_finished": null
+    },
+    {
+      "blob": "61f575e937ff2893dab3f0f7e917b7b90867d134",
+      "destructor": 167,
+      "show": 229,
+      "accept": 543,
+      "reject": 587,
+      "mark_added": 583,
+      "auto_remove": 726,
+      "cancel_load": 591,
+      "cancel_download": null,
+      "download_finished": 674
+    },
+    {
+      "blob": "ae61834eb2c984dc4481dcc5ced6f1fb0465870e",
+      "destructor": 167,
+      "show": 229,
+      "accept": 565,
+      "reject": 611,
+      "mark_added": 607,
+      "auto_remove": 759,
+      "cancel_load": 616,
+      "cancel_download": null,
+      "download_finished": 703
+    },
+    {
+      "blob": "ea8176684354a893d23cf90aaa5d329be36bfbcb",
+      "destructor": 163,
+      "show": 225,
+      "accept": 560,
+      "reject": 606,
+      "mark_added": 602,
+      "auto_remove": 753,
+      "cancel_load": null,
+      "cancel_download": 611,
+      "download_finished": 697
+    },
+    {
+      "blob": "68d549cb0613a3c76763a06c535882299b4ce6da",
+      "destructor": 158,
+      "show": 220,
+      "accept": 555,
+      "reject": 601,
+      "mark_added": 597,
+      "auto_remove": 748,
+      "cancel_load": null,
+      "cancel_download": 606,
+      "download_finished": 692
+    },
+    {
+      "blob": "6546a845a41bce06d8f6bb195317d5cbfb7a5b4a",
+      "destructor": 158,
+      "show": 220,
+      "accept": 581,
+      "reject": 627,
+      "mark_added": 623,
+      "auto_remove": 774,
+      "cancel_load": null,
+      "cancel_download": 632,
+      "download_finished": 718
+    },
+    {
+      "blob": "ed2ad1471e598237a9cf577f05ff9845a91a689f",
+      "destructor": 249,
+      "show": 310,
+      "accept": 758,
+      "reject": 809,
+      "mark_added": 805,
+      "auto_remove": 974,
+      "cancel_load": null,
+      "cancel_download": 814,
+      "download_finished": 906
+    },
+    {
+      "blob": "06a3e36f9531a94111ae5e906c1eec0a341f4cdc",
+      "destructor": 249,
+      "show": 310,
+      "accept": 758,
+      "reject": 809,
+      "mark_added": 805,
+      "auto_remove": 976,
+      "cancel_load": null,
+      "cancel_download": 814,
+      "download_finished": 908
+    },
+    {
+      "blob": "c6049fded6f41c8608b612e1bcbf176234f529cd",
+      "destructor": 332,
+      "show": 395,
+      "accept": 876,
+      "reject": 928,
+      "mark_added": 924,
+      "auto_remove": 1121,
+      "cancel_load": null,
+      "cancel_download": 933,
+      "download_finished": 1053
+    },
+    {
+      "blob": "ed492790b1f79c71db9d029f178a2d2c6cc304aa",
+      "destructor": 333,
+      "show": 396,
+      "accept": 877,
+      "reject": 929,
+      "mark_added": 925,
+      "auto_remove": 1122,
+      "cancel_load": null,
+      "cancel_download": 934,
+      "download_finished": 1054
+    },
+    {
+      "blob": "58bbfb216dd2afdf80d8decfbc4fd8ecdef5f57b",
+      "destructor": 429,
+      "show": 490,
+      "accept": 856,
+      "reject": 915,
+      "mark_added": 911,
+      "auto_remove": 1073,
+      "cancel_load": null,
+      "cancel_download": 920,
+      "download_finished": 1005
+    },
+    {
+      "blob": "147b90f045f14d61fbd849306a4c6f12c846a523",
+      "destructor": 435,
+      "show": 508,
+      "accept": 879,
+      "reject": 938,
+      "mark_added": 934,
+      "auto_remove": 1097,
+      "cancel_load": null,
+      "cancel_download": 943,
+      "download_finished": 1029
+    },
+    {
+      "blob": "e9331a6541751d363d8c1273fc66fa2ac6362c97",
+      "destructor": 466,
+      "show": 539,
+      "accept": 915,
+      "reject": 974,
+      "mark_added": 970,
+      "auto_remove": 1133,
+      "cancel_load": null,
+      "cancel_download": 979,
+      "download_finished": 1065
+    },
+    {
+      "blob": "89133e0847eb217654bded3e6720f8efe7176d62",
+      "destructor": 478,
+      "show": 551,
+      "accept": 925,
+      "reject": 984,
+      "mark_added": 980,
+      "auto_remove": 1151,
+      "cancel_load": null,
+      "cancel_download": 989,
+      "download_finished": 1083
+    },
+    {
+      "blob": "a2d9d49dbe3dca7c1a4cf65dd72eed256e015018",
+      "destructor": 479,
+      "show": 552,
+      "accept": 926,
+      "reject": 985,
+      "mark_added": 981,
+      "auto_remove": 1152,
+      "cancel_load": null,
+      "cancel_download": 990,
+      "download_finished": 1084
+    }
+  ],
+  "guard_sources": [
+    {
+      "blob": "1a39196e586b8d57e246ac46066834dd64c9945b",
+      "file_destructor": 45,
+      "remove_call": 48,
+      "torrent_destructor": 63,
+      "mark_added": 69,
+      "remove_helper": "forceRemove",
+      "never_default": true
+    },
+    {
+      "blob": "736123b6d34425677b4f7c86ccbfdaf144a998bb",
+      "file_destructor": 45,
+      "remove_call": 48,
+      "torrent_destructor": 63,
+      "mark_added": 69,
+      "remove_helper": "forceRemove",
+      "never_default": true
+    },
+    {
+      "blob": "1cb908f0f1595d5065886374957be24411c421ed",
+      "file_destructor": 45,
+      "remove_call": 48,
+      "torrent_destructor": 63,
+      "mark_added": 69,
+      "remove_helper": "forceRemove",
+      "never_default": true
+    },
+    {
+      "blob": "9c398b3654f51a09d02e32a30a863188d8483ac8",
+      "file_destructor": 53,
+      "remove_call": 56,
+      "torrent_destructor": 71,
+      "mark_added": 77,
+      "remove_helper": "removeFile",
+      "never_default": true
+    },
+    {
+      "blob": "d6c7ad79b0c0bf44ad5a8acf104a93301430b09a",
+      "file_destructor": 53,
+      "remove_call": 56,
+      "torrent_destructor": 70,
+      "mark_added": 76,
+      "remove_helper": "removeFile",
+      "never_default": true
+    }
+  ],
+  "application_samples": [
+    {
+      "version": "4.1.0",
+      "application_blob": "c92146c7d7caa1c79132da6c7aea4de454162580",
+      "mainwindow_blob": "0e9b3c3f087d3e0a8d31ba64f61d16e587e5c248",
+      "process_params": 413,
+      "gui_submit": 474,
+      "nox_submit": 477,
+      "file_dialog": 1277,
+      "file_direct": 1279,
+      "url_dialog": 1604,
+      "url_direct": 1606
+    },
+    {
+      "version": "4.2.0",
+      "application_blob": "be915ebbc07088f609a7bb69908405591d9e3aff",
+      "mainwindow_blob": "68bf54e35802658a33c71698b3ad52f22774edf2",
+      "process_params": 439,
+      "gui_submit": 500,
+      "nox_submit": 503,
+      "file_dialog": 1292,
+      "file_direct": 1294,
+      "url_dialog": 1609,
+      "url_direct": 1611
+    },
+    {
+      "version": "4.3.0",
+      "application_blob": "9a8866086f38b322def999ac742873391f992e0d",
+      "mainwindow_blob": "ced14d001c519bb5bcd2707c6a88c92a2808ed01",
+      "process_params": 490,
+      "gui_submit": 551,
+      "nox_submit": 554,
+      "file_dialog": 1304,
+      "file_direct": 1306,
+      "url_dialog": 1608,
+      "url_direct": 1610
+    },
+    {
+      "version": "4.4.0",
+      "application_blob": "a248eb9b0999155dde00ed2a18aa88dac5173653",
+      "mainwindow_blob": "0d7b7ebbf391f0917ae9109f4cfe4171727b7e53",
+      "process_params": 528,
+      "gui_submit": 596,
+      "nox_submit": 599,
+      "file_dialog": 1365,
+      "file_direct": 1367,
+      "url_dialog": 1690,
+      "url_direct": 1692
+    },
+    {
+      "version": "4.5.0",
+      "application_blob": "1b1bcfb8553d51dac605ed955456d9c82f42b846",
+      "mainwindow_blob": "6f73e4ce922d32c564f517a430d725e1a032a2c6",
+      "process_params": 668,
+      "gui_submit": 678,
+      "nox_submit": 681,
+      "file_dialog": 1288,
+      "file_direct": 1290,
+      "url_dialog": 1558,
+      "url_direct": 1560
+    },
+    {
+      "version": "4.6.7",
+      "application_blob": "3026b69b1a358cdc2b01a90029af2baa984051cb",
+      "mainwindow_blob": "fb01833f12d2c8433cbdddf47a64a73edaec091a",
+      "process_params": 747,
+      "gui_submit": 759,
+      "nox_submit": 765,
+      "file_dialog": 1328,
+      "file_direct": 1330,
+      "url_dialog": 1586,
+      "url_direct": 1588
+    }
+  ],
+  "manager_sources": [
+    {
+      "blob": "a094dbd85acc15cffdf70b6f4059856a577532b0",
+      "create_guard": 83,
+      "added_take": 136,
+      "failure_take": 147,
+      "emplace": 169,
+      "release": 172,
+      "release_body": 176,
+      "duplicate_take": null,
+      "release_disables_removal": true
+    },
+    {
+      "blob": "a4bfe8047b26477de3bb49030ef03fda17564728",
+      "create_guard": 83,
+      "added_take": 136,
+      "failure_take": 147,
+      "emplace": 195,
+      "release": 198,
+      "release_body": 202,
+      "duplicate_take": null,
+      "release_disables_removal": true
+    },
+    {
+      "blob": "ce446a72b7392b691d0d49cf9d7fd07b0e9b9ea4",
+      "create_guard": 83,
+      "added_take": 136,
+      "failure_take": 147,
+      "emplace": 195,
+      "release": 198,
+      "release_body": 200,
+      "duplicate_take": null,
+      "release_disables_removal": false
+    },
+    {
+      "blob": "14332098a45b311da7a9a8b274da38486e11f4b0",
+      "create_guard": 83,
+      "added_take": 136,
+      "failure_take": 147,
+      "emplace": 195,
+      "release": 198,
+      "release_body": 200,
+      "duplicate_take": null,
+      "release_disables_removal": false
+    },
+    {
+      "blob": "bce47d6ab615fb5892375bcc8ccc8bf00dc5f8c2",
+      "create_guard": 84,
+      "added_take": 137,
+      "failure_take": 148,
+      "emplace": 196,
+      "release": 199,
+      "release_body": 201,
+      "duplicate_take": null,
+      "release_disables_removal": false
+    },
+    {
+      "blob": "c4e69dd07ac28a28352ca93f2b1aeeda36ad784c",
+      "create_guard": 87,
+      "added_take": 140,
+      "failure_take": 151,
+      "emplace": 199,
+      "release": 202,
+      "release_body": 204,
+      "duplicate_take": null,
+      "release_disables_removal": false
+    },
+    {
+      "blob": "c9668dcde9a4ea6d260d2f8bd3c292ad4c85025c",
+      "create_guard": 87,
+      "added_take": 140,
+      "failure_take": 164,
+      "emplace": 212,
+      "release": 215,
+      "release_body": 217,
+      "duplicate_take": 154,
+      "release_disables_removal": false
+    }
+  ],
+  "findings": [
+    "Every historical Web API controller in the prior URL-routing review calls Session directly, independent of native confirmation preference; historical application/main-window samples select the native dialog or direct session submission. All 25 historical dialog revisions contain acceptance, guard-marking and cancellation anchors. The native GUI can retrieve metadata before submitting; that does not expose a remote preflight endpoint.",
+    "Native cancellation anchors change from cancelLoadMetadata to cancelDownloadMetadata at 4.3.2. The first hash-argument submit anchors change to magnet URI at 4.3.0. These are native paths, not evidence of a Web API cancellation endpoint.",
+    "The historical dialog marks its guard as added after issuing session submission. In the inspected 4.1.0 and 4.3.0 acceptance bodies this is unconditional, not proof of successful asynchronous addition. Checkbox sets inverse auto-remove. Never mode starts with empty guarded path; unless Always, an unmarked guard disables auto-removal at destruction. All five historical guard bodies have the same logical condition; file deletion helper changes at 4.5.0 from forceRemove to removeFile. Actual deletion depends on guard ownership and filesystem.",
+    "All seven modern standalone manager sources create a guard for a local descriptor, emplace keyed by source, take guard on session-added or failure. The 5.3.x manager adds a separate asynchronous duplicate take and disables auto-removal. Direct duplicate, synchronous rejection, repeated source, and last shared ownership destruction are not identical to asynchronous completion; do not infer exact Qt container replacement or signal timing from the call anchors.",
+    "Clarification of previous GUI review: 5.0.0 and 5.0.1 releaseTorrentFileGuard itself takes the guard and disables auto-removal. The GUI calls it from finished, after its accepted submission callback. In 5.0.2 onward it returns the guard and GUI explicitly disables removal before submission when requested; rejection releases it. This is timing/ownership, not a blanket claim that the older implementation never disables removal.",
+    "Current RemoteSession.cpp at base 52c7adf handles the early 4.1.0–4.1.3 ambiguous URL response with an explicit uncertain outcome at 1096–1108. Current RemoteAddTorrentDialog.cpp 562–567 explicitly says magnet metadata is retrieved by the server after addition; no preflight endpoint is yet used. Future metadata compatibility conditions belong to Phase 4 rather than adding an unused feature now."
+  ],
+  "existing_evidence": {
+    "legacy_url_and_download": [
+      "torrent-historical-url-routing-review.json",
+      "torrent-historical-downloader-review.json",
+      "torrent-native-add-routing-review.json"
+    ],
+    "identity_and_duplicates": [
+      "torrent-identity-review.json",
+      "magnet-parser-review.json",
+      "session-duplicate-review.json",
+      "metadata-attachment-review.json"
+    ],
+    "request_parameters_and_defaults": [
+      "torrent-add-parameter-review.json",
+      "torrent-add-api-contracts-review.json",
+      "torrent-add-defaults-review.json",
+      "torrent-add-path-review.json",
+      "torrent-add-category-path-review.json",
+      "torrent-add-numeric-review.json",
+      "torrent-add-numeric-parser-review.json",
+      "torrent-add-numeric-backend-review.json",
+      "torrent-add-response-review.json"
+    ],
+    "metadata_and_ownership": [
+      "torrent-metadata-add-lifecycle-review.json",
+      "torrent-metadata-cache-lifetime-review.json",
+      "torrent-metadata-downloader-review.json",
+      "torrent-metadata-concurrency-review.json",
+      "torrent-metadata-download-failure-review.json",
+      "torrent-file-ownership-review.json"
+    ]
+  },
+  "disposition": {
+    "current_runtime": [
+      "Retain independently authenticated server routing, existing direct add, upload bounds, legacy ambiguous-outcome handling, explicit local deletion safeguards and private duplicate restrictions. No new current-client runtime defect established by this native-only source review.",
+      "Do not infer a successful transfer from HTTP acceptance or a native guard mark. Do not replay a mutation automatically."
+    ],
+    "phase4_requirements": [
+      "Source-gate metadata retrieval and file-priority submission on supported daemon/API versions; use legacy direct add otherwise. Use only confirmed cache identity, originating server and authenticated session generation, exact file index ordering, and explicit priority vector. Reacquire expired cache with identity validation; no silent priority loss.",
+      "Bound polling and ignore late replies. On locked stable metadata-capable releases, do not claim server cancellation when only local polling stops. Preserve descriptor/URL/plugin boundaries and avoid logging secrets. Numeric overrides, SSL material, and plugin-specific behavior require explicit implementation-time contract validation where exposed.",
+      "Keep native GUI confirmation and deletion policy separate from Web API semantics. Do not let a daemon-side guard control deletion of the user's desktop file."
+    ],
+    "live_verification": [
+      "Exercise 4.1.0–4.1.3 URL-only and mixed source Fails. with later addition, plus 4.1.4 boundary and magnet/multipart controls.",
+      "Exercise invalid and valid descriptors, duplicates with both private/public torrents, HTTP status and synchronization reconciliation; confirm local source deletion only under existing explicit policy.",
+      "On 5.2+/5.3.x exercise cache expiry/eviction, two independent sessions, simultaneous same magnet, stale replies, redirects, TLS errors, size limits, Python failures, daemon interruption, cancellation/close, and metadata-file-priority submission after Phase 4 implementation.",
+      "Distinguish native Qt-only cleanup and daemon graceful/abnormal teardown; use isolated fixtures, not production files. Inspect exact underlying Qt/libtorrent behavior only where it affects an exposed client workflow."
+    ],
+    "scope_boundary": "No additional standalone checkpoint is proposed solely for native desktop internals or unused API option transitive details. Keep uncovered semantics explicitly unverified and address them with their affected functional workflows or final release matrix; do not relabel earlier partial source evidence as live-certified."
+  }
+}
