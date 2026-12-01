@@ -1147,6 +1147,46 @@ class EvidenceTests(unittest.TestCase):
                 if sample[key] is not None:
                     self.assertRegex(sample[key], r"^[0-9a-f]{40}$")
 
+    def test_historical_downloaders_match_locked_releases(self):
+        lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
+        review = json.loads((ROOT / "torrent-historical-downloader-review.json").read_text(encoding="utf-8"))
+        rows = review["releases"]
+        expected = [r for r in lock["releases"] if tuple(map(int, r["version"].split("."))) < (5, 2, 0)]
+        self.assertEqual([(r["version"], r["commit"]) for r in rows],
+                         [(r["version"], r["commit"]) for r in expected])
+        self.assertEqual(review["counts"], {"releases": 61, "manager_blobs": 19,
+                         "handler_blobs": 12, "add_manager_blobs": 4})
+        sources = {}
+        for kind, entries in review["sources"].items():
+            self.assertEqual(len(entries), review["counts"][kind + "_blobs"])
+            sources[kind] = {s["blob"]: s for s in entries}
+            self.assertEqual(set(sources[kind]), {r[kind + "_blob"] for r in rows if r[kind + "_blob"]})
+            for source in entries:
+                self.assertRegex(source["blob"], r"^[0-9a-f]{40}$")
+        for row in rows:
+            v = tuple(map(int, row["version"].split(".")))
+            manager = sources["manager"][row["manager_blob"]]
+            handler = sources["handler"][row["handler_blob"]]
+            self.assertEqual(bool(manager["ssl_preference"]), v >= (5, 0, 1))
+            self.assertEqual(bool(manager["transfer_timeout"]), v >= (5, 0, 0))
+            self.assertEqual(bool(row["add_manager_blob"]), v >= (5, 0, 0))
+            self.assertEqual(bool(handler["redirect_limit_line"]), v >= (4, 2, 2))
+            self.assertTrue(0 < handler["completion"] < handler["size_check"] < handler["redirect"])
+            self.assertEqual(row["handler_path"], "src/base/net/downloadhandler.cpp" if v < (4, 2, 0)
+                             else "src/base/net/private/downloadhandlerimpl.cpp" if v < (4, 3, 0)
+                             else "src/base/net/downloadhandlerimpl.cpp")
+            self.assertEqual(handler["profile"], "legacy-reply-replacement" if v < (4, 1, 2)
+                             else "legacy-signal-forwarding" if v < (4, 2, 0)
+                             else "qt-managed" if v < (4, 2, 2) else "manual-result-forwarding")
+        prior = json.loads((ROOT / "torrent-file-ownership-review.json").read_text(encoding="utf-8"))
+        by_version = {r["version"]: r for r in rows}
+        for sample in prior["historical_samples"]:
+            row = by_version[sample["version"]]
+            self.assertEqual(row["manager_blob"], sample["manager_blob"])
+            self.assertEqual(row["add_manager_blob"], sample["add_manager_blob"])
+            if sample["handler_blob"] is not None:
+                self.assertEqual(row["handler_blob"], sample["handler_blob"])
+
     def test_empty_4_1_0_live_evidence(self):
         evidence = json.loads((ROOT / "evidence/qbt-4.1.0-baseline.json").read_text(encoding="utf-8"))
         self.assertEqual(evidence["expected_daemon"], "4.1.0")
