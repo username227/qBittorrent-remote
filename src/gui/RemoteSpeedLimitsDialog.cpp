@@ -9,9 +9,11 @@
 #include <QPushButton>
 #include <QSlider>
 #include <QSpinBox>
+#include <QSignalBlocker>
 #include <QJsonValue>
 #include <QJsonObject>
 #include <QtGlobal>
+#include <cmath>
 
 RemoteSpeedLimitsDialog::RemoteSpeedLimitsDialog(Remote::RemoteSession *session,
                                                  QWidget *parent)
@@ -31,6 +33,8 @@ RemoteSpeedLimitsDialog::RemoteSpeedLimitsDialog(Remote::RemoteSession *session,
 
     const auto bindPair = [](QSlider *slider, QSpinBox *spin) {
         slider->setMaximum(10000);
+        slider->setEnabled(false);
+        spin->setEnabled(false);
         connect(slider, &QSlider::valueChanged, spin, &QSpinBox::setValue);
         connect(spin, QOverload<int>::of(&QSpinBox::valueChanged),
                 slider, [slider](int value) {
@@ -48,11 +52,13 @@ RemoteSpeedLimitsDialog::RemoteSpeedLimitsDialog(Remote::RemoteSession *session,
         reportLoadError(tr("The selected server is disconnected."));
         return;
     }
-    connect(m_session, &Remote::RemoteSession::preferencesReceived,
-            this, &RemoteSpeedLimitsDialog::loadLimits);
-    connect(m_session, &Remote::RemoteSession::preferencesFailed,
-            this, &RemoteSpeedLimitsDialog::reportLoadError);
-    m_session->requestPreferences();
+    // Only this dialog's own read may populate its editor.
+    const QPointer<RemoteSpeedLimitsDialog> dialog(this);
+    m_session->requestPreferences([dialog](const QJsonObject &values) {
+        if (dialog) dialog->loadLimits(values);
+    }, [dialog](const QString &reason) {
+        if (dialog) dialog->reportLoadError(reason);
+    });
 }
 
 RemoteSpeedLimitsDialog::~RemoteSpeedLimitsDialog() = default;
@@ -68,20 +74,36 @@ void RemoteSpeedLimitsDialog::loadLimits(const QJsonObject &values)
     for (const auto &field : fields)
     {
         const QJsonValue raw = values.value(QString::fromLatin1(field.key));
-        if (!raw.isDouble() || raw.toDouble() < 0
-            || raw.toDouble() > 2000000.0 * 1024.0)
+        const double bytes = raw.toDouble();
+        if (!raw.isDouble() || !std::isfinite(bytes) || bytes != std::floor(bytes)
+            || bytes < 0 || bytes > field.spin->maximum() * 1024.0)
         {
-            reportLoadError(tr("The server did not supply a valid %1 rate limit.")
-                .arg(QString::fromLatin1(field.key)));
-            return;
+            const QString reason = tr("The server did not supply a usable %1 rate limit.")
+                .arg(QString::fromLatin1(field.key));
+            // Block both connected controls while installing the sentinel.
+            const QSignalBlocker spinBlock(field.spin), sliderBlock(field.slider);
+            field.spin->setMinimum(-1);
+            field.spin->setSpecialValueText(tr("Unavailable"));
+            field.spin->setValue(-1);
+            field.spin->setToolTip(reason);
+            field.slider->setToolTip(reason);
+            continue;
         }
-        const int rateKiB = static_cast<int>(raw.toDouble() / 1024);
+        const int rateKiB = static_cast<int>(std::ceil(bytes / 1024.0));
         field.slider->setMaximum(qMax(10000, rateKiB));
         field.spin->setValue(rateKiB);
+        field.spin->setEnabled(true);
+        field.slider->setEnabled(true);
+        if (bytes > 0 && bytes != rateKiB * 1024.0)
+        {
+            const QString reason = tr("Current server limit: %1 B/s. Editing uses whole KiB/s.").arg(static_cast<qint64>(bytes));
+            field.spin->setToolTip(reason);
+            field.slider->setToolTip(reason);
+        }
         m_initialKiB.insert(QString::fromLatin1(field.key), rateKiB);
     }
-    m_ready = true;
-    m_ui->buttonBox->button(QDialogButtonBox::Ok)->setEnabled(true);
+    m_ready = !m_initialKiB.isEmpty();
+    m_ui->buttonBox->button(QDialogButtonBox::Ok)->setEnabled(m_ready);
 }
 
 void RemoteSpeedLimitsDialog::reportLoadError(const QString &message)
@@ -110,7 +132,8 @@ void RemoteSpeedLimitsDialog::accept()
     for (const auto &field : fields)
     {
         const QString key = QString::fromLatin1(field.key);
-        if (field.spin->value() != m_initialKiB.value(key))
+        if (field.spin->isEnabled() && m_initialKiB.contains(key)
+            && field.spin->value() != m_initialKiB.value(key))
             changes.insert(key, field.spin->value() * 1024);
     }
     if (!changes.isEmpty())
