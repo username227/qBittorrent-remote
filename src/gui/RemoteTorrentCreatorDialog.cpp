@@ -52,7 +52,7 @@ QString serverParent(const QString &path)
 
 RemoteTorrentCreatorDialog::RemoteTorrentCreatorDialog(QSettings &settings,
     const Remote::ServerProfile &profile, Remote::RemoteSession *session,
-    const QString &version, QWidget *parent, const QList<SeedTarget> &seedTargets)
+    const QString & /*version*/, QWidget *parent, const QList<SeedTarget> &seedTargets)
     : QDialog(parent), m_ui(std::make_unique<Ui::RemoteTorrentCreatorDialog>()),
       m_session(session), m_settings(settings),
       m_settingsKey(profile.id.isEmpty() ? QString() : QStringLiteral("TorrentCreator/Servers/")
@@ -89,9 +89,8 @@ RemoteTorrentCreatorDialog::RemoteTorrentCreatorDialog(QSettings &settings,
     updateSeedTarget(true);
     setObjectName(QStringLiteral("remoteTorrentCreatorDialog"));
     setWindowTitle(tr("Torrent Creator — %1").arg(profile.name));
-    QString numeric = version;
-    if (numeric.startsWith(QLatin1Char('v'))) numeric.remove(0, 1);
-    m_modern = QVersionNumber::fromString(numeric) >= QVersionNumber(5, 3, 0);
+    m_modern = session && session->capabilities().status(
+        Remote::ServerCapabilities::Feature::CreatorIgnoreDotfiles) == Remote::ServerCapabilities::Status::Supported;
     m_ui->checkIgnoreDotfiles->setVisible(m_modern);
     m_ui->checkIgnoreShareLimits->hide(); // no creation API parameter
     m_ui->buttonCalcTotalPieces->hide(); // no remote piece-count API
@@ -430,8 +429,8 @@ QStringList RemoteTorrentCreatorDialog::urlLines(const QString &text, bool tiers
             *valid = false;
             return {};
         }
-        // 5.3 decodes each item once in addition to normal form decoding.
-        lines.append(m_modern ? QString::fromLatin1(QUrl::toPercentEncoding(line)) : line);
+        // RemoteSession handles release-specific form and nested URL encoding.
+        lines.append(line);
     }
     if (!lines.isEmpty() && lines.last().isEmpty()) lines.removeLast();
     return lines;
@@ -487,6 +486,13 @@ void RemoteTorrentCreatorDialog::createOrRetry()
                     .arg(target.profile.name, m_seedTargetPath),
                 QMessageBox::Yes | QMessageBox::No, QMessageBox::No) != QMessageBox::Yes)
             return;
+    }
+    if (m_session->capabilities().status(Remote::ServerCapabilities::Feature::CreatorIndependentSource)
+            != Remote::ServerCapabilities::Status::Supported
+        && m_ui->lineEditSource->text() != m_ui->txtComment->toPlainText())
+    {
+        m_status->setText(tr("This server copies the comment into the source field. Use identical values for both, or upgrade qBittorrent."));
+        return;
     }
     const auto boolean = [](bool b) { return b ? QStringLiteral("true") : QStringLiteral("false"); };
     QMap<QString, QString> params{

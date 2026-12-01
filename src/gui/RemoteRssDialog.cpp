@@ -329,7 +329,7 @@ RemoteRssWidget::RemoteRssWidget(Remote::RemoteSession *session, QWidget *parent
         showArticle();
         const auto a = selectedArticle();
         if (!m_busy && m_loaded && !a.value("isRead").toBool()
-            && !stringValue(a, "id").isEmpty() && m_session && m_session->isConnected())
+            && !stringValue(a, "id").isEmpty() && m_markArticle->isEnabled())
             markRead(true);
     });
     m_feeds->setContextMenuPolicy(Qt::CustomContextMenu);
@@ -529,7 +529,9 @@ void RemoteRssWidget::showItems()
             item->setData(0, PathRole, path);
             if (path == selected) restore = item;
             int unread = 0;
-            if (value.value("uid").isString() && value.value("url").isString())
+            const bool legacyFeed = m_session && m_session->capabilities().legacyRssFeedWithoutUid()
+                && value.value("articles").isArray();
+            if ((value.value("uid").isString() || legacyFeed) && value.value("url").isString())
             {
                 m_feedData.insert(path, value);
                 const bool error = value.value("hasError").toBool();
@@ -661,18 +663,26 @@ void RemoteRssWidget::updateActions()
     m_articles->setEnabled(feeds);
     m_addFeed->setEnabled(feeds);
     m_addFolder->setEnabled(feeds);
-    m_editFeed->setEnabled(feed);
+    using Feature = Remote::ServerCapabilities::Feature;
+    using Status = Remote::ServerCapabilities::Status;
+    const auto gate = [this](QPushButton *button, bool enabled, Feature feature) {
+        const bool available = m_session && m_session->capabilities().status(feature) == Status::Supported;
+        button->setEnabled(enabled && available);
+        button->setToolTip(m_session ? m_session->capabilities().unavailableReason(feature) : QString());
+    };
+    gate(m_editFeed, feed, Feature::RssFeedUrl);
     m_move->setEnabled(selected);
     m_remove->setEnabled(selected);
-    m_refresh->setEnabled(feeds);
-    m_markItem->setEnabled(feeds);
-    m_markArticle->setEnabled(article && !stringValue(selectedArticle(), "id").isEmpty());
+    gate(m_refresh, feeds, Feature::RssRefresh);
+    gate(m_markItem, feeds, Feature::RssMarkRead);
+    gate(m_markArticle, article && !stringValue(selectedArticle(), "id").isEmpty(), Feature::RssMarkRead);
     m_download->setEnabled(article && validUrl(stringValue(selectedArticle(), "torrentURL"), true));
     const bool rules = online && m_loaded && m_rulesLoaded;
     m_ruleList->setEnabled(rules);
     m_newRule->setEnabled(rules);
     const bool rule = rules && !selectedRule().isEmpty();
-    for (auto *b : {m_editRule, m_renameRule, m_removeRule, m_match}) b->setEnabled(rule);
+    for (auto *b : {m_editRule, m_renameRule, m_removeRule}) b->setEnabled(rule);
+    gate(m_match, rule, Feature::RssMatchingArticles);
 }
 void RemoteRssWidget::mutate(const QString &action, const QMap<QString, QString> &params)
 {
@@ -801,6 +811,12 @@ void RemoteRssWidget::editRule(bool create)
     form->addRow(tr("Ignore subsequent matches for days"), days);
     auto *priority = new QSpinBox(&dialog); priority->setRange(std::numeric_limits<int>::min(), std::numeric_limits<int>::max());
     priority->setValue(rule.value("priority").toInt());
+    priority->setObjectName(QStringLiteral("rssRulePriority"));
+    const bool prioritySupported = m_session && m_session->capabilities().status(
+        Remote::ServerCapabilities::Feature::RssRulePriority) == Remote::ServerCapabilities::Status::Supported;
+    priority->setEnabled(prioritySupported);
+    if (!prioritySupported)
+        priority->setToolTip(tr("Rule priority is unavailable on this server."));
     form->addRow(tr("Priority"), priority);
     auto *feeds = new QListWidget(&dialog);
     feeds->setObjectName(QStringLiteral("rssRuleFeeds"));
@@ -840,7 +856,7 @@ void RemoteRssWidget::editRule(bool create)
     rule.insert("episodeFilter", episode->text());
     rule.insert("smartFilter", smart->isChecked());
     rule.insert("ignoreDays", days->value());
-    rule.insert("priority", priority->value());
+    if (prioritySupported) rule.insert("priority", priority->value());
     rule.insert("affectedFeeds", affected);
     if (rule == baseline.toObject()) return;
     if (enabled->isChecked() && QMessageBox::question(this, tr("Enable RSS rule"),

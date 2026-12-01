@@ -879,7 +879,23 @@ public:
                             const QUrlQuery form(QString::fromUtf8(body));
                             const auto json = QJsonDocument::fromJson(form.queryItemValue("cookies", QUrl::FullyDecoded).toUtf8());
                             if (!json.isArray()) { code = 400; response = "Invalid"; }
-                            else { m_downloadCookies = json.array(); code = 204; }
+                            else
+                            {
+                                // Upstream's missing expirationDate leaves an invalid date
+                                // (session cookie); a present -1 is a valid past date.
+                                m_downloadCookies = {};
+                                for (const auto &entry : json.array())
+                                {
+                                    auto cookie = entry.toObject();
+                                    if (!cookie.contains("expirationDate"))
+                                        cookie.insert("expirationDate", -1);
+                                    if (cookie.value("expirationDate").toInteger() == -1
+                                        && entry.toObject().contains("expirationDate"))
+                                        continue;
+                                    m_downloadCookies.append(cookie);
+                                }
+                                code = 204;
+                            }
                         }
                         else if (m_sessionPauseDemo && hasCookie
                                  && (path == "/api/v2/transfer/pauseSession" || path == "/api/v2/transfer/resumeSession"))
@@ -11972,6 +11988,163 @@ private slots:
         QTRY_VERIFY_WITH_TIMEOUT(reopened.statusBar()->currentMessage().contains("Connected to Second"), 6000);
     }
 
+    void historicalRssAndLogGuiCompatibility()
+    {
+        DemoQbittorrentServer old(true), modern(true);
+        old.setReportedVersions("v4.1.0", "2.0");
+        modern.enableModernResponses();
+        modern.setReportedVersions("v5.2.0", "2.15.1");
+        const QJsonObject article{{"id", "one"}, {"title", "Legacy article"},
+            {"date", "Wed, 25 Nov 2026 12:00:00 +0000"}, {"description", "Legacy text"},
+            {"torrentURL", "https://example.test/file.torrent"}, {"isRead", false}};
+        const QJsonObject feed{{"url", "https://example.test/feed"}, {"articles", QJsonArray{article}}};
+        auto modernFeed = feed;
+        modernFeed.insert("uid", "modern-feed");
+        old.setRssData({{"News", feed}}, {});
+        modern.setRssData({{"News", modernFeed}}, {});
+        old.setLogEntries({QJsonObject{{"id", 0}, {"timestamp", qint64(1700000000123LL)},
+            {"type", 1}, {"message", "Legacy &lt;tag&gt; &amp;amp;"}}}, {});
+        modern.setLogEntries({QJsonObject{{"id", 0}, {"timestamp", 1700000000},
+            {"type", 1}, {"message", "Modern &lt;tag&gt;"}}}, {});
+        QVERIFY(old.start() && modern.start());
+        QTemporaryDir tmp;
+        QVERIFY(tmp.isValid());
+        QSettings settings(tmp.filePath("historical-rss.ini"), QSettings::IniFormat);
+        DemoCredentialVault vault;
+        MainWindow window(nullptr, &settings, &vault);
+        window.show();
+        openConnectDialog(window, old.url());
+        QTRY_VERIFY_WITH_TIMEOUT(window.statusBar()->currentMessage().contains("v4.1.0"), 6000);
+        auto *rss = window.findChild<QAction *>("actionRemoteRSS");
+        auto *log = window.findChild<QAction *>("actionExecutionLogs");
+        auto *cookies = window.findChild<QAction *>("actionManageCookies");
+        auto *creator = window.findChild<QAction *>("actionCreateTorrent");
+        auto *tabs = window.findChild<QTabWidget *>("serverTabs");
+        QVERIFY(rss && log && cookies && creator && tabs);
+        QVERIFY(!cookies->isEnabled() && !creator->isEnabled());
+        rss->setChecked(true);
+        auto *first = qobject_cast<ServerPane *>(tabs->currentWidget());
+        QVERIFY(first);
+        first->showRss();
+        auto *articles = first->findChild<QTreeWidget *>("rssArticles");
+        auto *feeds = first->findChild<QTreeWidget *>("rssFeeds");
+        auto *add = first->findChild<QPushButton *>("rssAddFeed");
+        auto *refresh = first->findChild<QPushButton *>("rssRefreshItem");
+        auto *mark = first->findChild<QPushButton *>("rssMarkArticle");
+        auto *edit = first->findChild<QPushButton *>("rssEditFeed");
+        auto *markFeed = first->findChild<QPushButton *>("rssMarkItem");
+        QVERIFY(articles && feeds && add && refresh && mark && edit && markFeed);
+        QTRY_VERIFY_WITH_TIMEOUT(add->isEnabled(), 6000);
+        QCOMPARE(feeds->topLevelItem(0)->childCount(), 1);
+        QCOMPARE(articles->topLevelItemCount(), 1);
+        feeds->setCurrentItem(feeds->topLevelItem(0)->child(0));
+        articles->setCurrentItem(articles->topLevelItem(0));
+        QVERIFY(!refresh->isEnabled() && !mark->isEnabled() && !edit->isEnabled() && !markFeed->isEnabled());
+        QVERIFY(first->findChild<QTextBrowser *>("rssArticlePreview")->toPlainText().contains("Legacy text"));
+        log->setChecked(true);
+        first->showLog();
+        auto *legacyLog = first->findChild<QListWidget *>("remoteGeneralLog");
+        QVERIFY(legacyLog);
+        QTRY_COMPARE_WITH_TIMEOUT(legacyLog->count(), 1, 6000);
+        const auto expectedTime = QLocale().toString(QDateTime::fromMSecsSinceEpoch(1700000000123LL), QLocale::ShortFormat);
+        QCOMPARE(legacyLog->item(0)->text(), expectedTime + QStringLiteral(" - Legacy <tag> &amp;"));
+        QCOMPARE(old.commandsFor("/api/v2/rss/markAsRead"), 0);
+        openConnectDialog(window, modern.url(), false, true, true, "Modern");
+        QTRY_VERIFY_WITH_TIMEOUT(window.statusBar()->currentMessage().contains("v5.2.0"), 6000);
+        QVERIFY(cookies->isEnabled() && creator->isEnabled());
+        auto *second = qobject_cast<ServerPane *>(tabs->currentWidget());
+        QVERIFY(second && second != first);
+        second->showRss();
+        auto *modernAdd = second->findChild<QPushButton *>("rssAddFeed");
+        auto *modernFeeds = second->findChild<QTreeWidget *>("rssFeeds");
+        QVERIFY(modernAdd && modernFeeds);
+        QTRY_VERIFY_WITH_TIMEOUT(modernAdd->isEnabled(), 6000);
+        modernFeeds->setCurrentItem(modernFeeds->topLevelItem(0)->child(0));
+        QVERIFY(second->findChild<QPushButton *>("rssRefreshItem")->isEnabled());
+        QVERIFY(second->findChild<QPushButton *>("rssEditFeed")->isEnabled());
+        QVERIFY(second->findChild<QPushButton *>("rssMarkItem")->isEnabled());
+        second->showLog();
+        auto *modernLog = second->findChild<QListWidget *>("remoteGeneralLog");
+        QVERIFY(modernLog);
+        QTRY_COMPARE_WITH_TIMEOUT(modernLog->count(), 1, 6000);
+        QVERIFY(modernLog->item(0)->text().endsWith("Modern &lt;tag&gt;"));
+        tabs->setCurrentWidget(first);
+        QTRY_VERIFY(!cookies->isEnabled() && !creator->isEnabled());
+    }
+
+    void historicalCookieAndCreatorApiCompatibility()
+    {
+        DemoQbittorrentServer old(true), initialCreator(true), middle(true);
+        Remote::RemoteSession oldSession, initialSession, middleSession;
+        const auto connect = [](DemoQbittorrentServer &server, Remote::RemoteSession &session,
+            const QString &version, const QString &api) {
+            server.setReportedVersions(version, api);
+            server.enableCreatorDemo();
+            if (!server.start()) return false;
+            Remote::ServerProfile profile;
+            profile.name = "Historical server";
+            profile.url = server.url();
+            profile.username = "demo";
+            session.connectToServer(profile, "demo-password");
+            return true;
+        };
+        QVERIFY(connect(old, oldSession, "v4.1.0", "2.0"));
+        QVERIFY(connect(initialCreator, initialSession, "v5.0.2", "2.11.2"));
+        QVERIFY(connect(middle, middleSession, "v5.2.0", "2.15.1"));
+        QTRY_VERIFY_WITH_TIMEOUT(oldSession.isConnected() && initialSession.isConnected()
+            && middleSession.isConnected(), 10000);
+        int rejected = 0, accepted = 0;
+        const auto reject = [&](const QString &reason) { QVERIFY(!reason.isEmpty()); ++rejected; };
+        const auto ok = [&] { ++accepted; };
+        const auto object = [&](const QJsonObject &reply) {
+            QCOMPARE(reply.value("taskID").toString(), QStringLiteral("creator&task"));
+            ++accepted;
+        };
+        oldSession.changeRss("refreshItem", {{"itemPath", "News"}}, ok, reject);
+        oldSession.changeRss("markAsRead", {{"itemPath", "News"}}, ok, reject);
+        oldSession.changeRss("setFeedURL", {{"path", "News"}, {"url", "https://example.test/rss"}}, ok, reject);
+        oldSession.requestRss("matchingArticles", {{"ruleName", "Rule"}}, object, reject);
+        oldSession.requestCookies([&](const QJsonArray &) { ++accepted; }, reject);
+        oldSession.setCookies({}, ok, reject);
+        oldSession.createTorrentTask({{"sourcePath", "/source"}}, object, reject);
+        const QJsonArray opaqueCookies{QJsonObject{{"name", "test"}, {"value", QString(QChar(0x00e9))},
+            {"domain", "example.test"}, {"path", "/"}, {"expirationDate", -1}}};
+        middleSession.setCookies(opaqueCookies, ok, reject);
+        initialSession.createTorrentTask({{"sourcePath", "/source"}, {"comment", "Comment"}, {"source", "Source"}}, object, reject);
+        QCOMPARE(rejected, 9);
+        QCOMPARE(accepted, 0);
+        QCOMPARE(initialCreator.commandsFor("/api/v2/torrentcreator/addTask"), 0);
+        QCOMPARE(old.commandsFor("/api/v2/app/setCookies"), 0);
+        QCOMPARE(middle.commandsFor("/api/v2/app/setCookies"), 0);
+        QCOMPARE(old.commandsFor("/api/v2/torrentcreator/addTask"), 0);
+        const QString tracker = "https://tracker.example/announce?key=a%2Fb+x&y=1";
+        const QString seed = "https://seed.example/file%20name";
+        const QMap<QString, QString> params{{"sourcePath", "/source"}, {"comment", "Same"}, {"source", "Same"},
+            {"trackers", tracker + "||udp://tracker2.example:80/announce"}, {"urlSeeds", seed}};
+        initialSession.createTorrentTask(params, object, reject);
+        middleSession.createTorrentTask(params, object, reject);
+        QTRY_COMPARE_WITH_TIMEOUT(accepted, 2, 6000);
+        for (auto *server : {&initialCreator, &middle})
+        {
+            QCOMPARE(server->commandsFor("/api/v2/torrentcreator/addTask"), 1);
+            const QUrlQuery form(QString::fromUtf8(server->lastCommandBody("/api/v2/torrentcreator/addTask")));
+            auto urls = form.queryItemValue("trackers", QUrl::FullyDecoded).split('|');
+            QString webseed = form.queryItemValue("urlSeeds", QUrl::FullyDecoded);
+            if (server == &middle)
+            {
+                for (auto &url : urls) url = QUrl::fromPercentEncoding(url.toLatin1());
+                webseed = QUrl::fromPercentEncoding(webseed.toLatin1());
+            }
+            QCOMPARE(urls.join('|'), params.value("trackers"));
+            QCOMPARE(webseed, seed);
+        }
+        initialSession.deleteTorrentCreationTask("creator&task", ok, reject);
+        middleSession.deleteTorrentCreationTask("creator&task", ok, reject);
+        QTRY_COMPARE_WITH_TIMEOUT(accepted, 4, 6000);
+        QCOMPARE(rejected, 9);
+        QVERIFY(!initialCreator.creatorActive() && !middle.creatorActive());
+    }
+
     void nativeExecutionLogUsesIndependentCursorsAndFilters()
     {
         DemoQbittorrentServer alpha(true), beta(true);
@@ -12076,6 +12249,11 @@ private slots:
         QCOMPARE(alpha.downloadCookies(), initial);
         QCOMPARE(alpha.commandsFor("/api/v2/app/setCookies"), 0);
         QCOMPARE(beta.downloadCookies().first().toObject().value("value").toString(), QStringLiteral("new+&%25"));
+        QCOMPARE(beta.downloadCookies().first().toObject().value("expirationDate").toInt(), -1);
+        const QUrlQuery form(QString::fromUtf8(beta.lastCommandBody("/api/v2/app/setCookies")));
+        const auto sent = QJsonDocument::fromJson(form.queryItemValue("cookies", QUrl::FullyDecoded).toUtf8()).array();
+        QCOMPARE(sent.size(), 1);
+        QVERIFY(!sent.first().toObject().contains("expirationDate"));
     }
 
     void queueControlsFollowSelectedServerCapability()
