@@ -1,0 +1,485 @@
+{
+  "schema": 1,
+  "status": "source-reviewed-partial",
+  "scope": "All seven locked public metadata releases: both TorrentFileGuard implementations, one header, two filesystem helpers, three application cleanup sources, three search manager sources and all three AddTorrentManager sources. Historical ordinary downloader anchors at 4.1.0, 4.6.7 and 5.1.4 are limited samples, not an adjacent-release audit. No runtime changes.",
+  "paths": {
+    "guard": "src/base/torrentfileguard.cpp",
+    "guard_header": "src/base/torrentfileguard.h",
+    "fs": "src/base/utils/fs.cpp",
+    "application": "src/app/application.cpp",
+    "search_manager": "src/base/search/searchpluginmanager.cpp",
+    "add_manager": "src/base/addtorrentmanager.cpp",
+    "historical_manager": "src/base/net/downloadmanager.cpp",
+    "historical_handler": "src/base/net/downloadhandlerimpl.cpp"
+  },
+  "releases": [
+    {
+      "version": "5.2.0",
+      "commit": "b2270f7f6fec1b10117564f642b961621ae0058a",
+      "add_manager_blob": "bce47d6ab615fb5892375bcc8ccc8bf00dc5f8c2",
+      "search_manager_blob": "c616815215c9e3361f7ca7b15b4484aad989d05d",
+      "guard_blob": "d6c7ad79b0c0bf44ad5a8acf104a93301430b09a",
+      "guard_header_blob": "83e01599501d641289fa982a54201b00d34aa497",
+      "fs_blob": "946fb2c5bfe35bef54734d5eaa66a4f0b2d65a44",
+      "application_blob": "62da9eb24f8c711f1eb2d73d2d3e9de2a36705ef"
+    },
+    {
+      "version": "5.2.1",
+      "commit": "7e8db603f207fec1ee5dc192cacf44fed264452c",
+      "add_manager_blob": "bce47d6ab615fb5892375bcc8ccc8bf00dc5f8c2",
+      "search_manager_blob": "c616815215c9e3361f7ca7b15b4484aad989d05d",
+      "guard_blob": "d6c7ad79b0c0bf44ad5a8acf104a93301430b09a",
+      "guard_header_blob": "83e01599501d641289fa982a54201b00d34aa497",
+      "fs_blob": "946fb2c5bfe35bef54734d5eaa66a4f0b2d65a44",
+      "application_blob": "62da9eb24f8c711f1eb2d73d2d3e9de2a36705ef"
+    },
+    {
+      "version": "5.2.2",
+      "commit": "89aad1aad9fc7d819a28db3dc01f19c6b1f1be8c",
+      "add_manager_blob": "bce47d6ab615fb5892375bcc8ccc8bf00dc5f8c2",
+      "search_manager_blob": "c616815215c9e3361f7ca7b15b4484aad989d05d",
+      "guard_blob": "d6c7ad79b0c0bf44ad5a8acf104a93301430b09a",
+      "guard_header_blob": "83e01599501d641289fa982a54201b00d34aa497",
+      "fs_blob": "946fb2c5bfe35bef54734d5eaa66a4f0b2d65a44",
+      "application_blob": "62da9eb24f8c711f1eb2d73d2d3e9de2a36705ef"
+    },
+    {
+      "version": "5.2.3",
+      "commit": "0b63c3d17373f6132ea211c9dcd4241284ccdfaf",
+      "add_manager_blob": "bce47d6ab615fb5892375bcc8ccc8bf00dc5f8c2",
+      "search_manager_blob": "afc4b2e51f0d1896678342a1450ccf3f5f14ce52",
+      "guard_blob": "d6c7ad79b0c0bf44ad5a8acf104a93301430b09a",
+      "guard_header_blob": "83e01599501d641289fa982a54201b00d34aa497",
+      "fs_blob": "946fb2c5bfe35bef54734d5eaa66a4f0b2d65a44",
+      "application_blob": "62da9eb24f8c711f1eb2d73d2d3e9de2a36705ef"
+    },
+    {
+      "version": "5.2.4",
+      "commit": "a1e4649cb8ae581925acc161dbab5cbc6584c542",
+      "add_manager_blob": "c4e69dd07ac28a28352ca93f2b1aeeda36ad784c",
+      "search_manager_blob": "afc4b2e51f0d1896678342a1450ccf3f5f14ce52",
+      "guard_blob": "d6c7ad79b0c0bf44ad5a8acf104a93301430b09a",
+      "guard_header_blob": "83e01599501d641289fa982a54201b00d34aa497",
+      "fs_blob": "946fb2c5bfe35bef54734d5eaa66a4f0b2d65a44",
+      "application_blob": "428ab3f2c433f26cd49c7bee356b619fa49e7f68"
+    },
+    {
+      "version": "5.3.0",
+      "commit": "9213075dd5f7b352208361c6a84c1c115efc898e",
+      "add_manager_blob": "c9668dcde9a4ea6d260d2f8bd3c292ad4c85025c",
+      "search_manager_blob": "7c2d17c20547b3e1f53f5f10ec81d04c7d6648d7",
+      "guard_blob": "a2be9df206a31fabcac6724ee429ae5994a370c8",
+      "guard_header_blob": "83e01599501d641289fa982a54201b00d34aa497",
+      "fs_blob": "f5ddee89409983d21ea4511d0923a0774a833f1d",
+      "application_blob": "68baa43d6a4896e913b405a150f868c2ff33a2b7"
+    },
+    {
+      "version": "5.3.1",
+      "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+      "add_manager_blob": "c9668dcde9a4ea6d260d2f8bd3c292ad4c85025c",
+      "search_manager_blob": "7c2d17c20547b3e1f53f5f10ec81d04c7d6648d7",
+      "guard_blob": "a2be9df206a31fabcac6724ee429ae5994a370c8",
+      "guard_header_blob": "83e01599501d641289fa982a54201b00d34aa497",
+      "fs_blob": "f5ddee89409983d21ea4511d0923a0774a833f1d",
+      "application_blob": "68baa43d6a4896e913b405a150f868c2ff33a2b7"
+    }
+  ],
+  "counts": {
+    "releases": 7,
+    "guard_blobs": 2,
+    "guard_header_blobs": 1,
+    "fs_blobs": 2,
+    "application_blobs": 3,
+    "search_manager_blobs": 3,
+    "add_manager_blobs": 3,
+    "historical_samples": 3
+  },
+  "sources": {
+    "guard": [
+      {
+        "blob": "d6c7ad79b0c0bf44ad5a8acf104a93301430b09a",
+        "file_destructor": [
+          53,
+          57
+        ],
+        "torrent_constructor": [
+          59,
+          68
+        ],
+        "torrent_destructor": [
+          70,
+          74
+        ],
+        "mark_added": [
+          76,
+          79
+        ],
+        "default_mode": [
+          81,
+          84
+        ],
+        "default": "Never"
+      },
+      {
+        "blob": "a2be9df206a31fabcac6724ee429ae5994a370c8",
+        "file_destructor": [
+          53,
+          57
+        ],
+        "torrent_constructor": [
+          59,
+          68
+        ],
+        "torrent_destructor": [
+          70,
+          74
+        ],
+        "mark_added": [
+          76,
+          79
+        ],
+        "default_mode": [
+          81,
+          84
+        ],
+        "default": "Never"
+      }
+    ],
+    "guard_header": [
+      {
+        "blob": "83e01599501d641289fa982a54201b00d34aa497",
+        "enum": [
+          65,
+          70
+        ],
+        "modes": [
+          "Never",
+          "IfAdded",
+          "Always"
+        ]
+      }
+    ],
+    "fs": [
+      {
+        "blob": "946fb2c5bfe35bef54734d5eaa66a4f0b2d65a44",
+        "recursive_remove": [
+          130,
+          134
+        ],
+        "temp_path": [
+          214,
+          219
+        ],
+        "remove_file": [
+          365,
+          380
+        ]
+      },
+      {
+        "blob": "f5ddee89409983d21ea4511d0923a0774a833f1d",
+        "recursive_remove": [
+          177,
+          181
+        ],
+        "temp_path": [
+          328,
+          333
+        ],
+        "remove_file": [
+          431,
+          446
+        ]
+      }
+    ],
+    "application": [
+      {
+        "blob": "62da9eb24f8c711f1eb2d73d2d3e9de2a36705ef",
+        "cleanup": 1359,
+        "webui_delete": 1416,
+        "nox_add_manager_delete": 1424,
+        "session_free": 1426,
+        "http_manager_free": 1429,
+        "search_manager_free": 1433,
+        "temp_cleanup": 1434
+      },
+      {
+        "blob": "428ab3f2c433f26cd49c7bee356b619fa49e7f68",
+        "cleanup": 1360,
+        "webui_delete": 1417,
+        "nox_add_manager_delete": 1425,
+        "session_free": 1427,
+        "http_manager_free": 1430,
+        "search_manager_free": 1434,
+        "temp_cleanup": 1435
+      },
+      {
+        "blob": "68baa43d6a4896e913b405a150f868c2ff33a2b7",
+        "cleanup": 1422,
+        "webui_delete": 1479,
+        "nox_add_manager_delete": 1491,
+        "session_free": 1493,
+        "http_manager_free": 1496,
+        "search_manager_free": 1500,
+        "temp_cleanup": 1501
+      }
+    ],
+    "search_manager": [
+      {
+        "blob": "c616815215c9e3361f7ca7b15b4484aad989d05d",
+        "free_instance": [
+          119,
+          122
+        ],
+        "proxy_environment": [
+          367,
+          370
+        ]
+      },
+      {
+        "blob": "afc4b2e51f0d1896678342a1450ccf3f5f14ce52",
+        "free_instance": [
+          119,
+          122
+        ],
+        "proxy_environment": [
+          367,
+          370
+        ]
+      },
+      {
+        "blob": "7c2d17c20547b3e1f53f5f10ec81d04c7d6648d7",
+        "free_instance": [
+          119,
+          122
+        ],
+        "proxy_environment": [
+          396,
+          399
+        ]
+      }
+    ],
+    "add_manager": [
+      {
+        "blob": "bce47d6ab615fb5892375bcc8ccc8bf00dc5f8c2",
+        "local_guard": [
+          82,
+          94
+        ],
+        "session_submit": [
+          99,
+          107
+        ],
+        "added": [
+          133,
+          142
+        ],
+        "failed": [
+          144,
+          153
+        ],
+        "duplicate_callback": null,
+        "direct_duplicate": [
+          161,
+          192
+        ],
+        "guard_set": [
+          194,
+          197
+        ],
+        "guard_release": [
+          199,
+          202
+        ],
+        "process": [
+          204,
+          217
+        ]
+      },
+      {
+        "blob": "c4e69dd07ac28a28352ca93f2b1aeeda36ad784c",
+        "local_guard": [
+          85,
+          97
+        ],
+        "session_submit": [
+          102,
+          110
+        ],
+        "added": [
+          136,
+          145
+        ],
+        "failed": [
+          147,
+          156
+        ],
+        "duplicate_callback": null,
+        "direct_duplicate": [
+          164,
+          195
+        ],
+        "guard_set": [
+          197,
+          200
+        ],
+        "guard_release": [
+          202,
+          205
+        ],
+        "process": [
+          207,
+          220
+        ]
+      },
+      {
+        "blob": "c9668dcde9a4ea6d260d2f8bd3c292ad4c85025c",
+        "local_guard": [
+          85,
+          97
+        ],
+        "session_submit": [
+          102,
+          110
+        ],
+        "added": [
+          136,
+          145
+        ],
+        "failed": [
+          160,
+          169
+        ],
+        "duplicate_callback": [
+          147,
+          158
+        ],
+        "direct_duplicate": [
+          177,
+          208
+        ],
+        "guard_set": [
+          210,
+          213
+        ],
+        "guard_release": [
+          215,
+          218
+        ],
+        "process": [
+          220,
+          233
+        ]
+      }
+    ]
+  },
+  "historical_samples": [
+    {
+      "version": "4.1.0",
+      "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+      "manager_blob": "7abc7ebcc4917d84e2d6529e13d23136f73420e2",
+      "manager_ranges": [
+        [
+          140,
+          163
+        ],
+        [
+          224,
+          229
+        ]
+      ],
+      "guard_blob": "1a39196e586b8d57e246ac46066834dd64c9945b",
+      "guard_ranges": [
+        [
+          45,
+          49
+        ],
+        [
+          51,
+          72
+        ]
+      ],
+      "handler_blob": null,
+      "handler_range": null,
+      "add_manager_blob": null,
+      "add_manager_range": null
+    },
+    {
+      "version": "4.6.7",
+      "commit": "839bc696d066aca34ebd994ee1673c4b2d5afd7b",
+      "manager_blob": "993e6e0bc8c08ed0bec06dac15c5c0eaede54e8a",
+      "manager_ranges": [
+        [
+          300,
+          300
+        ]
+      ],
+      "guard_blob": "d6c7ad79b0c0bf44ad5a8acf104a93301430b09a",
+      "guard_ranges": [
+        [
+          53,
+          57
+        ],
+        [
+          59,
+          79
+        ]
+      ],
+      "handler_blob": "58648714bd8d1b6a3f58affc52cb337887f2eb2f",
+      "handler_range": [
+        185,
+        220
+      ],
+      "add_manager_blob": null,
+      "add_manager_range": null
+    },
+    {
+      "version": "5.1.4",
+      "commit": "33e5e772200b5e2f9d23af8870ce7436ec216faa",
+      "manager_blob": "2d75de73c179162f32bda00fd383da64183d3e2f",
+      "manager_ranges": [
+        [
+          335,
+          337
+        ]
+      ],
+      "guard_blob": "d6c7ad79b0c0bf44ad5a8acf104a93301430b09a",
+      "guard_ranges": [
+        [
+          53,
+          57
+        ],
+        [
+          59,
+          79
+        ]
+      ],
+      "handler_blob": "370347946c1f0741e2ecff0f0bd0e8e637982007",
+      "handler_range": [
+        208,
+        241
+      ],
+      "add_manager_blob": "14332098a45b311da7a9a8b274da38486e11f4b0",
+      "add_manager_range": [
+        108,
+        149
+      ]
+    }
+  ],
+  "findings": [
+    "Both modern TorrentFileGuard sources implement Never, IfAdded and Always with default Never. Never retains no deletion path; IfAdded disables auto-removal on destruction unless marked added; Always does not require that mark. An explicit setAutoRemove(false) still prevents deletion. 5.3 changes the removeFile call to explicitly discard its result, not the policy. Both filesystem helpers attempt removal, treat missing files as success, try permission adjustment then retry, and return error if unsuccessful. Guard destruction does not propagate that error.",
+    "All three modern AddTorrentManager sources construct the guard before loading a local daemon-side descriptor, insert it by source on successful parse and associate an accepted session submission with infohash. The torrentAdded callback takes the guard and marks success; the async add-failure callback disables removal. The 5.3 dedicated async duplicate callback also disables removal. A parse failure occurs before map insertion: local guard destruction can remove a file under Always even though add failed.",
+    "Direct duplicate precheck can attach metadata or merge trackers (subject to privacy/preferences), returns false, and does not take or disable the guard in the inspected direct duplicate handler. A rejected session submit does not itself remove the source guard either. Retention in the manager and eventual destruction are possible; no claim of immediate or eventual deletion on all such paths. Other consumers of releaseTorrentFileGuard and GUI overrides remain to be reviewed.",
+    "All three Application cleanup sources delete WebUI before the nox add manager and free session, HTTP manager and search manager before recursively removing Utils::Fs::tempPath(). Both filesystem sources implement that path as QDir::tempPath()/.qBittorrent, creating it on demand; recursive remove has no reported success result. This is graceful application cleanup, not a guarantee after crash/kill and not a per-profile directory. Shared temporary roots between daemon instances require care.",
+    "Bundled Python helpers in preceding review use tempfile.mkstemp() without a directory argument. The search process receives proxyEnvironment from SearchPluginManager; no dedicated temp root was established by the inspected direct accessor/handler. Cannot infer that its returned file is inside the daemon .qBittorrent directory. The metadata search completion never constructs TorrentFileGuard; its file read and cache do not imply deletion. Plugin-mediated ordinary add does reach guard logic. Do not try to remove either path from the desktop.",
+    "Historical anchor 4.1.0 uses downloadUrl with explicit save-to-file, limit and magnet redirect parameters; its SSL callback ignores errors unconditionally when compiled with OpenSSL. Its original TorrentFileGuard destructor uses forceRemove and has the same marked-added versus Always distinction. The 4.6.7 and 5.1.4 handler bodies show 20 redirects, relative resolution, magnet result and original-source restoration, without the newer explicit scheme and downgrade guards. 5.1.4 also sets a Qt transfer timeout and has source-correlated AddTorrentManager completion. These are sampled anchors only; no first-introduction boundary between them is asserted."
+  ],
+  "client_policy": [
+    "Desktop original-file deletion remains a local, independently authorized action after positive synchronized identity/addition evidence; no daemon file-deletion preference, HTTP acceptance, duplicate signal or metadata attach substitutes for it.",
+    "Never treat plugin-generated remote paths as local, and do not attempt daemon filesystem cleanup through unrelated API actions. Respect remote download failures and maintain independent desktop TLS verification.",
+    "Preserve safe explicit retries and clear pending states; add live fixtures with local disposable descriptors and controlled download sources before release."
+  ],
+  "pending": [
+    "Complete chronological ordinary downloader review of all 61 pre-5.2 releases, including older handler layout, direct callback routing, TLS and redirect changes, and integration with ordinary Web API add; these three anchors are not sufficient to declare compatibility.",
+    "Review remaining guard consumers and map replacement/disposal behavior, search environment initialization, temp-root collision and live graceful versus abnormal shutdown tests; live failure/duplicate/attachment and local deletion safeguards remain required."
+  ]
+}

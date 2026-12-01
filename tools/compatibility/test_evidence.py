@@ -1104,6 +1104,49 @@ class EvidenceTests(unittest.TestCase):
                 self.assertGreater(end, start)
             self.assertEqual(controller["search_add"], previous[controller["blob"]]["search_add"])
 
+    def test_torrent_file_ownership_matches_locked_modern_releases(self):
+        prior = json.loads((ROOT / "torrent-metadata-download-failure-review.json").read_text(encoding="utf-8"))
+        lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
+        review = json.loads((ROOT / "torrent-file-ownership-review.json").read_text(encoding="utf-8"))
+        rows = review["releases"]
+        expected = prior["releases"]
+        keys = ("version", "commit", "add_manager_blob", "search_manager_blob")
+        self.assertEqual([{k: r[k] for k in keys} for r in rows],
+                         [{k: r[k] for k in keys} for r in expected])
+        self.assertEqual(review["counts"], {"releases": 7, "guard_blobs": 2,
+                         "guard_header_blobs": 1, "fs_blobs": 2, "application_blobs": 3,
+                         "search_manager_blobs": 3, "add_manager_blobs": 3, "historical_samples": 3})
+        sources = {}
+        for kind, entries in review["sources"].items():
+            self.assertEqual(len(entries), review["counts"][kind + "_blobs"])
+            sources[kind] = {s["blob"]: s for s in entries}
+            self.assertEqual(set(sources[kind]), {r[kind + "_blob"] for r in rows})
+            for source in entries:
+                self.assertRegex(source["blob"], r"^[0-9a-f]{40}$")
+        for row in rows:
+            guard = sources["guard"][row["guard_blob"]]
+            self.assertEqual(guard["default"], "Never")
+            self.assertEqual(sources["guard_header"][row["guard_header_blob"]]["modes"],
+                             ["Never", "IfAdded", "Always"])
+            add = sources["add_manager"][row["add_manager_blob"]]
+            self.assertEqual(bool(add["duplicate_callback"]), row["version"].startswith("5.3."))
+            for key in ("local_guard", "session_submit", "added", "failed",
+                        "direct_duplicate", "guard_set", "guard_release", "process"):
+                start, end = add[key]
+                self.assertTrue(0 < start < end)
+            app = sources["application"][row["application_blob"]]
+            order = [app[k] for k in ("cleanup", "webui_delete", "nox_add_manager_delete",
+                                     "session_free", "http_manager_free", "search_manager_free", "temp_cleanup")]
+            self.assertEqual(order, sorted(set(order)))
+        pins = {r["version"]: r["commit"] for r in lock["releases"]}
+        self.assertEqual([r["version"] for r in review["historical_samples"]],
+                         ["4.1.0", "4.6.7", "5.1.4"])
+        for sample in review["historical_samples"]:
+            self.assertEqual(sample["commit"], pins[sample["version"]])
+            for key in ("manager_blob", "guard_blob", "handler_blob", "add_manager_blob"):
+                if sample[key] is not None:
+                    self.assertRegex(sample[key], r"^[0-9a-f]{40}$")
+
     def test_empty_4_1_0_live_evidence(self):
         evidence = json.loads((ROOT / "evidence/qbt-4.1.0-baseline.json").read_text(encoding="utf-8"))
         self.assertEqual(evidence["expected_daemon"], "4.1.0")
