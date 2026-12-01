@@ -77,6 +77,7 @@
 #include <QAbstractItemModel>
 #include <QListWidget>
 #include <QLabel>
+#include <QLayout>
 #include <QLocale>
 #include <QInputDialog>
 #include <QPlainTextEdit>
@@ -2063,6 +2064,25 @@ private:
         });
         if (auto *action = window.findChild<QAction *>(QStringLiteral("connectToServer")))
             action->trigger();
+    }
+
+    // Flush the posted layout work synchronously before taking geometry
+    // snapshots. Do not substitute an arbitrary sleep for a Qt layout pass.
+    static void settleStatusBarLayout(MainWindow &window)
+    {
+        QCoreApplication::sendPostedEvents(nullptr, QEvent::LayoutRequest);
+        if (window.layout()) window.layout()->activate();
+        if (window.statusBar()->layout()) window.statusBar()->layout()->activate();
+        QCoreApplication::sendPostedEvents(nullptr, QEvent::LayoutRequest);
+    }
+
+    static int fullStatusBarWindowWidth(const QStatusBar *bar)
+    {
+        int width = 256;
+        for (auto *widget : bar->findChildren<QWidget *>(QString(), Qt::FindDirectChildrenOnly))
+            if (!widget->isHidden())
+                width += qMax(0, widget->sizeHint().width()) + 16;
+        return qMax(1920, width);
     }
 
 private slots:
@@ -10150,7 +10170,14 @@ private slots:
         QTRY_COMPARE_WITH_TIMEOUT(down->text(), QStringLiteral("D: 0 B/s"), 6000);
         QCOMPARE(up->text(), QStringLiteral("U: 0 B/s"));
         QTRY_VERIFY(free->text().endsWith(QStringLiteral(" GiB")));
-        QCoreApplication::processEvents();
+        // This test measures the fully expanded reservations; the separate
+        // tiling test exercises deliberate compression.
+        window.resize(fullStatusBarWindowWidth(bar), 800);
+        settleStatusBarLayout(window);
+        QTRY_COMPARE(down->width(), down->sizeHint().width());
+        QTRY_COMPARE(up->width(), up->sizeHint().width());
+        QTRY_COMPARE(free->width(), free->sizeHint().width());
+        settleStatusBarLayout(window);
         const QList<QLabel *> fields{count, sep1, down, sep2, up, sep3, free};
         // The requirement is stable horizontal positions and reserved widths.
         // Qt can recalculate the native status bar's height after a font
@@ -10177,7 +10204,7 @@ private slots:
             QStringLiteral("D: %1 MiB/s").arg(locale.toString(1023.5, 'f', 1)), 6000);
         QCOMPARE(up->text(), QStringLiteral("U: %1 KiB/s").arg(locale.toString(42.1, 'f', 1)));
         QCOMPARE(free->text(), QStringLiteral("Free: %1 TiB").arg(locale.toString(5.9, 'f', 1)));
-        QCoreApplication::processEvents();
+        settleStatusBarLayout(window);
         for (int i = 0; i < fields.size(); ++i)
             QCOMPARE(horizontalGeometry(fields.at(i)), initial.at(i));
         for (QLabel *label : {down, up, free})
@@ -10189,7 +10216,7 @@ private slots:
         QTRY_COMPARE_WITH_TIMEOUT(down->text(), QStringLiteral("D: 1 B/s"), 6000);
         QCOMPARE(up->text(), QStringLiteral("U: %1 KiB/s").arg(locale.toString(42.1, 'f', 1)));
         QCOMPARE(free->text(), QStringLiteral("Free: %1 TiB").arg(locale.toString(5.9, 'f', 1)));
-        QCoreApplication::processEvents();
+        settleStatusBarLayout(window);
         for (int i = 0; i < fields.size(); ++i)
             QCOMPARE(horizontalGeometry(fields.at(i)), initial.at(i));
 
@@ -10200,14 +10227,19 @@ private slots:
             const int oldPointSize = window.fontPointSize();
             increase->trigger();
             QCOMPARE(window.fontPointSize(), oldPointSize + 1);
-            // Font metrics can differ across pixel-sized and point-sized
-            // platform fonts. Check actual readable capacity, not an assumed
-            // monotonic pixel width when the font preference changes.
+            // Establish the new expanded layout before taking another
+            // snapshot; font preference and platform metrics can differ.
+            settleStatusBarLayout(window);
+            window.resize(fullStatusBarWindowWidth(bar), 800);
+            settleStatusBarLayout(window);
+            QTRY_COMPARE(down->width(), down->sizeHint().width());
+            QTRY_COMPARE(up->width(), up->sizeHint().width());
+            QTRY_COMPARE(free->width(), free->sizeHint().width());
             QTRY_VERIFY(down->width() >= down->fontMetrics().horizontalAdvance(
                 QStringLiteral("D: %1 MiB/s").arg(locale.toString(1023.5, 'f', 1))));
             QTRY_VERIFY(up->width() >= up->fontMetrics().horizontalAdvance(
                 QStringLiteral("U: %1 MiB/s").arg(locale.toString(1023.5, 'f', 1))));
-            QCoreApplication::processEvents();
+            settleStatusBarLayout(window);
             QList<QPair<int, int>> enlarged;
             for (QLabel *label : fields)
                 enlarged.append(horizontalGeometry(label));
@@ -10219,7 +10251,7 @@ private slots:
             QTRY_COMPARE_WITH_TIMEOUT(down->text(),
                 QStringLiteral("D: %1 MiB/s").arg(locale.toString(1023.5, 'f', 1)), 6000);
             QCOMPARE(up->text(), QStringLiteral("U: %1 MiB/s").arg(locale.toString(512.5, 'f', 1)));
-            QCoreApplication::processEvents();
+            settleStatusBarLayout(window);
             for (int i = 0; i < fields.size(); ++i)
                 QCOMPARE(horizontalGeometry(fields.at(i)), enlarged.at(i));
             for (QLabel *label : {down, up, free})
@@ -10266,7 +10298,7 @@ private slots:
             && ip->text().contains("2001:db8") && dht->isVisible(), 6000);
         QVERIFY(toggle->isChecked());
         QVERIFY(free->isVisible() && ip->isVisible());
-        QCoreApplication::processEvents();
+        settleStatusBarLayout(window);
 
         // At full width, the old reservation remains intact. Record the
         // preferred widths independently of the platform's font metrics.
@@ -10277,11 +10309,7 @@ private slots:
         // The fully populated bar can need more than 1920 logical pixels
         // with CI fonts/DPI. Compute a width from the actual visible
         // children's preferred sizes, including space for the status message.
-        int wideWindowWidth = 256;
-        for (auto *widget : bar->findChildren<QWidget *>(QString(), Qt::FindDirectChildrenOnly))
-            if (!widget->isHidden())
-                wideWindowWidth += qMax(0, widget->sizeHint().width()) + 16;
-        wideWindowWidth = qMax(1920, wideWindowWidth);
+        const int wideWindowWidth = fullStatusBarWindowWidth(bar);
         window.resize(wideWindowWidth, 850);
         QTRY_COMPARE(down->width(), downWide);
         QTRY_COMPARE(up->width(), upWide);
@@ -10290,13 +10318,15 @@ private slots:
         // This check catches hard constraints, unlike resize-only workarounds.
         toggle->setChecked(false);
         QTRY_VERIFY(bar->isHidden());
-        QCoreApplication::processEvents();
+        settleStatusBarLayout(window);
         const int target = qMax(960, window.minimumSize().width());
         toggle->setChecked(true);
         QTRY_VERIFY(bar->isVisible());
+        settleStatusBarLayout(window);
         QTRY_VERIFY(window.minimumSize().width() <= target);
         window.resize(target, 800);
         QTRY_COMPARE(window.width(), target);
+        settleStatusBarLayout(window);
         QVERIFY(down->isVisible() && up->isVisible() && ip->isVisible()
             && dht->isVisible() && free->isVisible() && count->isVisible());
         QVERIFY(down->width() >= down->minimumSizeHint().width());
@@ -10387,10 +10417,17 @@ private slots:
         QVERIFY(ip->isVisible());
         QCOMPARE(ip->text(), QStringLiteral("External IPs: 192.0.2.10, 2001:db8::10"));
         QVERIFY(settings.value("Preferences/Behavior/ShowExternalIP").toBool());
-        QCoreApplication::processEvents();
+        // Mode transitions change preferred reservations. Measure them
+        // with enough space for every visible field and wait for layout.
+        window.resize(fullStatusBarWindowWidth(bar), 850);
+        settleStatusBarLayout(window);
+        QTRY_COMPARE(down->width(), down->sizeHint().width());
+        QTRY_COMPARE(up->width(), up->sizeHint().width());
+        settleStatusBarLayout(window);
         const int width = down->width();
         first.setStatusRates({{"dl_info_speed", 4096}, {"dl_info_data", 3145728}});
         QTRY_VERIFY_WITH_TIMEOUT(down->text().endsWith(locale.toString(3.0, 'f', 1) + " MiB)"), 6000);
+        settleStatusBarLayout(window);
         QCOMPARE(down->width(), width);
         // Do not reserve an entire invisible limit slot for unlimited
         // rates. Explicit limit-mode changes may reflow the layout once;
@@ -10399,15 +10436,18 @@ private slots:
         first.setStatusRates({{"dl_rate_limit", 0}, {"up_rate_limit", 8192}});
         QTRY_VERIFY_WITH_TIMEOUT(up->text().contains("["), 6000);
         QVERIFY(!down->text().contains("["));
+        settleStatusBarLayout(window);
+        QTRY_COMPARE(down->width(), down->sizeHint().width());
+        QTRY_COMPARE(up->width(), up->sizeHint().width());
         QVERIFY(down->width() < width);
         QVERIFY(up->width() > upWidth);
         QVERIFY(down->toolTip().contains("Unlimited"));
-        QCoreApplication::processEvents();
+        settleStatusBarLayout(window);
         const int compactDownWidth = down->width(), limitedUpWidth = up->width();
         const int downX = down->x(), upX = up->x();
         first.setStatusRates({{"dl_info_speed", 8192}, {"up_info_speed", 4096}});
         QTRY_VERIFY_WITH_TIMEOUT(down->text().startsWith(QStringLiteral("D: %1 KiB/s").arg(locale.toString(8.0, 'f', 1))), 6000);
-        QCoreApplication::processEvents();
+        settleStatusBarLayout(window);
         QCOMPARE(down->width(), compactDownWidth);
         QCOMPARE(up->width(), limitedUpWidth);
         QCOMPARE(down->x(), downX);

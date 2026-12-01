@@ -35,7 +35,31 @@ echo "CTest started: $(date -u +%FT%TZ)"
 # QtTest GUI workflows run offscreen and never access real Windows secrets.
 # Always emit the Qt GUI workflow output on Windows; Qt failures in an
 # offscreen test can otherwise appear as only "***Failed" in Actions logs.
-QT_QPA_PLATFORM=offscreen ctest --preset windows-ucrt --output-on-failure --verbose
+run_ctest() {
+  local result test_index test_name log
+  if QT_QPA_PLATFORM=offscreen ctest --preset windows-ucrt --output-on-failure --verbose "$@"; then
+    return 0
+  else
+    result=$?
+  fi
+  # Preserve the original CTest exit code, even when GUI stdout is absent.
+  if [[ -f "$build_root/Testing/Temporary/LastTestsFailed.log" ]]; then
+    while IFS=: read -r test_index test_name || [[ -n "$test_name" ]]; do
+      test_name=$(printf '%s' "$test_name" | tr -d '\015')
+      log="$build_root/Testing/qt-workflows/$test_name.txt"
+      if [[ -f "$log" ]]; then
+        echo "=== QtTest diagnostics: $test_name ==="
+        cat -- "$log" || true
+      fi
+    done < "$build_root/Testing/Temporary/LastTestsFailed.log"
+  fi
+  return "$result"
+}
+run_ctest
+# Optional CI stress check: until-fail stops on the first failed iteration.
+if [[ -n "${QBT_REMOTE_STATUS_STRESS_RUNS:-}" ]]; then
+  run_ctest -R '^remote_status_bar_workflow$' --no-tests=error --repeat "until-fail:$QBT_REMOTE_STATUS_STRESS_RUNS"
+fi
 
 echo "Deployment started: $(date -u +%FT%TZ)"
 test -f "$exe" || { echo "Windows executable not generated: $exe" >&2; exit 1; }

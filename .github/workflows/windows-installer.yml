@@ -101,10 +101,22 @@ jobs:
         env:
           CMAKE_CXX_COMPILER_LAUNCHER: ccache
           QBT_REMOTE_FAST_TEST_BUILD: "ON"
+          QBT_REMOTE_STATUS_STRESS_RUNS: "3"
         run: |
           ccache --zero-stats
           ccache --show-config
           bash packaging/windows/build-installer.sh
+
+      - name: Preserve failed CTest and QtTest diagnostics
+        if: failure() && steps.scope.outputs.audit_only != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-ctest-diagnostics-attempt-${{ github.run_attempt }}
+          path: |
+            build/windows-ucrt/Testing/Temporary/LastTest.log
+            build/windows-ucrt/Testing/Temporary/LastTestsFailed.log
+            build/windows-ucrt/Testing/qt-workflows/*.txt
+          if-no-files-found: warn
 
       - name: Compiler cache statistics
         if: always() && steps.scope.outputs.audit_only != 'true' && steps.toolchain.outcome == 'success'
