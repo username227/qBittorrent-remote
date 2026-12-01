@@ -1223,6 +1223,46 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual([s["version"] for s in review["application_samples"]],
                          ["4.1.0", "4.6.7", "5.0.0", "5.1.4"])
 
+    def test_native_add_manager_routing_matches_locked_releases(self):
+        lock = json.loads((ROOT / "releases.lock.json").read_text(encoding="utf-8"))
+        historical = json.loads((ROOT / "torrent-historical-downloader-review.json").read_text(encoding="utf-8"))
+        modern = json.loads((ROOT / "torrent-metadata-add-lifecycle-review.json").read_text(encoding="utf-8"))
+        review = json.loads((ROOT / "torrent-native-add-routing-review.json").read_text(encoding="utf-8"))
+        rows = review["releases"]
+        self.assertEqual([(r["version"], r["commit"]) for r in rows],
+                         [(r["version"], r["commit"]) for r in lock["releases"][50:]])
+        self.assertEqual([r["controller_blob"] for r in rows],
+                         [r["controller_blob"] for r in modern["releases"][50:]])
+        self.assertEqual([r["add_manager_blob"] for r in rows],
+                         [r["add_manager_blob"] for r in historical["releases"][50:]]
+                         + [r["manager_blob"] for r in modern["releases"][61:]])
+        self.assertEqual(review["counts"], {"releases": 18, "gui_blobs": 7,
+                         "application_blobs": 7, "gui_header_blobs": 3, "application_header_blobs": 3,
+                         "base_header_blobs": 6, "interface_blobs": 3,
+                         "api_header_blobs": 5, "api_controller_blobs": 5})
+        sources = {}
+        for kind, entries in review["sources"].items():
+            self.assertEqual(len(entries), review["counts"][kind + "_blobs"])
+            sources[kind] = {s["blob"]: s for s in entries}
+            self.assertEqual(set(sources[kind]), {r[kind + "_blob"] for r in rows})
+            for source in entries:
+                self.assertRegex(source["blob"], r"^[0-9a-f]{40}$")
+        for row in rows:
+            v = tuple(map(int, row["version"].split(".")))
+            gui = sources["gui"][row["gui_blob"]]
+            base = sources["base_header"][row["base_header_blob"]]
+            interface = sources["interface"][row["interface_blob"]]
+            self.assertFalse(base["virtual_add"])
+            self.assertEqual(interface["return_type"], "AddTorrentManager *")
+            self.assertEqual(base["release_returns_guard"], v >= (5, 0, 2))
+            self.assertEqual(bool(gui["rejected"]), v >= (5, 0, 2))
+            self.assertEqual(bool(gui["destructor"]), v >= (5, 1, 0))
+            self.assertEqual(bool(gui["pending"]), v >= (5, 2, 4))
+            self.assertEqual(bool(gui["dialog_reuse"]), v >= (5, 2, 4))
+            self.assertTrue(0 < gui["entry"] < gui["completion"] < gui["metadata"] < gui["process"] < gui["submit"])
+            app = sources["application"][row["application_blob"]]
+            self.assertTrue(0 < app["gui_submit"] < app["nox_submit"] < app["create"] < app["accessor"])
+
     def test_empty_4_1_0_live_evidence(self):
         evidence = json.loads((ROOT / "evidence/qbt-4.1.0-baseline.json").read_text(encoding="utf-8"))
         self.assertEqual(evidence["expected_daemon"], "4.1.0")
