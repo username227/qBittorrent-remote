@@ -10097,6 +10097,95 @@ private slots:
         }
     }
 
+    void statusBarAllowsHalfScreenWindowTiling()
+    {
+        DemoQbittorrentServer server(true);
+        server.setStatusRates({
+            {"dl_info_speed", 2048}, {"up_info_speed", 1024},
+            {"dl_rate_limit", 4096}, {"up_rate_limit", 8192},
+            {"dl_info_data", 1048576}, {"up_info_data", 2097152},
+            {"free_space_on_disk", 1024.0 * 1024 * 1024},
+            {"dht_nodes", 42}, {"last_external_address_v4", "192.0.2.10"},
+            {"last_external_address_v6", "2001:db8:1234:5678:90ab:cdef:1234:5678"}
+        });
+        server.setServerPreferences({{"dht", true}});
+        QVERIFY(server.start());
+        QTemporaryDir temp;
+        QVERIFY(temp.isValid());
+        QSettings settings(temp.filePath("status-tiling.ini"), QSettings::IniFormat);
+        settings.setValue("Preferences/Behavior/ShowServerFreeSpace", true);
+        settings.setValue("Preferences/Behavior/ShowExternalIP", true);
+        DemoCredentialVault vault;
+        MainWindow window(nullptr, &settings, &vault);
+        window.resize(1920, 850);
+        window.show();
+        openConnectDialog(window, server.url());
+        auto *bar = window.statusBar();
+        auto *down = bar->findChild<QLabel *>("remoteDownloadRate");
+        auto *up = bar->findChild<QLabel *>("remoteUploadRate");
+        auto *ip = bar->findChild<QLabel *>("remoteExternalIP");
+        auto *dht = bar->findChild<QLabel *>("remoteDhtNodes");
+        auto *free = bar->findChild<QLabel *>("remoteServerFreeSpace");
+        auto *count = bar->findChild<QLabel *>("visibleTorrentCount");
+        auto *toggle = window.findChild<QAction *>("actionShowStatusbar");
+        QVERIFY(down && up && ip && dht && free && count && toggle);
+        QTRY_VERIFY_WITH_TIMEOUT(down->text().contains("MiB") && up->text().contains("MiB")
+            && ip->text().contains("2001:db8") && dht->isVisible(), 6000);
+        QVERIFY(toggle->isChecked());
+        QVERIFY(free->isVisible() && ip->isVisible());
+        QCoreApplication::processEvents();
+
+        // At full width, the old reservation remains intact. Record the
+        // preferred widths independently of the platform's font metrics.
+        const int downWide = down->sizeHint().width();
+        const int upWide = up->sizeHint().width();
+        QVERIFY(down->minimumSizeHint().width() < downWide);
+        QVERIFY(up->minimumSizeHint().width() < upWide);
+        // The fully populated bar can need more than 1920 logical pixels
+        // with CI fonts/DPI. Compute a width from the actual visible
+        // children's preferred sizes, including space for the status message.
+        int wideWindowWidth = 256;
+        for (auto *widget : bar->findChildren<QWidget *>(QString(), Qt::FindDirectChildrenOnly))
+            if (!widget->isHidden())
+                wideWindowWidth += qMax(0, widget->sizeHint().width()) + 16;
+        wideWindowWidth = qMax(1920, wideWindowWidth);
+        window.resize(wideWindowWidth, 850);
+        QTRY_COMPARE(down->width(), downWide);
+        QTRY_COMPARE(up->width(), upWide);
+
+        // A window manager checks the native minimum size *before* tiling.
+        // This check catches hard constraints, unlike resize-only workarounds.
+        toggle->setChecked(false);
+        QTRY_VERIFY(bar->isHidden());
+        QCoreApplication::processEvents();
+        const int target = qMax(960, window.minimumSize().width());
+        toggle->setChecked(true);
+        QTRY_VERIFY(bar->isVisible());
+        QTRY_VERIFY(window.minimumSize().width() <= target);
+        window.resize(target, 800);
+        QTRY_COMPARE(window.width(), target);
+        QVERIFY(down->isVisible() && up->isVisible() && ip->isVisible()
+            && dht->isVisible() && free->isVisible() && count->isVisible());
+        QVERIFY(down->width() >= down->minimumSizeHint().width());
+        QVERIFY(up->width() >= up->minimumSizeHint().width());
+        QVERIFY(down->width() < downWide || up->width() < upWide);
+        QVERIFY(down->toolTip().contains("Session transferred"));
+        QVERIFY(up->toolTip().contains("Rate limit"));
+        QVERIFY(ip->toolTip().contains("2001:db8:1234:5678:90ab:cdef:1234:5678"));
+
+        // Shrinking the window never changes the underlying status values
+        // or stored visibility preferences. Expanding restores the full
+        // reservations without disconnecting or requiring a UI toggle.
+        const QString downText = down->text(), upText = up->text();
+        window.resize(wideWindowWidth, 850);
+        QTRY_COMPARE(down->width(), downWide);
+        QTRY_COMPARE(up->width(), upWide);
+        QCOMPARE(down->text(), downText);
+        QCOMPARE(up->text(), upText);
+        QVERIFY(settings.value("Preferences/Behavior/ShowExternalIP").toBool());
+        QVERIFY(settings.value("Preferences/Behavior/ShowServerFreeSpace").toBool());
+    }
+
     void nativeStatusBarShowsSelectedServerTotalsLimitsAndExternalAddresses()
     {
         DemoQbittorrentServer first(true), second(true);

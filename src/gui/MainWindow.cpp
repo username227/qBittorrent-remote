@@ -73,6 +73,7 @@
 #include <QHBoxLayout>
 #include <QIcon>
 #include <QLabel>
+#include <QPainter>
 #include <QLineEdit>
 #include <QMessageBox>
 #include <QPushButton>
@@ -97,6 +98,70 @@
 
 namespace
 {
+// A reservation is a preferred width, not a top-level window minimum.
+// QStatusBar's layout can shrink these fields before the window manager
+// attempts to tile the window; no resize-event workaround or WM-specific
+// behavior is needed. Keep full text for accessibility and tooltips.
+class StatusFieldLabel final : public QLabel
+{
+public:
+    using QLabel::QLabel;
+
+    void setReservedWidths(int preferred, int compact = 0)
+    {
+        if (m_preferredWidth == preferred && m_compactWidth == compact)
+            return;
+        m_preferredWidth = preferred;
+        m_compactWidth = compact;
+        setMaximumWidth(preferred);
+        updateGeometry();
+        update();
+    }
+
+    QSize sizeHint() const override
+    {
+        QSize hint = QLabel::sizeHint();
+        if (m_preferredWidth >= 0)
+            hint.setWidth(m_preferredWidth);
+        return hint;
+    }
+
+    QSize minimumSizeHint() const override
+    {
+        QSize hint = QLabel::minimumSizeHint();
+        hint.setWidth(m_compactWidth);
+        return hint;
+    }
+
+protected:
+    void paintEvent(QPaintEvent *event) override
+    {
+        const QRect area = contentsRect().adjusted(margin(), margin(), -margin(), -margin());
+        // Preserve QLabel's native selection and clipboard behavior for IP
+        // addresses. The complete address is also available in its tooltip.
+        if (textInteractionFlags() != Qt::NoTextInteraction
+            || fontMetrics().horizontalAdvance(text()) <= area.width())
+        {
+            QLabel::paintEvent(event);
+            return;
+        }
+
+        // At narrow widths, prioritize the current transfer rate over its
+        // optional limit and cumulative total. Other fields elide naturally.
+        const QString compact = property("compactStatusText").toString();
+        const QString display = fontMetrics().elidedText(
+            compact.isEmpty() ? text() : compact, Qt::ElideRight, qMax(0, area.width()));
+        QFrame::paintEvent(event);
+        QPainter painter(this);
+        style()->drawItemText(&painter, area, int(alignment()) | Qt::TextSingleLine,
+            palette(), isEnabled(), display, foregroundRole());
+    }
+
+private:
+    int m_preferredWidth = -1;
+    int m_compactWidth = 0;
+};
+
 // Application-wide policy: scrolling over a closed combo or numeric/date
 // editor must not change its value, even if that editor has keyboard focus.
 // Forward the complete wheel event to the nearest enclosing scroll area.
@@ -524,14 +589,14 @@ MainWindow::MainWindow(QWidget *parent, QSettings *settings,
     // Delimit the normal status message even when Qt clips it to make
     // room for the permanent server fields.
     separator("statusMessageSeparator");
-    m_externalIpLabel = new QLabel(tr("External IP: N/A"), m_ui->statusBar);
+    m_externalIpLabel = new StatusFieldLabel(tr("External IP: N/A"), m_ui->statusBar);
     m_externalIpLabel->setObjectName(QStringLiteral("remoteExternalIP"));
     m_externalIpLabel->setTextFormat(Qt::PlainText);
     m_externalIpLabel->setTextInteractionFlags(Qt::TextSelectableByMouse);
     m_externalIpLabel->setToolTip(tr("Last external addresses reported by the selected server, not this computer."));
     m_ui->statusBar->addPermanentWidget(m_externalIpLabel);
     m_externalIpSeparator = separator("externalIPSeparator");
-    m_dhtLabel = new QLabel(tr("DHT: —"), m_ui->statusBar);
+    m_dhtLabel = new StatusFieldLabel(tr("DHT: —"), m_ui->statusBar);
     m_dhtLabel->setObjectName(QStringLiteral("remoteDhtNodes"));
     m_dhtLabel->setToolTip(tr("DHT nodes reported by the selected server."));
     m_ui->statusBar->addPermanentWidget(m_dhtLabel);
@@ -563,20 +628,20 @@ MainWindow::MainWindow(QWidget *parent, QSettings *settings,
         updateTrayActionState();
     });
     separator("alternativeSpeedSeparator");
-    m_torrentCountLabel = new QLabel(tr("Torrents: —"), m_ui->statusBar);
+    m_torrentCountLabel = new StatusFieldLabel(tr("Torrents: —"), m_ui->statusBar);
     m_torrentCountLabel->setObjectName(QStringLiteral("visibleTorrentCount"));
     m_torrentCountLabel->setToolTip(tr("Torrents visible after all filters / total on the selected server"));
     m_ui->statusBar->addPermanentWidget(m_torrentCountLabel);
     separator("torrentCountSeparator");
-    m_downloadRateLabel = new QLabel(tr("D: —"), m_ui->statusBar);
+    m_downloadRateLabel = new StatusFieldLabel(tr("D: —"), m_ui->statusBar);
     m_downloadRateLabel->setObjectName(QStringLiteral("remoteDownloadRate"));
     m_ui->statusBar->addPermanentWidget(m_downloadRateLabel);
     separator("transferRateSeparator");
-    m_uploadRateLabel = new QLabel(tr("U: —"), m_ui->statusBar);
+    m_uploadRateLabel = new StatusFieldLabel(tr("U: —"), m_ui->statusBar);
     m_uploadRateLabel->setObjectName(QStringLiteral("remoteUploadRate"));
     m_ui->statusBar->addPermanentWidget(m_uploadRateLabel);
     m_freeSpaceSeparator = separator("freeSpaceSeparator");
-    m_serverFreeSpaceLabel = new QLabel(tr("Free: —"), m_ui->statusBar);
+    m_serverFreeSpaceLabel = new StatusFieldLabel(tr("Free: —"), m_ui->statusBar);
     m_serverFreeSpaceLabel->setObjectName(QStringLiteral("remoteServerFreeSpace"));
     m_serverFreeSpaceLabel->setToolTip(tr(
         "Free space on the selected server's default save drive, not this computer."));
@@ -1947,6 +2012,7 @@ void MainWindow::updateTorrentCount()
     if (!connection || !connection->connected || !connection->pane)
     {
         m_torrentCountLabel->setText(tr("Torrents: —"));
+        m_torrentCountLabel->setToolTip(tr("Torrents visible after all filters / total on the selected server"));
         return;
     }
     const auto *pane = connection->pane;
@@ -1955,6 +2021,8 @@ void MainWindow::updateTorrentCount()
     m_torrentCountLabel->setText(tr("Torrents: %1 / %2")
         .arg(pane->proxy()->rowCount())
         .arg(pane->model()->rowCount()));
+    m_torrentCountLabel->setToolTip(m_torrentCountLabel->text() + QLatin1Char('\n')
+        + tr("Torrents visible after all filters / total on the selected server"));
 }
 
 void MainWindow::applyLocalBehaviorPreferences()
@@ -2406,7 +2474,8 @@ void MainWindow::updateStatusBarFieldWidths()
                     pattern.arg(number + QLatin1Char(' ') + unit)));
         }
         // QLabel's own margins are normally zero; allow for its style/frame.
-        label->setFixedWidth(width + 2 * label->margin() + 2 * label->frameWidth() + 2);
+        static_cast<StatusFieldLabel *>(label)->setReservedWidths(
+            width + 2 * label->margin() + 2 * label->frameWidth() + 2);
         label->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
     };
     const QStringList speedUnits{QStringLiteral("B/s"), QStringLiteral("KiB/s"),
@@ -2436,11 +2505,12 @@ void MainWindow::updateStatusBarFieldWidths()
                 width = qMax(width, metrics.horizontalAdvance(prefix.arg(
                     locale.toString(digit * 1111.1, 'f', 1) + ' ' + unit)));
         width += 2 * label->margin() + 2 * label->frameWidth() + 2;
+        const int compactWidth = width;
         if (label->property("hasRateLimit").toBool())
             width += speedWidth + metrics.horizontalAdvance(QStringLiteral(" []")) + 4;
         if (label->property("hasTransferTotal").toBool())
             width += bytesWidth + metrics.horizontalAdvance(QStringLiteral(" ()")) + 4;
-        label->setFixedWidth(width);
+        static_cast<StatusFieldLabel *>(label)->setReservedWidths(width, compactWidth);
         label->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
     };
     reserveTransfer(m_downloadRateLabel, tr("D: %1"));
@@ -2448,7 +2518,7 @@ void MainWindow::updateStatusBarFieldWidths()
     if (m_dhtLabel)
     {
         const QFontMetrics metrics = m_dhtLabel->fontMetrics();
-        m_dhtLabel->setFixedWidth(qMax(metrics.horizontalAdvance(tr("DHT: %1 nodes").arg(locale.toString(999999))),
+        static_cast<StatusFieldLabel *>(m_dhtLabel)->setReservedWidths(qMax(metrics.horizontalAdvance(tr("DHT: %1 nodes").arg(locale.toString(999999))),
             metrics.horizontalAdvance(m_dhtLabel->text())) + 4);
     }
     reserve(m_serverFreeSpaceLabel, tr("Free: %1"),
@@ -2476,6 +2546,7 @@ void MainWindow::updateTransferRates(const ServerPane *pane)
             || label->property("hasTransferTotal").toBool() != hasTotal;
         label->setProperty("hasRateLimit", hasLimit);
         label->setProperty("hasTransferTotal", hasTotal);
+        label->setProperty("compactStatusText", base);
         label->setText(text);
         label->setToolTip(tr("Current transfer speed: %1\nRate limit: %2\nSession transferred: %3")
             .arg(base, hasLimit ? format(limit.toDouble(), true)
@@ -2493,6 +2564,8 @@ void MainWindow::updateTransferRates(const ServerPane *pane)
         && connection->dhtEnabled.isBool() && !connection->dhtEnabled.toBool();
     const bool showDht = knownNodes && !disabled;
     m_dhtLabel->setText(showDht ? tr("DHT: %1 nodes").arg(QLocale().toString(nodes.toInteger())) : tr("DHT: —"));
+    m_dhtLabel->setToolTip(m_dhtLabel->text() + QLatin1Char('\n')
+        + tr("DHT nodes reported by the selected server."));
     m_dhtLabel->setVisible(showDht);
     m_dhtSeparator->setVisible(showDht);
     // Only a change in visible fields warrants remeasurement; an ordinary
@@ -2534,6 +2607,8 @@ void MainWindow::updateServerFreeSpace()
     const auto connection = activeConnection();
     const bool connected = connection && connection->connected;
     m_serverFreeSpaceLabel->setText(connected ? connection->pane->freeSpaceText() : tr("Free: —"));
+    m_serverFreeSpaceLabel->setToolTip(m_serverFreeSpaceLabel->text() + QLatin1Char('\n')
+        + tr("Free space on the selected server\'s default save drive, not this computer."));
     if (!m_externalIpLabel) return;
     const auto state = connected ? connection->pane->serverState() : QJsonObject{};
     const QString ipv4 = state.value(QStringLiteral("last_external_address_v4")).toString();
@@ -2542,6 +2617,8 @@ void MainWindow::updateServerFreeSpace()
         : !ipv4.isEmpty() || !ipv6.isEmpty() ? tr("External IP: %1").arg(ipv4 + ipv6)
         : tr("External IP: N/A");
     m_externalIpLabel->setText(text);
+    m_externalIpLabel->setToolTip(text + QLatin1Char('\n')
+        + tr("Last external addresses reported by the selected server, not this computer."));
     const bool showIp = m_settings->value(QStringLiteral("Preferences/Behavior/ShowExternalIP"), false).toBool();
     m_externalIpLabel->setVisible(showIp);
     m_externalIpSeparator->setVisible(showIp);

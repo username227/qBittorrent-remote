@@ -374,6 +374,7 @@ if(BUILD_TESTING)
         corruptedOldToolbarSettingsRecoverOnce
         statusBarFieldsStayFixedDuringAuthenticatedRateUpdates
         nativeStatusBarShowsSelectedServerTotalsLimitsAndExternalAddresses
+        statusBarAllowsHalfScreenWindowTiling
     )
 
     add_remote_workflow_group(remote_completion_notification_workflow 90
