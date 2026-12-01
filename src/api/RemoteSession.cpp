@@ -19,10 +19,24 @@
 #include <memory>
 
 #include <algorithm>
+#include <cmath>
+#include <limits>
 #include <utility>
 
 namespace
 {
+// 4.1.0 uses these case-sensitive RSS keys and overwrites all four
+// on every preference write. Keep canonical names in the UI.
+const QMap<QString, QString> &legacyRssPreferenceKeys()
+{
+    static const QMap<QString, QString> keys{
+        {QStringLiteral("rss_refresh_interval"), QStringLiteral("RSSRefreshInterval")},
+        {QStringLiteral("rss_max_articles_per_feed"), QStringLiteral("RSSMaxArticlesPerFeed")},
+        {QStringLiteral("rss_processing_enabled"), QStringLiteral("RSSProcessingEnabled")},
+        {QStringLiteral("rss_auto_downloading_enabled"), QStringLiteral("RSSAutoDownloadingEnabled")}};
+    return keys;
+}
+
 // qBittorrent 5.2 changed editTracker's original URL parameter from
 // origUrl to url. Use the same request for every URL edit, including
 // private tracker replacement and rollback, and encode form values once.
@@ -741,6 +755,13 @@ void RemoteSession::requestPreferences(PreferencesResult received, PreferencesEr
 
 void RemoteSession::rotateWebUIAPIKey(PreferencesResult received, PreferencesError rejected)
 {
+    const auto feature = ServerCapabilities::Feature::WebUIApiKey;
+    if (m_capabilities.status(feature) != ServerCapabilities::Status::Supported)
+    {
+        if (rejected) rejected(m_capabilities.unavailableReason(feature));
+        else emit operationFailed(tr("Rotate server API key"), m_capabilities.unavailableReason(feature));
+        return;
+    }
     if (!m_connected || !m_address)
     {
         if (rejected) rejected(tr("The selected server is not connected."));
@@ -761,6 +782,13 @@ void RemoteSession::rotateWebUIAPIKey(PreferencesResult received, PreferencesErr
 
 void RemoteSession::deleteWebUIAPIKey(std::function<void()> accepted, PreferencesError rejected)
 {
+    const auto feature = ServerCapabilities::Feature::WebUIApiKey;
+    if (m_capabilities.status(feature) != ServerCapabilities::Status::Supported)
+    {
+        if (rejected) rejected(m_capabilities.unavailableReason(feature));
+        else emit operationFailed(tr("Delete server API key"), m_capabilities.unavailableReason(feature));
+        return;
+    }
     queueOperation(QStringLiteral("api/v2/app/deleteAPIKey"), {},
         QByteArrayLiteral("application/x-www-form-urlencoded"),
         tr("Delete server API key"), true, std::move(accepted), std::move(rejected), false);
@@ -1238,43 +1266,78 @@ void RemoteSession::setPreferences(const QJsonObject &changes,
             return;
         }
     }
-    // 4.1.0–4.3.0 unconditionally assign both automatic-tracker settings
-    // even for an unrelated sparse preference update. Preserve missing
-    // fields from a fresh authenticated read; refuse an incomplete snapshot.
+    // Preserve unconditionally overwritten historical settings in one
+    // authenticated read. This read/modify/write is not atomic against other clients.
+    QMap<QString, QJsonValue::Type> required;
     if (m_capabilities.legacyUnconditionalTrackerPreferences())
     {
-        const QString enabled = QStringLiteral("add_trackers_enabled");
-        const QString trackers = QStringLiteral("add_trackers");
-        const auto reject = [this, rejected](const QString &reason) {
-            if (rejected) rejected(reason);
-            else emit operationFailed(tr("Update server preferences"), reason);
-        };
-        if ((changes.contains(enabled) && !changes.value(enabled).isBool())
-            || (changes.contains(trackers) && !changes.value(trackers).isString()))
+        required.insert(QStringLiteral("add_trackers_enabled"), QJsonValue::Bool);
+        required.insert(QStringLiteral("add_trackers"), QJsonValue::String);
+    }
+    const bool legacyRss = m_capabilities.legacyUnconditionalRssPreferences();
+    if (legacyRss)
+    {
+        required.insert(QStringLiteral("rss_refresh_interval"), QJsonValue::Double);
+        required.insert(QStringLiteral("rss_max_articles_per_feed"), QJsonValue::Double);
+        required.insert(QStringLiteral("rss_processing_enabled"), QJsonValue::Bool);
+        required.insert(QStringLiteral("rss_auto_downloading_enabled"), QJsonValue::Bool);
+    }
+    const auto reject = [this, rejected](const QString &reason) {
+        if (rejected) rejected(reason);
+        else emit operationFailed(tr("Update server preferences"), reason);
+    };
+    const auto valid = [&required](const QString &key, const QJsonValue &value) {
+        if (value.type() != required.value(key)) return false;
+        if (!value.isDouble()) return true;
+        const double number = value.toDouble();
+        if (!std::isfinite(number) || number != std::floor(number)) return false;
+        if (key == QLatin1String("rss_refresh_interval"))
+            return number >= 0 && number <= std::numeric_limits<unsigned int>::max();
+        return number >= std::numeric_limits<int>::min() && number <= std::numeric_limits<int>::max();
+    };
+    if (legacyRss)
+        for (const auto &wireKey : legacyRssPreferenceKeys())
+            if (changes.contains(wireKey))
+            {
+                reject(tr("Use canonical RSS preference names; no preferences were changed."));
+                return;
+            }
+    bool missing = false;
+    for (auto it = required.constBegin(); it != required.constEnd(); ++it)
+    {
+        if (!changes.contains(it.key())) missing = true;
+        else if (!valid(it.key(), changes.value(it.key())))
         {
-            reject(tr("Invalid automatic tracker preferences."));
-            return;
-        }
-        if (!changes.contains(enabled) || !changes.contains(trackers))
-        {
-            requestPreferences([this, changes, enabled, trackers, accepted, rejected, reject](const QJsonObject &current) {
-                QJsonObject complete = changes;
-                for (const auto &key : {enabled, trackers})
-                    if (!complete.contains(key)) complete.insert(key, current.value(key));
-                if (!complete.value(enabled).isBool() || !complete.value(trackers).isString())
-                {
-                    reject(tr("Cannot preserve the server's automatic tracker settings. No preferences were changed."));
-                    return;
-                }
-                setPreferences(complete, accepted, rejected);
-            }, reject);
+            reject(tr("Invalid historical preference value. No preferences were changed."));
             return;
         }
     }
+    if (missing)
+    {
+        requestPreferences([this, changes, required, accepted, rejected, reject](const QJsonObject &current) {
+            QJsonObject complete = changes;
+            for (auto it = required.constBegin(); it != required.constEnd(); ++it)
+            {
+                if (complete.contains(it.key())) continue;
+                if (!current.contains(it.key()))
+                {
+                    reject(tr("Cannot preserve historical server preferences. No preferences were changed."));
+                    return;
+                }
+                complete.insert(it.key(), current.value(it.key()));
+            }
+            setPreferences(complete, accepted, rejected);
+        }, reject);
+        return;
+    }
+    QJsonObject wire = changes;
+    if (legacyRss)
+        for (auto it = legacyRssPreferenceKeys().constBegin(); it != legacyRssPreferenceKeys().constEnd(); ++it)
+            wire.insert(it.value(), wire.take(it.key()));
     // Form encoding must preserve literal '+', '&', '%' and Unicode
     // (especially future SMTP/proxy credentials), not interpret '+' as space.
     const QByteArray body = QByteArrayLiteral("json=") + QUrl::toPercentEncoding(
-        QString::fromUtf8(QJsonDocument(changes).toJson(QJsonDocument::Compact)));
+        QString::fromUtf8(QJsonDocument(wire).toJson(QJsonDocument::Compact)));
     const bool reportOperation = !accepted && !rejected;
     queueOperation(QStringLiteral("api/v2/app/setPreferences"),
         body,
@@ -1443,12 +1506,22 @@ void RemoteSession::pumpOperations()
                 }
                 else
                 {
+                    QJsonObject object = json.object();
                     if (operation.endpoint == QLatin1String("api/v2/app/preferences"))
-                        emit dhtPreferenceObserved(json.object().value(QStringLiteral("dht")));
+                    {
+                        if (m_capabilities.legacyUnconditionalRssPreferences())
+                            for (auto it = legacyRssPreferenceKeys().constBegin(); it != legacyRssPreferenceKeys().constEnd(); ++it)
+                            {
+                                object.remove(it.key());
+                                if (object.contains(it.value()))
+                                    object.insert(it.key(), object.take(it.value()));
+                            }
+                        emit dhtPreferenceObserved(object.value(QStringLiteral("dht")));
+                    }
                     if (operation.onJsonObject)
-                        operation.onJsonObject(json.object());
+                        operation.onJsonObject(object);
                     else if (operation.reportOperation)
-                        emit preferencesReceived(json.object());
+                        emit preferencesReceived(object);
                 }
             }
             else if (operation.detailsRequest)

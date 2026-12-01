@@ -350,6 +350,7 @@ if(BUILD_TESTING)
 
     add_remote_workflow_group(remote_compatibility_capabilities_workflow 90
         lockedReleaseCapabilityPolicy
+        historicalRssPreferencesAndApiKeyDispatch
         mixedHistoricalCapabilityDispatch
         historicalTorrentShareLimitWrites
     )

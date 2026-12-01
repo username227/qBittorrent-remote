@@ -1063,15 +1063,24 @@ void RemotePreferencesDialog::bindWebUIControls()
 
 void RemotePreferencesDialog::refreshWebUIControls()
 {
-    // A missing 5.3-only key is not an empty key on an older daemon.
+    // Key management was introduced in 5.2. Preserve visible controls,
+    // but never let a preference field alone authorize mutation.
+    using Caps = Remote::ServerCapabilities;
     const bool apiAvailable = remoteFieldAvailable("web_ui_api_key");
+    const bool canMutate = apiAvailable && m_remoteSession
+        && m_remoteSession->capabilities().status(Caps::Feature::WebUIApiKey) == Caps::Status::Supported;
     const bool hasKey = apiAvailable && !m_ui->textWebUIAPIKey->text().isEmpty();
-    m_ui->groupWebUIAPIKey->setVisible(apiAvailable);
+    const QString reason = m_remoteSession && m_remoteSession->capabilities().status(Caps::Feature::WebUIApiKey) != Caps::Status::Supported
+        ? m_remoteSession->capabilities().unavailableReason(Caps::Feature::WebUIApiKey)
+        : tr("The connected server has not supplied an API key preference.");
+    m_ui->groupWebUIAPIKey->setVisible(true);
+    m_ui->groupWebUIAPIKey->setToolTip(canMutate ? QString() : reason);
     m_ui->textWebUIAPIKey->setEnabled(hasKey);
     m_ui->btnWebUIAPIKeyCopy->setEnabled(hasKey && !m_remoteBusy);
-    m_ui->btnWebUIAPIKeyRotate->setEnabled(apiAvailable && !m_remoteBusy);
-    m_ui->btnWebUIAPIKeyRotate->setToolTip(hasKey ? tr("Rotate API key") : tr("Generate API key"));
-    m_ui->btnWebUIAPIKeyDelete->setEnabled(hasKey && !m_remoteBusy);
+    m_ui->btnWebUIAPIKeyRotate->setEnabled(canMutate && !m_remoteBusy);
+    m_ui->btnWebUIAPIKeyRotate->setToolTip(canMutate ? (hasKey ? tr("Rotate API key") : tr("Generate API key")) : reason);
+    m_ui->btnWebUIAPIKeyDelete->setEnabled(canMutate && hasKey && !m_remoteBusy);
+    m_ui->btnWebUIAPIKeyDelete->setToolTip(canMutate ? tr("Delete API key") : reason);
     m_ui->registerDNSBtn->setEnabled(m_ui->comboDNSService->isEnabled());
     m_ui->labelWebUISessionsCountLimit->setVisible(remoteFieldAvailable("web_ui_sessions_count_limit"));
     m_ui->spinBoxWebUISessionsCountLimit->setVisible(remoteFieldAvailable("web_ui_sessions_count_limit"));
@@ -1085,7 +1094,9 @@ void RemotePreferencesDialog::refreshWebUIControls()
 void RemotePreferencesDialog::changeWebUIAPIKey(bool remove)
 {
     if (m_remoteBusy || !m_remoteSession || !m_remoteSession->isConnected()
-        || !remoteFieldAvailable("web_ui_api_key")) return;
+        || !remoteFieldAvailable("web_ui_api_key")
+        || m_remoteSession->capabilities().status(Remote::ServerCapabilities::Feature::WebUIApiKey)
+            != Remote::ServerCapabilities::Status::Supported) return;
     const QString previous = m_ui->textWebUIAPIKey->text();
     if (remove && previous.isEmpty()) return;
     const QString title = remove ? tr("Delete API key")
@@ -1099,7 +1110,9 @@ void RemotePreferencesDialog::changeWebUIAPIKey(bool remove)
             QMessageBox::Yes | QMessageBox::No, QMessageBox::No) != QMessageBox::Yes)
         return;
     if (m_remoteBusy || !m_remoteSession || !m_remoteSession->isConnected()
-        || !remoteFieldAvailable("web_ui_api_key")) return;
+        || !remoteFieldAvailable("web_ui_api_key")
+        || m_remoteSession->capabilities().status(Remote::ServerCapabilities::Feature::WebUIApiKey)
+            != Remote::ServerCapabilities::Status::Supported) return;
     setRemoteBusy(true);
     const QPointer<RemotePreferencesDialog> dialog(this);
     // On ambiguous failure do not allow further mutations or copying a stale
