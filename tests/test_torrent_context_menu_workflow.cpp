@@ -72,6 +72,7 @@ private slots:
     void categoryTagsAutoManagementMatchUpstreamOrderAndSelection();
     void editTrackersFollowsRenameAndRespectsSelection();
     void remainingNativeContextActionsRespectSelectionAndModes();
+    void missingRemoteFlagsDisableContextActionsForWholeSelection();
 };
 
 void TorrentContextMenuWorkflowTest::contextMenuUsesNativeQbittorrentIcons()
@@ -1069,6 +1070,68 @@ void TorrentContextMenuWorkflowTest::remainingNativeContextActionsRespectSelecti
     QCOMPARE(action.size(), 1);
     QCOMPARE(action.first().at(0).value<ServerPane::TorrentContextAction>(),
              ServerPane::TorrentContextAction::TorrentOptions);
+}
+
+void TorrentContextMenuWorkflowTest::missingRemoteFlagsDisableContextActionsForWholeSelection()
+{
+    ServerPane pane;
+    pane.resize(1200, 740);
+    pane.applySync(payload(R"JSON({
+        "full_update":true,
+        "torrents":{
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa":{
+                "name":"Known", "state":"downloading", "progress":0.5,
+                "auto_tmm":false, "seq_dl":false, "f_l_piece_prio":false
+            },
+            "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb":{
+                "name":"Unknown", "state":"downloading", "progress":0.6,
+                "auto_tmm":null, "f_l_piece_prio":"false"
+            },
+            "cccccccccccccccccccccccccccccccccccccccc":{
+                "name":"Seed", "state":"uploading", "progress":1.0,
+                "auto_tmm":true
+            }
+        }
+    })JSON"));
+    pane.show();
+    auto *table = pane.table();
+    const auto known = indexForName(table, QStringLiteral("Known"));
+    const auto unknown = indexForName(table, QStringLiteral("Unknown"));
+    const auto seed = indexForName(table, QStringLiteral("Seed"));
+    QVERIFY(known.isValid() && unknown.isValid() && seed.isValid());
+    QSignalSpy mode(&pane, &ServerPane::torrentModeRequested);
+    QSignalSpy autoManagement(&pane, &ServerPane::torrentAutoManagementRequested);
+    QString error;
+    const auto inspect = [&](const QModelIndex &index, const QStringList &disabled) {
+        QTimer::singleShot(0, &pane, [&, disabled]() {
+            auto *menu = qobject_cast<QMenu *>(QApplication::activePopupWidget());
+            if (!menu) { error = QStringLiteral("Context menu did not open"); return; }
+            for (const auto &name : disabled)
+            {
+                auto *action = actionNamed(menu, name);
+                if (!action || action->isEnabled() || action->toolTip().isEmpty())
+                    error = QStringLiteral("Missing unavailable-state gating: ") + name;
+                else
+                    action->trigger();
+            }
+            menu->close();
+        });
+        return QMetaObject::invokeMethod(table, "customContextMenuRequested",
+            Qt::DirectConnection, Q_ARG(QPoint, table->visualRect(index).center()));
+    };
+    table->selectionModel()->select(known,
+        QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+    table->selectionModel()->select(unknown,
+        QItemSelectionModel::Select | QItemSelectionModel::Rows);
+    QVERIFY(inspect(known, {"torrentContextAutoManagement", "torrentContextSequentialDownload",
+        "torrentContextFirstLastPieces"}));
+    QVERIFY2(error.isEmpty(), qPrintable(error));
+    table->selectionModel()->select(seed,
+        QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+    QVERIFY(inspect(seed, {"torrentContextSuperSeeding"}));
+    QVERIFY2(error.isEmpty(), qPrintable(error));
+    QCOMPARE(mode.size(), 0);
+    QCOMPARE(autoManagement.size(), 0);
 }
 
 // Preserve QtTest's native QApplication and test setup for this suite.

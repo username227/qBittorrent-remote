@@ -3071,23 +3071,34 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
         const QStringList selected = selectedTorrentHashes();
         if (selected.isEmpty())
             return;
-        if (action == ServerPane::TorrentContextAction::SuperSeeding)
+        QString property;
+        switch (action)
         {
-            connection->session->setSuperSeeding(selected, enabled);
-            return;
+        case ServerPane::TorrentContextAction::SuperSeeding:
+            property = QStringLiteral("super_seeding"); break;
+        case ServerPane::TorrentContextAction::SequentialDownload:
+            property = QStringLiteral("seq_dl"); break;
+        case ServerPane::TorrentContextAction::FirstLastPieces:
+            property = QStringLiteral("f_l_piece_prio"); break;
+        default: return;
         }
-        const QString property = (action == ServerPane::TorrentContextAction::SequentialDownload)
-            ? QStringLiteral("seq_dl") : QStringLiteral("f_l_piece_prio");
-        if (action != ServerPane::TorrentContextAction::SequentialDownload
-            && action != ServerPane::TorrentContextAction::FirstLastPieces)
-            return;
+        // Sync may change while the menu is open. Validate the entire
+        // selection before applying either a setter or a stateful toggle.
         QStringList changed;
         const auto &torrents = connection->pane->model()->torrents();
         for (const QString &hash : selected)
         {
             const QJsonValue value = torrents.value(hash).value(property);
-            if (value.isBool() && value.toBool() != enabled)
+            if (!value.isBool())
+                return;
+            if (value.toBool() != enabled)
                 changed.append(hash);
+        }
+        if (action == ServerPane::TorrentContextAction::SuperSeeding)
+        {
+            if (!changed.isEmpty())
+                connection->session->setSuperSeeding(changed, enabled);
+            return;
         }
         if (!changed.isEmpty())
             connection->session->toggleTorrentMode(
@@ -3636,7 +3647,14 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
     connect(connection->pane, &ServerPane::torrentAutoManagementRequested, this,
         [this, session, selectedForContext, connection](bool enabled) {
             const QStringList hashes = selectedForContext();
-            if (hashes.isEmpty())
+            const auto allKnown = [&]() {
+                const auto &torrents = connection->pane->model()->torrents();
+                return !hashes.isEmpty() && std::all_of(hashes.cbegin(), hashes.cend(),
+                    [&torrents](const QString &hash) {
+                        return torrents.value(hash).value(QStringLiteral("auto_tmm")).isBool();
+                    });
+            };
+            if (!allKnown())
                 return;
             if (enabled)
             {
@@ -3663,7 +3681,7 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
                 // A connection or selection may have changed during a modal
                 // dialog; never apply a stale command to another server.
                 if (warning.clickedButton() != enable
-                    || selectedForContext() != hashes)
+                    || selectedForContext() != hashes || !allKnown())
                     return;
             }
             session->setTorrentAutoManagement(hashes, enabled);

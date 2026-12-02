@@ -16409,8 +16409,12 @@ private slots:
     void automaticTorrentManagementRequiresUserConsent()
     {
         DemoQbittorrentServer server(true);
-        server.enableTorrentSyncDemo();
-        server.keepDemoTorrents();
+        const QString hash = QStringLiteral("0123456789abcdef0123456789abcdef01234567");
+        QJsonObject torrent{{"name", "Demo Linux ISO"}, {"state", "downloading"}, {"progress", 0.25}};
+        const auto publish = [&]() {
+            server.setSidebarSnapshot(QJsonObject{{"torrents", QJsonObject{{hash, torrent}}}});
+        };
+        publish();
         QVERIFY(server.start());
 
         QTemporaryDir temp;
@@ -16426,6 +16430,25 @@ private slots:
         auto *pane = window.findChild<ServerPane *>();
         QVERIFY(pane);
         QTRY_COMPARE_WITH_TIMEOUT(pane->table()->model()->rowCount(), 1, 6000);
+        pane->table()->selectRow(0);
+
+        // Unknown state must also be rejected by alternate dispatch, not
+        // just by the disabled context-menu action. Disabling cannot open a
+        // modal, so exercise that path before supplying a valid boolean.
+        QVERIFY(!pane->model()->torrents().value(hash).value("auto_tmm").isBool());
+        QVERIFY(QMetaObject::invokeMethod(
+            pane, "torrentAutoManagementRequested", Qt::DirectConnection,
+            Q_ARG(bool, false)));
+        // Wait for a subsequent authenticated poll before inspecting the
+        // request log, rather than testing immediately after a queued write.
+        const int polls = server.syncRequests();
+        QTRY_VERIFY_WITH_TIMEOUT(server.syncRequests() > polls, 6000);
+        QCOMPARE(server.commandsFor("/api/v2/torrents/setAutoManagement"), 0);
+
+        // An explicit false is distinct from the earlier missing state.
+        torrent.insert("auto_tmm", false);
+        publish();
+        QTRY_VERIFY_WITH_TIMEOUT(pane->model()->torrents().value(hash).value("auto_tmm").isBool(), 6000);
         pane->table()->selectRow(0);
 
         // Cancel is the safe default. No server command may be sent.

@@ -1091,6 +1091,12 @@ void ServerPane::showTorrentContextMenu(const QPoint &position)
         });
     }
 
+    const auto allKnownFlags = [&torrents](const QString &field) {
+        return std::all_of(torrents.cbegin(), torrents.cend(),
+            [&field](const SelectedTorrent &t) { return t.record.value(field).isBool(); });
+    };
+    const QString unavailableFlag = tr("The server has not reported this setting for every selected torrent.");
+    const bool autoKnown = allKnownFlags(QStringLiteral("auto_tmm"));
     const bool allAuto = std::all_of(torrents.cbegin(), torrents.cend(),
         [](const SelectedTorrent &t) {
             return t.record.value(QStringLiteral("auto_tmm")).toBool();
@@ -1098,8 +1104,11 @@ void ServerPane::showTorrentContextMenu(const QPoint &position)
     QAction *autoTMM = menu.addAction(tr("Automatic Torrent Management"));
     autoTMM->setObjectName(QStringLiteral("torrentContextAutoManagement"));
     autoTMM->setCheckable(true);
-    autoTMM->setChecked(allAuto);
-    if (!allAuto && std::any_of(torrents.cbegin(), torrents.cend(),
+    autoTMM->setChecked(autoKnown && allAuto);
+    autoTMM->setEnabled(autoKnown);
+    if (!autoKnown)
+        autoTMM->setToolTip(unavailableFlag);
+    else if (!allAuto && std::any_of(torrents.cbegin(), torrents.cend(),
         [](const SelectedTorrent &t) {
             return t.record.value(QStringLiteral("auto_tmm")).toBool();
         }))
@@ -1128,7 +1137,10 @@ void ServerPane::showTorrentContextMenu(const QPoint &position)
         QAction *super = menu.addAction(tr("Super seeding mode"));
         super->setObjectName(QStringLiteral("torrentContextSuperSeeding"));
         super->setCheckable(true);
-        super->setChecked(allSuper);
+        const bool superKnown = allKnownFlags(QStringLiteral("super_seeding"));
+        super->setChecked(superKnown && allSuper);
+        super->setEnabled(superKnown);
+        if (!superKnown) super->setToolTip(unavailableFlag);
         connect(super, &QAction::triggered, this, [this, allSuper]() {
             emit torrentModeRequested(TorrentContextAction::SuperSeeding, !allSuper);
         });
@@ -1140,7 +1152,7 @@ void ServerPane::showTorrentContextMenu(const QPoint &position)
         });
     if (anyIncomplete)
     {
-        const auto modeItem = [this, &menu, &torrents](
+        const auto modeItem = [this, &menu, &torrents, &allKnownFlags, &unavailableFlag](
             const QString &label, const QString &objectName,
             const QString &field, TorrentContextAction action) {
             const bool allEnabled = std::all_of(torrents.cbegin(), torrents.cend(),
@@ -1150,7 +1162,10 @@ void ServerPane::showTorrentContextMenu(const QPoint &position)
             QAction *item = menu.addAction(label);
             item->setObjectName(objectName);
             item->setCheckable(true);
-            item->setChecked(allEnabled);
+            const bool known = allKnownFlags(field);
+            item->setChecked(known && allEnabled);
+            item->setEnabled(known);
+            if (!known) item->setToolTip(unavailableFlag);
             connect(item, &QAction::triggered, this, [this, action, allEnabled]() {
                 emit torrentModeRequested(action, !allEnabled);
             });
