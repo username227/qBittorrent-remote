@@ -307,6 +307,9 @@ if(BUILD_TESTING)
     # Keep the shared authenticated HTTP fixture and its independent
     # logical groups; a stalled dialog must not block other groups.
     set(remote_workflow_methods "")
+    # GUI QtTest processes on Windows do not always forward their console
+    # output to CTest. Each independent group also writes a durable log.
+    file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/Testing/qt-workflows")
     function(add_remote_workflow_group name timeout)
         foreach(method IN LISTS ARGN)
             if(method IN_LIST remote_workflow_methods)
@@ -315,7 +318,8 @@ if(BUILD_TESTING)
             list(APPEND remote_workflow_methods "${method}")
         endforeach()
         set(remote_workflow_methods "${remote_workflow_methods}" PARENT_SCOPE)
-        add_test(NAME ${name} COMMAND qbittorrent_remote_tests connection ${ARGN})
+        add_test(NAME ${name} COMMAND qbittorrent_remote_tests connection ${ARGN}
+            -o "-,txt" -o "${CMAKE_CURRENT_BINARY_DIR}/Testing/qt-workflows/${name}.txt,txt")
         set_tests_properties(${name} PROPERTIES
             TIMEOUT ${timeout}
             LABELS "remote;functional"
@@ -369,11 +373,14 @@ if(BUILD_TESTING)
         optionalTabCloseButtonsAndServerOrderStaySynchronized
     )
 
-    add_remote_workflow_group(remote_tray_and_status_workflow 60
+    add_remote_workflow_group(remote_tray_workflow 60
         nativeTrayMenuControlsRemoteSessionAndSpeedLimitsWhileHidden
         nativeTrayMenuTracksTheSelectedServerWithoutCrossServerCommands
         toolbarAndStatusbarRemainEnabledAfterHiddenWindowExit
         corruptedOldToolbarSettingsRecoverOnce
+    )
+
+    add_remote_workflow_group(remote_status_bar_workflow 60
         statusBarFieldsStayFixedDuringAuthenticatedRateUpdates
         nativeStatusBarShowsSelectedServerTotalsLimitsAndExternalAddresses
         statusBarAllowsHalfScreenWindowTiling
