@@ -16406,6 +16406,87 @@ private slots:
     }
 
 
+    void doubleClickRequiresKnownTorrentProgressAndState_data()
+    {
+        QTest::addColumn<bool>("legacy");
+        QTest::newRow("4.1.0") << true;
+        QTest::newRow("5.3.1") << false;
+    }
+
+    void doubleClickRequiresKnownTorrentProgressAndState()
+    {
+        QFETCH(bool, legacy);
+        DemoQbittorrentServer server(true);
+        if (legacy) server.setCapabilityProfile(DemoQbittorrentServer::CapabilityProfile::V410);
+        else
+        {
+            server.enableModernResponses();
+            server.setReportedVersions("v5.3.1", "2.16.2");
+        }
+        const QString hash(40, QLatin1Char('a'));
+        QJsonObject torrent{{"name", "Double-click target"}, {"state", "downloading"}};
+        const auto publish = [&]() {
+            server.setSidebarSnapshot(QJsonObject{{"torrents", QJsonObject{{hash, torrent}}}});
+        };
+        publish();
+        QVERIFY(server.start());
+        QTemporaryDir temp;
+        QVERIFY(temp.isValid());
+        QSettings settings(temp.filePath("double-click.ini"), QSettings::IniFormat);
+        settings.setValue("Preferences/Advanced/RefreshInterval", 200);
+        settings.setValue("Preferences/Behavior/DoubleClickDownloading", "toggle");
+        settings.setValue("Preferences/Behavior/DoubleClickCompleted", "toggle");
+        DemoCredentialVault vault;
+        MainWindow window(nullptr, &settings, &vault);
+        window.show();
+        openConnectDialog(window, server.url());
+        auto *pane = window.findChild<ServerPane *>();
+        QVERIFY(pane);
+        auto *table = pane->table();
+        QTRY_COMPARE_WITH_TIMEOUT(table->model()->rowCount(), 1, 6000);
+        const QByteArray stop = legacy ? "/api/v2/torrents/pause" : "/api/v2/torrents/stop";
+        const QByteArray start = legacy ? "/api/v2/torrents/resume" : "/api/v2/torrents/start";
+        const auto click = [&]() {
+            table->selectRow(0);
+            return QMetaObject::invokeMethod(table, "doubleClicked", Qt::DirectConnection,
+                Q_ARG(QModelIndex, table->model()->index(0, 0)));
+        };
+        // Missing progress, then malformed progress, then an unknown state.
+        for (int stage = 0; stage < 3; ++stage)
+        {
+            if (stage == 1) torrent.insert("progress", "0.5");
+            if (stage == 2)
+            {
+                torrent.insert("progress", 0.5);
+                torrent.insert("state", "unknown");
+            }
+            publish();
+            QTRY_COMPARE_WITH_TIMEOUT(pane->model()->torrents().value(hash).value("progress"),
+                torrent.value("progress"), 6000);
+            QTRY_COMPARE_WITH_TIMEOUT(pane->model()->torrents().value(hash).value("state"),
+                torrent.value("state"), 6000);
+            QVERIFY(click());
+            const int polls = server.syncRequests();
+            QTRY_VERIFY_WITH_TIMEOUT(server.syncRequests() > polls, 6000);
+            QCOMPARE(server.commandsFor(stop), 0);
+            QCOMPARE(server.commandsFor(start), 0);
+        }
+        torrent.insert("state", "downloading");
+        publish();
+        QTRY_COMPARE_WITH_TIMEOUT(pane->model()->torrents().value(hash).value("state").toString(),
+            QStringLiteral("downloading"), 6000);
+        QVERIFY(click());
+        QTRY_COMPARE_WITH_TIMEOUT(server.commandsFor(stop), 1, 6000);
+        QTRY_COMPARE_WITH_TIMEOUT(pane->model()->torrents().value(hash).value("state").toString(),
+            legacy ? QStringLiteral("pausedUP") : QStringLiteral("stoppedUP"), 6000);
+        QVERIFY(click());
+        QTRY_COMPARE_WITH_TIMEOUT(server.commandsFor(start), 1, 6000);
+        const QUrlQuery form(QString::fromUtf8(server.lastCommandBody(start)));
+        QCOMPARE(form.queryItemValue("hashes"), hash);
+        QCOMPARE(server.commandsFor(legacy ? "/api/v2/torrents/start" : "/api/v2/torrents/resume"), 0);
+        QCOMPARE(server.commandsFor(legacy ? "/api/v2/torrents/stop" : "/api/v2/torrents/pause"), 0);
+    }
+
     void automaticTorrentManagementRequiresUserConsent()
     {
         DemoQbittorrentServer server(true);
