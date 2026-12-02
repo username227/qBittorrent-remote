@@ -451,6 +451,7 @@ if(BUILD_TESTING)
         userRenamesSelectedTorrentThroughActualContextMenuAndDialog
         realTorrentActionsUseAuthenticatedServerApis
         automaticTorrentManagementRequiresUserConsent
+        doubleClickRequiresKnownTorrentProgressAndState
     )
 
     add_remote_workflow_group(remote_tracker_workflow 60

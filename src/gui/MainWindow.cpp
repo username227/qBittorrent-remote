@@ -3002,7 +3002,15 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
             .value(selected.first());
         if (torrent.isEmpty())
             return;
-        const bool complete = torrent.value(QStringLiteral("progress")).toDouble() >= 1.0;
+        // The clicked row must still be the selected torrent. Missing
+        // progress cannot select one of the two configured double-click actions.
+        const auto source = connection->pane->proxy()->mapToSource(index);
+        if (!source.isValid() || connection->pane->model()->hashForRow(source.row()) != selected.first())
+            return;
+        const auto progress = torrent.value(QStringLiteral("progress"));
+        if (!progress.isDouble() || !(progress.toDouble() >= 0.0 && progress.toDouble() <= 1.0))
+            return;
+        const bool complete = progress.toDouble() >= 1.0;
         const QString key = complete
             ? QStringLiteral("Preferences/Behavior/DoubleClickCompleted")
             : QStringLiteral("Preferences/Behavior/DoubleClickDownloading");
@@ -3016,8 +3024,24 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
         else if (action == QLatin1String("toggle"))
         {
             const QString state = torrent.value(QStringLiteral("state")).toString();
-            const bool stopped = state.startsWith(QLatin1String("stopped"))
-                || state.startsWith(QLatin1String("paused"));
+            // Unlike an explicit Start or Stop, a toggle needs a known
+            // current state. Do not treat missing or future states as running.
+            static const QSet<QString> stoppedStates{
+                QStringLiteral("pausedDL"), QStringLiteral("pausedUP"),
+                QStringLiteral("stoppedDL"), QStringLiteral("stoppedUP")};
+            static const QSet<QString> runningStates{
+                QStringLiteral("downloading"), QStringLiteral("uploading"),
+                QStringLiteral("metaDL"), QStringLiteral("forcedMetaDL"),
+                QStringLiteral("forcedDL"), QStringLiteral("forcedUP"),
+                QStringLiteral("stalledDL"), QStringLiteral("stalledUP"),
+                QStringLiteral("queuedDL"), QStringLiteral("queuedUP"),
+                QStringLiteral("allocating"), QStringLiteral("queuedForChecking"),
+                QStringLiteral("checkingDL"), QStringLiteral("checkingUP"),
+                QStringLiteral("checkingResumeData"), QStringLiteral("moving"),
+                QStringLiteral("error"), QStringLiteral("missingFiles")};
+            const bool stopped = stoppedStates.contains(state);
+            if (!stopped && !runningStates.contains(state))
+                return;
             connection->session->commandTorrents(
                 stopped ? Remote::RemoteSession::TorrentCommand::Start
                         : Remote::RemoteSession::TorrentCommand::Stop, selected);
