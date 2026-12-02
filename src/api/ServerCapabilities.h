@@ -72,6 +72,9 @@ public:
     { return sinceDaemon(5, 0, 0) == Status::Unsupported; }
     bool legacyExistingLocationOnly() const noexcept
     { return sinceDaemon(4, 1, 2) == Status::Unsupported; }
+    // Older controllers trim category names on assign/create/edit/add.
+    bool categoryNameRoundTrips(const QString &name) const
+    { return name == name.trimmed() || sinceDaemon(4, 2, 2) == Status::Supported; }
     bool categoryEditReplacesPaths() const noexcept
     { return sinceDaemon(5, 3, 0) == Status::Unsupported; }
     bool legacySingleFilePriority() const noexcept
