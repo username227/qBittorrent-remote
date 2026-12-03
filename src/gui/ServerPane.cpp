@@ -1074,7 +1074,8 @@ void ServerPane::showTorrentContextMenu(const QPoint &position)
             torrents.cbegin(), torrents.cend(), [&tag](const SelectedTorrent &t) {
                 const QStringList selectedTags = t.record.value(QStringLiteral("tags"))
                     .toString().split(QLatin1Char(','), Qt::SkipEmptyParts);
-                return selectedTags.contains(tag);
+                return std::any_of(selectedTags.cbegin(), selectedTags.cend(),
+                    [&tag](const QString &value) { return value.trimmed() == tag; });
             }));
         QString display = tag;
         display.replace(QLatin1Char('&'), QStringLiteral("&&"));

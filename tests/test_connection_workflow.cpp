@@ -3503,6 +3503,7 @@ private slots:
         QTest::newRow("4.1.1") << QString("4.1.1") << QString("2.0.1") << true << false;
         QTest::newRow("4.1.2") << QString("4.1.2") << QString("2.0.2") << true << false;
         QTest::newRow("4.1.3") << QString("4.1.3") << QString("2.1.0") << false << false;
+        QTest::newRow("4.3.9") << QString("4.3.9") << QString("2.8.2") << false << false;
         QTest::newRow("4.4.0") << QString("4.4.0") << QString("2.8.4") << false << false;
         QTest::newRow("5.1.4") << QString("5.1.4") << QString("2.11.4") << false << false;
         QTest::newRow("5.2.0") << QString("5.2.0") << QString("2.15.1") << false << true;
@@ -3529,7 +3530,10 @@ private slots:
         server.setCompletionSnapshot({
             {"categories", categories({"Music", "Empty category"})},
             {"torrents", QJsonObject{{hash, QJsonObject{{"name", "Test torrent"},
-                {"state", "uploading"}, {"progress", 1}, {"category", "Music"}}}}},
+                {"state", "uploading"}, {"progress", 1}, {"category", "Music"},
+                {"tags", version == "4.3.9" || version == "5.3.1" ? QString("Second Test, Legacy Test") : QString()}}}}},
+            {"tags", version == "4.3.9" || version == "5.3.1"
+                ? QJsonArray{"Second Test", "Legacy Test"} : QJsonArray{}},
             {"server_state", QJsonObject{{"queueing", false}, {"dl_info_speed", 0}}}
         });
         QVERIFY(server.start());
@@ -3628,6 +3632,68 @@ private slots:
             QVERIFY(QMetaObject::invokeMethod(table, "customContextMenuRequested", Qt::DirectConnection,
                 Q_ARG(QPoint, table->visualRect(row).center())));
             QVERIFY(inspected);
+        }
+
+        // The server serializes multiple tag memberships with a comma and
+        // space. The second tag must be checked and removed, not re-added.
+        // Exercise the authenticated GUI workflow on both historical and
+        // modern protocol fixtures, including the subsequent sync update.
+        if (version == "4.3.9" || version == "5.3.1")
+        {
+            auto *table = pane->table();
+            QTRY_VERIFY_WITH_TIMEOUT(pane->tagDefinitions().contains("Legacy Test")
+                && pane->tagDefinitions().contains("Second Test"), 6000);
+            table->selectRow(0);
+            const auto toggleLegacy = [&](bool expectedChecked) {
+                bool inspected = false;
+                QTimer watchdog;
+                watchdog.setSingleShot(true);
+                connect(&watchdog, &QTimer::timeout, &window, [] {
+                    if (auto *popup = QApplication::activePopupWidget()) popup->close();
+                });
+                watchdog.start(5000);
+                QTimer::singleShot(0, &window, [&] {
+                    auto *menu = qobject_cast<QMenu *>(QApplication::activePopupWidget());
+                    if (!menu) return;
+                    const auto close = qScopeGuard([menu] { menu->close(); });
+                    auto *tags = menu->findChild<QMenu *>("torrentContextTagsMenu");
+                    QVERIFY(tags && tags->menuAction()->isEnabled());
+                    QAction *legacy = nullptr;
+                    QAction *second = nullptr;
+                    for (auto *action : tags->actions())
+                    {
+                        if (action->data().toString() == "Legacy Test") legacy = action;
+                        if (action->data().toString() == "Second Test") second = action;
+                    }
+                    QVERIFY(legacy && second && legacy->isEnabled());
+                    QCOMPARE(legacy->isChecked(), expectedChecked);
+                    QVERIFY(second->isChecked());
+                    legacy->trigger();
+                    inspected = true;
+                });
+                const QModelIndex row = table->model()->index(0, 0);
+                QVERIFY(QMetaObject::invokeMethod(table, "customContextMenuRequested", Qt::DirectConnection,
+                    Q_ARG(QPoint, table->visualRect(row).center())));
+                QVERIFY(inspected);
+            };
+            toggleLegacy(true);
+            QTRY_COMPARE_WITH_TIMEOUT(server.commandsFor("/api/v2/torrents/removeTags"), 1, 6000);
+            QCOMPARE(server.commandsFor("/api/v2/torrents/addTags"), 0);
+            QUrlQuery submitted(QString::fromUtf8(server.lastCommandBody("/api/v2/torrents/removeTags")));
+            QCOMPARE(submitted.queryItemValue("hashes"), hash);
+            QCOMPARE(submitted.queryItemValue("tags", QUrl::FullyDecoded), QString("Legacy Test"));
+            // Simulate the server's resulting incremental sync, keeping the
+            // other membership and the global definitions unchanged.
+            server.queueCompletionPatch({{"torrents", QJsonObject{{hash,
+                QJsonObject{{"tags", "Second Test"}}}}}});
+            QTRY_COMPARE_WITH_TIMEOUT(pane->model()->torrents().value(hash)
+                .value("tags").toString(), QString("Second Test"), 6000);
+            toggleLegacy(false);
+            QTRY_COMPARE_WITH_TIMEOUT(server.commandsFor("/api/v2/torrents/addTags"), 1, 6000);
+            QCOMPARE(server.commandsFor("/api/v2/torrents/removeTags"), 1);
+            submitted = QUrlQuery(QString::fromUtf8(server.lastCommandBody("/api/v2/torrents/addTags")));
+            QCOMPARE(submitted.queryItemValue("hashes"), hash);
+            QCOMPARE(submitted.queryItemValue("tags", QUrl::FullyDecoded), QString("Legacy Test"));
         }
 
         // Exercise the real menu: the server with replacement-style edits
