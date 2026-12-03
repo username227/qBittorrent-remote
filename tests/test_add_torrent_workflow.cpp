@@ -7,6 +7,7 @@
 #include <QApplication>
 #include <QCheckBox>
 #include <QComboBox>
+#include <QCryptographicHash>
 #include <QDialogButtonBox>
 #include <QDir>
 #include <QFile>
@@ -263,8 +264,16 @@ private slots:
             QStringLiteral("remoteSavePath"))->currentText().isEmpty());
     }
 
+    void switchingConnectedServersAlwaysClearsTargetSpecificFields_data()
+    {
+        QTest::addColumn<bool>("remembered");
+        QTest::newRow("no-remembered-paths") << false;
+        QTest::newRow("distinct-remembered-paths") << true;
+    }
+
     void switchingConnectedServersAlwaysClearsTargetSpecificFields()
     {
+        QFETCH(bool, remembered);
         QTemporaryDir temp;
         QVERIFY(temp.isValid());
         QSettings settings(temp.filePath(QStringLiteral("config.ini")), QSettings::IniFormat);
@@ -283,6 +292,18 @@ private slots:
         Remote::PathMappingStore mapping(settings);
         QVERIFY(mapping.replace(a.id, {{mountA, QStringLiteral("/srv/a")}}));
         QVERIFY(mapping.replace(b.id, {{mountB, QStringLiteral("/srv/b")}}));
+        const auto key = [](const QString &id) {
+            return QStringLiteral("AddTorrent/LastRemoteSavePath/")
+                + QString::fromLatin1(QCryptographicHash::hash(id.toUtf8(),
+                    QCryptographicHash::Sha256).toHex());
+        };
+        const QString pathA = remembered ? QStringLiteral("/srv/a/Last") : QString();
+        const QString pathB = remembered ? QStringLiteral("/srv/b/Last") : QString();
+        if (remembered)
+        {
+            settings.setValue(key(a.id), pathA);
+            settings.setValue(key(b.id), pathB);
+        }
         QSet<QString> connected {a.id, b.id};
         const QByteArray metadata("d4:infod6:lengthi123e4:name7:exampleee");
         RemoteAddTorrentDialog dialog(settings, a,
@@ -307,6 +328,8 @@ private slots:
         auto *downloadGroup = dialog.findChild<QGroupBox *>(
             QStringLiteral("groupBoxDownloadPath"));
         QVERIFY(save && incomplete && category && tags && remember && downloadGroup);
+        QCOMPARE(save->currentText(), pathA);
+        QCOMPARE(remember->isChecked(), remembered);
         QVERIFY(dialog.setLocalSaveDirectory(mountA + QStringLiteral("/Music")));
         QVERIFY(dialog.setLocalIncompleteDirectory(mountA + QStringLiteral("/Tmp")));
         category->setEditText(QStringLiteral("music-a"));
@@ -315,11 +338,12 @@ private slots:
 
         selector->setCurrentIndex(1);
         QCOMPARE(dialog.selectedServerId(), b.id);
-        QVERIFY(save->currentText().isEmpty());
+        QCOMPARE(save->currentText(), pathB);
+        QCOMPARE(dialog.options().savePath, pathB);
         QVERIFY(incomplete->currentText().isEmpty());
         QVERIFY(category->currentText().isEmpty());
         QVERIFY(tags->text().isEmpty());
-        QVERIFY(!remember->isChecked());
+        QCOMPARE(remember->isChecked(), remembered);
         QVERIFY(!downloadGroup->isChecked());
         QVERIFY(!dialog.setLocalSaveDirectory(mountA + QStringLiteral("/Music")));
         QVERIFY(dialog.setLocalSaveDirectory(mountB + QStringLiteral("/Films")));
@@ -329,13 +353,15 @@ private slots:
 
         selector->setCurrentIndex(0);
         QCOMPARE(dialog.selectedServerId(), a.id);
-        QVERIFY(save->currentText().isEmpty());
+        QCOMPARE(save->currentText(), pathA);
+        QCOMPARE(remember->isChecked(), remembered);
         QVERIFY(incomplete->currentText().isEmpty());
         QVERIFY(category->currentText().isEmpty());
         QVERIFY(tags->text().isEmpty());
-        QVERIFY(dialog.options().savePath.isEmpty()); // server default is valid
+        QCOMPARE(dialog.options().savePath, pathA);
         selector->setCurrentIndex(1);
-        QVERIFY(save->currentText().isEmpty()); // no draft restored on return
+        QCOMPARE(save->currentText(), pathB); // accepted path, not draft
+        QCOMPARE(remember->isChecked(), remembered);
         QVERIFY(category->currentText().isEmpty());
         QVERIFY(tags->text().isEmpty());
 
@@ -354,7 +380,9 @@ private slots:
         buttons->button(QDialogButtonBox::Ok)->click();
         QCOMPARE(dialog.result(), int(QDialog::Accepted));
         QCOMPARE(dialog.selectedServerId(), a.id);
-        QVERIFY(dialog.options().savePath.isEmpty());
+        QCOMPARE(dialog.options().savePath, pathA);
+        QCOMPARE(settings.value(key(a.id)).toString(), pathA);
+        QCOMPARE(settings.value(key(b.id)).toString(), pathB);
     }
 
     void largeFontReflowsCrowdedNativeCheckboxesWithoutRestrictingFont()

@@ -81,6 +81,7 @@ private:
     QString savedPathKey() const;
     QString pathHistoryKey(bool incomplete) const;
     void populatePathChoices();
+    void restoreRememberedSavePath();
     void rememberPath(const QString &path, bool incomplete);
     void done(int result) override;
 

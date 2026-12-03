@@ -10222,6 +10222,16 @@ private slots:
         QVERIFY(firstPane && secondPane);
         QTRY_VERIFY_WITH_TIMEOUT(firstPane->categories().contains("First category"), 6000);
         QTRY_VERIFY_WITH_TIMEOUT(secondPane->categories().contains(" Second category "), 6000);
+        const auto profiles = Remote::ProfileStore(settings).profiles();
+        QCOMPARE(profiles.size(), 2);
+        for (const auto &profile : profiles)
+        {
+            const QString key = QStringLiteral("AddTorrent/LastRemoteSavePath/")
+                + QString::fromLatin1(QCryptographicHash::hash(profile.id.toUtf8(),
+                    QCryptographicHash::Sha256).toHex());
+            settings.setValue(key, profile.name == "Second seedbox"
+                ? QStringLiteral("/second/Remembered") : QStringLiteral("/first/Remembered"));
+        }
         tabs->setCurrentIndex(0);
         auto *prefs = window.findChild<QAction *>(QStringLiteral("actionOptions"));
         auto *link = window.findChild<QAction *>(QStringLiteral("actionDownloadFromURL"));
@@ -10283,7 +10293,11 @@ private slots:
                 auto *selector = dialog->findChild<QComboBox *>(QStringLiteral("addTorrentServerSelector"));
                 auto *links = dialog->findChild<QPlainTextEdit *>(QStringLiteral("torrentLinks"));
                 auto *category = dialog->findChild<QComboBox *>("categoryComboBox");
-                QVERIFY(buttons && layout && top && start && stop && tmm && selector && links && category);
+                auto *savePath = dialog->findChild<QComboBox *>("remoteSavePath");
+                auto *rememberPath = dialog->findChild<QCheckBox *>("checkBoxRememberLastSavePath");
+                QVERIFY(buttons && layout && top && start && stop && tmm && selector && links && category && savePath && rememberPath);
+                QCOMPARE(savePath->currentText(), QStringLiteral("/first/Remembered"));
+                QVERIFY(rememberPath->isChecked());
                 QCOMPARE(category->currentText(), QString());
                 QCOMPARE(category->count(), 2);
                 QVERIFY(category->findText("First category") > 0);
@@ -10297,7 +10311,10 @@ private slots:
                 QCOMPARE(tmm->currentIndex(), 0);
                 if (switchTarget)
                 {
+                    savePath->setEditText("/first/Unaccepted");
                     selector->setCurrentIndex(selector->findText(QStringLiteral("Second seedbox")));
+                    QCOMPARE(savePath->currentText(), QStringLiteral("/second/Remembered"));
+                    QVERIFY(rememberPath->isChecked());
                     QCOMPARE(category->currentText(), QString());
                     QCOMPARE(category->count(), 2);
                     QCOMPARE(category->findText("First category"), -1);
@@ -10308,6 +10325,10 @@ private slots:
                     QVERIFY(top->isChecked() && start->isChecked());
                     QCOMPARE(stop->currentData().toString(), QStringLiteral("FilesChecked"));
                     QCOMPARE(tmm->currentIndex(), 1);
+                    QCOMPARE(savePath->currentText(), QStringLiteral("/second/Remembered"));
+                    tmm->setCurrentIndex(0);
+                    QCOMPARE(dialog->options().savePath, QStringLiteral("/second/Remembered"));
+                    tmm->setCurrentIndex(1);
                     // A user override must win over the server default.
                     top->click();
                     stop->setCurrentIndex(stop->findData(QStringLiteral("None")));
@@ -10325,6 +10346,7 @@ private slots:
         QCOMPARE(second.commandsFor("/api/v2/torrents/add"), 0);
         QUrlQuery form(QString::fromUtf8(first.lastCommandBody("/api/v2/torrents/add")));
         QCOMPARE(form.queryItemValue(QStringLiteral("category"), QUrl::FullyDecoded), QStringLiteral("First category"));
+        QCOMPARE(form.queryItemValue(QStringLiteral("savepath"), QUrl::FullyDecoded), QStringLiteral("/first/Remembered"));
         QCOMPARE(form.queryItemValue(QStringLiteral("contentLayout")), QStringLiteral("NoSubfolder"));
         QCOMPARE(form.queryItemValue(QStringLiteral("addToTopOfQueue")), QStringLiteral("true"));
         QCOMPARE(form.queryItemValue(QStringLiteral("stopped")), QStringLiteral("false"));
