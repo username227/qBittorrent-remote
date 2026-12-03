@@ -10199,8 +10199,10 @@ private slots:
         };
         first.setServerPreferences(initial);
         second.setServerPreferences(other);
-        first.setCompletionSnapshot({{"categories", QJsonObject{{"First category", QJsonObject{{"name", "First category"}, {"savePath", "/first"}}}}}});
-        second.setCompletionSnapshot({{"categories", QJsonObject{{" Second category ", QJsonObject{{"name", " Second category "}, {"savePath", "/second"}}}}}});
+        first.setCompletionSnapshot({{"categories", QJsonObject{{"First category", QJsonObject{{"name", "First category"}, {"savePath", "/first"}}}}},
+            {"tags", QJsonArray{"First tag", "Shared tag"}}});
+        second.setCompletionSnapshot({{"categories", QJsonObject{{" Second category ", QJsonObject{{"name", " Second category "}, {"savePath", "/second"}}}}},
+            {"tags", QJsonArray{"Second tag", "Shared tag"}}});
         QVERIFY(first.start() && second.start());
         QTemporaryDir temp;
         QVERIFY(temp.isValid());
@@ -10222,6 +10224,8 @@ private slots:
         QVERIFY(firstPane && secondPane);
         QTRY_VERIFY_WITH_TIMEOUT(firstPane->categories().contains("First category"), 6000);
         QTRY_VERIFY_WITH_TIMEOUT(secondPane->categories().contains(" Second category "), 6000);
+        QTRY_VERIFY_WITH_TIMEOUT(firstPane->tagDefinitions().contains("First tag"), 6000);
+        QTRY_VERIFY_WITH_TIMEOUT(secondPane->tagDefinitions().contains("Second tag"), 6000);
         const auto profiles = Remote::ProfileStore(settings).profiles();
         QCOMPARE(profiles.size(), 2);
         for (const auto &profile : profiles)
@@ -10333,6 +10337,50 @@ private slots:
                     top->click();
                     stop->setCurrentIndex(stop->findData(QStringLiteral("None")));
                 }
+                auto *tagField = dialog->findChild<QLineEdit *>("tagsLineEdit");
+                auto *tagButton = dialog->findChild<QToolButton *>("tagsEditButton");
+                QVERIFY(tagField && tagButton && tagButton->isEnabled());
+                QVERIFY(tagField->text().isEmpty());
+                const QString existing = switchTarget ? "Second tag" : "First tag";
+                const QString absent = switchTarget ? "First tag" : "Second tag";
+                tagField->setText("Shared tag, Draft tag");
+                const auto pick = [&](bool accept) {
+                    bool exercised = false;
+                    QTimer::singleShot(0, dialog, [&] {
+                        auto *picker = qobject_cast<QDialog *>(QApplication::activeModalWidget());
+                        QVERIFY(picker && picker != dialog);
+                        const auto closePicker = qScopeGuard([picker] {
+                            if (picker->isVisible()) picker->reject();
+                        });
+                        QCOMPARE(picker->objectName(), QString("addTorrentTagsDialog"));
+                        auto *list = picker->findChild<QListWidget *>("addTorrentExistingTags");
+                        auto *newTags = picker->findChild<QLineEdit *>("addTorrentNewTags");
+                        auto *buttons = picker->findChild<QDialogButtonBox *>("addTorrentTagsButtons");
+                        QVERIFY(list && newTags && buttons);
+                        QCOMPARE(list->count(), 2);
+                        QVERIFY(list->findItems(absent, Qt::MatchExactly).isEmpty());
+                        const auto matches = list->findItems(existing, Qt::MatchExactly);
+                        const auto shared = list->findItems("Shared tag", Qt::MatchExactly);
+                        QCOMPARE(matches.size(), 1);
+                        QCOMPARE(shared.size(), 1);
+                        QCOMPARE(shared.first()->checkState(), Qt::Checked);
+                        QCOMPARE(matches.first()->checkState(), Qt::Unchecked);
+                        QCOMPARE(newTags->text(), QString("Draft tag"));
+                        matches.first()->setCheckState(Qt::Checked);
+                        shared.first()->setCheckState(Qt::Unchecked);
+                        newTags->setText(existing + ", New tag, New tag");
+                        buttons->button(accept ? QDialogButtonBox::Ok : QDialogButtonBox::Cancel)->click();
+                        exercised = true;
+                    });
+                    tagButton->click();
+                    QVERIFY(exercised);
+                };
+                pick(false);
+                QCOMPARE(tagField->text(), QString("Shared tag, Draft tag"));
+                pick(true);
+                QCOMPARE(tagField->text(), existing + ", New tag");
+                QCOMPARE(first.commandsFor("/api/v2/torrents/createTags"), 0);
+                QCOMPARE(second.commandsFor("/api/v2/torrents/createTags"), 0);
                 links->setPlainText(QStringLiteral(
                     "magnet:?xt=urn:btih:fedcba9876543210fedcba9876543210fedcba98"));
                 ok->click();
@@ -10346,6 +10394,7 @@ private slots:
         QCOMPARE(second.commandsFor("/api/v2/torrents/add"), 0);
         QUrlQuery form(QString::fromUtf8(first.lastCommandBody("/api/v2/torrents/add")));
         QCOMPARE(form.queryItemValue(QStringLiteral("category"), QUrl::FullyDecoded), QStringLiteral("First category"));
+        QCOMPARE(form.queryItemValue("tags", QUrl::FullyDecoded), QString("First tag, New tag"));
         QCOMPARE(form.queryItemValue(QStringLiteral("savepath"), QUrl::FullyDecoded), QStringLiteral("/first/Remembered"));
         QCOMPARE(form.queryItemValue(QStringLiteral("contentLayout")), QStringLiteral("NoSubfolder"));
         QCOMPARE(form.queryItemValue(QStringLiteral("addToTopOfQueue")), QStringLiteral("true"));
@@ -10356,6 +10405,7 @@ private slots:
         QCOMPARE(first.commandsFor("/api/v2/torrents/add"), 1);
         form = QUrlQuery(QString::fromUtf8(second.lastCommandBody("/api/v2/torrents/add")));
         QCOMPARE(form.queryItemValue(QStringLiteral("category"), QUrl::FullyDecoded), QStringLiteral(" Second category "));
+        QCOMPARE(form.queryItemValue("tags", QUrl::FullyDecoded), QString("Second tag, New tag"));
         QCOMPARE(form.queryItemValue(QStringLiteral("contentLayout")), QStringLiteral("Subfolder"));
         QCOMPARE(form.queryItemValue(QStringLiteral("addToTopOfQueue")), QStringLiteral("false"));
         QCOMPARE(form.queryItemValue(QStringLiteral("stopCondition")), QStringLiteral("None"));
@@ -15426,6 +15476,7 @@ private slots:
         QTest::newRow("4.1.4") << QString("v4.1.4") << QString("2.1.1") << 0;
         QTest::newRow("4.1.5") << QString("v4.1.5") << QString("2.1") << 1;
         QTest::newRow("4.3.2") << QString("v4.3.2") << QString("2.7") << 2;
+        QTest::newRow("4.3.9") << QString("v4.3.9") << QString("2.7") << 2;
         QTest::newRow("4.4.0") << QString("v4.4.0") << QString("2.8") << 3;
         QTest::newRow("4.5.0") << QString("v4.5.0") << QString("2.8") << 4;
         QTest::newRow("4.6.0") << QString("v4.6.0") << QString("2.9") << 5;
@@ -15490,6 +15541,9 @@ private slots:
         }
         QCOMPARE(tmm->isEnabled(), generation >= 1);
         QCOMPARE(tags->isEnabled(), generation >= 2);
+        auto *tagButton = dialog.findChild<QToolButton *>("tagsEditButton");
+        QVERIFY(tagButton);
+        QCOMPARE(tagButton->isEnabled(), generation >= 2);
         QCOMPARE(incomplete->isEnabled(), generation >= 3);
         QCOMPARE(queue->isEnabled(), generation >= 5);
         QCOMPARE(layout->currentIndex(), generation == 0 ? 3 : 2);

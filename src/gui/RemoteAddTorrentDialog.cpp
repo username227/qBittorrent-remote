@@ -23,6 +23,7 @@
 #include <QHeaderView>
 #include <QLabel>
 #include <QLineEdit>
+#include <QListWidget>
 #include <QToolButton>
 #include <QStyle>
 #include <QStandardItemModel>
@@ -73,7 +74,8 @@ RemoteAddTorrentDialog::RemoteAddTorrentDialog(QSettings &settings,
                                                QList<Remote::TorrentUpload> batchFiles,
                                                std::function<Remote::RemoteSession *(const QString &)> sessionForServer,
                                                Remote::ServerCapabilities standaloneCapabilities,
-                                               std::function<QStringList(const QString &)> categoriesForServer)
+                                               std::function<QStringList(const QString &)> categoriesForServer,
+                                               std::function<QStringList(const QString &)> tagsForServer)
     : QDialog(settings.value(QStringLiteral("Preferences/Advanced/AttachAddTorrentDialog"), true).toBool()
               ? parent : nullptr)
     , m_settings(settings)
@@ -88,6 +90,7 @@ RemoteAddTorrentDialog::RemoteAddTorrentDialog(QSettings &settings,
     , m_serverIsConnected(std::move(serverIsConnected))
     , m_sessionForServer(std::move(sessionForServer))
     , m_categoriesForServer(std::move(categoriesForServer))
+    , m_tagsForServer(std::move(tagsForServer))
     , m_standaloneCapabilities(std::move(standaloneCapabilities))
 {
     m_ui->setupUi(this);
@@ -204,6 +207,77 @@ void RemoteAddTorrentDialog::populateCategories()
         combo->addItems(names);
     }
     combo->setCurrentIndex(0);
+}
+
+void RemoteAddTorrentDialog::editTags()
+{
+    if (!m_ui->tagsEditButton->isEnabled())
+        return;
+
+    const auto parseTags = [](const QString &text) {
+        QStringList result;
+        for (const QString &part : text.split(QLatin1Char(','), Qt::SkipEmptyParts))
+        {
+            const QString tag = part.trimmed();
+            if (!tag.isEmpty() && !result.contains(tag))
+                result.append(tag);
+        }
+        return result;
+    };
+    const QString serverId = m_server.id;
+    const QStringList selected = parseTags(m_ui->tagsLineEdit->text());
+    QStringList available = m_tagsForServer ? m_tagsForServer(serverId) : QStringList{};
+    available.removeAll(QString());
+    available.removeDuplicates();
+    available.sort(Qt::CaseInsensitive);
+
+    QDialog picker(this);
+    picker.setObjectName(QStringLiteral("addTorrentTagsDialog"));
+    picker.setWindowTitle(tr("Select tags — %1").arg(m_server.name));
+    picker.setMinimumWidth(340);
+    picker.resize(380, 360);
+    auto *layout = new QVBoxLayout(&picker);
+    layout->addWidget(new QLabel(tr("Select existing tags:"), &picker));
+    auto *list = new QListWidget(&picker);
+    list->setObjectName(QStringLiteral("addTorrentExistingTags"));
+    list->setSelectionMode(QAbstractItemView::NoSelection);
+    for (const QString &tag : available)
+    {
+        auto *item = new QListWidgetItem(tag, list);
+        item->setFlags(item->flags() | Qt::ItemIsUserCheckable);
+        item->setCheckState(selected.contains(tag) ? Qt::Checked : Qt::Unchecked);
+    }
+    layout->addWidget(list, 1);
+    if (available.isEmpty())
+        layout->addWidget(new QLabel(tr("No existing tags are available on this server."), &picker));
+
+    auto *label = new QLabel(tr("New tags (comma separated):"), &picker);
+    auto *newTags = new QLineEdit(&picker);
+    newTags->setObjectName(QStringLiteral("addTorrentNewTags"));
+    label->setBuddy(newTags);
+    QStringList unlisted;
+    for (const QString &tag : selected)
+        if (!available.contains(tag)) unlisted.append(tag);
+    newTags->setText(unlisted.join(QStringLiteral(", ")));
+    layout->addWidget(label);
+    layout->addWidget(newTags);
+    auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &picker);
+    buttons->setObjectName(QStringLiteral("addTorrentTagsButtons"));
+    connect(buttons, &QDialogButtonBox::accepted, &picker, &QDialog::accept);
+    connect(buttons, &QDialogButtonBox::rejected, &picker, &QDialog::reject);
+    layout->addWidget(buttons);
+    if (picker.exec() != QDialog::Accepted || m_server.id != serverId)
+        return;
+
+    QStringList result;
+    for (int i = 0; i < list->count(); ++i)
+        if (list->item(i)->checkState() == Qt::Checked)
+            result.append(list->item(i)->text());
+    for (const QString &tag : parseTags(newTags->text()))
+        if (!result.contains(tag)) result.append(tag);
+    // Stage only the addition options. The authenticated add request
+    // creates/assigns tags; cancelling either dialog sends no tag writes.
+    m_ui->tagsLineEdit->setText(result.join(QStringLiteral(", ")));
 }
 
 void RemoteAddTorrentDialog::switchServer(const QString &id)
@@ -332,9 +406,7 @@ void RemoteAddTorrentDialog::setupOptions()
     m_ui->checkBoxNeverShow->setChecked(false);
     m_ui->checkBoxNeverShow->setEnabled(true);
     m_ui->checkBoxNeverShow->setToolTip(tr("Skip the Add Torrent options dialog for future additions. Change this in Preferences → Downloads."));
-    m_ui->tagsEditButton->setEnabled(false);
-    m_ui->tagsEditButton->setToolTip(tr(
-        "Enter tags separated by commas above. Native tag editing is planned."));
+    connect(m_ui->tagsEditButton, &QToolButton::clicked, this, &RemoteAddTorrentDialog::editTags);
 
     // Upstream inserts a filename filter beside Select All/None. Keep it
     // in the same contentFilterLayout rather than adding a new dialog row.
@@ -369,7 +441,11 @@ void RemoteAddTorrentDialog::refreshDefaultControls()
         widget->setToolTip(supported ? QString() : tr("Unavailable on the selected server version."));
     };
     gate(m_ui->comboTMM, m_addCapabilities.addAutoTMM() == Status::Supported);
-    gate(m_ui->tagsLineEdit, m_addCapabilities.addTagsAndContentLayout() == Status::Supported);
+    const bool tagsSupported = m_addCapabilities.addTagsAndContentLayout() == Status::Supported;
+    gate(m_ui->tagsLineEdit, tagsSupported);
+    gate(m_ui->tagsEditButton, tagsSupported);
+    if (tagsSupported)
+        m_ui->tagsEditButton->setToolTip(tr("Select existing tags or enter new ones."));
     const auto layout = m_addCapabilities.addTagsAndContentLayout();
     gate(m_ui->contentLayoutComboBox, layout != Status::Unknown);
     if (auto *model = qobject_cast<QStandardItemModel *>(m_ui->contentLayoutComboBox->model()))
