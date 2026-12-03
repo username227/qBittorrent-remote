@@ -445,6 +445,8 @@ ServerPane::ServerPane(QWidget *parent) : QWidget(parent)
     connect(m_details, &TorrentDetailsWidget::contentRenameRequested, this, &ServerPane::contentRenameRequested);
     connect(m_details, &TorrentDetailsWidget::contentBatchRenameRequested, this, &ServerPane::contentBatchRenameRequested);
     connect(m_details, &TorrentDetailsWidget::trackerDetailActionRequested, this, &ServerPane::trackerDetailActionRequested);
+    connect(m_details, &TorrentDetailsWidget::trackerEditDialogOpening,
+            this, &ServerPane::trackerEditDialogOpening);
     connect(m_details, &TorrentDetailsWidget::trackerTiersRequested,
             this, &ServerPane::trackerTiersRequested);
     connect(m_details, &TorrentDetailsWidget::addPeersRequested, this, &ServerPane::addPeersRequested);
