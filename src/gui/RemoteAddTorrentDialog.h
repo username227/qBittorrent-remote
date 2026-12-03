@@ -41,7 +41,8 @@ public:
                            QList<Remote::TorrentUpload> batchFiles = {},
                            std::function<Remote::RemoteSession *(const QString &)> sessionForServer = {},
                            Remote::ServerCapabilities standaloneCapabilities = {},
-                           std::function<QStringList(const QString &)> categoriesForServer = {});
+                           std::function<QStringList(const QString &)> categoriesForServer = {},
+                           std::function<QStringList(const QString &)> tagsForServer = {});
     ~RemoteAddTorrentDialog() override;
 
     Remote::AddTorrentOptions options() const;
@@ -67,6 +68,7 @@ private:
     void switchServer(const QString &id);
     void clearTargetFields();
     void populateCategories();
+    void editTags();
     void adaptOptionsGridToFont();
     void setupPaths();
     void setupOptions();
@@ -100,6 +102,7 @@ private:
     std::function<bool(const QString &)> m_serverIsConnected;
     std::function<Remote::RemoteSession *(const QString &)> m_sessionForServer;
     std::function<QStringList(const QString &)> m_categoriesForServer;
+    std::function<QStringList(const QString &)> m_tagsForServer;
     quint64 m_defaultsGeneration = 0;
     bool m_defaultsLoading = false;
     // A checked/unchecked choice is explicit once a valid server default

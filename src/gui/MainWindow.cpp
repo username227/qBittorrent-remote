@@ -1349,6 +1349,9 @@ void MainWindow::setupActions()
             }, {}, [this](const QString &id) -> QStringList {
                 const auto target = connectedById(id);
                 return target ? target->pane->categories() : QStringList{};
+            }, [this](const QString &id) -> QStringList {
+                const auto target = connectedById(id);
+                return target ? target->pane->tagDefinitions().values() : QStringList{};
             });
         trackDialogGeometry(dialog, QStringLiteral("AddTorrent"));
         if (dialog.exec() != QDialog::Accepted)
@@ -1469,6 +1472,9 @@ void MainWindow::setupActions()
                 }, {}, [this](const QString &id) -> QStringList {
                     const auto target = connectedById(id);
                     return target ? target->pane->categories() : QStringList{};
+                }, [this](const QString &id) -> QStringList {
+                    const auto target = connectedById(id);
+                    return target ? target->pane->tagDefinitions().values() : QStringList{};
                 });
             trackDialogGeometry(dialog, QStringLiteral("AddTorrent"));
             if (dialog.exec() != QDialog::Accepted)
