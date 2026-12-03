@@ -1343,6 +1343,9 @@ void MainWindow::setupActions()
             [this](const QString &id) -> Remote::RemoteSession * {
                 const auto target = connectedById(id);
                 return target ? target->session : nullptr;
+            }, {}, [this](const QString &id) -> QStringList {
+                const auto target = connectedById(id);
+                return target ? target->pane->categories() : QStringList{};
             });
         trackDialogGeometry(dialog, QStringLiteral("AddTorrent"));
         if (dialog.exec() != QDialog::Accepted)
@@ -1460,6 +1463,9 @@ void MainWindow::setupActions()
                 [this](const QString &id) -> Remote::RemoteSession * {
                     const auto target = connectedById(id);
                     return target ? target->session : nullptr;
+                }, {}, [this](const QString &id) -> QStringList {
+                    const auto target = connectedById(id);
+                    return target ? target->pane->categories() : QStringList{};
                 });
             trackDialogGeometry(dialog, QStringLiteral("AddTorrent"));
             if (dialog.exec() != QDialog::Accepted)
@@ -2487,24 +2493,12 @@ void MainWindow::updateStatusBarFieldWidths()
     const QStringList speedUnits{QStringLiteral("B/s"), QStringLiteral("KiB/s"),
         QStringLiteral("MiB/s"), QStringLiteral("GiB/s"), QStringLiteral("TiB/s"),
         QStringLiteral("PiB/s"), QStringLiteral("EiB/s")};
-    // Reserve the complete native-style rate / limit / total format for
-    // each available field, not the current changing numeric values.
+    // Keep the entire rate compartment stable across speed-limit modes.
+    // A modest session-total allowance is shared by the optional text;
+    // do not reserve a second, maximum-width slot for an absent limit.
+    // Full values are retained in the label and tooltip when space is tight.
     const auto reserveTransfer = [&](QLabel *label, const QString &prefix) {
         const QFontMetrics metrics = label->fontMetrics();
-        int speedWidth = 0, bytesWidth = 0;
-        for (int digit = 1; digit <= 9; ++digit)
-        {
-            const QString number = locale.toString(digit * 111.1, 'f', 1);
-            for (const QString &unit : speedUnits)
-            {
-                speedWidth = qMax(speedWidth, metrics.horizontalAdvance(number + ' ' + unit));
-                bytesWidth = qMax(bytesWidth, metrics.horizontalAdvance(number + ' ' + unit.chopped(2)));
-            }
-        }
-        // Restore the original rate-only reservation exactly. Additional
-        // slots have independent maximum widths, never measured from a
-        // changing live value. A limit slot is only needed while a limit
-        // is active; changing the limit mode may legitimately reflow the bar.
         int width = 0;
         for (int digit = 1; digit <= 9; ++digit)
             for (const QString &unit : speedUnits)
@@ -2512,10 +2506,16 @@ void MainWindow::updateStatusBarFieldWidths()
                     locale.toString(digit * 1111.1, 'f', 1) + ' ' + unit)));
         width += 2 * label->margin() + 2 * label->frameWidth() + 2;
         const int compactWidth = width;
-        if (label->property("hasRateLimit").toBool())
-            width += speedWidth + metrics.horizontalAdvance(QStringLiteral(" []")) + 4;
         if (label->property("hasTransferTotal").toBool())
-            width += bytesWidth + metrics.horizontalAdvance(QStringLiteral(" ()")) + 4;
+        {
+            int totalWidth = 0;
+            for (int digit = 1; digit <= 9; ++digit)
+                for (const QString &unit : speedUnits)
+                    totalWidth = qMax(totalWidth, metrics.horizontalAdvance(
+                        QStringLiteral(" (") + locale.toString(digit * 111.1, 'f', 1)
+                        + ' ' + unit.chopped(2) + ')'));
+            width += totalWidth + 4;
+        }
         static_cast<StatusFieldLabel *>(label)->setReservedWidths(width, compactWidth);
         label->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
     };
@@ -2545,14 +2545,16 @@ void MainWindow::updateTransferRates(const ServerPane *pane)
         const bool knownLimit = limit.isDouble() && limit.toDouble() >= 0;
         const bool hasLimit = knownLimit && limit.toDouble() > 0;
         const bool hasTotal = total.isDouble() && total.toDouble() >= 0;
-        QString text = base;
-        if (hasLimit) text += QStringLiteral(" [") + format(limit.toDouble(), true) + ']';
-        if (hasTotal) text += QStringLiteral(" (") + format(total.toDouble(), false) + ')';
-        resize |= label->property("hasRateLimit").toBool() != hasLimit
-            || label->property("hasTransferTotal").toBool() != hasTotal;
-        label->setProperty("hasRateLimit", hasLimit);
+        const QString limitText = hasLimit
+            ? QStringLiteral(" [") + format(limit.toDouble(), true) + ']' : QString();
+        const QString totalText = hasTotal
+            ? QStringLiteral(" (") + format(total.toDouble(), false) + ')' : QString();
+        const QString text = base + limitText + totalText;
+        resize |= label->property("hasTransferTotal").toBool() != hasTotal;
         label->setProperty("hasTransferTotal", hasTotal);
-        label->setProperty("compactStatusText", base);
+        // If the complete field does not fit, keep the live rate and
+        // as much of its limit as possible; the tooltip contains all data.
+        label->setProperty("compactStatusText", base + limitText);
         label->setText(text);
         label->setToolTip(tr("Current transfer speed: %1\nRate limit: %2\nSession transferred: %3")
             .arg(base, hasLimit ? format(limit.toDouble(), true)
@@ -2574,8 +2576,8 @@ void MainWindow::updateTransferRates(const ServerPane *pane)
         + tr("DHT nodes reported by the selected server."));
     m_dhtLabel->setVisible(showDht);
     m_dhtSeparator->setVisible(showDht);
-    // Only a change in visible fields warrants remeasurement; an ordinary
-    // speed sample must not resize any status-bar compartment.
+    // Only availability of a session total warrants remeasurement;
+    // neither a speed sample nor a speed-limit mode changes field widths.
     if (resize)
         updateStatusBarFieldWidths();
     refreshWindowTitle();

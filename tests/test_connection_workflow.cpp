@@ -3571,6 +3571,33 @@ private slots:
             QCOMPARE(pane->categoryDefinitions().value("Music").toObject().value("savePath").toString(),
                      QString("/share/Music"));
 
+        // The actual Add Torrent dialog must include empty server categories
+        // as well as categories inferred from populated torrent rows.
+        if (version == "4.1.0" || version == "5.3.1")
+        {
+            auto *add = window.findChild<QAction *>("actionDownloadFromURL");
+            QVERIFY(add);
+            bool inspected = false;
+            QTimer::singleShot(0, &window, [&] {
+                auto *dialog = qobject_cast<RemoteAddTorrentDialog *>(QApplication::activeModalWidget());
+                QVERIFY(dialog);
+                const auto cleanup = qScopeGuard([dialog] { if (dialog->isVisible()) dialog->reject(); });
+                auto *combo = dialog->findChild<QComboBox *>("categoryComboBox");
+                QVERIFY(combo && combo->isEditable());
+                QCOMPARE(combo->currentText(), QString());
+                QCOMPARE(combo->count(), 3);
+                QVERIFY(combo->findText("Music") > 0);
+                QVERIFY(combo->findText("Empty category") > 0);
+                combo->setCurrentIndex(combo->findText("Empty category"));
+                QCOMPARE(dialog->options().category, QStringLiteral("Empty category"));
+                combo->setEditText("New category");
+                QCOMPARE(dialog->options().category, QStringLiteral("New category"));
+                inspected = true;
+            });
+            add->trigger();
+            QVERIFY(inspected);
+        }
+
         // Native context actions follow this connection, not another server.
         if (version == "4.1.0" || version == "4.1.2" || version == "5.3.1")
         {
@@ -10075,6 +10102,8 @@ private slots:
         };
         first.setServerPreferences(initial);
         second.setServerPreferences(other);
+        first.setCompletionSnapshot({{"categories", QJsonObject{{"First category", QJsonObject{{"name", "First category"}, {"savePath", "/first"}}}}}});
+        second.setCompletionSnapshot({{"categories", QJsonObject{{" Second category ", QJsonObject{{"name", " Second category "}, {"savePath", "/second"}}}}}});
         QVERIFY(first.start() && second.start());
         QTemporaryDir temp;
         QVERIFY(temp.isValid());
@@ -10090,6 +10119,12 @@ private slots:
         openConnectDialog(window, second.url(), false, true, true, QStringLiteral("Second seedbox"));
         QTRY_VERIFY_WITH_TIMEOUT(window.statusBar()->currentMessage().contains(
             QStringLiteral("Connected to Second seedbox")), 6000);
+        QTRY_COMPARE_WITH_TIMEOUT(tabs->count(), 2, 6000);
+        auto *firstPane = qobject_cast<ServerPane *>(tabs->widget(0));
+        auto *secondPane = qobject_cast<ServerPane *>(tabs->widget(1));
+        QVERIFY(firstPane && secondPane);
+        QTRY_VERIFY_WITH_TIMEOUT(firstPane->categories().contains("First category"), 6000);
+        QTRY_VERIFY_WITH_TIMEOUT(secondPane->categories().contains(" Second category "), 6000);
         tabs->setCurrentIndex(0);
         auto *prefs = window.findChild<QAction *>(QStringLiteral("actionOptions"));
         auto *link = window.findChild<QAction *>(QStringLiteral("actionDownloadFromURL"));
@@ -10150,7 +10185,12 @@ private slots:
                 auto *tmm = dialog->findChild<QComboBox *>(QStringLiteral("comboTMM"));
                 auto *selector = dialog->findChild<QComboBox *>(QStringLiteral("addTorrentServerSelector"));
                 auto *links = dialog->findChild<QPlainTextEdit *>(QStringLiteral("torrentLinks"));
-                QVERIFY(buttons && layout && top && start && stop && tmm && selector && links);
+                auto *category = dialog->findChild<QComboBox *>("categoryComboBox");
+                QVERIFY(buttons && layout && top && start && stop && tmm && selector && links && category);
+                QCOMPARE(category->currentText(), QString());
+                QCOMPARE(category->count(), 2);
+                QVERIFY(category->findText("First category") > 0);
+                category->setCurrentIndex(category->findText("First category"));
                 auto *ok = buttons->button(QDialogButtonBox::Ok);
                 QVERIFY(ok);
                 QTRY_VERIFY_WITH_TIMEOUT(ok->isEnabled(), 6000);
@@ -10161,6 +10201,11 @@ private slots:
                 if (switchTarget)
                 {
                     selector->setCurrentIndex(selector->findText(QStringLiteral("Second seedbox")));
+                    QCOMPARE(category->currentText(), QString());
+                    QCOMPARE(category->count(), 2);
+                    QCOMPARE(category->findText("First category"), -1);
+                    QVERIFY(category->findText(" Second category ") > 0);
+                    category->setCurrentIndex(category->findText(" Second category "));
                     QTRY_VERIFY_WITH_TIMEOUT(ok->isEnabled(), 6000);
                     QCOMPARE(layout->currentIndex(), 1);
                     QVERIFY(top->isChecked() && start->isChecked());
@@ -10182,6 +10227,7 @@ private slots:
         QTRY_COMPARE_WITH_TIMEOUT(first.commandsFor("/api/v2/torrents/add"), 1, 6000);
         QCOMPARE(second.commandsFor("/api/v2/torrents/add"), 0);
         QUrlQuery form(QString::fromUtf8(first.lastCommandBody("/api/v2/torrents/add")));
+        QCOMPARE(form.queryItemValue(QStringLiteral("category"), QUrl::FullyDecoded), QStringLiteral("First category"));
         QCOMPARE(form.queryItemValue(QStringLiteral("contentLayout")), QStringLiteral("NoSubfolder"));
         QCOMPARE(form.queryItemValue(QStringLiteral("addToTopOfQueue")), QStringLiteral("true"));
         QCOMPARE(form.queryItemValue(QStringLiteral("stopped")), QStringLiteral("false"));
@@ -10190,6 +10236,7 @@ private slots:
         QTRY_COMPARE_WITH_TIMEOUT(second.commandsFor("/api/v2/torrents/add"), 1, 6000);
         QCOMPARE(first.commandsFor("/api/v2/torrents/add"), 1);
         form = QUrlQuery(QString::fromUtf8(second.lastCommandBody("/api/v2/torrents/add")));
+        QCOMPARE(form.queryItemValue(QStringLiteral("category"), QUrl::FullyDecoded), QStringLiteral(" Second category "));
         QCOMPARE(form.queryItemValue(QStringLiteral("contentLayout")), QStringLiteral("Subfolder"));
         QCOMPARE(form.queryItemValue(QStringLiteral("addToTopOfQueue")), QStringLiteral("false"));
         QCOMPARE(form.queryItemValue(QStringLiteral("stopCondition")), QStringLiteral("None"));
@@ -10477,8 +10524,7 @@ private slots:
         QVERIFY(ip->isVisible());
         QCOMPARE(ip->text(), QStringLiteral("External IPs: 192.0.2.10, 2001:db8::10"));
         QVERIFY(settings.value("Preferences/Behavior/ShowExternalIP").toBool());
-        // Mode transitions change preferred reservations. Measure them
-        // with enough space for every visible field and wait for layout.
+        // Measure the stable preferred reservations with enough space.
         window.resize(fullStatusBarWindowWidth(bar), 850);
         settleStatusBarLayout(window);
         QTRY_COMPARE(down->width(), down->sizeHint().width());
@@ -10489,9 +10535,8 @@ private slots:
         QTRY_VERIFY_WITH_TIMEOUT(down->text().endsWith(locale.toString(3.0, 'f', 1) + " MiB)"), 6000);
         settleStatusBarLayout(window);
         QCOMPARE(down->width(), width);
-        // Do not reserve an entire invisible limit slot for unlimited
-        // rates. Explicit limit-mode changes may reflow the layout once;
-        // subsequent speed changes must leave the new layout stationary.
+        // Limit changes must not change the preferred field sizes or
+        // the horizontal positions of neighboring controls.
         const int upWidth = up->width();
         first.setStatusRates({{"dl_rate_limit", 0}, {"up_rate_limit", 8192}});
         QTRY_VERIFY_WITH_TIMEOUT(up->text().contains("["), 6000);
@@ -10499,8 +10544,8 @@ private slots:
         settleStatusBarLayout(window);
         QTRY_COMPARE(down->width(), down->sizeHint().width());
         QTRY_COMPARE(up->width(), up->sizeHint().width());
-        QVERIFY(down->width() < width);
-        QVERIFY(up->width() > upWidth);
+        QCOMPARE(down->width(), width);
+        QCOMPARE(up->width(), upWidth);
         QVERIFY(down->toolTip().contains("Unlimited"));
         settleStatusBarLayout(window);
         const int compactDownWidth = down->width(), limitedUpWidth = up->width();
@@ -10514,6 +10559,50 @@ private slots:
         QCOMPARE(up->x(), upX);
         QCOMPARE(dht->text(), QStringLiteral("DHT: 42 nodes"));
         QCOMPARE(ip->text(), QStringLiteral("External IPs: 192.0.2.10, 2001:db8::10"));
+        // Reproduce both limits appearing/disappearing at an unchanged
+        // window size. Check actual control positions, not only size hints.
+        auto *speedMode = bar->findChild<QPushButton *>("remoteAlternativeSpeedLimits");
+        auto *connection = bar->findChild<QLabel *>("remoteConnectionStatus");
+        auto *count = bar->findChild<QLabel *>("visibleTorrentCount");
+        auto *free = bar->findChild<QLabel *>("remoteServerFreeSpace");
+        QVERIFY(speedMode && connection && count && free);
+        const auto horizontalGeometry = [&bar](QWidget *widget) {
+            return QPair<int, int>{widget->mapTo(bar, QPoint()).x(), widget->width()};
+        };
+        const QList<QWidget *> controls{ip, dht, connection, speedMode, count, down, up};
+        first.setStatusRates({{"dl_rate_limit", 0}, {"up_rate_limit", 0},
+            {"dl_info_data", 60900000000.0}, {"up_info_data", 42200000000.0},
+            {"use_alt_speed_limits", false}});
+        QTRY_VERIFY_WITH_TIMEOUT(!down->text().contains("[") && !up->text().contains("[")
+            && down->text().contains("GiB") && up->text().contains("GiB"), 6000);
+        for (const int windowWidth : {1600, fullStatusBarWindowWidth(bar)})
+        {
+            window.resize(windowWidth, 850);
+            settleStatusBarLayout(window);
+            QList<QPair<int, int>> initial;
+            for (auto *widget : controls)
+                initial.append(horizontalGeometry(widget));
+            const int unlimitedDown = down->sizeHint().width(), unlimitedUp = up->sizeHint().width();
+            first.setStatusRates({{"dl_rate_limit", 10240}, {"up_rate_limit", 10240},
+                {"use_alt_speed_limits", true}});
+            QTRY_VERIFY_WITH_TIMEOUT(down->text().contains("[") && up->text().contains("["), 6000);
+            settleStatusBarLayout(window);
+            for (int i = 0; i < controls.size(); ++i)
+                QCOMPARE(horizontalGeometry(controls.at(i)), initial.at(i));
+            QCOMPARE(down->sizeHint().width(), unlimitedDown);
+            QCOMPARE(up->sizeHint().width(), unlimitedUp);
+            for (auto *label : {down, up})
+            {
+                QVERIFY(label->toolTip().contains("Rate limit: "));
+                QVERIFY(label->toolTip().contains("Session transferred: "));
+                QVERIFY(label->text().contains("GiB"));
+            }
+            first.setStatusRates({{"dl_rate_limit", 0}, {"up_rate_limit", 0}, {"use_alt_speed_limits", false}});
+            QTRY_VERIFY_WITH_TIMEOUT(!down->text().contains("[") && !up->text().contains("["), 6000);
+            settleStatusBarLayout(window);
+            for (int i = 0; i < controls.size(); ++i)
+                QCOMPARE(horizontalGeometry(controls.at(i)), initial.at(i));
+        }
         openConnectDialog(window, second.url(), false, true, true, "Other status server");
         QTRY_COMPARE_WITH_TIMEOUT(down->text(), QStringLiteral("D: 0 B/s"), 6000);
         QCOMPARE(up->text(), QStringLiteral("U: 0 B/s"));

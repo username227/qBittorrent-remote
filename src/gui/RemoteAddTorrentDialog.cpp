@@ -72,7 +72,8 @@ RemoteAddTorrentDialog::RemoteAddTorrentDialog(QSettings &settings,
                                                std::function<bool(const QString &)> serverIsConnected,
                                                QList<Remote::TorrentUpload> batchFiles,
                                                std::function<Remote::RemoteSession *(const QString &)> sessionForServer,
-                                               Remote::ServerCapabilities standaloneCapabilities)
+                                               Remote::ServerCapabilities standaloneCapabilities,
+                                               std::function<QStringList(const QString &)> categoriesForServer)
     : QDialog(settings.value(QStringLiteral("Preferences/Advanced/AttachAddTorrentDialog"), true).toBool()
               ? parent : nullptr)
     , m_settings(settings)
@@ -86,6 +87,7 @@ RemoteAddTorrentDialog::RemoteAddTorrentDialog(QSettings &settings,
     , m_availableServers(std::move(availableServers))
     , m_serverIsConnected(std::move(serverIsConnected))
     , m_sessionForServer(std::move(sessionForServer))
+    , m_categoriesForServer(std::move(categoriesForServer))
     , m_standaloneCapabilities(std::move(standaloneCapabilities))
 {
     m_ui->setupUi(this);
@@ -109,6 +111,7 @@ RemoteAddTorrentDialog::RemoteAddTorrentDialog(QSettings &settings,
 
     setupPaths();
     setupOptions();
+    populateCategories();
     setupServerSelector();
     adaptOptionsGridToFont();
     setupSource(std::move(initialLinks));
@@ -176,7 +179,7 @@ void RemoteAddTorrentDialog::clearTargetFields()
     populatePathChoices();
     m_ui->savePath->setEditText(QString());
     m_ui->downloadPath->setEditText(QString());
-    m_ui->categoryComboBox->setEditText(QString());
+    populateCategories();
     m_ui->tagsLineEdit->clear();
     m_ui->checkBoxRememberLastSavePath->setChecked(false);
     m_ui->groupBoxDownloadPath->setChecked(false);
@@ -187,6 +190,23 @@ void RemoteAddTorrentDialog::clearTargetFields()
         "the qBittorrent server's default download directory.").arg(m_server.name));
     m_ui->downloadPath->setToolTip(
         tr("Absolute incomplete-download path on %1.").arg(m_server.name));
+}
+
+void RemoteAddTorrentDialog::populateCategories()
+{
+    auto *combo = m_ui->categoryComboBox;
+    combo->clear();
+    // Empty is an intentional uncategorized addition, not the first category.
+    combo->addItem(QString());
+    if (m_categoriesForServer)
+    {
+        auto names = m_categoriesForServer(m_server.id);
+        names.removeAll(QString());
+        names.removeDuplicates();
+        names.sort(Qt::CaseInsensitive);
+        combo->addItems(names);
+    }
+    combo->setCurrentIndex(0);
 }
 
 void RemoteAddTorrentDialog::switchServer(const QString &id)
@@ -823,7 +843,7 @@ Remote::AddTorrentOptions RemoteAddTorrentDialog::options() const
         else if (m_ui->groupBoxDownloadPath->isEnabled() && m_downloadPathChoiceKnown)
             result.disableDownloadPath = true;
     }
-    result.category = m_ui->categoryComboBox->currentText().trimmed();
+    result.category = m_ui->categoryComboBox->currentText();
     if (m_ui->tagsLineEdit->isEnabled())
         result.tags = m_ui->tagsLineEdit->text().trimmed();
     result.preserveStoppedDefault = m_ui->startTorrentCheckBox->checkState() == Qt::PartiallyChecked;
