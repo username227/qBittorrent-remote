@@ -61,7 +61,9 @@ private:
     void toggleWindowFromTray();
     void quitCompletely();
     void connectToProfile(const Remote::ServerProfile &profile, const QString &password,
-                          const Remote::ServerProfile &previousWebUIProfile = {}, bool preserveCredential = false);
+                          const Remote::ServerProfile &previousWebUIProfile = {}, bool preserveCredential = false,
+                          bool silentReconnect = false);
+    void reconnectConnection(const std::shared_ptr<SessionContext> &connection);
     void disconnectCurrentServer();
     bool showConnectionDialog(const QString &profileId = {});
     void processExternalOpen();

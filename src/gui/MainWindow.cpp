@@ -516,6 +516,9 @@ struct MainWindow::SessionContext
     QString version;
     QString apiVersion;
     bool connected = false;
+    bool blankLoginVerified = false;
+    bool loginUsedBlank = false;
+    bool credentialsRejected = false;
     QString disconnectReason;
     bool altSpeedModeKnown = false;
     QJsonValue dhtEnabled;
@@ -775,12 +778,12 @@ void MainWindow::setupMainArea()
             connect(disconnect, &QAction::triggered, this, [this, connection]() {
                 disconnectConnection(connection, tr("Disconnected manually."));
             });
-            auto *reconnect = menu.addAction(tr("Reconnect..."));
+            auto *reconnect = menu.addAction(tr("Reconnect"));
             reconnect->setObjectName(QStringLiteral("serverTabReconnect"));
             reconnect->setEnabled(!connection->session);
             connect(reconnect, &QAction::triggered, this, [this, connection]() {
                 if (containsConnection(connection) && !connection->session)
-                    showConnectionDialog(connection->profile.id);
+                    reconnectConnection(connection);
             });
             auto *close = menu.addAction(tr("Close Tab"));
             close->setObjectName(QStringLiteral("serverTabClose"));
@@ -960,7 +963,7 @@ void MainWindow::setupActions()
     m_disconnectAction = m_ui->menuFile->addAction(tr("Disconnect"));
     m_disconnectAction->setObjectName(QStringLiteral("disconnectServer"));
     m_disconnectAction->setEnabled(false);
-    m_reconnectAction = m_ui->menuFile->addAction(tr("Reconnect..."));
+    m_reconnectAction = m_ui->menuFile->addAction(tr("Reconnect"));
     m_reconnectAction->setObjectName(QStringLiteral("reconnectServer"));
     m_reconnectAction->setEnabled(false);
     m_closeTabAction = m_ui->menuFile->addAction(tr("Close Tab"));
@@ -1161,7 +1164,7 @@ void MainWindow::setupActions()
     });
     connect(m_reconnectAction, &QAction::triggered, this, [this]() {
         if (const auto connection = activeConnection(); connection && !connection->session)
-            showConnectionDialog(connection->profile.id);
+            reconnectConnection(connection);
     });
     connect(m_closeTabAction, &QAction::triggered, this, [this]() {
         if (const auto connection = activeConnection())
@@ -2908,14 +2911,39 @@ bool MainWindow::showConnectionDialog(const QString &profileId)
     return true;
 }
 
+void MainWindow::reconnectConnection(const std::shared_ptr<SessionContext> &connection)
+{
+    if (!containsConnection(connection) || connection->session)
+        return;
+    // Read current saved metadata, not stale endpoints or remember flags
+    // from a disconnected tab. Edited identities require explicit review.
+    for (const auto &profile : Remote::ProfileStore(*m_settings).profiles())
+    {
+        if (profile.id != connection->profile.id)
+            continue;
+        if (profile.url == connection->profile.url
+            && profile.username == connection->profile.username
+            && !connection->credentialsRejected
+            && (connection->blankLoginVerified || (profile.rememberPassword && m_vault->available())))
+        {
+            connectToProfile(profile, {}, {}, false, true);
+            return;
+        }
+        break;
+    }
+    showConnectionDialog(connection->profile.id);
+}
+
 void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
                                   const QString &password,
                                   const Remote::ServerProfile &previousWebUIProfile,
-                                  bool preserveCredential)
+                                  bool preserveCredential, bool silentReconnect)
 {
     // A live profile keeps its session; an offline profile or edited
     // endpoint receives a fresh session/model at the same tab position.
     int insertionIndex = m_views->count();
+    QPointer<QWidget> previouslySelected(m_views->currentWidget());
+    bool verifiedBlank = false;
     for (const auto existing : m_connections)
     {
         if (existing->profile.id != profile.id)
@@ -2930,6 +2958,11 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
             return;
         }
         insertionIndex = m_views->indexOf(existing->pane);
+        if (silentReconnect && existing->profile.url == profile.url
+            && existing->profile.username == profile.username)
+            verifiedBlank = existing->blankLoginVerified;
+        if (previouslySelected == existing->pane)
+            previouslySelected.clear();
         removeConnection(existing, false);
         break;
     }
@@ -2946,6 +2979,8 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
 
     auto connection = std::make_shared<SessionContext>();
     connection->profile = profile;
+    connection->blankLoginVerified = verifiedBlank;
+    connection->loginUsedBlank = password.isEmpty();
     connection->pane = new ServerPane(m_views);
     connection->pane->setPresentation(
         m_settings->value(QStringLiteral("Preferences/Behavior/FullTrackerURL"), false).toBool(),
@@ -3756,7 +3791,10 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
         removeConnection(connection);
     });
     updateServerTab(connection);
-    m_views->setCurrentWidget(connection->pane);
+    if (silentReconnect && previouslySelected && m_views->indexOf(previouslySelected.data()) >= 0)
+        m_views->setCurrentWidget(previouslySelected.data());
+    else
+        m_views->setCurrentWidget(connection->pane);
     updateActiveUi();
 
     // Inspect the actual server certificate before permitting TLS errors.
@@ -3841,6 +3879,8 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
             if (!containsConnection(connection))
                 return;
             connection->connected = true;
+            connection->blankLoginVerified = connection->loginUsedBlank;
+            connection->credentialsRejected = false;
             connection->disconnectReason.clear();
             connection->pane->setEnabled(true);
             connection->pane->setRssAvailable(connection->session, m_rssAction && m_rssAction->isChecked());
@@ -4030,11 +4070,25 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
             if (description == tr("Set file priorities"))
                 connection->pane->refreshSelectedDetails();
         });
+    const auto promptForCredentials = [this, connection]() {
+        // Defer the modal dialog until the failed session/callback unwinds.
+        QTimer::singleShot(0, this, [this, connection]() {
+            if (containsConnection(connection) && !connection->session)
+                showConnectionDialog(connection->profile.id);
+        });
+    };
+    connect(session, &Remote::RemoteSession::loginCredentialsRejected, this,
+        [connection]() {
+            connection->credentialsRejected = true;
+            connection->blankLoginVerified = false;
+        });
     connect(session, &Remote::RemoteSession::failed, this,
-        [this, connection](const QString &reason) {
+        [this, connection, silentReconnect, promptForCredentials](const QString &reason) {
             if (!containsConnection(connection))
                 return;
             disconnectConnection(connection, reason);
+            if (silentReconnect && connection->credentialsRejected)
+                promptForCredentials();
         });
 
     if (profile.rememberPassword && password.isEmpty() && m_vault->available()
@@ -4043,7 +4097,7 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
         QPointer<MainWindow> safeWindow(this);
         std::weak_ptr<SessionContext> weakConnection(connection);
         m_vault->read(profile,
-            [safeWindow, weakConnection, profile](const QString &savedPassword,
+            [safeWindow, weakConnection, profile, silentReconnect, promptForCredentials](const QString &savedPassword,
                                                    bool found, const QString &error) {
                 const auto live = weakConnection.lock();
                 if (!safeWindow || !live || !safeWindow->containsConnection(live) || !live->session)
@@ -4052,8 +4106,17 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
                 {
                     safeWindow->disconnectConnection(live,
                         QObject::tr("Could not read saved password: %1").arg(error));
+                    if (silentReconnect) promptForCredentials();
                     return;
                 }
+                if (silentReconnect && (!found || savedPassword.isEmpty())
+                    && !live->blankLoginVerified)
+                {
+                    safeWindow->disconnectConnection(live, QObject::tr("No saved password is available."));
+                    promptForCredentials();
+                    return;
+                }
+                live->loginUsedBlank = !found || savedPassword.isEmpty();
                 live->session->connectToServer(profile,
                                                 found ? savedPassword : QString());
             });
