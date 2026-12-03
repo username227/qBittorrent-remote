@@ -10222,6 +10222,16 @@ private slots:
         QVERIFY(firstPane && secondPane);
         QTRY_VERIFY_WITH_TIMEOUT(firstPane->categories().contains("First category"), 6000);
         QTRY_VERIFY_WITH_TIMEOUT(secondPane->categories().contains(" Second category "), 6000);
+        const auto profiles = Remote::ProfileStore(settings).profiles();
+        QCOMPARE(profiles.size(), 2);
+        for (const auto &profile : profiles)
+        {
+            const QString key = QStringLiteral("AddTorrent/LastRemoteSavePath/")
+                + QString::fromLatin1(QCryptographicHash::hash(profile.id.toUtf8(),
+                    QCryptographicHash::Sha256).toHex());
+            settings.setValue(key, profile.name == "Second seedbox"
+                ? QStringLiteral("/second/Remembered") : QStringLiteral("/first/Remembered"));
+        }
         tabs->setCurrentIndex(0);
         auto *prefs = window.findChild<QAction *>(QStringLiteral("actionOptions"));
         auto *link = window.findChild<QAction *>(QStringLiteral("actionDownloadFromURL"));
@@ -10283,7 +10293,11 @@ private slots:
                 auto *selector = dialog->findChild<QComboBox *>(QStringLiteral("addTorrentServerSelector"));
                 auto *links = dialog->findChild<QPlainTextEdit *>(QStringLiteral("torrentLinks"));
                 auto *category = dialog->findChild<QComboBox *>("categoryComboBox");
-                QVERIFY(buttons && layout && top && start && stop && tmm && selector && links && category);
+                auto *savePath = dialog->findChild<QComboBox *>("remoteSavePath");
+                auto *rememberPath = dialog->findChild<QCheckBox *>("checkBoxRememberLastSavePath");
+                QVERIFY(buttons && layout && top && start && stop && tmm && selector && links && category && savePath && rememberPath);
+                QCOMPARE(savePath->currentText(), QStringLiteral("/first/Remembered"));
+                QVERIFY(rememberPath->isChecked());
                 QCOMPARE(category->currentText(), QString());
                 QCOMPARE(category->count(), 2);
                 QVERIFY(category->findText("First category") > 0);
@@ -10297,7 +10311,10 @@ private slots:
                 QCOMPARE(tmm->currentIndex(), 0);
                 if (switchTarget)
                 {
+                    savePath->setEditText("/first/Unaccepted");
                     selector->setCurrentIndex(selector->findText(QStringLiteral("Second seedbox")));
+                    QCOMPARE(savePath->currentText(), QStringLiteral("/second/Remembered"));
+                    QVERIFY(rememberPath->isChecked());
                     QCOMPARE(category->currentText(), QString());
                     QCOMPARE(category->count(), 2);
                     QCOMPARE(category->findText("First category"), -1);
@@ -10308,6 +10325,10 @@ private slots:
                     QVERIFY(top->isChecked() && start->isChecked());
                     QCOMPARE(stop->currentData().toString(), QStringLiteral("FilesChecked"));
                     QCOMPARE(tmm->currentIndex(), 1);
+                    QCOMPARE(savePath->currentText(), QStringLiteral("/second/Remembered"));
+                    tmm->setCurrentIndex(0);
+                    QCOMPARE(dialog->options().savePath, QStringLiteral("/second/Remembered"));
+                    tmm->setCurrentIndex(1);
                     // A user override must win over the server default.
                     top->click();
                     stop->setCurrentIndex(stop->findData(QStringLiteral("None")));
@@ -10325,6 +10346,7 @@ private slots:
         QCOMPARE(second.commandsFor("/api/v2/torrents/add"), 0);
         QUrlQuery form(QString::fromUtf8(first.lastCommandBody("/api/v2/torrents/add")));
         QCOMPARE(form.queryItemValue(QStringLiteral("category"), QUrl::FullyDecoded), QStringLiteral("First category"));
+        QCOMPARE(form.queryItemValue(QStringLiteral("savepath"), QUrl::FullyDecoded), QStringLiteral("/first/Remembered"));
         QCOMPARE(form.queryItemValue(QStringLiteral("contentLayout")), QStringLiteral("NoSubfolder"));
         QCOMPARE(form.queryItemValue(QStringLiteral("addToTopOfQueue")), QStringLiteral("true"));
         QCOMPARE(form.queryItemValue(QStringLiteral("stopped")), QStringLiteral("false"));
@@ -14252,6 +14274,150 @@ private slots:
         QCOMPARE(QUrlQuery(QString::fromUtf8(server.lastCommandBody("/api/v2/torrents/add")))
             .queryItemValue("urls", QUrl::FullyDecoded), magnet);
         QVERIFY2(driver.unexpected.isEmpty(), qPrintable(driver.unexpected));
+    }
+
+    void queuedAddTorrentDialogsRememberAcceptedPaths_data()
+    {
+        QTest::addColumn<bool>("attached");
+        QTest::newRow("attached") << true;
+        QTest::newRow("detached") << false;
+    }
+
+    void queuedAddTorrentDialogsRememberAcceptedPaths()
+    {
+        QFETCH(bool, attached);
+        DemoQbittorrentServer server(true);
+        server.setServerPreferences({{"auto_tmm_enabled", false}});
+        QVERIFY(server.start());
+        QTemporaryDir temp;
+        QVERIFY(temp.isValid());
+        QSettings settings(temp.filePath("queued-add.ini"), QSettings::IniFormat);
+        settings.setValue("Preferences/Advanced/AttachAddTorrentDialog", attached);
+        DemoCredentialVault vault;
+        MainWindow window(nullptr, &settings, &vault);
+        window.show();
+        openConnectDialog(window, server.url());
+        QTRY_VERIFY_WITH_TIMEOUT(window.statusBar()->currentMessage().contains("Connected to Demo seedbox"), 6000);
+        auto *table = window.findChild<QTableView *>("torrentList");
+        auto *addLink = window.findChild<QAction *>("actionDownloadFromURL");
+        QVERIFY(table && addLink);
+        const auto profiles = Remote::ProfileStore(settings).profiles();
+        QCOMPARE(profiles.size(), 1);
+        const QString key = QStringLiteral("AddTorrent/LastRemoteSavePath/")
+            + QString::fromLatin1(QCryptographicHash::hash(profiles.first().id.toUtf8(),
+                QCryptographicHash::Sha256).toHex());
+        settings.setValue(key, QString("/share/Old"));
+        QStringList files;
+        for (int i = 1; i <= 3; ++i)
+        {
+            const QByteArray name = "queued" + QByteArray::number(i);
+            const QByteArray metadata = "d4:infod6:lengthi100e4:name"
+                + QByteArray::number(name.size()) + ':' + name + "ee";
+            const QString path = temp.filePath(QString::fromLatin1(name) + ".torrent");
+            QFile output(path);
+            QVERIFY(output.open(QIODevice::WriteOnly));
+            QCOMPARE(output.write(metadata), qint64(metadata.size()));
+            files.append(path);
+        }
+        QStringList opened, paths;
+        QString problem;
+        bool firstAccepted = false;
+        QPointer<RemoteAddTorrentDialog> current;
+        QTimer driver;
+        connect(&driver, &QTimer::timeout, &window, [&] {
+            auto *dialog = qobject_cast<RemoteAddTorrentDialog *>(QApplication::activeModalWidget());
+            if (!dialog || dialog == current.data()) return;
+            auto *buttons = dialog->findChild<QDialogButtonBox *>("buttonBox");
+            auto *save = dialog->findChild<QComboBox *>("remoteSavePath");
+            auto *remember = dialog->findChild<QCheckBox *>("checkBoxRememberLastSavePath");
+            auto *tmm = dialog->findChild<QComboBox *>("comboTMM");
+            if (!buttons || !save || !remember || !tmm)
+            {
+                problem = "Missing native Add Torrent controls";
+                dialog->reject();
+                return;
+            }
+            if (auto *links = dialog->findChild<QPlainTextEdit *>("torrentLinks");
+                dialog->fileName().isEmpty() && links && links->isVisible()
+                && links->toPlainText().isEmpty())
+                links->setPlainText("magnet:?xt=urn:btih:fedcba9876543210fedcba9876543210fedcba98");
+            auto *ok = buttons->button(QDialogButtonBox::Ok);
+            if (!ok || !ok->isEnabled()) return;
+            current = dialog;
+            opened.append(dialog->fileName());
+            paths.append(save->currentText());
+            const int index = opened.size() - 1;
+            if (index == 0)
+            {
+                // Desktop launches can arrive during a modal dialog.
+                // Also exercise the reentrant toolbar action directly;
+                // a real mouse drop onto a blocked parent is not valid.
+                QTimer::singleShot(0, &window, [&] {
+                    window.enqueueExternalOpen({files.at(1)});
+                    addLink->trigger();
+                    window.enqueueExternalOpen({files.at(2)});
+                });
+                tmm->setCurrentIndex(0);
+                save->setEditText("/share/Chosen");
+                remember->setChecked(true);
+                // Allow the queue timer to run while the first dialog is
+                // still unaccepted. No subsequent dialog may be created.
+                QTimer::singleShot(650, dialog, [&, dialog, ok] {
+                    int visibleAddDialogs = 0;
+                    for (auto *top : QApplication::topLevelWidgets())
+                        if (qobject_cast<RemoteAddTorrentDialog *>(top) && top->isVisible())
+                            ++visibleAddDialogs;
+                    if (opened.size() != 1 || visibleAddDialogs != 1
+                        || QApplication::activeModalWidget() != dialog)
+                        problem = "Overlapping Add Torrent dialogs";
+                    firstAccepted = true;
+                    ok->click();
+                });
+                return;
+            }
+            if (!firstAccepted) problem = "A queued dialog opened before acceptance";
+            if (index == 1 || index == 2)
+            {
+                // Cancel changed paths (file and URL requests); neither
+                // may overwrite the first accepted path.
+                save->setEditText("/share/Cancelled");
+                buttons->button(QDialogButtonBox::Cancel)->click();
+            }
+            else
+                ok->click();
+        });
+        QTimer watchdog;
+        connect(&watchdog, &QTimer::timeout, &window, [&] {
+            if (problem.isEmpty()) problem = "Queued addition timed out";
+            for (auto *top : QApplication::topLevelWidgets())
+                if (auto *dialog = qobject_cast<QDialog *>(top); dialog && dialog->isVisible())
+                    dialog->reject();
+        });
+        driver.start(20);
+        watchdog.start(10000);
+        // Start with a valid native drop while the main window is idle.
+        QMimeData mime;
+        mime.setUrls({QUrl::fromLocalFile(files.first())});
+        QDragEnterEvent enter(QPoint(10, 10), Qt::CopyAction, &mime,
+            Qt::LeftButton, Qt::NoModifier);
+        QApplication::sendEvent(table->viewport(), &enter);
+        QVERIFY(enter.isAccepted());
+        QDropEvent drop(QPointF(10, 10), Qt::CopyAction, &mime,
+            Qt::LeftButton, Qt::NoModifier);
+        QApplication::sendEvent(table->viewport(), &drop);
+        QVERIFY(drop.isAccepted());
+        QTRY_VERIFY_WITH_TIMEOUT(!problem.isEmpty()
+            || (opened.size() >= 4 && server.commandsFor("/api/v2/torrents/add") >= 2), 12000);
+        driver.stop();
+        watchdog.stop();
+        QVERIFY2(problem.isEmpty(), qPrintable(problem));
+        QCOMPARE(server.commandsFor("/api/v2/torrents/add"), 2);
+        QCOMPARE(opened, QStringList({"queued1.torrent", "queued2.torrent", "", "queued3.torrent"}));
+        QCOMPARE(paths, QStringList({"/share/Old", "/share/Chosen", "/share/Chosen", "/share/Chosen"}));
+        QCOMPARE(settings.value(key).toString(), QString("/share/Chosen"));
+        const auto body = server.lastCommandBody("/api/v2/torrents/add");
+        QVERIFY(body.contains("filename=\"queued3.torrent\""));
+        QVERIFY(body.contains("/share/Chosen"));
     }
 
     void userDropsTorrentFilesAndMagnetIntoNativeTransferView()

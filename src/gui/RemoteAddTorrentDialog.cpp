@@ -173,15 +173,12 @@ void RemoteAddTorrentDialog::setupServerSelector()
 
 void RemoteAddTorrentDialog::clearTargetFields()
 {
-    // Switching even *back* to a former server does not restore old inputs.
-    // Each destination needs an explicit new choice, or can remain empty
-    // when the user intends to use that server's own default path.
+    // Discard unaccepted edits on every server switch. Restore only
+    // the selected server's own previously accepted remembered path.
     populatePathChoices();
-    m_ui->savePath->setEditText(QString());
-    m_ui->downloadPath->setEditText(QString());
+    restoreRememberedSavePath();
     populateCategories();
     m_ui->tagsLineEdit->clear();
-    m_ui->checkBoxRememberLastSavePath->setChecked(false);
     m_ui->groupBoxDownloadPath->setChecked(false);
     m_ui->comboTMM->setCurrentIndex(0);
     m_ui->groupBoxSavePath->setEnabled(true);
@@ -269,15 +266,7 @@ void RemoteAddTorrentDialog::setupPaths()
         tr("Server default incomplete-download folder"));
 
     populatePathChoices();
-    const QString remembered = m_settings.value(savedPathKey()).toString();
-    if (!remembered.isEmpty())
-    {
-        m_ui->savePath->setEditText(remembered);
-        // Stored values are already server paths, even if they happen to
-        // match a local mount prefix on this computer.
-        m_ui->savePath->setProperty("explicitRemotePath", remembered);
-        m_ui->checkBoxRememberLastSavePath->setChecked(true);
-    }
+    restoreRememberedSavePath();
 
     // The dropdown contains remote history and mapping roots, not local
     // paths. Mark a selected entry as remote; actual typing re-enables
@@ -685,6 +674,16 @@ QString RemoteAddTorrentDialog::pathHistoryKey(bool incomplete) const
     return QStringLiteral("AddTorrent/RemotePathHistory/")
         + savedPathKey().section(QLatin1Char('/'), -1)
         + (incomplete ? QStringLiteral("/Incomplete") : QStringLiteral("/Save"));
+}
+
+void RemoteAddTorrentDialog::restoreRememberedSavePath()
+{
+    const QString remembered = m_settings.value(savedPathKey()).toString();
+    m_ui->savePath->setEditText(remembered);
+    // The persisted value is already a remote path, not a local mount.
+    m_ui->savePath->setProperty("explicitRemotePath",
+        remembered.isEmpty() ? QVariant() : QVariant(remembered));
+    m_ui->checkBoxRememberLastSavePath->setChecked(!remembered.isEmpty());
 }
 
 void RemoteAddTorrentDialog::populatePathChoices()
