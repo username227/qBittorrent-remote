@@ -364,11 +364,19 @@ void RemoteSession::connectToServer(const ServerProfile &profile,
             // Authenticated version reads must still succeed before connecting.
             if (status != 204 && response.trimmed() != QByteArrayLiteral("Ok."))
             {
+                if (response.trimmed() == QByteArrayLiteral("Fails."))
+                    emit loginCredentialsRejected();
                 fail(tr("Login failed. Check your username and password."));
                 return;
             }
             requestVersion();
-        }, {}, true);
+        }, [this, status](const QString &reason) {
+            // A 403 may mean an IP ban; do not prompt or retry on that
+            // response, transport failures, or certificate failures.
+            if (status == 401)
+                emit loginCredentialsRejected();
+            fail(reason);
+        }, true);
     });
 }
 

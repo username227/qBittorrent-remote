@@ -338,6 +338,10 @@ if(BUILD_TESTING)
         modernServerLoginAndPreferencesAcceptNoContent
     )
 
+    add_remote_workflow_group(remote_tab_reconnect_workflow 90
+        serverTabReconnectUsesVerifiedCredentials
+    )
+
     add_remote_workflow_group(remote_historical_connection_workflow 120
         historicalCategorySynchronization
         historicalLoginFailures

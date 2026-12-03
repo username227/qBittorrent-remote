@@ -4773,6 +4773,103 @@ private slots:
         QCOMPARE(vault.erases, 0);
     }
 
+    void serverTabReconnectUsesVerifiedCredentials_data()
+    {
+        QTest::addColumn<QString>("mode");
+        QTest::newRow("passwordless") << QString("blank");
+        QTest::newRow("remembered") << QString("saved");
+        QTest::newRow("manual") << QString("manual");
+        QTest::newRow("missing-vault-entry") << QString("missing");
+        QTest::newRow("rejected-vault-entry") << QString("rejected");
+    }
+
+    void serverTabReconnectUsesVerifiedCredentials()
+    {
+        QFETCH(QString, mode);
+        const bool blank = mode == "blank";
+        const bool remember = mode == "saved" || mode == "missing" || mode == "rejected";
+        const bool promptExpected = mode == "manual" || mode == "missing" || mode == "rejected";
+        DemoQbittorrentServer first(true), target(true, nullptr, blank);
+        QVERIFY(first.start() && target.start());
+        QTemporaryDir temp;
+        QVERIFY(temp.isValid());
+        QSettings settings(temp.filePath("reconnect.ini"), QSettings::IniFormat);
+        DemoCredentialVault vault;
+        MainWindow window(nullptr, &settings, &vault);
+        window.show();
+        openConnectDialog(window, first.url());
+        QTRY_VERIFY_WITH_TIMEOUT(window.statusBar()->currentMessage().contains("Connected to Demo seedbox"), 6000);
+        openConnectDialog(window, target.url(), remember, !blank, true, "Reconnect target");
+        QTRY_VERIFY_WITH_TIMEOUT(window.statusBar()->currentMessage().contains("Connected to Reconnect target"), 6000);
+        auto *tabs = window.findChild<QTabWidget *>("serverTabs");
+        auto *disconnect = window.findChild<QAction *>("disconnectServer");
+        QVERIFY(tabs && disconnect);
+        QCOMPARE(tabs->count(), 2);
+        disconnect->trigger();
+        QTRY_COMPARE_WITH_TIMEOUT(target.logouts(), 1, 6000);
+        QVERIFY(!tabs->widget(1)->isEnabled());
+        tabs->setCurrentIndex(0);
+        QPointer<QWidget> selected(tabs->currentWidget());
+        const int reads = vault.reads;
+        const int writes = vault.writes;
+        if (mode == "missing") vault.data.clear();
+        if (mode == "rejected")
+            for (auto it = vault.data.begin(); it != vault.data.end(); ++it)
+                it.value() = "obsolete-password";
+
+        // Watch for the actual modal fallback; never allow an unexpected
+        // dialog to hang the test. Cancel it to verify no automatic retry.
+        int prompts = 0;
+        QString promptedServer;
+        QTimer dialogWatcher;
+        connect(&dialogWatcher, &QTimer::timeout, &window, [&] {
+            if (auto *dialog = qobject_cast<ConnectionDialog *>(QApplication::activeModalWidget()))
+            {
+                ++prompts;
+                const auto *profiles = dialog->findChild<QComboBox *>("savedServers");
+                if (profiles) promptedServer = profiles->currentText();
+                dialog->reject();
+            }
+        });
+        dialogWatcher.start(20);
+        auto *bar = tabs->tabBar();
+        bool triggered = false;
+        QTimer::singleShot(0, &window, [&] {
+            if (auto *menu = qobject_cast<QMenu *>(QApplication::activePopupWidget()))
+            {
+                for (auto *action : menu->actions())
+                    if (action->objectName() == "serverTabReconnect" && action->isEnabled())
+                    {
+                        triggered = true;
+                        action->trigger();
+                        break;
+                    }
+                menu->close();
+            }
+        });
+        QVERIFY(QMetaObject::invokeMethod(bar, "customContextMenuRequested",
+            Qt::DirectConnection, Q_ARG(QPoint, bar->tabRect(1).center())));
+        QVERIFY(triggered);
+        if (promptExpected)
+        {
+            QTRY_COMPARE_WITH_TIMEOUT(prompts, 1, 6000);
+            QVERIFY(!tabs->widget(1)->isEnabled());
+            QCOMPARE(promptedServer, QString("Reconnect target"));
+        }
+        else
+        {
+            QTRY_VERIFY_WITH_TIMEOUT(tabs->widget(1)->isEnabled(), 6000);
+            QCOMPARE(prompts, 0);
+        }
+        dialogWatcher.stop();
+        QCOMPARE(tabs->count(), 2);
+        QCOMPARE(tabs->currentWidget(), selected.data());
+        QVERIFY(selected && selected->isEnabled());
+        QCOMPARE(first.logouts(), 0);
+        QCOMPARE(vault.reads, reads + (remember ? 1 : 0));
+        QCOMPARE(vault.writes, writes);
+    }
+
     void completionNotificationsFollowLiveServerTransitionsAndLocalPreferences()
     {
         DemoQbittorrentServer first(true), second(true);

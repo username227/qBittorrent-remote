@@ -195,6 +195,7 @@ public:
 signals:
     void connected(const QString &version, const QString &apiVersion);
     void failed(const QString &reason);
+    void loginCredentialsRejected();
     void disconnected();
     void mainDataUpdated(const QJsonObject &data);
     void preferencesReceived(const QJsonObject &preferences);
