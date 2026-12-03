@@ -3152,6 +3152,10 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
     connect(session, &Remote::RemoteSession::torrentCommentEditFinished,
             connection->pane, &ServerPane::finishCommentEdit);
     connect(connection->pane, &ServerPane::trackerDetailActionRequested, session, &Remote::RemoteSession::changeDetailTrackers);
+    connect(connection->pane, &ServerPane::trackerEditDialogOpening, this,
+        [this](QDialog *dialog) {
+            if (dialog) trackDialogGeometry(*dialog, QStringLiteral("EditTrackerUrl"));
+        });
     connect(connection->pane, &ServerPane::trackerTiersRequested,
             session, &Remote::RemoteSession::setTrackerTiers);
     connect(session, &Remote::RemoteSession::trackerTierEditFinished,

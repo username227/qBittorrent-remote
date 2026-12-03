@@ -1534,10 +1534,34 @@ void TorrentDetailsWidget::editTracker()
     const auto selected = trackerUrls(true);
     if (!m_trackerUrlEditingSupported || !canChangeTrackers() || selected.size() != 1) return;
     const QString hash = m_hash, original = selected.first();
-    bool ok = false;
-    const auto replacement = QInputDialog::getText(this, tr("Tracker editing"), tr("Tracker URL:"),
-        QLineEdit::Normal, original, &ok).trimmed();
-    if (!ok || hash != m_hash || !m_trackerUrlEditingSupported || !canChangeTrackers() || replacement == original
+    // Own the layout: QInputDialog's compact default can clip even short URLs.
+    QDialog dialog(this);
+    dialog.setObjectName(QStringLiteral("editTrackerUrlDialog"));
+    dialog.setWindowTitle(tr("Tracker editing"));
+    dialog.setSizeGripEnabled(true);
+    auto *layout = new QVBoxLayout(&dialog);
+    auto *label = new QLabel(tr("Tracker URL:"), &dialog);
+    auto *editor = new QLineEdit(original, &dialog);
+    editor->setObjectName(QStringLiteral("trackerUrlEditor"));
+    label->setBuddy(editor);
+    auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dialog);
+    layout->addWidget(label);
+    layout->addWidget(editor);
+    layout->addWidget(buttons);
+    connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
+    connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+
+    const int available = screen() ? qMax(1, screen()->availableGeometry().width() - 64) : 1000;
+    const int minimum = qMin(480, available);
+    const int preferred = qBound(minimum, 600, available);
+    dialog.setMinimumWidth(minimum);
+    dialog.resize(preferred, dialog.sizeHint().height());
+    editor->setFocus();
+    editor->selectAll();
+    emit trackerEditDialogOpening(&dialog);
+    if (dialog.exec() != QDialog::Accepted) return;
+    const QString replacement = editor->text().trimmed();
+    if (hash != m_hash || !m_trackerUrlEditingSupported || !canChangeTrackers() || replacement == original
         || !trackerUrls(false).contains(original)) return;
     m_pendingTrackerTierHash = hash;
     updateTrackerTierButtons();

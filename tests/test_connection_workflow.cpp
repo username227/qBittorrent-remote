@@ -65,6 +65,7 @@
 #include <QMenu>
 #include <QPushButton>
 #include <QSettings>
+#include <QScreen>
 #include <QSystemTrayIcon>
 #include <QScopeGuard>
 #include <QScrollBar>
@@ -11844,8 +11845,10 @@ private slots:
             tabs->setCurrentIndex(1);
             QTRY_COMPARE_WITH_TIMEOUT(trackers->topLevelItemCount(), 1, 6000);
 
+            int rememberedEditWidth = 0;
             const auto menuAction = [&](const QString &name, bool expectedEnabled,
-                                        const QString &value = {}, bool input = false, bool inspect = false) {
+                                        const QString &value = {}, bool input = false,
+                                        bool inspect = false, bool cancelEdit = false) {
                 bool found = false, enabled = false, opened = false, timedOut = false;
                 QTimer watchdog;
                 watchdog.setSingleShot(true);
@@ -11867,11 +11870,39 @@ private slots:
                         {
                             if (input)
                                 QTimer::singleShot(0, &window, [&]() {
-                                    auto *dialog = qobject_cast<QInputDialog *>(QApplication::activeModalWidget());
-                                    if (!dialog) return;
-                                    opened = true;
-                                    dialog->setTextValue(value);
-                                    dialog->accept();
+                                    auto *modal = qobject_cast<QDialog *>(QApplication::activeModalWidget());
+                                    if (!modal) return;
+                                    if (name == QLatin1String("editDetailTracker"))
+                                    {
+                                        const auto cleanup = qScopeGuard([modal] {
+                                            if (modal->isVisible()) modal->reject();
+                                        });
+                                        QCOMPARE(modal->objectName(), QString("editTrackerUrlDialog"));
+                                        auto *editor = modal->findChild<QLineEdit *>("trackerUrlEditor");
+                                        auto *buttons = modal->findChild<QDialogButtonBox *>();
+                                        QVERIFY(editor && buttons && modal->isSizeGripEnabled());
+                                        QCOMPARE(editor->text(), original);
+                                        const int available = modal->screen()
+                                            ? qMax(1, modal->screen()->availableGeometry().width() - 64) : 1000;
+                                        if (rememberedEditWidth == 0)
+                                        {
+                                            QVERIFY(modal->width() >= qMin(600, available));
+                                            modal->resize(qMin(680, available), modal->height());
+                                            rememberedEditWidth = modal->width();
+                                        }
+                                        else
+                                            QCOMPARE(modal->width(), rememberedEditWidth);
+                                        editor->setText(value);
+                                        opened = true;
+                                        buttons->button(cancelEdit ? QDialogButtonBox::Cancel
+                                            : QDialogButtonBox::Ok)->click();
+                                    }
+                                    else if (auto *dialog = qobject_cast<QInputDialog *>(modal))
+                                    {
+                                        opened = true;
+                                        dialog->setTextValue(value);
+                                        dialog->accept();
+                                    }
                                 });
                             action->trigger();
                         }
@@ -11895,6 +11926,9 @@ private slots:
             auto rows = trackers->findItems(original, Qt::MatchExactly, 0);
             QCOMPARE(rows.size(), 1);
             rows.first()->setSelected(true);
+            menuAction(QStringLiteral("editDetailTracker"), true, replacement, true, false, true);
+            QCOMPARE(server.commandsFor("/api/v2/torrents/editTracker"), 0);
+            QVERIFY(!settings.value("Layout/Dialogs/EditTrackerUrl").toByteArray().isEmpty());
             menuAction(QStringLiteral("editDetailTracker"), true, replacement, true);
             QTRY_COMPARE_WITH_TIMEOUT(trackers->findItems(replacement, Qt::MatchExactly, 0).size(), 1, 6000);
             const auto form = QUrlQuery(QString::fromUtf8(server.lastCommandBody("/api/v2/torrents/editTracker")));

@@ -10,6 +10,7 @@
 #include <QList>
 #include <QString>
 #include <QWidget>
+#include <QDialog>
 
 class QLabel;
 class RemotePiecesBar;
@@ -60,6 +61,7 @@ signals:
     void filePriorityRequested(const QString &hash, const QList<int> &ids, int priority);
     void contentRenameRequested(const QString &hash, const QString &oldPath, const QString &newPath, bool folder);
     void contentBatchRenameRequested(const QString &hash, const QList<int> &ids, quint64 generation);
+    void trackerEditDialogOpening(QDialog *dialog);
     void trackerTiersRequested(const QString &hash, const QJsonObject &tiers);
     void trackerDetailActionRequested(const QString &hash, Remote::TrackerDetailAction action,
                                       const QStringList &urls, const QString &replacement);
