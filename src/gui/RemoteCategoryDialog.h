@@ -30,6 +30,7 @@ private:
     std::unique_ptr<Ui::TorrentCategoryDialog> m_ui;
     bool m_edit;
     bool m_legacyReplacement = false;
+    bool m_categoryWhitespaceSupported = true;
     QJsonObject m_original;
     QSet<QString> m_existing;
     QList<Remote::PathMapping> m_mappings;

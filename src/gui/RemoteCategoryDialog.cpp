@@ -139,6 +139,12 @@ void RemoteCategoryDialog::accept()
             tr("Category name cannot contain '\\', start/end with '/', or contain '//'."));
         return;
     }
+    if (!m_categoryWhitespaceSupported && name != name.trimmed())
+    {
+        QMessageBox::warning(this, tr("Invalid category name"),
+            tr("This server cannot safely preserve leading or trailing spaces in category names."));
+        return;
+    }
     if (!m_edit && m_existing.contains(name))
     {
         QMessageBox::critical(this, tr("Category creation error"),
@@ -180,6 +186,9 @@ void RemoteCategoryDialog::configurePathBrowsing(QSettings &settings, const QStr
     {
         const auto &capabilities = session->capabilities();
         m_legacyReplacement = capabilities.categoryEditReplacesPaths();
+        m_categoryWhitespaceSupported = capabilities.categoryNameRoundTrips(QStringLiteral(" category "));
+        if (!m_categoryWhitespaceSupported)
+            m_ui->textCategoryName->setToolTip(tr("This server cannot safely preserve leading or trailing spaces in category names."));
         const bool saveSupported = capabilities.status(Caps::Feature::CategorySavePath) == Caps::Status::Supported;
         m_ui->comboSavePath->setEnabled(saveSupported);
         if (!saveSupported)

@@ -1952,6 +1952,12 @@ void RemoteSession::setTorrentCategory(const QStringList &hashes, const QString 
         emit operationFailed(tr("Set torrent category"), tr("Invalid torrent selection or category."));
         return;
     }
+    if (!m_capabilities.categoryNameRoundTrips(category))
+    {
+        emit operationFailed(tr("Set torrent category"),
+            tr("This server cannot safely preserve leading or trailing spaces in category names."));
+        return;
+    }
     QUrlQuery form;
     form.addQueryItem(QStringLiteral("hashes"), hashes.join(QLatin1Char('|')));
     form.addQueryItem(QStringLiteral("category"), category);
@@ -1983,6 +1989,12 @@ void RemoteSession::saveCategory(const QString &category, const QJsonObject &fie
         || (!assignHashes.isEmpty() && !validSelectedTorrentHashes(assignHashes)))
     {
         emit operationFailed(tr("Save torrent category"), tr("Invalid category name or torrent selection."));
+        return;
+    }
+    if (!m_capabilities.categoryNameRoundTrips(category))
+    {
+        emit operationFailed(tr("Save torrent category"),
+            tr("This server cannot safely preserve leading or trailing spaces in category names."));
         return;
     }
     if (edit && fields.isEmpty())
@@ -2557,6 +2569,8 @@ QString appendAddOptions(QUrlQuery &form, const AddTorrentOptions &options,
     const auto addBool = [&form](const char *key, bool value) {
         form.addQueryItem(QLatin1String(key), value ? QStringLiteral("true") : QStringLiteral("false"));
     };
+    if (!caps.categoryNameRoundTrips(options.category))
+        return RemoteSession::tr("This server cannot safely preserve leading or trailing spaces in category names.");
     if (options.autoTMM && caps.addAutoTMM() != Status::Supported)
         return unsupported(RemoteSession::tr("Automatic Torrent Management"));
     if (options.preserveAutoTMMDefault

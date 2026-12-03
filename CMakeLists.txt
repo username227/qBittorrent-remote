@@ -343,6 +343,7 @@ if(BUILD_TESTING)
         historicalLoginFailures
         incompatibleApiAndProvisionalLegacyWarning
         categoryShareLimitsAtCreationBoundary
+        historicalCategoryWhitespacePreservesIdentity
     )
     add_remote_workflow_group(remote_historical_sync_envelope_workflow 120
         historicalSyncMembershipAndRollover

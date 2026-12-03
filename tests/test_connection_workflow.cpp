@@ -2172,6 +2172,9 @@ private slots:
             QCOMPARE(caps.hasAmbiguousLegacyUrlAddFailure(), v < QVersionNumber(4, 1, 4));
             QCOMPARE(caps.hasLegacyShareLimitBounds(), v < QVersionNumber(5, 1, 1));
             QCOMPARE(caps.categoryEditReplacesPaths(), v < QVersionNumber(5, 3, 0));
+            QCOMPARE(caps.categoryNameRoundTrips(QStringLiteral(" Music ")), v >= QVersionNumber(4, 2, 2));
+            QVERIFY(caps.categoryNameRoundTrips(QStringLiteral("Music collection")));
+            QVERIFY(caps.categoryNameRoundTrips(QString()));
             QCOMPARE(caps.legacyUnconditionalTrackerPreferences(), v < QVersionNumber(4, 3, 1));
             QCOMPARE(caps.legacySingleFilePriority(), v < QVersionNumber(4, 1, 5));
             QCOMPARE(caps.legacyImplicitFileIndexes(), v < QVersionNumber(4, 4, 0));
@@ -4329,6 +4332,63 @@ private slots:
         QCOMPARE(two->text(), missing);
         properties.setSelection(QString(40, QLatin1Char('d')), QJsonObject{});
         QCOMPARE(two->text(), missing);
+    }
+
+    void historicalCategoryWhitespacePreservesIdentity_data()
+    {
+        QTest::addColumn<QString>("version");
+        QTest::addColumn<bool>("preserved");
+        QTest::newRow("4.2.1") << QString("v4.2.1") << false;
+        QTest::newRow("4.2.2") << QString("v4.2.2") << true;
+    }
+
+    void historicalCategoryWhitespacePreservesIdentity()
+    {
+        QFETCH(QString, version);
+        QFETCH(bool, preserved);
+        DemoQbittorrentServer server(true);
+        server.setReportedVersions(version, "2.4.1");
+        QVERIFY(server.start());
+        Remote::RemoteSession session;
+        Remote::ServerProfile profile;
+        profile.name = "Category identity boundary";
+        profile.username = "demo";
+        profile.url = server.url();
+        session.connectToServer(profile, "demo-password");
+        QTRY_VERIFY_WITH_TIMEOUT(session.isConnected(), 6000);
+        const QString category = QStringLiteral(" Music ");
+        const QString hash(40, QLatin1Char('a'));
+        const QJsonObject fields{{"savePath", "/share/Music"}};
+        const QByteArray createRoute("/api/v2/torrents/createCategory");
+        const QByteArray editRoute("/api/v2/torrents/editCategory");
+        const QByteArray assignRoute("/api/v2/torrents/setCategory");
+        QSignalSpy errors(&session, &Remote::RemoteSession::operationFailed);
+        session.saveCategory(category, fields, false);
+        session.saveCategory(category, fields, true);
+        session.setTorrentCategory({hash}, category);
+        if (!preserved)
+        {
+            QCOMPARE(errors.size(), 3);
+            for (const auto &route : {createRoute, editRoute, assignRoute})
+                QCOMPARE(server.commandsFor(route), 0);
+            for (const auto &error : errors)
+                QVERIFY(error.at(1).toString().contains("spaces"));
+        }
+        else
+        {
+            for (const auto &route : {createRoute, editRoute, assignRoute})
+            {
+                QTRY_COMPARE_WITH_TIMEOUT(server.commandsFor(route), 1, 6000);
+                const QUrlQuery form(QString::fromUtf8(server.lastCommandBody(route)));
+                QCOMPARE(form.queryItemValue("category", QUrl::FullyDecoded), category);
+            }
+            QCOMPARE(errors.size(), 0);
+        }
+        // Intentional reset is distinct from a whitespace-only category.
+        session.setTorrentCategory({hash}, QString());
+        QTRY_COMPARE_WITH_TIMEOUT(server.commandsFor(assignRoute), preserved ? 2 : 1, 6000);
+        QCOMPARE(QUrlQuery(QString::fromUtf8(server.lastCommandBody(assignRoute)))
+            .queryItemValue("category"), QString());
     }
 
     void categoryShareLimitsAtCreationBoundary()

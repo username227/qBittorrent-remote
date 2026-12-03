@@ -743,6 +743,43 @@
         "historicalCategorySynchronization",
         "mixedHistoricalCapabilityDispatch"
       ]
+    },
+    {
+      "id": "common-torrent-controller-parameters",
+      "scope": "16 action bodies in all 31 distinct torrent controller blobs mapped to 68 releases by torrent-share-write-review.json",
+      "status": "source-reviewed-partial",
+      "findings": "Pipe-delimited hashes and common boolean keys remain stable; queueing disabled throws Conflict; both per-torrent rate setters parse integer limit and map 0 to -1. Category assign/create names trim through 4.2.1 and preserve whitespace from 4.2.2; edit and add checked at adjacent boundary. Guard whitespace that would be altered, including unknown contract, without converting intended identity to reset. Backend enum/helper, dispatcher HTTP response and actual enforcement remain separate.",
+      "evidence": [
+        {
+          "release": "4.1.0",
+          "commit": "e9ed621178af841114a045887c5ce1e6b50cb366",
+          "path": "src/webui/api/torrentscontroller.cpp",
+          "lines": "641-822"
+        },
+        {
+          "release": "4.2.1",
+          "commit": "118af03534e5ded6d3c8323b5dbeeff57b177193",
+          "path": "src/webui/api/torrentscontroller.cpp",
+          "lines": "1023-1068"
+        },
+        {
+          "release": "4.2.2",
+          "commit": "3c17ad566c94a92b6beefae119db3da5cb26456e",
+          "path": "src/webui/api/torrentscontroller.cpp",
+          "lines": "1023-1068"
+        },
+        {
+          "release": "5.3.1",
+          "commit": "f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0",
+          "path": "src/webui/api/torrentscontroller.cpp",
+          "lines": "1649-1759"
+        }
+      ],
+      "regression_tests": [
+        "lockedReleaseCapabilityPolicy",
+        "historicalCategoryWhitespacePreservesIdentity"
+      ],
+      "live_status": "Unverified; CI pending."
     }
   ],
   "adjacent_status": [
