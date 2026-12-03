@@ -1343,6 +1343,9 @@ void MainWindow::setupActions()
             [this](const QString &id) -> Remote::RemoteSession * {
                 const auto target = connectedById(id);
                 return target ? target->session : nullptr;
+            }, {}, [this](const QString &id) -> QStringList {
+                const auto target = connectedById(id);
+                return target ? target->pane->categories() : QStringList{};
             });
         trackDialogGeometry(dialog, QStringLiteral("AddTorrent"));
         if (dialog.exec() != QDialog::Accepted)
@@ -1460,6 +1463,9 @@ void MainWindow::setupActions()
                 [this](const QString &id) -> Remote::RemoteSession * {
                     const auto target = connectedById(id);
                     return target ? target->session : nullptr;
+                }, {}, [this](const QString &id) -> QStringList {
+                    const auto target = connectedById(id);
+                    return target ? target->pane->categories() : QStringList{};
                 });
             trackDialogGeometry(dialog, QStringLiteral("AddTorrent"));
             if (dialog.exec() != QDialog::Accepted)

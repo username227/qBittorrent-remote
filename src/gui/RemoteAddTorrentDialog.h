@@ -40,7 +40,8 @@ public:
                            std::function<bool(const QString &)> serverIsConnected = {},
                            QList<Remote::TorrentUpload> batchFiles = {},
                            std::function<Remote::RemoteSession *(const QString &)> sessionForServer = {},
-                           Remote::ServerCapabilities standaloneCapabilities = {});
+                           Remote::ServerCapabilities standaloneCapabilities = {},
+                           std::function<QStringList(const QString &)> categoriesForServer = {});
     ~RemoteAddTorrentDialog() override;
 
     Remote::AddTorrentOptions options() const;
@@ -65,6 +66,7 @@ private:
     void setupServerSelector();
     void switchServer(const QString &id);
     void clearTargetFields();
+    void populateCategories();
     void adaptOptionsGridToFont();
     void setupPaths();
     void setupOptions();
@@ -96,6 +98,7 @@ private:
     QComboBox *m_serverSelector = nullptr;
     std::function<bool(const QString &)> m_serverIsConnected;
     std::function<Remote::RemoteSession *(const QString &)> m_sessionForServer;
+    std::function<QStringList(const QString &)> m_categoriesForServer;
     quint64 m_defaultsGeneration = 0;
     bool m_defaultsLoading = false;
     // A checked/unchecked choice is explicit once a valid server default

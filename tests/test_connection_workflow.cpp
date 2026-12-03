@@ -3571,6 +3571,33 @@ private slots:
             QCOMPARE(pane->categoryDefinitions().value("Music").toObject().value("savePath").toString(),
                      QString("/share/Music"));
 
+        // The actual Add Torrent dialog must include empty server categories
+        // as well as categories inferred from populated torrent rows.
+        if (version == "4.1.0" || version == "5.3.1")
+        {
+            auto *add = window.findChild<QAction *>("actionDownloadFromURL");
+            QVERIFY(add);
+            bool inspected = false;
+            QTimer::singleShot(0, &window, [&] {
+                auto *dialog = qobject_cast<RemoteAddTorrentDialog *>(QApplication::activeModalWidget());
+                QVERIFY(dialog);
+                const auto cleanup = qScopeGuard([dialog] { if (dialog->isVisible()) dialog->reject(); });
+                auto *combo = dialog->findChild<QComboBox *>("categoryComboBox");
+                QVERIFY(combo && combo->isEditable());
+                QCOMPARE(combo->currentText(), QString());
+                QCOMPARE(combo->count(), 3);
+                QVERIFY(combo->findText("Music") > 0);
+                QVERIFY(combo->findText("Empty category") > 0);
+                combo->setCurrentIndex(combo->findText("Empty category"));
+                QCOMPARE(dialog->options().category, QStringLiteral("Empty category"));
+                combo->setEditText("New category");
+                QCOMPARE(dialog->options().category, QStringLiteral("New category"));
+                inspected = true;
+            });
+            add->trigger();
+            QVERIFY(inspected);
+        }
+
         // Native context actions follow this connection, not another server.
         if (version == "4.1.0" || version == "4.1.2" || version == "5.3.1")
         {
@@ -10075,6 +10102,8 @@ private slots:
         };
         first.setServerPreferences(initial);
         second.setServerPreferences(other);
+        first.setCompletionSnapshot({{"categories", QJsonObject{{"First category", QJsonObject{{"name", "First category"}, {"savePath", "/first"}}}}}});
+        second.setCompletionSnapshot({{"categories", QJsonObject{{" Second category ", QJsonObject{{"name", " Second category "}, {"savePath", "/second"}}}}}});
         QVERIFY(first.start() && second.start());
         QTemporaryDir temp;
         QVERIFY(temp.isValid());
@@ -10090,6 +10119,12 @@ private slots:
         openConnectDialog(window, second.url(), false, true, true, QStringLiteral("Second seedbox"));
         QTRY_VERIFY_WITH_TIMEOUT(window.statusBar()->currentMessage().contains(
             QStringLiteral("Connected to Second seedbox")), 6000);
+        QTRY_COMPARE_WITH_TIMEOUT(tabs->count(), 2, 6000);
+        auto *firstPane = qobject_cast<ServerPane *>(tabs->widget(0));
+        auto *secondPane = qobject_cast<ServerPane *>(tabs->widget(1));
+        QVERIFY(firstPane && secondPane);
+        QTRY_VERIFY_WITH_TIMEOUT(firstPane->categories().contains("First category"), 6000);
+        QTRY_VERIFY_WITH_TIMEOUT(secondPane->categories().contains(" Second category "), 6000);
         tabs->setCurrentIndex(0);
         auto *prefs = window.findChild<QAction *>(QStringLiteral("actionOptions"));
         auto *link = window.findChild<QAction *>(QStringLiteral("actionDownloadFromURL"));
@@ -10150,7 +10185,12 @@ private slots:
                 auto *tmm = dialog->findChild<QComboBox *>(QStringLiteral("comboTMM"));
                 auto *selector = dialog->findChild<QComboBox *>(QStringLiteral("addTorrentServerSelector"));
                 auto *links = dialog->findChild<QPlainTextEdit *>(QStringLiteral("torrentLinks"));
-                QVERIFY(buttons && layout && top && start && stop && tmm && selector && links);
+                auto *category = dialog->findChild<QComboBox *>("categoryComboBox");
+                QVERIFY(buttons && layout && top && start && stop && tmm && selector && links && category);
+                QCOMPARE(category->currentText(), QString());
+                QCOMPARE(category->count(), 2);
+                QVERIFY(category->findText("First category") > 0);
+                category->setCurrentIndex(category->findText("First category"));
                 auto *ok = buttons->button(QDialogButtonBox::Ok);
                 QVERIFY(ok);
                 QTRY_VERIFY_WITH_TIMEOUT(ok->isEnabled(), 6000);
@@ -10161,6 +10201,11 @@ private slots:
                 if (switchTarget)
                 {
                     selector->setCurrentIndex(selector->findText(QStringLiteral("Second seedbox")));
+                    QCOMPARE(category->currentText(), QString());
+                    QCOMPARE(category->count(), 2);
+                    QCOMPARE(category->findText("First category"), -1);
+                    QVERIFY(category->findText(" Second category ") > 0);
+                    category->setCurrentIndex(category->findText(" Second category "));
                     QTRY_VERIFY_WITH_TIMEOUT(ok->isEnabled(), 6000);
                     QCOMPARE(layout->currentIndex(), 1);
                     QVERIFY(top->isChecked() && start->isChecked());
@@ -10182,6 +10227,7 @@ private slots:
         QTRY_COMPARE_WITH_TIMEOUT(first.commandsFor("/api/v2/torrents/add"), 1, 6000);
         QCOMPARE(second.commandsFor("/api/v2/torrents/add"), 0);
         QUrlQuery form(QString::fromUtf8(first.lastCommandBody("/api/v2/torrents/add")));
+        QCOMPARE(form.queryItemValue(QStringLiteral("category"), QUrl::FullyDecoded), QStringLiteral("First category"));
         QCOMPARE(form.queryItemValue(QStringLiteral("contentLayout")), QStringLiteral("NoSubfolder"));
         QCOMPARE(form.queryItemValue(QStringLiteral("addToTopOfQueue")), QStringLiteral("true"));
         QCOMPARE(form.queryItemValue(QStringLiteral("stopped")), QStringLiteral("false"));
@@ -10190,6 +10236,7 @@ private slots:
         QTRY_COMPARE_WITH_TIMEOUT(second.commandsFor("/api/v2/torrents/add"), 1, 6000);
         QCOMPARE(first.commandsFor("/api/v2/torrents/add"), 1);
         form = QUrlQuery(QString::fromUtf8(second.lastCommandBody("/api/v2/torrents/add")));
+        QCOMPARE(form.queryItemValue(QStringLiteral("category"), QUrl::FullyDecoded), QStringLiteral(" Second category "));
         QCOMPARE(form.queryItemValue(QStringLiteral("contentLayout")), QStringLiteral("Subfolder"));
         QCOMPARE(form.queryItemValue(QStringLiteral("addToTopOfQueue")), QStringLiteral("false"));
         QCOMPARE(form.queryItemValue(QStringLiteral("stopCondition")), QStringLiteral("None"));
