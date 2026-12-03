@@ -14254,6 +14254,150 @@ private slots:
         QVERIFY2(driver.unexpected.isEmpty(), qPrintable(driver.unexpected));
     }
 
+    void queuedAddTorrentDialogsRememberAcceptedPaths_data()
+    {
+        QTest::addColumn<bool>("attached");
+        QTest::newRow("attached") << true;
+        QTest::newRow("detached") << false;
+    }
+
+    void queuedAddTorrentDialogsRememberAcceptedPaths()
+    {
+        QFETCH(bool, attached);
+        DemoQbittorrentServer server(true);
+        server.setServerPreferences({{"auto_tmm_enabled", false}});
+        QVERIFY(server.start());
+        QTemporaryDir temp;
+        QVERIFY(temp.isValid());
+        QSettings settings(temp.filePath("queued-add.ini"), QSettings::IniFormat);
+        settings.setValue("Preferences/Advanced/AttachAddTorrentDialog", attached);
+        DemoCredentialVault vault;
+        MainWindow window(nullptr, &settings, &vault);
+        window.show();
+        openConnectDialog(window, server.url());
+        QTRY_VERIFY_WITH_TIMEOUT(window.statusBar()->currentMessage().contains("Connected to Demo seedbox"), 6000);
+        auto *table = window.findChild<QTableView *>("torrentList");
+        auto *addLink = window.findChild<QAction *>("actionDownloadFromURL");
+        QVERIFY(table && addLink);
+        const auto profiles = Remote::ProfileStore(settings).profiles();
+        QCOMPARE(profiles.size(), 1);
+        const QString key = QStringLiteral("AddTorrent/LastRemoteSavePath/")
+            + QString::fromLatin1(QCryptographicHash::hash(profiles.first().id.toUtf8(),
+                QCryptographicHash::Sha256).toHex());
+        settings.setValue(key, QString("/share/Old"));
+        QStringList files;
+        for (int i = 1; i <= 3; ++i)
+        {
+            const QByteArray name = "queued" + QByteArray::number(i);
+            const QByteArray metadata = "d4:infod6:lengthi100e4:name"
+                + QByteArray::number(name.size()) + ':' + name + "ee";
+            const QString path = temp.filePath(QString::fromLatin1(name) + ".torrent");
+            QFile output(path);
+            QVERIFY(output.open(QIODevice::WriteOnly));
+            QCOMPARE(output.write(metadata), qint64(metadata.size()));
+            files.append(path);
+        }
+        QStringList opened, paths;
+        QString problem;
+        bool firstAccepted = false;
+        QPointer<RemoteAddTorrentDialog> current;
+        QTimer driver;
+        connect(&driver, &QTimer::timeout, &window, [&] {
+            auto *dialog = qobject_cast<RemoteAddTorrentDialog *>(QApplication::activeModalWidget());
+            if (!dialog || dialog == current.data()) return;
+            auto *buttons = dialog->findChild<QDialogButtonBox *>("buttonBox");
+            auto *save = dialog->findChild<QComboBox *>("remoteSavePath");
+            auto *remember = dialog->findChild<QCheckBox *>("checkBoxRememberLastSavePath");
+            auto *tmm = dialog->findChild<QComboBox *>("comboTMM");
+            if (!buttons || !save || !remember || !tmm)
+            {
+                problem = "Missing native Add Torrent controls";
+                dialog->reject();
+                return;
+            }
+            if (auto *links = dialog->findChild<QPlainTextEdit *>("torrentLinks");
+                dialog->fileName().isEmpty() && links && links->isVisible()
+                && links->toPlainText().isEmpty())
+                links->setPlainText("magnet:?xt=urn:btih:fedcba9876543210fedcba9876543210fedcba98");
+            auto *ok = buttons->button(QDialogButtonBox::Ok);
+            if (!ok || !ok->isEnabled()) return;
+            current = dialog;
+            opened.append(dialog->fileName());
+            paths.append(save->currentText());
+            const int index = opened.size() - 1;
+            if (index == 0)
+            {
+                // Desktop launches can arrive during a modal dialog.
+                // Also exercise the reentrant toolbar action directly;
+                // a real mouse drop onto a blocked parent is not valid.
+                QTimer::singleShot(0, &window, [&] {
+                    window.enqueueExternalOpen({files.at(1)});
+                    addLink->trigger();
+                    window.enqueueExternalOpen({files.at(2)});
+                });
+                tmm->setCurrentIndex(0);
+                save->setEditText("/share/Chosen");
+                remember->setChecked(true);
+                // Allow the queue timer to run while the first dialog is
+                // still unaccepted. No subsequent dialog may be created.
+                QTimer::singleShot(650, dialog, [&, dialog, ok] {
+                    int visibleAddDialogs = 0;
+                    for (auto *top : QApplication::topLevelWidgets())
+                        if (qobject_cast<RemoteAddTorrentDialog *>(top) && top->isVisible())
+                            ++visibleAddDialogs;
+                    if (opened.size() != 1 || visibleAddDialogs != 1
+                        || QApplication::activeModalWidget() != dialog)
+                        problem = "Overlapping Add Torrent dialogs";
+                    firstAccepted = true;
+                    ok->click();
+                });
+                return;
+            }
+            if (!firstAccepted) problem = "A queued dialog opened before acceptance";
+            if (index == 1 || index == 2)
+            {
+                // Cancel changed paths (file and URL requests); neither
+                // may overwrite the first accepted path.
+                save->setEditText("/share/Cancelled");
+                buttons->button(QDialogButtonBox::Cancel)->click();
+            }
+            else
+                ok->click();
+        });
+        QTimer watchdog;
+        connect(&watchdog, &QTimer::timeout, &window, [&] {
+            if (problem.isEmpty()) problem = "Queued addition timed out";
+            for (auto *top : QApplication::topLevelWidgets())
+                if (auto *dialog = qobject_cast<QDialog *>(top); dialog && dialog->isVisible())
+                    dialog->reject();
+        });
+        driver.start(20);
+        watchdog.start(10000);
+        // Start with a valid native drop while the main window is idle.
+        QMimeData mime;
+        mime.setUrls({QUrl::fromLocalFile(files.first())});
+        QDragEnterEvent enter(QPoint(10, 10), Qt::CopyAction, &mime,
+            Qt::LeftButton, Qt::NoModifier);
+        QApplication::sendEvent(table->viewport(), &enter);
+        QVERIFY(enter.isAccepted());
+        QDropEvent drop(QPointF(10, 10), Qt::CopyAction, &mime,
+            Qt::LeftButton, Qt::NoModifier);
+        QApplication::sendEvent(table->viewport(), &drop);
+        QVERIFY(drop.isAccepted());
+        QTRY_VERIFY_WITH_TIMEOUT(!problem.isEmpty()
+            || (opened.size() >= 4 && server.commandsFor("/api/v2/torrents/add") >= 2), 12000);
+        driver.stop();
+        watchdog.stop();
+        QVERIFY2(problem.isEmpty(), qPrintable(problem));
+        QCOMPARE(server.commandsFor("/api/v2/torrents/add"), 2);
+        QCOMPARE(opened, QStringList({"queued1.torrent", "queued2.torrent", "", "queued3.torrent"}));
+        QCOMPARE(paths, QStringList({"/share/Old", "/share/Chosen", "/share/Chosen", "/share/Chosen"}));
+        QCOMPARE(settings.value(key).toString(), QString("/share/Chosen"));
+        const auto body = server.lastCommandBody("/api/v2/torrents/add");
+        QVERIFY(body.contains("filename=\"queued3.torrent\""));
+        QVERIFY(body.contains("/share/Chosen"));
+    }
+
     void userDropsTorrentFilesAndMagnetIntoNativeTransferView()
     {
         DemoQbittorrentServer server(true);

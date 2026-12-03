@@ -1307,11 +1307,11 @@ void MainWindow::setupActions()
 
     // Menu and desktop drops share the actual server-selecting Add Torrent
     // dialog, duplicate safeguards and authenticated remote Web API workflow.
-    m_addLinks = [this, offerTrackerMerge](const QString &initialLinks) {
-        const auto server = activeConnection();
-        if (!server || !server->connected)
+    m_addLinks = [this, offerTrackerMerge](const QString &initialLinks,
+            const std::shared_ptr<SessionContext> &server, bool forceDialog) {
+        if (!containsConnection(server) || !server->connected)
             return;
-        const bool showOptions = m_forceExternalAdditionDialog || m_settings->value(
+        const bool showOptions = forceDialog || m_settings->value(
             QStringLiteral("Preferences/Downloads/ShowAdditionDialog"), true).toBool();
         if (!showOptions)
         {
@@ -1373,11 +1373,11 @@ void MainWindow::setupActions()
             target->session->addTorrentUrls(pending.join(QLatin1Char('\n')), dialog.options());
     };
     connect(m_ui->actionDownloadFromURL, &QAction::triggered,
-            this, [this]() { m_addLinks({}); });
+            this, [this]() { queueTorrentAddition({}, true); });
 
-    m_addTorrentFiles = [this, offerTrackerMerge](const QStringList &filenames) {
-        const auto server = activeConnection();
-        if (!server || !server->connected || filenames.isEmpty()) return;
+    m_addTorrentFiles = [this, offerTrackerMerge](const QStringList &filenames,
+            const std::shared_ptr<SessionContext> &server, bool forceDialog) {
+        if (!containsConnection(server) || !server->connected || filenames.isEmpty()) return;
 
         QList<Remote::TorrentUpload> uploads;
         uploads.reserve(filenames.size());
@@ -1445,7 +1445,7 @@ void MainWindow::setupActions()
 
         if (!containsConnection(server) || !server->connected) return;
         const bool batch = uploads.size() > 1;
-        const bool showOptions = m_forceExternalAdditionDialog || m_settings->value(
+        const bool showOptions = forceDialog || m_settings->value(
             QStringLiteral("Preferences/Downloads/ShowAdditionDialog"), true).toBool();
         const bool confirm = showOptions && m_settings->value(
             QStringLiteral("Preferences/Downloads/ConfirmMergeTrackers"), true).toBool();
@@ -1617,7 +1617,7 @@ void MainWindow::setupActions()
         picker.setNameFilters({tr("Torrent files (*.torrent)"), tr("All files (*)")});
         trackDialogGeometry(picker, QStringLiteral("SelectTorrentFile"));
         if (picker.exec() == QDialog::Accepted)
-            m_addTorrentFiles(picker.selectedFiles());
+            queueTorrentAddition(picker.selectedFiles(), false);
     });
 }
 
@@ -1664,10 +1664,10 @@ bool MainWindow::eventFilter(QObject *watched, QEvent *event)
                 auto *drop = static_cast<QDropEvent *>(event);
                 drop->setDropAction(Qt::CopyAction);
                 drop->accept();
-                if (!sources.files.isEmpty() && m_addTorrentFiles)
-                    m_addTorrentFiles(sources.files);
-                else if (!sources.links.isEmpty() && m_addLinks)
-                    m_addLinks(sources.links.join(QLatin1Char('\n')));
+                if (!sources.files.isEmpty())
+                    queueTorrentAddition(sources.files, false);
+                else if (!sources.links.isEmpty())
+                    queueTorrentAddition(sources.links, true);
             }
             return true;
         }
@@ -2347,36 +2347,62 @@ void MainWindow::enqueueExternalOpen(const QStringList &arguments)
         const bool link = argument.startsWith(QStringLiteral("magnet:"), Qt::CaseInsensitive);
         if (!batch.isEmpty() && link != links)
         {
-            m_externalOpenQueue.append(batch);
+            queueTorrentAddition(batch, links, true);
             batch.clear();
         }
         if (batch.isEmpty()) links = link;
         batch.append(argument);
     }
-    if (!batch.isEmpty()) m_externalOpenQueue.append(batch);
-    if (m_externalOpenQueue.isEmpty()) return;
-
-    if (!m_externalOpenTimer)
-    {
-        m_externalOpenTimer = new QTimer(this);
-        m_externalOpenTimer->setInterval(200);
-        connect(m_externalOpenTimer, &QTimer::timeout, this, &MainWindow::processExternalOpen);
-    }
-    if (!m_externalOpenTimer->isActive()) m_externalOpenTimer->start();
+    if (!batch.isEmpty()) queueTorrentAddition(batch, links, true);
 }
 
-void MainWindow::processExternalOpen()
+void MainWindow::queueTorrentAddition(const QStringList &sources, bool links, bool external)
 {
-    if (m_externalOpenQueue.isEmpty())
+    if ((!links && sources.isEmpty()) || m_forceExit)
+        return;
+    auto server = activeConnection();
+    if (!server || !server->connected)
     {
-        if (m_externalOpenTimer) m_externalOpenTimer->stop();
+        if (!external) return;
+        // External launches may arrive before startup authentication.
+        server.reset();
+    }
+    // Retain the exact initial server for a queued request. Never silently
+    // send queued metadata to a different server when the active tab changes.
+    m_additionQueue.append({sources, links, server});
+    if (!m_additionTimer)
+    {
+        m_additionTimer = new QTimer(this);
+        m_additionTimer->setInterval(200);
+        connect(m_additionTimer, &QTimer::timeout, this, &MainWindow::processTorrentAdditions);
+    }
+    if (!m_additionTimer->isActive()) m_additionTimer->start();
+    // Keep the usual immediate toolbar/drop workflow when idle. Reentrant
+    // requests simply append to the same FIFO and run after the current one.
+    if (!external && m_additionQueue.size() == 1)
+        processTorrentAdditions();
+}
+
+void MainWindow::processTorrentAdditions()
+{
+    if (m_additionQueue.isEmpty())
+    {
+        if (m_additionTimer) m_additionTimer->stop();
         return;
     }
-    if (!m_startupComplete || m_externalOpenBusy || QApplication::activeModalWidget()
+    if (!m_startupComplete || m_additionBusy || QApplication::activeModalWidget()
         || QApplication::activePopupWidget() || m_forceExit)
         return;
-    QScopedValueRollback<bool> busy(m_externalOpenBusy, true);
-    auto server = activeConnection();
+    QScopedValueRollback<bool> busy(m_additionBusy, true);
+    const auto request = m_additionQueue.first();
+    if (request.server && (!containsConnection(request.server) || !request.server->connected))
+    {
+        m_additionQueue.removeFirst();
+        QMessageBox::warning(this, tr("Server disconnected"),
+            tr("The queued torrent's server disconnected before the Add Torrent dialog could open. Nothing was added."));
+        return;
+    }
+    auto server = request.server ? request.server : activeConnection();
     bool fallback = false;
     if (!server || !server->connected)
     {
@@ -2406,7 +2432,7 @@ void MainWindow::processExternalOpen()
             {
                 // The user explicitly cancelled this batch, not the other
                 // requests that may have arrived while the dialog was open.
-                m_externalOpenQueue.removeFirst();
+                m_additionQueue.removeFirst();
                 m_externalConnectionPrompted = false;
             }
             return;
@@ -2414,14 +2440,14 @@ void MainWindow::processExternalOpen()
     }
     m_externalConnectionPrompted = false;
     if (fallback) m_views->setCurrentWidget(server->pane);
-    const QStringList arguments = m_externalOpenQueue.takeFirst();
-    // An offline selected server must never lead to a silent add on another
-    // server even if the user normally skips the Add Torrent dialog.
-    QScopedValueRollback<bool> forceDialog(m_forceExternalAdditionDialog, fallback);
-    if (arguments.first().startsWith(QStringLiteral("magnet:"), Qt::CaseInsensitive))
-        m_addLinks(arguments.join(QLatin1Char('\n')));
+    m_additionQueue.removeFirst();
+    // Construct the dialog only now, after the previous one has completed
+    // and written its remembered path. Preserve explicit multi-file batches.
+    // An offline selected server must not silently redirect an addition.
+    if (request.links)
+        m_addLinks(request.sources.join(QLatin1Char('\n')), server, fallback);
     else
-        m_addTorrentFiles(arguments);
+        m_addTorrentFiles(request.sources, server, fallback);
 }
 
 void MainWindow::changeEvent(QEvent *event)

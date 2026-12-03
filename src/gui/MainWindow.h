@@ -66,7 +66,8 @@ private:
     void reconnectConnection(const std::shared_ptr<SessionContext> &connection);
     void disconnectCurrentServer();
     bool showConnectionDialog(const QString &profileId = {});
-    void processExternalOpen();
+    void queueTorrentAddition(const QStringList &sources, bool links, bool external = false);
+    void processTorrentAdditions();
     QString disconnectedStatus(const SessionContext &connection) const;
     void updateServerTab(const std::shared_ptr<SessionContext> &connection);
     void disconnectConnection(const std::shared_ptr<SessionContext> &connection, const QString &reason);
@@ -136,11 +137,16 @@ private:
     QString m_preferredServerId;
     bool m_restoringStartup = false;
     bool m_startupComplete = false;
-    bool m_externalOpenBusy = false;
+    struct TorrentAdditionRequest
+    {
+        QStringList sources;
+        bool links = false;
+        std::shared_ptr<SessionContext> server;
+    };
+    bool m_additionBusy = false;
     bool m_externalConnectionPrompted = false;
-    bool m_forceExternalAdditionDialog = false;
-    QList<QStringList> m_externalOpenQueue;
-    QTimer *m_externalOpenTimer = nullptr;
-    std::function<void(const QString &)> m_addLinks;
-    std::function<void(const QStringList &)> m_addTorrentFiles;
+    QList<TorrentAdditionRequest> m_additionQueue;
+    QTimer *m_additionTimer = nullptr;
+    std::function<void(const QString &, const std::shared_ptr<SessionContext> &, bool)> m_addLinks;
+    std::function<void(const QStringList &, const std::shared_ptr<SessionContext> &, bool)> m_addTorrentFiles;
 };

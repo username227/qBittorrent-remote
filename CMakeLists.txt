@@ -409,6 +409,10 @@ if(BUILD_TESTING)
         trackerHealthReadsAreScopedAndPreserveIndividualErrors
     )
 
+    add_remote_workflow_group(remote_serial_addition_workflow 60
+        queuedAddTorrentDialogsRememberAcceptedPaths
+    )
+
     add_remote_workflow_group(remote_torrent_addition_workflow 90
         remoteBrowserNavigatesAuthenticatedServerPaths
         torrentAdditionResponseContracts
