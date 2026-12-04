@@ -64,6 +64,7 @@
 #include <QMessageBox>
 #include <QMenu>
 #include <QPushButton>
+#include <QPointer>
 #include <QSettings>
 #include <QScreen>
 #include <QSystemTrayIcon>
@@ -7464,7 +7465,7 @@ private slots:
             QVERIFY(edited);
             QTRY_VERIFY_WITH_TIMEOUT(add->isEnabled(), 6000);
         });
-        auto *legacyReader = tabs->currentWidget()->findChild<QWidget *>("remoteRssWidget");
+        QPointer<QWidget> legacyReader = tabs->currentWidget()->findChild<QWidget *>("remoteRssWidget");
         tabs->setCurrentIndex(1);
         withReader([&](QWidget *dlg) {
             auto *feeds = dlg->findChild<QTreeWidget *>("rssFeeds");
@@ -7476,14 +7477,24 @@ private slots:
         });
         tabs->setCurrentIndex(0);
         auto *sections = tabs->currentWidget()->findChild<QTabWidget *>("serverSectionTabs");
-        QVERIFY(sections && sections->currentWidget() == legacyReader);
+        QVERIFY(sections && legacyReader && sections->currentWidget() == legacyReader.data());
         QCOMPARE(legacyReader->findChild<QTabWidget *>("rssTabs")->currentIndex(), 0);
         action->trigger();
         QVERIFY(!action->isChecked());
         QCOMPARE(sections->currentIndex(), 0);
-        QVERIFY(!sections->isTabVisible(1));
+        QCOMPARE(sections->count(), 1);
+        QTRY_VERIFY(legacyReader.isNull());
         action->trigger();
-        QCOMPARE(sections->currentWidget(), legacyReader);
+        QVERIFY(action->isChecked());
+        // Closing RSS now destroys its page instead of retaining a hidden
+        // layout constraint. Verify fresh server readback, not pointer identity.
+        withReader([&](QWidget *reader) {
+            QCOMPARE(sections->currentWidget(), reader);
+            auto *feeds = reader->findChild<QTreeWidget *>("rssFeeds");
+            QVERIFY(feeds && feeds->topLevelItemCount() == 1);
+            QCOMPARE(feeds->topLevelItem(0)->childCount(), 2);
+            QCOMPARE(reader->findChild<QTabWidget *>("rssTabs")->currentIndex(), 0);
+        });
         QCOMPARE(modern.rssItems(), modernItems);
         QCOMPARE(modern.commandsFor("/api/v2/rss/addFeed"), 0);
         QCOMPARE(legacy.commandsFor("/api/v2/rss/addFeed"), 1);
@@ -10713,9 +10724,11 @@ private slots:
         openConnectDialog(window, server.url());
         auto *rss = window.findChild<QAction *>("actionRemoteRSS");
         auto *status = window.findChild<QAction *>("actionShowStatusbar");
-        auto *pane = window.findChild<ServerPane *>();
-        QVERIFY(rss && status && pane);
+        auto *serverTabs = window.findChild<QTabWidget *>("serverTabs");
+        QVERIFY(rss && status && serverTabs);
         QTRY_VERIFY_WITH_TIMEOUT(rss->isEnabled(), 6000);
+        auto *pane = qobject_cast<ServerPane *>(serverTabs->currentWidget());
+        QVERIFY(pane);
         auto *sections = pane->findChild<QTabWidget *>("serverSectionTabs");
         QVERIFY(sections);
         constexpr int target = 960;
