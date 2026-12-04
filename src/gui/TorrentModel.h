@@ -27,7 +27,8 @@ public:
     QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
 
     void applySync(const QJsonObject &payload);
-    // Announce flags mean ANY tracker error; red needs confirmed total failure.
+    // A single failed tracker is established by sync; ambiguous cases need
+    // individual observations, refreshed without a paint-time expiry.
     QString nextTrackerHealthCheck() const;
     void setTrackerHealth(const QString &hash, const QJsonArray &trackers);
     void invalidateTrackerHealth(const QString &hash);
@@ -48,7 +49,6 @@ private:
     {
         bool allFailed = false;
         QDeadlineTimer nextCheck;
-        QDeadlineTimer expires;
     };
     void repaintTrackerHealth(const QString &hash);
     QHash<QString, TrackerHealth> m_trackerHealth;
