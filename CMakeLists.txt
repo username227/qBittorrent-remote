@@ -408,6 +408,7 @@ if(BUILD_TESTING)
         nearCompleteTorrentNeverDisplaysFullProgress
         upstreamTorrentStateColorsSurviveStalledAndQueuedStates
         trackerHealthReadsAreScopedAndPreserveIndividualErrors
+        singleTrackerErrorsScaleWithoutIndividualRequests
     )
 
     add_remote_workflow_group(remote_serial_addition_workflow 60

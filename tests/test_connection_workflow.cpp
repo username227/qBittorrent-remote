@@ -14446,6 +14446,86 @@ private slots:
         QCOMPARE(name.siblingAtColumn(3).data(Qt::UserRole).toString(), QStringLiteral("stoppedUP"));
     }
 
+    void singleTrackerErrorsScaleWithoutIndividualRequests()
+    {
+        DemoQbittorrentServer server(true);
+        server.setReportedVersions("v5.3.0", "2.16.2");
+        server.enableDetailsDemo();
+        server.enableStatefulTrackerEditingDemo();
+        const auto id = [](int i) {
+            return QStringLiteral("%1").arg(i, 40, 16, QLatin1Char('0'));
+        };
+        QJsonObject torrents;
+        for (int i = 1; i <= 1149; ++i)
+        {
+            torrents.insert(id(i), QJsonObject{
+                {"name", QStringLiteral("Single tracker %1").arg(i)},
+                {"state", "stalledUP"}, {"progress", 1.0}, {"trackers_count", 1},
+                {"has_tracker_error", i % 2 == 0},
+                {"has_other_announce_error", i % 2 != 0},
+                {"has_tracker_warning", false}});
+        }
+        server.setCompletionSnapshot({{"torrents", torrents}});
+        const QJsonObject failed{{"url", "https://one.example/announce"}, {"status", 4}, {"tier", 0}};
+        const QJsonObject working{{"url", "https://two.example/announce"}, {"status", 2}, {"tier", 0}};
+        server.setTrackerEntries(id(2), {failed, working});
+        server.setTrackerEntries(id(3), {failed});
+        QVERIFY(server.start());
+
+        QTemporaryDir temp;
+        QVERIFY(temp.isValid());
+        QSettings settings(temp.filePath("tracker-fleet.ini"), QSettings::IniFormat);
+        DemoCredentialVault vault;
+        MainWindow window(nullptr, &settings, &vault);
+        window.show();
+        openConnectDialog(window, server.url());
+        QTRY_VERIFY_WITH_TIMEOUT(window.statusBar()->currentMessage().contains("Connected to Demo seedbox"), 6000);
+        auto *tabs = window.findChild<QTabWidget *>("serverTabs");
+        QVERIFY(tabs);
+        auto *pane = qobject_cast<ServerPane *>(tabs->currentWidget());
+        QVERIFY(pane);
+        auto *model = pane->model();
+        QTRY_COMPARE_WITH_TIMEOUT(model->rowCount(), 1149, 10000);
+        const bool dark = QApplication::palette().color(QPalette::Base).lightness() < 128;
+        const QColor normal(dark ? "#1f6feb" : "#0969da");
+        const QColor red(dark ? "#f85149" : "#cf222e");
+        const auto color = [&](const QString &hash) {
+            for (int row = 0; row < model->rowCount(); ++row)
+                if (model->hashForRow(row) == hash)
+                    return model->index(row, 2).data(TorrentModel::StateColorRole).value<QColor>();
+            return QColor();
+        };
+        // Every row must be red immediately, without clicking any torrent
+        // or waiting for 1,149 individual requests.
+        for (int row = 0; row < model->rowCount(); ++row)
+            QCOMPARE(model->index(row, 2).data(TorrentModel::StateColorRole).value<QColor>(), red);
+        QVERIFY(model->nextTrackerHealthCheck().isEmpty());
+        QCOMPARE(server.detailsFor("/api/v2/torrents/trackers?"), 0);
+
+        // Recover a single tracker using a real delta; add a second tracker
+        // to another torrent and remove a trustworthy count from a third.
+        // Only ambiguous torrents should enter the background request queue.
+        server.queueCompletionPatch({{"torrents", QJsonObject{
+            {id(1), QJsonObject{{"has_other_announce_error", false}}},
+            {id(2), QJsonObject{{"trackers_count", 2}}},
+            {id(3), QJsonObject{{"trackers_count", QJsonValue::Null}}}}}});
+        QTRY_COMPARE_WITH_TIMEOUT(color(id(1)), normal, 6000);
+        QTRY_COMPARE_WITH_TIMEOUT(server.detailsFor("/api/v2/torrents/trackers?"), 2, 10000);
+        QTRY_COMPARE_WITH_TIMEOUT(color(id(3)), red, 6000);
+        QCOMPARE(color(id(2)), normal); // One working tracker: not total failure.
+        QCOMPARE(color(id(1149)), red);
+        QVERIFY(model->nextTrackerHealthCheck().isEmpty());
+
+        // A contradictory warning is not treated as a proven single failure.
+        // The next actual detail response still controls the ambiguous case.
+        server.setTrackerEntries(id(4), {working});
+        server.queueCompletionPatch({{"torrents", QJsonObject{
+            {id(4), QJsonObject{{"has_tracker_warning", true}}}}}});
+        QTRY_COMPARE_WITH_TIMEOUT(color(id(4)), normal, 6000);
+        QTRY_COMPARE_WITH_TIMEOUT(server.detailsFor("/api/v2/torrents/trackers?"), 3, 10000);
+        QCOMPARE(color(id(4)), normal);
+    }
+
     void trackerHealthReadsAreScopedAndPreserveIndividualErrors()
     {
         DemoQbittorrentServer server(true);

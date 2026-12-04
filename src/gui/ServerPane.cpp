@@ -803,8 +803,8 @@ void ServerPane::applySync(const QJsonObject &payload)
         const auto old = m_model->torrents().value(m_trackerHealthPendingHash);
         bool invalidated = changedTrackerMembership.contains(m_trackerHealthPendingHash);
         for (const auto &key : {QStringLiteral("has_tracker_error"),
-             QStringLiteral("has_other_announce_error"), QStringLiteral("tracker"),
-             QStringLiteral("trackers_count")})
+             QStringLiteral("has_other_announce_error"), QStringLiteral("has_tracker_warning"),
+             QStringLiteral("tracker"), QStringLiteral("trackers_count")})
             invalidated |= patch.contains(key) && patch.value(key) != old.value(key);
         for (const auto &removed : payload.value(QStringLiteral("torrents_removed")).toArray())
             invalidated |= removed.toString() == m_trackerHealthPendingHash;
