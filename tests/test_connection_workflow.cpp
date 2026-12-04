@@ -64,11 +64,13 @@
 #include <QMessageBox>
 #include <QMenu>
 #include <QPushButton>
+#include <QPointer>
 #include <QSettings>
 #include <QScreen>
 #include <QSystemTrayIcon>
 #include <QScopeGuard>
 #include <QScrollBar>
+#include <QScrollArea>
 #include <QShortcut>
 #include <QStatusBar>
 #include <QTabWidget>
@@ -7463,7 +7465,7 @@ private slots:
             QVERIFY(edited);
             QTRY_VERIFY_WITH_TIMEOUT(add->isEnabled(), 6000);
         });
-        auto *legacyReader = tabs->currentWidget()->findChild<QWidget *>("remoteRssWidget");
+        QPointer<QWidget> legacyReader = tabs->currentWidget()->findChild<QWidget *>("remoteRssWidget");
         tabs->setCurrentIndex(1);
         withReader([&](QWidget *dlg) {
             auto *feeds = dlg->findChild<QTreeWidget *>("rssFeeds");
@@ -7475,14 +7477,24 @@ private slots:
         });
         tabs->setCurrentIndex(0);
         auto *sections = tabs->currentWidget()->findChild<QTabWidget *>("serverSectionTabs");
-        QVERIFY(sections && sections->currentWidget() == legacyReader);
+        QVERIFY(sections && legacyReader && sections->currentWidget() == legacyReader.data());
         QCOMPARE(legacyReader->findChild<QTabWidget *>("rssTabs")->currentIndex(), 0);
         action->trigger();
         QVERIFY(!action->isChecked());
         QCOMPARE(sections->currentIndex(), 0);
-        QVERIFY(!sections->isTabVisible(1));
+        QCOMPARE(sections->count(), 1);
+        QTRY_VERIFY(legacyReader.isNull());
         action->trigger();
-        QCOMPARE(sections->currentWidget(), legacyReader);
+        QVERIFY(action->isChecked());
+        // Closing RSS now destroys its page instead of retaining a hidden
+        // layout constraint. Verify fresh server readback, not pointer identity.
+        withReader([&](QWidget *reader) {
+            QCOMPARE(sections->currentWidget(), reader);
+            auto *feeds = reader->findChild<QTreeWidget *>("rssFeeds");
+            QVERIFY(feeds && feeds->topLevelItemCount() == 1);
+            QCOMPARE(feeds->topLevelItem(0)->childCount(), 2);
+            QCOMPARE(reader->findChild<QTabWidget *>("rssTabs")->currentIndex(), 0);
+        });
         QCOMPARE(modern.rssItems(), modernItems);
         QCOMPARE(modern.commandsFor("/api/v2/rss/addFeed"), 0);
         QCOMPARE(legacy.commandsFor("/api/v2/rss/addFeed"), 1);
@@ -10662,7 +10674,10 @@ private slots:
         toggle->setChecked(false);
         QTRY_VERIFY(bar->isHidden());
         settleStatusBarLayout(window);
-        const int target = qMax(960, window.minimumSize().width());
+        // Never raise the target to accommodate an oversized central pane:
+        // that would let the regression test pass while tiling is broken.
+        constexpr int target = 960;
+        QTRY_VERIFY(window.minimumSize().width() <= target);
         toggle->setChecked(true);
         QTRY_VERIFY(bar->isVisible());
         settleStatusBarLayout(window);
@@ -10690,6 +10705,75 @@ private slots:
         QCOMPARE(up->text(), upText);
         QVERIFY(settings.value("Preferences/Behavior/ShowExternalIP").toBool());
         QVERIFY(settings.value("Preferences/Behavior/ShowServerFreeSpace").toBool());
+    }
+
+    void rssReaderDoesNotPreventHalfScreenWindowTiling()
+    {
+        DemoQbittorrentServer server(true);
+        server.setReportedVersions("v4.3.9", "2.8.2");
+        server.setRssData({{"News", QJsonObject{
+            {"url", "https://example.test/feed"}, {"articles", QJsonArray{}}}}}, {});
+        QVERIFY(server.start());
+        QTemporaryDir tmp;
+        QVERIFY(tmp.isValid());
+        QSettings settings(tmp.filePath("rss-tiling.ini"), QSettings::IniFormat);
+        DemoCredentialVault vault;
+        MainWindow window(nullptr, &settings, &vault);
+        window.resize(1280, 850);
+        window.show();
+        openConnectDialog(window, server.url());
+        auto *rss = window.findChild<QAction *>("actionRemoteRSS");
+        auto *status = window.findChild<QAction *>("actionShowStatusbar");
+        auto *serverTabs = window.findChild<QTabWidget *>("serverTabs");
+        QVERIFY(rss && status && serverTabs);
+        QTRY_VERIFY_WITH_TIMEOUT(window.statusBar()->currentMessage().contains(
+            QStringLiteral("Connected to Demo seedbox")), 6000);
+        QVERIFY(window.statusBar()->currentMessage().contains(QStringLiteral("v4.3.9")));
+        QTRY_COMPARE(serverTabs->count(), 1);
+        QVERIFY(rss->isEnabled());
+        auto *pane = qobject_cast<ServerPane *>(serverTabs->currentWidget());
+        QVERIFY(pane);
+        auto *sections = pane->findChild<QTabWidget *>("serverSectionTabs");
+        QVERIFY(sections);
+        constexpr int target = 960;
+        const auto verifyTiling = [&] {
+            settleStatusBarLayout(window);
+            QTRY_VERIFY(window.minimumSize().width() <= target);
+            window.resize(target, 800);
+            QTRY_COMPARE(window.width(), target);
+        };
+        verifyTiling();
+        rss->setChecked(true);
+        QTRY_VERIFY(pane->isRssSelected());
+        auto *add = pane->findChild<QPushButton *>("rssAddFeed");
+        QTRY_VERIFY_WITH_TIMEOUT(add && add->isEnabled(), 6000);
+        auto *strip = pane->findChild<QScrollArea *>("rssFeedActionStrip");
+        QVERIFY(strip);
+        QCOMPARE(strip->minimumSizeHint().width(), 0);
+        verifyTiling();
+        // Every control must remain reachable if the row needs overflow.
+        auto *downloader = pane->findChild<QPushButton *>("rssDownloader");
+        QVERIFY(downloader && downloader->isEnabled());
+        strip->ensureWidgetVisible(downloader, 0, 0);
+        QTRY_VERIFY(strip->viewport()->rect().contains(
+            downloader->mapTo(strip->viewport(), downloader->rect().center())));
+        pane->showTransfers();
+        verifyTiling();
+        pane->showRss();
+        status->setChecked(false);
+        verifyTiling();
+        pane->findChild<QToolButton *>("rssTabCloseButton")->click();
+        QTRY_VERIFY(!rss->isChecked() && pane->isTransfersSelected());
+        QCOMPARE(sections->count(), 1);
+        QTRY_VERIFY(!pane->findChild<QWidget *>("remoteRssWidget"));
+        verifyTiling();
+        status->setChecked(true);
+        verifyTiling();
+        rss->setChecked(true);
+        QTRY_VERIFY(pane->isRssSelected());
+        QTRY_VERIFY_WITH_TIMEOUT(pane->findChild<QPushButton *>("rssAddFeed"), 6000);
+        QTRY_VERIFY_WITH_TIMEOUT(pane->findChild<QPushButton *>("rssAddFeed")->isEnabled(), 6000);
+        verifyTiling();
     }
 
     void nativeStatusBarShowsSelectedServerTotalsLimitsAndExternalAddresses()

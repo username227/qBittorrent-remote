@@ -511,6 +511,7 @@ if(BUILD_TESTING)
     add_remote_workflow_group(remote_rss_preferences_workflow 60
         rssPreferencesFollowSelectedServer
         rssReaderAndRulesFollowSelectedServer
+        rssReaderDoesNotPreventHalfScreenWindowTiling
     )
 
     add_remote_workflow_group(remote_speed_preferences_workflow 60
