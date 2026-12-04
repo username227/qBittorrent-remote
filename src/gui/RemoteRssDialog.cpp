@@ -33,6 +33,8 @@
 #include <QLocale>
 #include <QMenu>
 #include <QScrollBar>
+#include <QScrollArea>
+#include <QSizePolicy>
 #include <QSettings>
 #include <QSet>
 #include <QStyle>
@@ -55,6 +57,41 @@ namespace
 constexpr int PathRole = Qt::UserRole;
 constexpr int ArticleRole = Qt::UserRole + 1;
 constexpr int DateRole = Qt::UserRole + 2;
+
+// A row of text buttons must not determine the main window's minimum
+// width. Keep every original control accessible by horizontal scrolling
+// when the user chooses a narrow window (including native WM tiling).
+class RssActionStrip final : public QScrollArea
+{
+public:
+    explicit RssActionStrip(QWidget *parent) : QScrollArea(parent)
+    {
+        auto *content = new QWidget;
+        m_row = new QHBoxLayout(content);
+        m_row->setContentsMargins(0, 0, 0, 0);
+        setFrameShape(QFrame::NoFrame);
+        setWidget(content);
+        setWidgetResizable(true);
+        setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+        setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+        setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+    }
+
+    QHBoxLayout *row() const { return m_row; }
+    QSize sizeHint() const override
+    {
+        const QSize preferred = m_row->sizeHint();
+        return QSize(preferred.width(), preferred.height()
+            + horizontalScrollBar()->sizeHint().height());
+    }
+    QSize minimumSizeHint() const override
+    {
+        return QSize(0, sizeHint().height());
+    }
+
+private:
+    QHBoxLayout *m_row = nullptr;
+};
 
 // The document itself never retrieves resources. Optional raster images are
 // fetched explicitly, with a separate unauthenticated desktop network manager.
@@ -258,8 +295,10 @@ RemoteRssWidget::RemoteRssWidget(Remote::RemoteSession *session, QWidget *parent
     layout->addWidget(m_tabs, 1);
     auto *reader = new QWidget(m_tabs);
     auto *readerLayout = new QVBoxLayout(reader);
-    auto *tools = new QHBoxLayout;
-    readerLayout->addLayout(tools);
+    auto *feedStrip = new RssActionStrip(reader);
+    feedStrip->setObjectName(QStringLiteral("rssFeedActionStrip"));
+    readerLayout->addWidget(feedStrip);
+    auto *tools = feedStrip->row();
     auto button = [this](QHBoxLayout *row, const QString &label, const char *name, auto slot) {
         auto *b = new QPushButton(label, this);
         b->setObjectName(QString::fromLatin1(name));
@@ -287,7 +326,6 @@ RemoteRssWidget::RemoteRssWidget(Remote::RemoteSession *session, QWidget *parent
     m_feeds->setHeaderLabels({tr("Subscriptions"), tr("Status")});
     m_feeds->header()->setSectionResizeMode(0, QHeaderView::Stretch);
     m_feeds->header()->setSectionResizeMode(1, QHeaderView::ResizeToContents);
-    m_feeds->setMinimumWidth(240);
     m_feeds->setAlternatingRowColors(true);
     auto *right = new QSplitter(Qt::Vertical, split);
     m_right = right;
@@ -318,8 +356,10 @@ RemoteRssWidget::RemoteRssWidget(Remote::RemoteSession *session, QWidget *parent
     split->setSizes({300, 850});
     right->setSizes({360, 240});
     readerLayout->addWidget(split, 1);
-    auto *articleTools = new QHBoxLayout;
-    readerLayout->addLayout(articleTools);
+    auto *articleStrip = new RssActionStrip(reader);
+    articleStrip->setObjectName(QStringLiteral("rssArticleActionStrip"));
+    readerLayout->addWidget(articleStrip);
+    auto *articleTools = articleStrip->row();
     m_markItem = button(articleTools, tr("Mark feed(s) read"), "rssMarkItem", [this] { markRead(false); });
     m_markArticle = button(articleTools, tr("Mark article read"), "rssMarkArticle", [this] { markRead(true); });
     m_download = button(articleTools, tr("Download torrent..."), "rssDownload", [this] { downloadArticle(); });
@@ -361,8 +401,10 @@ RemoteRssWidget::RemoteRssWidget(Remote::RemoteSession *session, QWidget *parent
 
     auto *rules = new QWidget(m_tabs);
     auto *ruleLayout = new QVBoxLayout(rules);
-    auto *ruleTools = new QHBoxLayout;
-    ruleLayout->addLayout(ruleTools);
+    auto *ruleStrip = new RssActionStrip(rules);
+    ruleStrip->setObjectName(QStringLiteral("rssRuleActionStrip"));
+    ruleLayout->addWidget(ruleStrip);
+    auto *ruleTools = ruleStrip->row();
     m_newRule = button(ruleTools, tr("New rule..."), "rssNewRule", [this] { editRule(true); });
     m_editRule = button(ruleTools, tr("Edit rule..."), "rssEditRule", [this] { editRule(false); });
     m_renameRule = button(ruleTools, tr("Rename..."), "rssRenameRule", [this] { renameRule(); });

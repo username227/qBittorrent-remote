@@ -518,6 +518,21 @@ ServerPane::ServerPane(QWidget *parent) : QWidget(parent)
 
 void ServerPane::setRssAvailable(Remote::RemoteSession *session, bool visible)
 {
+    // A hidden QTabWidget page can still contribute to the stack's
+    // minimum size. Remove the page altogether when closing RSS, and
+    // preserve its per-server splitter and header settings first.
+    if ((!visible || !session) && m_rssWidget)
+    {
+        auto *closing = m_rssWidget;
+        m_rssWidget = nullptr;
+        if (m_layoutSettings && !m_layoutPrefix.isEmpty())
+            closing->saveLayout(*m_layoutSettings, m_layoutPrefix);
+        if (m_sectionTabs->currentWidget() == closing)
+            m_sectionTabs->setCurrentWidget(m_transfers);
+        m_sectionTabs->removeTab(m_sectionTabs->indexOf(closing));
+        closing->hide();
+        closing->deleteLater();
+    }
     if (visible && !m_rssWidget && session)
     {
         m_rssWidget = new RemoteRssWidget(session, m_sectionTabs);
@@ -527,12 +542,6 @@ void ServerPane::setRssAvailable(Remote::RemoteSession *session, bool visible)
         const int index = m_logWidget ? m_sectionTabs->indexOf(m_logWidget) : m_sectionTabs->count();
         m_sectionTabs->insertTab(index, m_rssWidget, tr("RSS"));
         addSectionCloseButton(m_rssWidget, tr("RSS"), true);
-    }
-    if (m_rssWidget)
-    {
-        if (!visible && isRssSelected())
-            m_sectionTabs->setCurrentWidget(m_transfers);
-        m_sectionTabs->setTabVisible(m_sectionTabs->indexOf(m_rssWidget), visible);
     }
     updateSectionTabVisibility();
 }

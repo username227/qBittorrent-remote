@@ -2815,6 +2815,7 @@ void MainWindow::disconnectConnection(const std::shared_ptr<SessionContext> &con
     connection->session = nullptr;
     connection->connected = false;
     connection->disconnectReason = reason;
+    connection->pane->setRssAvailable(nullptr, false);
     connection->pane->setLogAvailable(nullptr, false, 15);
     if (connection->statistics) connection->statistics->close();
     connection->altSpeedModeKnown = false;
