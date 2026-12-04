@@ -400,6 +400,7 @@ if(BUILD_TESTING)
         liveTorrentRowsFollowFullUpdatesPatchesAndRemovals
         liveTorrentSwarmCountsHonorHideZeroAndIncrementalSync
         nativeTransferPresentationShowsUpstreamProgressAndAvailability
+        transferDragSelectionIncludesRowsFromBlankSpace
         historicalTorrentStatePresentation
         historicalTorrentNumericPresentation
         historicalTorrentIdentityPresentation

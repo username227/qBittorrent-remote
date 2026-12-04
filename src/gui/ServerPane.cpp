@@ -114,6 +114,53 @@ protected:
 };
 #endif
 
+// QTableView rejects a drag rectangle if either corner lies in blank
+// space. Native qBittorrent's tree view allows dragging from below the
+// last row. Clip only drag-selection rectangles to the populated table,
+// leaving Qt's selection flags, keyboard and ordinary click handling intact.
+class TransferListView final : public QTableView
+{
+public:
+    using QTableView::QTableView;
+
+protected:
+    void setSelection(const QRect &rect, QItemSelectionModel::SelectionFlags command) override
+    {
+        if (state() != DragSelectingState || !model() || !selectionModel())
+        {
+            QTableView::setSelection(rect, command);
+            return;
+        }
+
+        const int rowCount = model()->rowCount(rootIndex());
+        if (!rowCount) return;
+        int left = viewport()->width(), right = -1;
+        // Use visual header positions: columns can be hidden, reordered
+        // or horizontally scrolled, and layout direction may be RTL.
+        for (int col = 0; col < horizontalHeader()->count(); ++col)
+        {
+            if (isColumnHidden(col)) continue;
+            const int x = columnViewportPosition(col);
+            left = qMin(left, x);
+            right = qMax(right, x + columnWidth(col) - 1);
+        }
+        const int top = rowViewportPosition(0);
+        const int bottom = rowViewportPosition(rowCount - 1) + rowHeight(rowCount - 1) - 1;
+        const QRect populated(QPoint(left, top), QPoint(right, bottom));
+        const QRect normalized(QPoint(qMin(rect.left(), rect.right()), qMin(rect.top(), rect.bottom())),
+                               QPoint(qMax(rect.left(), rect.right()), qMax(rect.top(), rect.bottom())));
+        const QRect clipped = normalized.intersected(populated);
+        if (clipped.isEmpty())
+        {
+            // Shrinking the gesture back into empty space must remove its
+            // transient range, not retain previously intersected rows.
+            selectionModel()->select(QItemSelection{}, command);
+            return;
+        }
+        QTableView::setSelection(clipped, command);
+    }
+};
+
 // Native header moving, sorting and double-click sizing remain Qt's.
 // Only an interactive resize grip gets an edge-scroll extension. Qt's
 // ordinary resize gesture cannot advance past the physical screen edge.
@@ -333,7 +380,7 @@ ServerPane::ServerPane(QWidget *parent) : QWidget(parent)
     m_detailsSplitter = vertical;
     vertical->setChildrenCollapsible(false);
 
-    m_table = new QTableView(vertical);
+    m_table = new TransferListView(vertical);
     m_table->setObjectName(QStringLiteral("torrentList"));
     m_table->setHorizontalHeader(new ScrollableTransferHeader(m_table));
     m_table->setHorizontalScrollMode(QAbstractItemView::ScrollPerPixel);
