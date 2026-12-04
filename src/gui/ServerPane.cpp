@@ -114,6 +114,94 @@ protected:
 };
 #endif
 
+// QTableView rejects a drag rectangle if either corner lies in blank
+// space. Native qBittorrent's tree view allows dragging from below the
+// last row. Clip only drag-selection rectangles to the populated table,
+// leaving Qt's selection flags, keyboard and ordinary click handling intact.
+class TransferListView final : public QTableView
+{
+public:
+    using QTableView::QTableView;
+
+protected:
+    void mouseMoveEvent(QMouseEvent *event) override
+    {
+        // QAbstractItemView suppresses setSelection entirely when the
+        // current mouse index is invalid. For empty space INSIDE the
+        // viewport, let Qt run its usual drag-selection state machine
+        // with a valid cell while retaining the actual mouse position
+        // for the selection rectangle. Leave ordinary movement and
+        // edge autoscrolling to Qt.
+        const QPoint actual = event->position().toPoint();
+        if ((event->buttons() & Qt::LeftButton)
+            && viewport()->rect().contains(actual) && !indexAt(actual).isValid()
+            && (state() == NoState || state() == DragSelectingState))
+        {
+            const QRect bounds = populatedRect();
+            if (!bounds.isEmpty())
+            {
+                const QPoint cell(qBound(bounds.left(), actual.x(), bounds.right()),
+                                  qBound(bounds.top(), actual.y(), bounds.bottom()));
+                if (indexAt(cell).isValid())
+                {
+                    m_blankMove = true;
+                    m_actualPosition = actual;
+                    QMouseEvent mapped(QEvent::MouseMove, QPointF(cell),
+                        QPointF(viewport()->mapToGlobal(cell)), event->button(),
+                        event->buttons(), event->modifiers(), event->pointingDevice());
+                    QTableView::mouseMoveEvent(&mapped);
+                    m_blankMove = false;
+                    event->accept();
+                    return;
+                }
+            }
+        }
+        QTableView::mouseMoveEvent(event);
+    }
+
+    void setSelection(const QRect &rect, QItemSelectionModel::SelectionFlags command) override
+    {
+        if (state() != DragSelectingState || !model() || !selectionModel())
+        {
+            QTableView::setSelection(rect, command);
+            return;
+        }
+        const QPoint a = rect.topLeft();
+        const QPoint b = m_blankMove ? m_actualPosition : rect.bottomRight();
+        const QRect normalized(QPoint(qMin(a.x(), b.x()), qMin(a.y(), b.y())),
+                               QPoint(qMax(a.x(), b.x()), qMax(a.y(), b.y())));
+        const QRect clipped = normalized.intersected(populatedRect());
+        if (clipped.isEmpty())
+        {
+            selectionModel()->select(QItemSelection{}, command);
+            return;
+        }
+        QTableView::setSelection(clipped, command);
+    }
+
+private:
+    QRect populatedRect() const
+    {
+        if (!model() || !model()->rowCount(rootIndex())) return {};
+        int left = viewport()->width(), right = -1;
+        for (int col = 0; col < horizontalHeader()->count(); ++col)
+        {
+            if (isColumnHidden(col)) continue;
+            const int x = columnViewportPosition(col);
+            left = qMin(left, x);
+            right = qMax(right, x + columnWidth(col) - 1);
+        }
+        if (right < left) return {};
+        const int last = model()->rowCount(rootIndex()) - 1;
+        const int top = rowViewportPosition(0);
+        const int bottom = rowViewportPosition(last) + rowHeight(last) - 1;
+        return QRect(QPoint(left, top), QPoint(right, bottom));
+    }
+
+    bool m_blankMove = false;
+    QPoint m_actualPosition;
+};
+
 // Native header moving, sorting and double-click sizing remain Qt's.
 // Only an interactive resize grip gets an edge-scroll extension. Qt's
 // ordinary resize gesture cannot advance past the physical screen edge.
@@ -333,7 +421,7 @@ ServerPane::ServerPane(QWidget *parent) : QWidget(parent)
     m_detailsSplitter = vertical;
     vertical->setChildrenCollapsible(false);
 
-    m_table = new QTableView(vertical);
+    m_table = new TransferListView(vertical);
     m_table->setObjectName(QStringLiteral("torrentList"));
     m_table->setHorizontalHeader(new ScrollableTransferHeader(m_table));
     m_table->setHorizontalScrollMode(QAbstractItemView::ScrollPerPixel);

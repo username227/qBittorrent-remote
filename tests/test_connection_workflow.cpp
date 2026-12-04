@@ -11135,6 +11135,71 @@ private slots:
         QTRY_VERIFY(header->sectionViewportPosition(1) < viewport->width());
     }
 
+    void transferDragSelectionIncludesRowsFromBlankSpace()
+    {
+        DemoQbittorrentServer server(true);
+        server.enableNativePresentationDemo();
+        QVERIFY(server.start());
+        QTemporaryDir tmp;
+        QVERIFY(tmp.isValid());
+        QSettings settings(tmp.filePath("drag-selection.ini"), QSettings::IniFormat);
+        DemoCredentialVault vault;
+        MainWindow window(nullptr, &settings, &vault);
+        window.resize(1280, 850);
+        window.show();
+        openConnectDialog(window, server.url());
+        QTRY_VERIFY_WITH_TIMEOUT(window.statusBar()->currentMessage().contains("Connected to Demo seedbox"), 6000);
+        auto *tabs = window.findChild<QTabWidget *>("serverTabs");
+        QVERIFY(tabs);
+        auto *pane = qobject_cast<ServerPane *>(tabs->currentWidget());
+        QVERIFY(pane);
+        auto *table = pane->table();
+        QTRY_COMPARE_WITH_TIMEOUT(table->model()->rowCount(), 2, 6000);
+        auto *view = table->viewport();
+        const QPoint first = table->visualRect(table->model()->index(0, 0)).center();
+        const QPoint last = table->visualRect(table->model()->index(1, 0)).center();
+        const QPoint blank(last.x(), last.y() + table->rowHeight(1) + 24);
+        QVERIFY(view->rect().contains(first) && view->rect().contains(last) && view->rect().contains(blank));
+        QVERIFY(!table->indexAt(blank).isValid());
+        const auto move = [view](const QPoint &point) {
+            QMouseEvent event(QEvent::MouseMove, QPointF(point), Qt::NoButton,
+                             Qt::LeftButton, Qt::NoModifier);
+            QApplication::sendEvent(view, &event);
+        };
+        auto *selection = table->selectionModel();
+        QTest::mousePress(view, Qt::LeftButton, Qt::NoModifier, blank);
+        move(last);
+        QTRY_COMPARE(selection->selectedRows().size(), 1);
+        QCOMPARE(selection->selectedRows().first().row(), 1);
+        move(first);
+        QTRY_COMPARE(selection->selectedRows().size(), 2);
+        move(last);
+        QTRY_COMPARE(selection->selectedRows().size(), 1);
+        move(blank);
+        QTRY_COMPARE(selection->selectedRows().size(), 0);
+        move(last);
+        QTRY_COMPARE(selection->selectedRows().size(), 1);
+        QTest::mouseRelease(view, Qt::LeftButton, Qt::NoModifier, last);
+        QCOMPARE(selection->selectedRows().size(), 1);
+        // Existing row-origin drags, blank clicks, and keyboard selection
+        // still use Qt's normal behavior.
+        QTest::mousePress(view, Qt::LeftButton, Qt::NoModifier, last);
+        move(first);
+        QTest::mouseRelease(view, Qt::LeftButton, Qt::NoModifier, first);
+        QCOMPARE(selection->selectedRows().size(), 2);
+        QTest::mouseClick(view, Qt::LeftButton, Qt::NoModifier, blank);
+        QCOMPARE(selection->selectedRows().size(), 0);
+        QTest::mousePress(view, Qt::LeftButton, Qt::NoModifier, first);
+        move(blank);
+        QTRY_COMPARE(selection->selectedRows().size(), 2);
+        QTest::mouseRelease(view, Qt::LeftButton, Qt::NoModifier, blank);
+        QCOMPARE(selection->selectedRows().size(), 2);
+        QTest::mouseClick(view, Qt::LeftButton, Qt::NoModifier, first);
+        QCOMPARE(selection->selectedRows().size(), 1);
+        QTest::mouseClick(view, Qt::LeftButton, Qt::ControlModifier, last);
+        QCOMPARE(selection->selectedRows().size(), 2);
+    }
+
     void nativeTransferPresentationShowsUpstreamProgressAndAvailability()
     {
         DemoQbittorrentServer server(true);
