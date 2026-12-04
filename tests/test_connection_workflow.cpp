@@ -11175,6 +11175,10 @@ private slots:
         QTRY_COMPARE(selection->selectedRows().size(), 2);
         move(last);
         QTRY_COMPARE(selection->selectedRows().size(), 1);
+        move(blank);
+        QTRY_COMPARE(selection->selectedRows().size(), 0);
+        move(last);
+        QTRY_COMPARE(selection->selectedRows().size(), 1);
         QTest::mouseRelease(view, Qt::LeftButton, Qt::NoModifier, last);
         QCOMPARE(selection->selectedRows().size(), 1);
         // Existing row-origin drags, blank clicks, and keyboard selection
@@ -11187,6 +11191,7 @@ private slots:
         QCOMPARE(selection->selectedRows().size(), 0);
         QTest::mousePress(view, Qt::LeftButton, Qt::NoModifier, first);
         move(blank);
+        QTRY_COMPARE(selection->selectedRows().size(), 2);
         QTest::mouseRelease(view, Qt::LeftButton, Qt::NoModifier, blank);
         QCOMPARE(selection->selectedRows().size(), 2);
         QTest::mouseClick(view, Qt::LeftButton, Qt::NoModifier, first);

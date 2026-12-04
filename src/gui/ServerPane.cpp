@@ -124,6 +124,41 @@ public:
     using QTableView::QTableView;
 
 protected:
+    void mouseMoveEvent(QMouseEvent *event) override
+    {
+        // QAbstractItemView suppresses setSelection entirely when the
+        // current mouse index is invalid. For empty space INSIDE the
+        // viewport, let Qt run its usual drag-selection state machine
+        // with a valid cell while retaining the actual mouse position
+        // for the selection rectangle. Leave ordinary movement and
+        // edge autoscrolling to Qt.
+        const QPoint actual = event->position().toPoint();
+        if ((event->buttons() & Qt::LeftButton)
+            && viewport()->rect().contains(actual) && !indexAt(actual).isValid()
+            && (state() == NoState || state() == DragSelectingState))
+        {
+            const QRect bounds = populatedRect();
+            if (!bounds.isEmpty())
+            {
+                const QPoint cell(qBound(bounds.left(), actual.x(), bounds.right()),
+                                  qBound(bounds.top(), actual.y(), bounds.bottom()));
+                if (indexAt(cell).isValid())
+                {
+                    m_blankMove = true;
+                    m_actualPosition = actual;
+                    QMouseEvent mapped(QEvent::MouseMove, QPointF(cell),
+                        QPointF(viewport()->mapToGlobal(cell)), event->button(),
+                        event->buttons(), event->modifiers(), event->pointingDevice());
+                    QTableView::mouseMoveEvent(&mapped);
+                    m_blankMove = false;
+                    event->accept();
+                    return;
+                }
+            }
+        }
+        QTableView::mouseMoveEvent(event);
+    }
+
     void setSelection(const QRect &rect, QItemSelectionModel::SelectionFlags command) override
     {
         if (state() != DragSelectingState || !model() || !selectionModel())
@@ -131,12 +166,24 @@ protected:
             QTableView::setSelection(rect, command);
             return;
         }
+        const QPoint a = rect.topLeft();
+        const QPoint b = m_blankMove ? m_actualPosition : rect.bottomRight();
+        const QRect normalized(QPoint(qMin(a.x(), b.x()), qMin(a.y(), b.y())),
+                               QPoint(qMax(a.x(), b.x()), qMax(a.y(), b.y())));
+        const QRect clipped = normalized.intersected(populatedRect());
+        if (clipped.isEmpty())
+        {
+            selectionModel()->select(QItemSelection{}, command);
+            return;
+        }
+        QTableView::setSelection(clipped, command);
+    }
 
-        const int rowCount = model()->rowCount(rootIndex());
-        if (!rowCount) return;
+private:
+    QRect populatedRect() const
+    {
+        if (!model() || !model()->rowCount(rootIndex())) return {};
         int left = viewport()->width(), right = -1;
-        // Use visual header positions: columns can be hidden, reordered
-        // or horizontally scrolled, and layout direction may be RTL.
         for (int col = 0; col < horizontalHeader()->count(); ++col)
         {
             if (isColumnHidden(col)) continue;
@@ -144,21 +191,15 @@ protected:
             left = qMin(left, x);
             right = qMax(right, x + columnWidth(col) - 1);
         }
+        if (right < left) return {};
+        const int last = model()->rowCount(rootIndex()) - 1;
         const int top = rowViewportPosition(0);
-        const int bottom = rowViewportPosition(rowCount - 1) + rowHeight(rowCount - 1) - 1;
-        const QRect populated(QPoint(left, top), QPoint(right, bottom));
-        const QRect normalized(QPoint(qMin(rect.left(), rect.right()), qMin(rect.top(), rect.bottom())),
-                               QPoint(qMax(rect.left(), rect.right()), qMax(rect.top(), rect.bottom())));
-        const QRect clipped = normalized.intersected(populated);
-        if (clipped.isEmpty())
-        {
-            // Shrinking the gesture back into empty space must remove its
-            // transient range, not retain previously intersected rows.
-            selectionModel()->select(QItemSelection{}, command);
-            return;
-        }
-        QTableView::setSelection(clipped, command);
+        const int bottom = rowViewportPosition(last) + rowHeight(last) - 1;
+        return QRect(QPoint(left, top), QPoint(right, bottom));
     }
+
+    bool m_blankMove = false;
+    QPoint m_actualPosition;
 };
 
 // Native header moving, sorting and double-click sizing remain Qt's.
