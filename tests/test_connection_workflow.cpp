@@ -10710,7 +10710,7 @@ private slots:
     void rssReaderDoesNotPreventHalfScreenWindowTiling()
     {
         DemoQbittorrentServer server(true);
-        server.setReportedVersions("v4.3.9", "2.8.5");
+        server.setReportedVersions("v4.3.9", "2.8.2");
         server.setRssData({{"News", QJsonObject{
             {"url", "https://example.test/feed"}, {"articles", QJsonArray{}}}}}, {});
         QVERIFY(server.start());
@@ -10726,7 +10726,11 @@ private slots:
         auto *status = window.findChild<QAction *>("actionShowStatusbar");
         auto *serverTabs = window.findChild<QTabWidget *>("serverTabs");
         QVERIFY(rss && status && serverTabs);
-        QTRY_VERIFY_WITH_TIMEOUT(rss->isEnabled(), 6000);
+        QTRY_VERIFY_WITH_TIMEOUT(window.statusBar()->currentMessage().contains(
+            QStringLiteral("Connected to Demo seedbox")), 6000);
+        QVERIFY(window.statusBar()->currentMessage().contains(QStringLiteral("v4.3.9")));
+        QTRY_COMPARE(serverTabs->count(), 1);
+        QVERIFY(rss->isEnabled());
         auto *pane = qobject_cast<ServerPane *>(serverTabs->currentWidget());
         QVERIFY(pane);
         auto *sections = pane->findChild<QTabWidget *>("serverSectionTabs");
@@ -10767,6 +10771,7 @@ private slots:
         verifyTiling();
         rss->setChecked(true);
         QTRY_VERIFY(pane->isRssSelected());
+        QTRY_VERIFY_WITH_TIMEOUT(pane->findChild<QPushButton *>("rssAddFeed"), 6000);
         QTRY_VERIFY_WITH_TIMEOUT(pane->findChild<QPushButton *>("rssAddFeed")->isEnabled(), 6000);
         verifyTiling();
     }
