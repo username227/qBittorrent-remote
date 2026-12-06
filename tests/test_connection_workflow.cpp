@@ -206,7 +206,7 @@ public:
                             else if (commandsFor(path) == 1)
                             { code = 202; response = "{}"; }
                             else
-                                response = R"({"infohash_v1":"0123456789abcdef0123456789abcdef01234567","infohash_v2":"","comment":"Preview comment","creation_date":1700000000,"info":{"name":"Preview fixture","length":1536,"files":[{"path":"folder/one.bin","length":512},{"path":"folder/two.bin","length":1024}]}})";
+                                response = R"({"infohash_v1":"0123456789abcdef0123456789abcdef01234567","infohash_v2":"","comment":"Preview comment","creation_date":1700000000,"info":{"name":"Preview fixture","length":2048,"files":[{"path":"folder/one.bin","length":512},{"path":"other.bin","length":512},{"path":"folder/two.bin","length":1024}]}})";
                         }
                         else if (path == "/api/v2/auth/login")
                         {
@@ -1294,7 +1294,15 @@ public:
                             response = "Forbidden";
                         }
 
-                        if (path == "/api/v2/torrents/add" && hasCookie && !m_rejectCommands
+                        const QUrlQuery addForm(QString::fromUtf8(body));
+                        if (path == "/api/v2/torrents/add" && hasCookie && addForm.hasQueryItem(QStringLiteral("filePriorities"))
+                            && (commandsFor("/api/v2/torrents/fetchMetadata") < 2 || commandsFor(path) > 1
+                                || addForm.queryItemValue(QStringLiteral("filePriorities"), QUrl::FullyDecoded).split(QLatin1Char(',')).size() != 3))
+                        {
+                            code = 400;
+                            response = "File priorities require cached metadata";
+                        }
+                        else if (path == "/api/v2/torrents/add" && hasCookie && !m_rejectCommands
                             && m_addResponseCode != 0)
                         {
                             code = m_addResponseCode;
@@ -16369,15 +16377,46 @@ private slots:
             QVERIFY(!box->button(QDialogButtonBox::Ok)->isEnabled());
             QTRY_VERIFY_WITH_TIMEOUT(tree->isEnabled(), 8000);
             QCOMPARE(server.commandsFor("/api/v2/torrents/fetchMetadata"), 2);
-            QCOMPARE(tree->model()->rowCount(), 1);
+            QCOMPARE(tree->model()->rowCount(), 2);
             QCOMPARE(tree->model()->rowCount(tree->model()->index(0, 0)), 2);
             QVERIFY(box->button(QDialogButtonBox::Ok)->isEnabled());
             QCOMPARE(server.commandsFor("/api/v2/torrents/add"), 0);
+            auto *model = tree->model();
+            const QModelIndex folder = model->index(0, 0);
+            const QModelIndex first = model->index(0, 0, folder);
+            const QModelIndex second = model->index(1, 0, folder);
+            QVERIFY(first.flags().testFlag(Qt::ItemIsUserCheckable));
+            QVERIFY(dialog.options().filePriorities.isEmpty());
+            QVERIFY(model->setData(second, Qt::Unchecked, Qt::CheckStateRole));
+            QCOMPARE(dialog.options().filePriorities, (QList<int>{1, 1, 0}));
+            QCOMPARE(folder.data(Qt::CheckStateRole).toInt(), int(Qt::PartiallyChecked));
+            auto *all = dialog.findChild<QAbstractButton *>("buttonSelectAll");
+            auto *none = dialog.findChild<QAbstractButton *>("buttonSelectNone");
+            QVERIFY(all && none && all->isEnabled() && none->isEnabled());
+            none->click();
+            QCOMPARE(dialog.options().filePriorities, (QList<int>{0, 0, 0}));
+            all->click();
+            QVERIFY(dialog.options().filePriorities.isEmpty());
+            QVERIFY(model->setData(first, Qt::Unchecked, Qt::CheckStateRole));
+            QSignalSpy submitted(&session, &Remote::RemoteSession::operationSucceeded);
+            session.addTorrentUrls(dialog.links(), dialog.options());
+            QTRY_COMPARE_WITH_TIMEOUT(submitted.count(), 1, 6000);
+            const QUrlQuery add(QString::fromUtf8(server.lastCommandBody("/api/v2/torrents/add")));
+            QCOMPARE(add.queryItemValue(QStringLiteral("filePriorities"), QUrl::FullyDecoded), QStringLiteral("0,1,1"));
+            QCOMPARE(add.queryItemValue(QStringLiteral("urls"), QUrl::FullyDecoded), source);
+            QCOMPARE(server.commandsFor("/api/v2/torrents/add"), 1);
+            // A lost cache must fail, not silently add with all files selected.
+            QSignalSpy failed(&session, &Remote::RemoteSession::operationFailed);
+            session.addTorrentUrls(dialog.links(), dialog.options());
+            QTRY_COMPARE_WITH_TIMEOUT(failed.count(), 1, 6000);
+            QCOMPARE(server.commandsFor("/api/v2/torrents/add"), 2);
+            QCOMPARE(submitted.count(), 1);
             links->setPlainText(source + QStringLiteral("&changed=1"));
             QVERIFY(!tree->isEnabled());
             QCOMPARE(tree->model()->rowCount(), 0);
+            QVERIFY(dialog.options().filePriorities.isEmpty());
             dialog.reject();
-            QCOMPARE(server.commandsFor("/api/v2/torrents/add"), 0);
+            QCOMPARE(server.commandsFor("/api/v2/torrents/add"), 2);
         }
     }
 

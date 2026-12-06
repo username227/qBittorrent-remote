@@ -52,6 +52,7 @@ struct AddTorrentOptions
     QString tags;
     QString contentLayout = QStringLiteral("Original");
     QString stopCondition; // Empty when the server does not advertise support.
+    QList<int> filePriorities; // Only a single link with cached metadata; native index order.
     bool useServerDefaults = false;
     bool autoTMM = false;
     bool useDownloadPath = false; // True with an empty path enables the daemon-resolved default.

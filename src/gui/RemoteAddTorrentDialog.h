@@ -49,6 +49,7 @@ public:
     QJsonValue mergeTrackersDefault() const { return m_mergeTrackersDefault; }
     QString selectedServerId() const { return m_server.id; }
     QString links() const;
+    QStringList previewHashes() const { return m_previewHashes; }
     bool keepOriginalTorrentFiles() const;
     bool explicitlyCancelled() const { return m_explicitlyCancelled; }
     QString fileName() const { return m_fileName; }
@@ -104,6 +105,8 @@ private:
     class QPushButton *m_fetchMetadata = nullptr;
     quint64 m_metadataGeneration = 0;
     bool m_metadataBusy = false;
+    QStringList m_previewHashes;
+    bool m_previewConnectionLost = false;
     QList<Remote::ServerProfile> m_availableServers;
     QComboBox *m_serverSelector = nullptr;
     std::function<bool(const QString &)> m_serverIsConnected;
