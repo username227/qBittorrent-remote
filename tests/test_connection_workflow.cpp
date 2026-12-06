@@ -12244,6 +12244,7 @@ private slots:
         // Exercise actual popup actions and the nested native input dialog.
         const auto menuAction = [&](const QString &name, const QString &value, bool accept, bool inputExpected) {
             bool invoked = false, opened = false, timedOut = false;
+            bool comfortablySized = false;
             QTimer watchdog;
             watchdog.setSingleShot(true);
             connect(&watchdog, &QTimer::timeout, &window, [&]() {
@@ -12264,6 +12265,14 @@ private slots:
                             auto *dialog = qobject_cast<QInputDialog *>(QApplication::activeModalWidget());
                             if (!dialog) return;
                             opened = true;
+                            auto *editor = dialog->findChild<QLineEdit *>();
+                            const int available = qMax(1, dialog->screen()->availableGeometry().width() - 64);
+                            const int minimum = qMin(480, available);
+                            const int initial = dialog->width();
+                            dialog->resize(qMin(680, available), dialog->height());
+                            comfortablySized = editor && initial >= minimum
+                                && editor->width() >= qMin(400, minimum - 40)
+                                && dialog->width() >= qMin(680, available);
                             dialog->setTextValue(value);
                             if (accept) dialog->accept(); else dialog->reject();
                         });
@@ -12275,6 +12284,7 @@ private slots:
             QVERIFY(QMetaObject::invokeMethod(sources, "customContextMenuRequested", Qt::DirectConnection,
                 Q_ARG(QPoint, QPoint(10, 10))));
             QVERIFY(invoked && !timedOut && (!inputExpected || opened));
+            QVERIFY(!inputExpected || comfortablySized);
         };
         const QByteArray add = "/api/v2/torrents/addWebSeeds";
         const QByteArray edit = "/api/v2/torrents/editWebSeed";

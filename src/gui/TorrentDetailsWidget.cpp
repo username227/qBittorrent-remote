@@ -22,7 +22,7 @@
 #include <QDialogButtonBox>
 #include <QPlainTextEdit>
 #include <QMessageBox>
-#include <QInputDialog>
+#include "gui/WideInputDialog.h"
 #include <QFileInfo>
 #include <QFontMetrics>
 #include <QScreen>
@@ -1371,7 +1371,7 @@ void TorrentDetailsWidget::editComment()
         updateCommentEditor();
         emit commentEditRequested(hash, edited);
     });
-    dialog->resize(500, 260);
+    DialogSizing::widen(*dialog, 600, 480, 260);
     editor->setFocus();
     dialog->open();
 }
@@ -1506,7 +1506,7 @@ void TorrentDetailsWidget::addTrackers()
     if (!canAddTrackers()) return;
     const QString hash = m_hash;
     bool ok = false;
-    const auto text = QInputDialog::getMultiLineText(this, tr("Add trackers"),
+    const auto text = WideInputDialog::getMultiLineText(this, tr("Add trackers"),
         tr("Tracker URLs (one per line):"), {}, &ok);
     if (!ok || hash != m_hash || !canAddTrackers()) return;
     QStringList urls;
@@ -1704,7 +1704,7 @@ void TorrentDetailsWidget::addPeers()
     if (!canAddPeers()) return;
     const QString hash = m_hash;
     bool ok = false;
-    const QString text = QInputDialog::getMultiLineText(this, tr("Add peers"),
+    const QString text = WideInputDialog::getMultiLineText(this, tr("Add peers"),
         tr("Enter numeric IP:port or [IPv6]:port addresses, one per line:"), {}, &ok);
     if (!ok || hash != m_hash || !canAddPeers()) return;
     const auto entries = text.split(QRegularExpression(QStringLiteral("[\\s,;|]+")), Qt::SkipEmptyParts);
@@ -1891,7 +1891,7 @@ void TorrentDetailsWidget::addWebSeed()
     if (!canEditWebSeeds()) return;
     const QString hash = m_hash;
     bool ok = false;
-    const auto url = QInputDialog::getText(this, tr("Add web seed"), tr("Add web seed:"),
+    const auto url = WideInputDialog::getText(this, tr("Add web seed"), tr("Add web seed:"),
         QLineEdit::Normal, QStringLiteral("http://www."), &ok).trimmed();
     if (!ok || hash != m_hash || !canEditWebSeeds()) return;
     if (!Remote::validWebSeedUrl(url))
@@ -1916,7 +1916,7 @@ void TorrentDetailsWidget::editWebSeed()
     const QString hash = m_hash;
     const QString old = selected.first();
     bool ok = false;
-    const QString replacement = QInputDialog::getText(this, tr("Web seed editing"),
+    const QString replacement = WideInputDialog::getText(this, tr("Web seed editing"),
         tr("Web seed URL:"), QLineEdit::Normal, old, &ok).trimmed();
     if (!ok || hash != m_hash || !canEditWebSeeds() || QUrl(old) == QUrl(replacement)) return;
     if (m_ui->listWebSeeds->findItems(old, Qt::MatchExactly).isEmpty()) return;

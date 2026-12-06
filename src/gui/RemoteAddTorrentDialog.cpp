@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "gui/RemoteAddTorrentDialog.h"
+#include "gui/WideInputDialog.h"
 #include "gui/BytePresentation.h"
 #include "gui/RemoteFileSystemPathComboEdit.h"
 #include "gui/RemoteFileDialog.h"
@@ -234,8 +235,7 @@ void RemoteAddTorrentDialog::editTags()
     QDialog picker(this);
     picker.setObjectName(QStringLiteral("addTorrentTagsDialog"));
     picker.setWindowTitle(tr("Select tags — %1").arg(m_server.name));
-    picker.setMinimumWidth(340);
-    picker.resize(380, 360);
+    DialogSizing::widen(picker, 520, 440, 360);
     auto *layout = new QVBoxLayout(&picker);
     layout->addWidget(new QLabel(tr("Select existing tags:"), &picker));
     auto *list = new QListWidget(&picker);
