@@ -946,6 +946,15 @@ public:
                                 }
                             }
                         }
+                        else if (path == "/api/v2/torrents/setDownloadPath" && hasCookie
+                            && QUrlQuery(QString::fromUtf8(body)).queryItemValue(
+                                QStringLiteral("path"), QUrl::FullyDecoded)
+                                == QStringLiteral("/uncreatable/incomplete"))
+                        {
+                            m_commands.append({path, body});
+                            code = 409;
+                            response = "Cannot create target directory";
+                        }
                         else if (path.startsWith("/api/v2/torrents/") && hasCookie)
                         {
                             m_commands.append({path, body});
@@ -1101,7 +1110,9 @@ public:
                             if (m_statefulOptionsDemo && !m_rejectCommands)
                             {
                                 const QByteArray op = path.mid(QByteArrayLiteral("/api/v2/torrents/").size());
-                                const QString hashes = form.queryItemValue(QStringLiteral("hashes"));
+                                const QString hashes = form.queryItemValue(
+                                    (op == "setSavePath" || op == "setDownloadPath")
+                                        ? QStringLiteral("id") : QStringLiteral("hashes"));
                                 for (const QString &hash : hashes.split(QLatin1Char('|'), Qt::SkipEmptyParts))
                                 {
                                     if (!m_optionStates.contains(hash))
@@ -1127,10 +1138,10 @@ public:
                                             form.queryItemValue(QStringLiteral("enable")) == QStringLiteral("true"));
                                     else if (op == "setSavePath")
                                         state.insert(QStringLiteral("save_path"),
-                                            form.queryItemValue(QStringLiteral("path")));
+                                            form.queryItemValue(QStringLiteral("path"), QUrl::FullyDecoded));
                                     else if (op == "setDownloadPath")
                                         state.insert(QStringLiteral("download_path"),
-                                            form.queryItemValue(QStringLiteral("path")));
+                                            form.queryItemValue(QStringLiteral("path"), QUrl::FullyDecoded));
                                     else if (op == "setCategory")
                                         state.insert(QStringLiteral("category"),
                                             form.queryItemValue(QStringLiteral("category")));
@@ -1300,7 +1311,8 @@ public:
                         }
                         QByteArray result = "HTTP/1.1 " + QByteArray::number(code) +
                             (code == 200 ? " OK\r\n" : code == 204 ? " No Content\r\n"
-                                : code == 401 ? " Unauthorized\r\n" : " Forbidden\r\n");
+                                : code == 401 ? " Unauthorized\r\n"
+                                : code == 409 ? " Conflict\r\n" : " Forbidden\r\n");
                         result += "Content-Type: text/plain\r\n";
                         result += "Content-Length: " + QByteArray::number(response.size()) + "\r\n";
                         result += cookieHeader;
@@ -16873,10 +16885,64 @@ private slots:
         session.commandTorrents(Remote::RemoteSession::TorrentCommand::Start,
             {QStringLiteral("0123456789abcdef0123456789abcdef01234567")});
         QTRY_COMPARE_WITH_TIMEOUT(failedOperation.count(), 1, 6000);
+        QVERIFY(failedOperation.first().at(1).toString().contains("HTTP 400"));
+        QVERIFY(!failedOperation.first().at(1).toString().contains("Cannot reach the server"));
         QVERIFY(session.isConnected());
 
         const int requestsBefore = server.syncRequests();
         QTRY_VERIFY_WITH_TIMEOUT(server.syncRequests() > requestsBefore, 6000);
+    }
+
+    void rejectedIncompletePathCanBeCorrected()
+    {
+        DemoQbittorrentServer server(true);
+        server.setReportedVersions("v4.6.7", "2.9.3");
+        server.enableRemoteContentAndOptionsDemo();
+        QVERIFY(server.start());
+        Remote::RemoteSession session;
+        Remote::ServerProfile profile {{}, QStringLiteral("Test"), server.url(),
+            QStringLiteral("demo"), false, false};
+        session.connectToServer(profile, QStringLiteral("demo-password"));
+        QTRY_VERIFY_WITH_TIMEOUT(session.isConnected(), 6000);
+        QSignalSpy failed(&session, &Remote::RemoteSession::operationFailed);
+        const QString hash(40, QLatin1Char('a'));
+        const QJsonObject initial = server.optionState(hash);
+        const auto editPath = [&](const QString &path) {
+            RemoteTorrentOptionsDialog dialog(&session,
+                {{hash, server.optionState(hash)}}, {QStringLiteral("music")},
+                {}, [] { return true; });
+            dialog.show();
+            auto *enabled = dialog.findChild<QCheckBox *>("checkUseDownloadPath");
+            auto *field = dialog.findChild<RemoteFileSystemPathComboEdit *>("downloadPath");
+            auto *buttons = dialog.findChild<QDialogButtonBox *>("buttonBox");
+            QVERIFY(enabled && field && buttons);
+            if (!enabled->isChecked()) enabled->click();
+            QVERIFY(field->isEnabled());
+            field->lineEdit()->selectAll();
+            QTest::keyClicks(field->lineEdit(), path);
+            QCOMPARE(field->currentText(), path);
+            buttons->button(QDialogButtonBox::Ok)->click();
+            QCOMPARE(dialog.result(), int(QDialog::Accepted));
+        };
+        editPath(QStringLiteral("/uncreatable/incomplete"));
+        QTRY_COMPARE_WITH_TIMEOUT(server.commandsFor("/api/v2/torrents/setDownloadPath"), 1, 6000);
+        const QUrlQuery submitted(QString::fromUtf8(server.lastCommandBody("/api/v2/torrents/setDownloadPath")));
+        QCOMPARE(submitted.queryItemValue("path", QUrl::FullyDecoded),
+            QStringLiteral("/uncreatable/incomplete"));
+        QTRY_COMPARE_WITH_TIMEOUT(failed.count(), 1, 6000);
+        const QString reason = failed.first().at(1).toString();
+        QVERIFY(reason.contains("HTTP 409"));
+        QVERIFY(reason.contains("Cannot create target directory"));
+        QVERIFY(!reason.contains("Cannot reach the server"));
+        QCOMPARE(server.optionState(hash), initial);
+        QVERIFY(session.isConnected());
+
+        editPath(QStringLiteral("/config/incomplete2"));
+        QTRY_COMPARE_WITH_TIMEOUT(server.optionState(hash).value("download_path").toString(),
+            QStringLiteral("/config/incomplete2"), 6000);
+        QCOMPARE(failed.count(), 1);
+        QCOMPARE(server.commandsFor("/api/v2/torrents/setDownloadPath"), 2);
+        QVERIFY(session.isConnected());
     }
 
     void userRenamesSelectedTorrentThroughActualContextMenuAndDialog()

@@ -408,6 +408,22 @@ void RemoteSession::checkReply(
     // misleading "device not open" warning and hides the real TLS failure.
     const QByteArray response = (error == QNetworkReply::NoError)
         ? reply->readAll() : QByteArray();
+    // qBittorrent sends API errors as plain text. Read only small, safe
+    // diagnostics from authenticated operations; never display login bodies,
+    // proxy HTML or arbitrary rich text in GUI error labels.
+    QString serverDetail;
+    if (m_tlsFailure.isEmpty() && m_connected && onFailure
+        && status >= 400 && status < 600 && reply->isOpen()
+        && reply->bytesAvailable() > 0 && reply->bytesAvailable() <= 512
+        && reply->header(QNetworkRequest::ContentTypeHeader).toString()
+            .section(QLatin1Char(';'), 0, 0).trimmed().compare(
+                QStringLiteral("text/plain"), Qt::CaseInsensitive) == 0)
+    {
+        const QString detail = QString::fromUtf8(reply->read(512)).simplified();
+        static const QRegularExpression unsafe(QStringLiteral("[<>\\p{C}]"));
+        if (!detail.contains(unsafe))
+            serverDetail = detail;
+    }
     reply->deleteLater();
 
     if (!m_tlsFailure.isEmpty())
@@ -445,6 +461,17 @@ void RemoteSession::checkReply(
     if (status == 404)
     {
         reject(tr("The server could not find the requested resource (HTTP 404)."));
+        return;
+    }
+    // Qt reports HTTP 4xx/5xx as network reply errors, even though the
+    // server was reached. Preserve the special authorization handling above.
+    if (status >= 400 && status < 600)
+    {
+        const QString reason = status >= 500
+            ? tr("The server reported an internal error (HTTP %1).").arg(status)
+            : tr("The server rejected the request (HTTP %1).").arg(status);
+        reject(serverDetail.isEmpty() ? reason
+            : tr("%1 %2").arg(reason, serverDetail));
         return;
     }
     if (error != QNetworkReply::NoError)
