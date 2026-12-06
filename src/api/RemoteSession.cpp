@@ -836,6 +836,50 @@ void RemoteSession::deleteWebUIAPIKey(std::function<void()> accepted, Preference
         tr("Delete server API key"), true, std::move(accepted), std::move(rejected), false);
 }
 
+void RemoteSession::fetchTorrentMetadata(const QString &source, MetadataResult received,
+                                         PreferencesError rejected)
+{
+    const auto feature = ServerCapabilities::Feature::TorrentMetadataPreview;
+    if (!m_connected || !m_address)
+    {
+        if (rejected) rejected(tr("The selected server is not connected."));
+        return;
+    }
+    if (m_capabilities.status(feature) != ServerCapabilities::Status::Supported)
+    {
+        if (rejected) rejected(m_capabilities.unavailableReason(feature));
+        return;
+    }
+    const QUrl url(source, QUrl::StrictMode);
+    const auto scheme = url.scheme().toLower();
+    if (source.size() > 65536 || !url.isValid() || source.contains(QLatin1Char('\n'))
+        || source.contains(QLatin1Char('\r'))
+        || (scheme != QLatin1String("magnet") && scheme != QLatin1String("http")
+            && scheme != QLatin1String("https"))
+        || (scheme != QLatin1String("magnet") && url.host().isEmpty()))
+    {
+        if (rejected) rejected(tr("Provide one valid magnet, HTTP or HTTPS link."));
+        return;
+    }
+    // 5.2.0–5.3.0 explicitly decode the parsed parameter once more;
+    // 5.3.1 consumes it directly. Preserve embedded tracker/query escapes.
+    const QByteArray encoded = QUrl::toPercentEncoding(source);
+    QueuedOperation request;
+    request.endpoint = QStringLiteral("api/v2/torrents/fetchMetadata");
+    request.body = QByteArrayLiteral("source=") + (m_capabilities.metadataSourceNeedsExtraEncoding()
+        ? QUrl::toPercentEncoding(QString::fromLatin1(encoded)) : encoded);
+    request.contentType = QByteArrayLiteral("application/x-www-form-urlencoded");
+    request.description = tr("Retrieve torrent metadata");
+    request.jsonObjectRequest = true;
+    request.jsonObjectPost = true;
+    request.metadataRequest = true;
+    request.reportOperation = false;
+    request.onMetadata = std::move(received);
+    request.onRejected = std::move(rejected);
+    m_operations.enqueue(std::move(request));
+    pumpOperations();
+}
+
 void RemoteSession::requestBuildInfo(PreferencesResult received, PreferencesError rejected)
 {
     if (!m_connected || !m_address)
@@ -1528,7 +1572,9 @@ void RemoteSession::pumpOperations()
                 const QJsonDocument json = QJsonDocument::fromJson(response, &error);
                 if (error.error != QJsonParseError::NoError || !json.isObject())
                 {
-                    const QString reason = operation.endpoint == QLatin1String("api/v2/app/buildInfo")
+                    const QString reason = operation.metadataRequest
+                        ? tr("Invalid torrent metadata response returned by the server.")
+                        : operation.endpoint == QLatin1String("api/v2/app/buildInfo")
                         ? tr("Invalid build information returned by the server.")
                         : operation.endpoint == QLatin1String("api/v2/app/processInfo")
                             ? tr("Invalid process information returned by the server.")
@@ -1560,7 +1606,9 @@ void RemoteSession::pumpOperations()
                             }
                         emit dhtPreferenceObserved(object.value(QStringLiteral("dht")));
                     }
-                    if (operation.onJsonObject)
+                    if (operation.metadataRequest && operation.onMetadata)
+                        operation.onMetadata(object, status == 202);
+                    else if (operation.onJsonObject)
                         operation.onJsonObject(object);
                     else if (operation.reportOperation)
                         emit preferencesReceived(object);
@@ -1731,7 +1779,7 @@ void RemoteSession::pumpOperations()
             }
         }, operation.additionCount == 0 && !operation.detailsRequest && !operation.exportRequest
             && !operation.jsonObjectRequest && !operation.jsonArrayRequest && !operation.bytesRequest,
-            operation.additionCount > 0);
+            operation.additionCount > 0 || operation.metadataRequest);
         // Continue the queue even when an individual command was rejected.
         if (m_connected && !m_pendingReply)
             QTimer::singleShot(0, this, &RemoteSession::pumpOperations);

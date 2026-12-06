@@ -454,6 +454,17 @@ public:
                             else
                                 response = R"({"rid":3,"full_update":false,"torrents_removed":["0123456789abcdef0123456789abcdef01234567"],"server_state":{"dl_info_speed":0,"up_info_speed":0}})";
                         }
+                        else if (hasCookie && path == "/api/v2/torrents/fetchMetadata" && fields.value(0) == "POST")
+                        {
+                            m_metadataBodies.append(body);
+                            if (m_metadataBodies.size() == 1)
+                            {
+                                code = 202;
+                                response = "{}";
+                            }
+                            else
+                                response = R"META({"infohash_v1":"0123456789abcdef0123456789abcdef01234567","infohash_v2":"","info":{"name":"Preview fixture","length":300,"files":[{"path":"fixture/a.txt","length":100},{"path":"fixture/b.txt","length":200}]},"comment":"Synthetic metadata"})META";
+                        }
                         else if (m_demoDetails && hasCookie
                                  && (path.startsWith("/api/v2/torrents/properties?")
                                      || path.startsWith("/api/v2/torrents/pieceStates?")
@@ -1310,7 +1321,7 @@ public:
                             response.clear();
                         }
                         QByteArray result = "HTTP/1.1 " + QByteArray::number(code) +
-                            (code == 200 ? " OK\r\n" : code == 204 ? " No Content\r\n"
+                            (code == 200 ? " OK\r\n" : code == 202 ? " Accepted\r\n" : code == 204 ? " No Content\r\n"
                                 : code == 401 ? " Unauthorized\r\n"
                                 : code == 409 ? " Conflict\r\n" : " Forbidden\r\n");
                         result += "Content-Type: text/plain\r\n";
@@ -1523,6 +1534,7 @@ public:
     {
         return m_peerConnections.value(hash);
     }
+    QList<QByteArray> metadataBodies() const { return m_metadataBodies; }
     int detailsFor(const QByteArray &pathPrefix) const
     {
         int count = 0;
@@ -1708,6 +1720,7 @@ private:
     QHash<QString, QJsonArray> m_trackerEntries;
     QHash<QString, int> m_peerConnections;
     QList<QByteArray> m_detailRequests;
+    QList<QByteArray> m_metadataBodies;
     QHash<QString, QString> m_torrentComments;
     QHash<QString, QStringList> m_webSeeds;
     bool m_keepDemoTorrents = false;
@@ -16314,6 +16327,63 @@ private slots:
         defaults.useServerDefaults = true;
         exercise(defaults, {}, {});
         QCOMPARE(server.commandsFor("/api/v2/torrents/add"), commands);
+    }
+
+    void nativeLinkMetadataPreviewUsesSelectedServer()
+    {
+        const QString source = QStringLiteral("magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567&tr=https%3A%2F%2Ftracker.example%2Fannounce");
+        for (const auto &version : {QStringLiteral("5.1.4"), QStringLiteral("5.2.0"), QStringLiteral("5.3.1")})
+        {
+            DemoQbittorrentServer server(true);
+            server.setReportedVersions("v" + version, version == "5.1.4" ? "2.11.4"
+                : version == "5.2.0" ? "2.15.1" : "2.16.2");
+            QVERIFY(server.start());
+            Remote::RemoteSession session;
+            Remote::ServerProfile profile {{}, QStringLiteral("Preview"), server.url(), QStringLiteral("demo"), false, false};
+            QSignalSpy connected(&session, &Remote::RemoteSession::connected);
+            session.connectToServer(profile, "demo-password");
+            QTRY_COMPARE_WITH_TIMEOUT(connected.count(), 1, 6000);
+            QTemporaryDir temp;
+            QVERIFY(temp.isValid());
+            QSettings settings(temp.filePath("preview.ini"), QSettings::IniFormat);
+            RemoteAddTorrentDialog dialog(settings, profile, RemoteAddTorrentDialog::Source::Links,
+                source, {}, {}, nullptr, {}, {}, {}, [&session](const QString &) { return &session; });
+            dialog.show();
+            auto *fetch = dialog.findChild<QPushButton *>("retrieveTorrentMetadata");
+            auto *tree = dialog.findChild<QTreeView *>("contentTreeView");
+            auto *status = dialog.findChild<QLabel *>("lblMetaLoading");
+            auto *input = dialog.findChild<QPlainTextEdit *>("torrentLinks");
+            QVERIFY(fetch && tree && status && input);
+            if (version == "5.1.4")
+            {
+                QVERIFY(!fetch->isEnabled());
+                QVERIFY(server.metadataBodies().isEmpty());
+                continue;
+            }
+            QVERIFY(fetch->isEnabled());
+            QTest::mouseClick(fetch, Qt::LeftButton);
+            QTRY_VERIFY_WITH_TIMEOUT(status->text().contains("Metadata received"), 6000);
+            QCOMPARE(server.metadataBodies().size(), 2);
+            for (const auto &body : server.metadataBodies())
+            {
+                QString decoded = QUrlQuery(QString::fromUtf8(body))
+                    .queryItemValue("source", QUrl::FullyDecoded);
+                if (version != "5.3.1") decoded = QUrl::fromPercentEncoding(decoded.toLatin1());
+                QCOMPARE(decoded, source);
+            }
+            QVERIFY(tree->isEnabled());
+            QCOMPARE(tree->model()->rowCount(), 1);
+            const QModelIndex folder = tree->model()->index(0, 0);
+            QCOMPARE(tree->model()->rowCount(folder), 2);
+            QCOMPARE(tree->model()->index(0, 0, folder).data().toString(), QStringLiteral("a.txt"));
+            QCOMPARE(server.commandsFor("/api/v2/torrents/add"), 0);
+            input->setPlainText(source + "\n" + source);
+            QVERIFY(!fetch->isEnabled());
+            QVERIFY(!tree->isEnabled());
+            QCOMPARE(tree->model()->rowCount(), 0);
+            dialog.reject();
+            QCOMPARE(server.commandsFor("/api/v2/torrents/add"), 0);
+        }
     }
 
     void nativeAddTorrentOptionsUseAuthenticatedServerApi()

@@ -129,6 +129,8 @@ public:
     using PreferencesResult = std::function<void(const QJsonObject &)>;
     using PreferencesError = std::function<void(const QString &)>;
     void requestPreferences(PreferencesResult received = {}, PreferencesError failed = {});
+    using MetadataResult = std::function<void(const QJsonObject &, bool pending)>;
+    void fetchTorrentMetadata(const QString &source, MetadataResult received, PreferencesError failed);
     void rotateWebUIAPIKey(PreferencesResult received, PreferencesError failed);
     void deleteWebUIAPIKey(std::function<void()> accepted, PreferencesError failed);
     void requestBuildInfo(PreferencesResult received, PreferencesError failed);
@@ -259,6 +261,8 @@ private:
         bool jsonArrayRequest = false;
         bool bytesRequest = false;
         bool jsonObjectPost = false;
+        bool metadataRequest = false;
+        MetadataResult onMetadata;
         QString exportHash;
         QString detailHash;
         int detailTab = -1;

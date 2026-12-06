@@ -29,7 +29,7 @@ public:
         DownloadCookies, RssBasic, RssRefresh, RssMarkRead, RssMatchingArticles,
         RssFeedUrl, RssFeedRefreshInterval, RssRulePriority, RssRuleTransfer,
         TorrentCreator, CreatorEncodedUrls, CreatorIgnoreDotfiles, CreatorIndependentSource,
-        WebUIApiKey, CategoryShareLimits
+        WebUIApiKey, CategoryShareLimits, TorrentMetadataPreview
     };
     enum class TrackerEditSyntax { Unknown, Unsupported, LegacyOrigUrl, ModernUrl };
 
@@ -62,6 +62,9 @@ public:
     Status addQueueTop() const noexcept { return sinceDaemon(4, 6, 0); }
     Status addStoppedSyntax() const noexcept { return sinceDaemon(5, 0, 0); }
     Status addSeedModeSyntax() const noexcept { return sinceDaemon(5, 3, 0); }
+    // Earlier controllers explicitly percent-decode the already parsed source.
+    bool metadataSourceNeedsExtraEncoding() const noexcept
+    { return sinceDaemon(5, 3, 1) == Status::Unsupported; }
     Status duplicateMetadataAttachment() const noexcept
     { return sinceDaemon(4, 5, 0); }
     bool hasLegacyShareLimitBounds() const noexcept

@@ -123,6 +123,7 @@ ServerCapabilities::Status ServerCapabilities::status(Feature feature) const noe
     case Feature::DownloadCookies: return sinceDaemon(5, 1, 0);
     case Feature::WebUIApiKey: return sinceDaemon(5, 2, 0);
     case Feature::CategoryShareLimits: return sinceDaemonAndApi(5, 3, 0, 16, 0);
+    case Feature::TorrentMetadataPreview: return sinceDaemonAndApi(5, 2, 0, 11, 9);
     case Feature::RssBasic: return sinceDaemon(4, 1, 0);
     case Feature::RssRefresh: return sinceDaemon(4, 1, 8);
     case Feature::RssMarkRead: case Feature::RssMatchingArticles: return sinceDaemon(4, 2, 5);
