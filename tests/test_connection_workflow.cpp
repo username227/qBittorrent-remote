@@ -17928,7 +17928,7 @@ private slots:
             {
                 QFile f(one), g(two);
                 QVERIFY(f.open(QIODevice::ReadOnly) && g.open(QIODevice::ReadOnly));
-                QCOMPARE(f.readAll(), QByteArray("A\\0B", 3));
+                QCOMPARE(f.readAll(), QByteArray::fromHex("410042"));
                 QCOMPARE(g.readAll(), QByteArray("other"));
             }
             else QVERIFY(!QFileInfo::exists(one) && !QFileInfo::exists(two));
