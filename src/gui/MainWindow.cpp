@@ -1563,6 +1563,12 @@ void MainWindow::setupActions()
                 const bool attachMetadata = !existing.isEmpty()
                     && needsMetadataAttachment(target->pane->model()->torrents().value(existing),
                                                target->session->capabilities());
+                if (!options.filePriorities.isEmpty() && !existing.isEmpty())
+                {
+                    QMessageBox::warning(this, tr("Torrent already exists"),
+                        tr("Change file priorities in the existing torrent's Content tab. Nothing was added."));
+                    return;
+                }
                 if (!attachMetadata && offerTrackerMerge(target, identity, confirm, mergeDefault))
                     return;
             }

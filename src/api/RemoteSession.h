@@ -52,7 +52,8 @@ struct AddTorrentOptions
     QString tags;
     QString contentLayout = QStringLiteral("Original");
     QString stopCondition; // Empty when the server does not advertise support.
-    QList<int> filePriorities; // Only a single link with cached metadata; native index order.
+    QList<int> filePriorities; // Only a single cached torrent; native index order.
+    QString cachedFileHash; // Full protocol hash from parseMetadata, never a truncated v2 ID.
     bool useServerDefaults = false;
     bool autoTMM = false;
     bool useDownloadPath = false; // True with an empty path enables the daemon-resolved default.
@@ -139,6 +140,8 @@ public:
     void fetchTorrentMetadata(const QString &source, MetadataResult received,
                               PreferencesError failed, std::function<bool()> stillWanted = {});
     using ArrayResult = std::function<void(const QJsonArray &)>;
+    void parseTorrentMetadata(const QByteArray &contents, ArrayResult received,
+                              PreferencesError rejected, std::function<bool()> stillWanted = {});
     void requestLog(bool peers, int lastKnownId, ArrayResult received, PreferencesError failed);
     // Independent read: must not alter the selected details generation or tracker edit cache.
     void requestTrackerHealth(const QString &hash, ArrayResult received, PreferencesError failed);
@@ -174,7 +177,8 @@ public:
     void renameTorrentContentItem(const QString &hash, const QString &oldPath,
                                   const QString &newPath, bool folder);
     void addTorrentUrls(const QString &urls);
-    void addTorrentUrls(const QString &urls, const AddTorrentOptions &options);
+    void addTorrentUrls(const QString &urls, const AddTorrentOptions &options,
+                        std::function<void()> accepted = {}, PreferencesError rejected = {});
     void addTorrentFile(const QString &filename, const QByteArray &contents);
     void addTorrentFile(const QString &filename, const QByteArray &contents,
                         const AddTorrentOptions &options);
@@ -264,6 +268,7 @@ private:
         bool jsonArrayRequest = false;
         bool bytesRequest = false;
         bool jsonObjectPost = false;
+        bool jsonArrayPost = false;
         QString exportHash;
         QString detailHash;
         int detailTab = -1;

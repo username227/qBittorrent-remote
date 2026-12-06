@@ -77,6 +77,8 @@ private:
     void refreshDefaultControls();
     void setupSource(QString initialLinks);
     void displayMetadata();
+    void startFilePreview();
+    bool showServerMetadata(const QJsonObject &data, bool localFile);
     void resetLinkPreview();
     void startLinkPreview();
     void pollLinkPreview(quint64 generation, QPointer<Remote::RemoteSession> session, const QString &source);
@@ -106,6 +108,7 @@ private:
     quint64 m_metadataGeneration = 0;
     bool m_metadataBusy = false;
     QStringList m_previewHashes;
+    QString m_cachedFileHash;
     bool m_previewConnectionLost = false;
     QList<Remote::ServerProfile> m_availableServers;
     QComboBox *m_serverSelector = nullptr;

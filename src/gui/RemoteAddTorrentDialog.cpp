@@ -296,6 +296,15 @@ void RemoteAddTorrentDialog::switchServer(const QString &id)
         return;
     m_server = *it;
     resetLinkPreview();
+    if (m_source == Source::TorrentFile)
+    {
+        ++m_metadataGeneration;
+        m_metadataBusy = false;
+        m_previewConnectionLost = false;
+        m_cachedFileHash.clear();
+        m_ui->progMetaLoading->hide();
+        displayMetadata();
+    }
     clearTargetFields();
     configurePathBrowsing();
     loadServerDefaults();
@@ -654,6 +663,7 @@ void RemoteAddTorrentDialog::loadServerDefaults()
     connect(session, &Remote::RemoteSession::disconnected, this, [finish]() { finish({}); });
     connect(session, &QObject::destroyed, this, [finish]() { finish({}); });
     session->requestPreferences(finish, failed);
+    if (m_source == Source::TorrentFile) startFilePreview();
 }
 
 void RemoteAddTorrentDialog::setupSource(QString initialLinks)
@@ -836,54 +846,130 @@ void RemoteAddTorrentDialog::pollLinkPreview(quint64 generation,
             });
             return;
         }
-        const auto info = data.value(QStringLiteral("info")).toObject();
-        const auto entries = info.value(QStringLiteral("files")).toArray();
-        const auto name = info.value(QStringLiteral("name")).toString();
-        const auto total = info.value(QStringLiteral("length")).toInteger(-1);
-        QList<Remote::TorrentMetadataFile> files;
-        QList<int> priorities;
-        qint64 sum = 0;
-        bool valid = !name.isEmpty() && !entries.isEmpty() && entries.size() <= 100000 && total >= 0;
-        for (const auto &entry : entries)
-        {
-            const auto file = entry.toObject();
-            const auto path = file.value(QStringLiteral("path")).toString();
-            const auto size = file.value(QStringLiteral("length")).toInteger(-1);
-            const auto priorityValue = file.value(QStringLiteral("priority"));
-            const int priority = priorityValue.isUndefined() ? 1 : priorityValue.toInt(-1);
-            if (path.split(QLatin1Char('/'), Qt::SkipEmptyParts).isEmpty() || size < 0
-                || (priority != 0 && priority != 1 && priority != 6 && priority != 7)
-                || size > std::numeric_limits<qint64>::max() - sum)
-            { valid = false; break; }
-            files.append({path, size});
-            priorities.append(priority);
-            sum += size;
-        }
-        if (!valid || sum != total)
-        {
+        if (!dialog->showServerMetadata(data, false))
             dialog->finishLinkPreview(dialog->tr("The server returned incomplete or invalid file metadata."));
-            return;
-        }
-        auto &ui = *dialog->m_ui;
-        ui.labelSizeData->setText(displaySize(total));
-        const auto created = data.value(QStringLiteral("creation_date")).toInteger(-1);
-        ui.labelDateData->setText(created > 0 ? QLocale().toString(QDateTime::fromSecsSinceEpoch(created).toLocalTime(), QLocale::ShortFormat)
-            : dialog->tr("Not available"));
-        ui.labelInfohash1Data->setText(data.value(QStringLiteral("infohash_v1")).toString().toHtmlEscaped());
-        ui.labelInfohash2Data->setText(data.value(QStringLiteral("infohash_v2")).toString().toHtmlEscaped());
-        ui.labelCommentData->setText(data.value(QStringLiteral("comment")).toString().toHtmlEscaped());
-        dialog->m_previewHashes.clear();
-        for (const auto &key : {QStringLiteral("infohash_v1"), QStringLiteral("infohash_v2")})
-        {
-            const auto hash = data.value(key).toString();
-            if (!hash.isEmpty()) dialog->m_previewHashes.append(hash);
-        }
-        ui.contentTreeView->setTorrentFiles(files, priorities);
-        ui.contentTreeView->setEnabled(true);
-        dialog->setWindowTitle(name);
-        dialog->finishLinkPreview(dialog->tr("Metadata retrieved. Select files and priorities before adding."));
+        else
+            dialog->finishLinkPreview(dialog->tr("Metadata retrieved. Select files and priorities before adding."));
     }, [dialog, wanted](const QString &reason) {
         if (wanted()) dialog->finishLinkPreview(reason);
+    }, wanted);
+}
+
+bool RemoteAddTorrentDialog::showServerMetadata(const QJsonObject &data, bool localFile)
+{
+    const auto info = data.value(QStringLiteral("info")).toObject();
+    const auto entries = info.value(QStringLiteral("files")).toArray();
+    const auto name = info.value(QStringLiteral("name")).toString();
+    const auto total = info.value(QStringLiteral("length")).toInteger(-1);
+    QList<Remote::TorrentMetadataFile> files;
+    QList<int> priorities;
+    qint64 sum = 0;
+    bool valid = !name.isEmpty() && !entries.isEmpty() && entries.size() <= 100000 && total >= 0;
+    for (const auto &entry : entries)
+    {
+        const auto file = entry.toObject();
+        const auto path = file.value(QStringLiteral("path")).toString();
+        const auto size = file.value(QStringLiteral("length")).toInteger(-1);
+        const auto priorityValue = file.value(QStringLiteral("priority"));
+        const int priority = priorityValue.isUndefined() ? 1 : priorityValue.toInt(-1);
+        if (path.split(QLatin1Char('/'), Qt::SkipEmptyParts).isEmpty() || size < 0
+            || (priority != 0 && priority != 1 && priority != 6 && priority != 7)
+            || size > std::numeric_limits<qint64>::max() - sum)
+        { valid = false; break; }
+        files.append({path, size});
+        priorities.append(priority);
+        sum += size;
+    }
+    if (!valid || sum != total) return false;
+    if (localFile)
+    {
+        const QString v1 = data.value(QStringLiteral("infohash_v1")).toString().toLower();
+        const QString v2 = data.value(QStringLiteral("infohash_v2")).toString().toLower();
+        if ((v1.isEmpty() && v2.isEmpty())
+            || (!v1.isEmpty() && v1 != m_metadata.infoHashV1)
+            || (!v2.isEmpty() && v2 != m_metadata.infoHashV2))
+            return false;
+        m_cachedFileHash = v2.isEmpty() ? v1 : v2;
+    }
+    auto &ui = *m_ui;
+    ui.labelSizeData->setText(displaySize(total));
+    const auto created = data.value(QStringLiteral("creation_date")).toInteger(-1);
+    ui.labelDateData->setText(created > 0 ? QLocale().toString(QDateTime::fromSecsSinceEpoch(created).toLocalTime(), QLocale::ShortFormat)
+        : tr("Not available"));
+    ui.labelInfohash1Data->setText(data.value(QStringLiteral("infohash_v1")).toString().toHtmlEscaped());
+    ui.labelInfohash2Data->setText(data.value(QStringLiteral("infohash_v2")).toString().toHtmlEscaped());
+    ui.labelCommentData->setText(data.value(QStringLiteral("comment")).toString().toHtmlEscaped());
+    m_previewHashes.clear();
+    for (const auto &key : {QStringLiteral("infohash_v1"), QStringLiteral("infohash_v2")})
+    {
+        const auto hash = data.value(key).toString();
+        if (!hash.isEmpty()) m_previewHashes.append(hash);
+    }
+    ui.contentTreeView->setTorrentFiles(files, priorities);
+    ui.contentTreeView->setEnabled(true);
+    setWindowTitle(name);
+    return true;
+}
+
+void RemoteAddTorrentDialog::startFilePreview()
+{
+    auto *session = m_sessionForServer ? m_sessionForServer(m_server.id) : nullptr;
+    if (!session || !session->isConnected()
+        || session->capabilities().status(Remote::ServerCapabilities::Feature::AddMetadataPreview)
+            != Remote::ServerCapabilities::Status::Supported
+        || (m_metadata.infoHashV1.isEmpty() && m_metadata.infoHashV2.isEmpty()))
+        return;
+    const auto generation = ++m_metadataGeneration;
+    m_metadataBusy = true;
+    m_previewConnectionLost = false;
+    m_cachedFileHash.clear();
+    m_ui->progMetaLoading->setRange(0, 0);
+    m_ui->progMetaLoading->show();
+    m_ui->lblMetaLoading->setText(tr("Preparing file selection on the selected server…"));
+    refreshDefaultControls();
+    const QPointer<RemoteAddTorrentDialog> dialog(this);
+    const QPointer<Remote::RemoteSession> origin(session);
+    const auto wanted = [dialog, origin, generation]() {
+        return dialog && origin && origin->isConnected() && dialog->m_metadataBusy
+            && dialog->m_metadataGeneration == generation
+            && dialog->m_sessionForServer(dialog->m_server.id) == origin.data();
+    };
+    const auto complete = [this](bool success) {
+        m_metadataBusy = false;
+        m_ui->progMetaLoading->hide();
+        m_ui->lblMetaLoading->setText(success ? tr("Select files and priorities before adding.")
+            : tr("Server metadata parsing failed. File priorities can be changed after adding."));
+        refreshDefaultControls();
+    };
+    const auto lost = [this, generation]() {
+        if (m_metadataGeneration != generation) return;
+        const bool edited = !m_ui->contentTreeView->editedPriorities().isEmpty();
+        ++m_metadataGeneration;
+        m_metadataBusy = false;
+        m_cachedFileHash.clear();
+        m_previewConnectionLost = edited;
+        m_ui->progMetaLoading->hide();
+        displayMetadata();
+        m_ui->lblMetaLoading->setText(edited
+            ? tr("Connection lost. Reopen the dialog to select files again; nothing was added.")
+            : tr("Connection lost. File selection is unavailable."));
+        refreshDefaultControls();
+    };
+    connect(session, &Remote::RemoteSession::disconnected, this, lost);
+    connect(session, &Remote::RemoteSession::failed, this, lost);
+    connect(session, &QObject::destroyed, this, lost);
+    QTimer::singleShot(30000, this, [this, generation, complete]() {
+        if (m_metadataGeneration == generation && m_metadataBusy)
+        {
+            ++m_metadataGeneration;
+            complete(false);
+        }
+    });
+    session->parseTorrentMetadata(m_fileContents, [dialog, wanted, complete](const QJsonArray &data) {
+        if (!wanted()) return;
+        complete(data.size() == 1 && dialog->showServerMetadata(data.first().toObject(), true));
+    }, [wanted, complete](const QString &) {
+        if (wanted()) complete(false);
     }, wanted);
 }
 
@@ -913,6 +999,8 @@ void RemoteAddTorrentDialog::displayMetadata()
     // The remote content adapter uses the same QTreeView + model structure
     // as native qBittorrent, including folder/file icons and check states.
     m_ui->contentTreeView->setTorrentFiles(m_metadata.files);
+    m_ui->contentTreeView->setEnabled(true);
+    m_ui->lblMetaLoading->setText(tr("File priorities can be changed after adding."));
     setWindowTitle(m_metadata.name);
 }
 
@@ -1117,8 +1205,10 @@ Remote::AddTorrentOptions RemoteAddTorrentDialog::options() const
     };
     // Index 3 is the explicit server-default choice when layout is unreadable.
     result.contentLayout = layouts.value(m_ui->contentLayoutComboBox->currentIndex());
-    if (m_source == Source::Links)
+    if (m_source != Source::TorrentFiles)
         result.filePriorities = m_ui->contentTreeView->editedPriorities();
+    if (m_source == Source::TorrentFile && !result.filePriorities.isEmpty())
+        result.cachedFileHash = m_cachedFileHash;
     return result;
 }
 
