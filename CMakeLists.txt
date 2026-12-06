@@ -441,6 +441,7 @@ if(BUILD_TESTING)
 
     add_remote_workflow_group(remote_file_retrieval_workflow 75
         authenticatedRemoteFileRetrieval
+        nativeRemoteFileRetrieval
     )
 
     add_remote_workflow_group(remote_content_workflow 75
