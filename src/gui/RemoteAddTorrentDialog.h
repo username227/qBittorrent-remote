@@ -76,6 +76,10 @@ private:
     void refreshDefaultControls();
     void setupSource(QString initialLinks);
     void displayMetadata();
+    void resetLinkPreview();
+    void startLinkPreview();
+    void pollLinkPreview(quint64 generation, QPointer<Remote::RemoteSession> session, const QString &source);
+    void finishLinkPreview(const QString &message);
     void configurePathBrowsing();
     void browseMappedPath(RemoteFileSystemPathComboEdit *target, RemoteFileSystemPathComboEdit::BrowseMode mode);
     bool validateServerPath(RemoteFileSystemPathComboEdit *combo, QString *resolved, QString *error) const;
@@ -97,6 +101,9 @@ private:
     QList<Remote::TorrentUpload> m_batchFiles;
     Remote::TorrentMetadata m_metadata;
     class QPlainTextEdit *m_linkInput = nullptr;
+    class QPushButton *m_fetchMetadata = nullptr;
+    quint64 m_metadataGeneration = 0;
+    bool m_metadataBusy = false;
     QList<Remote::ServerProfile> m_availableServers;
     QComboBox *m_serverSelector = nullptr;
     std::function<bool(const QString &)> m_serverIsConnected;

@@ -194,6 +194,20 @@ public:
                             ++m_prohibitedCapabilityRequests;
                             response = "Outside historical fixture contract";
                         }
+                        else if (path == "/api/v2/torrents/fetchMetadata" && hasCookie && fields.value(0) == "POST")
+                        {
+                            m_commands.append({path, body});
+                            const QUrlQuery form(QString::fromUtf8(body));
+                            QString source = form.queryItemValue(QStringLiteral("source"), QUrl::FullyDecoded);
+                            if (m_capabilityProfile == CapabilityProfile::V520)
+                                source = QUrl::fromPercentEncoding(source.toLatin1());
+                            if (source != QStringLiteral("https://example.invalid/test%2Ffile.torrent?x=1&y=2"))
+                            { code = 400; response = "Incorrect metadata source"; }
+                            else if (commandsFor(path) == 1)
+                            { code = 202; response = "{}"; }
+                            else
+                                response = R"({"infohash_v1":"0123456789abcdef0123456789abcdef01234567","infohash_v2":"","comment":"Preview comment","creation_date":1700000000,"info":{"name":"Preview fixture","length":1536,"files":[{"path":"folder/one.bin","length":512},{"path":"folder/two.bin","length":1024}]}})";
+                        }
                         else if (path == "/api/v2/auth/login")
                         {
                             const QUrlQuery data(QString::fromUtf8(body));
@@ -16314,6 +16328,57 @@ private slots:
         defaults.useServerDefaults = true;
         exercise(defaults, {}, {});
         QCOMPARE(server.commandsFor("/api/v2/torrents/add"), commands);
+    }
+
+    void nativePreAddLinkMetadataPreview()
+    {
+        const QString source = QStringLiteral("https://example.invalid/test%2Ffile.torrent?x=1&y=2");
+        for (const auto profile : {DemoQbittorrentServer::CapabilityProfile::V514,
+                                   DemoQbittorrentServer::CapabilityProfile::V520,
+                                   DemoQbittorrentServer::CapabilityProfile::V530})
+        {
+            DemoQbittorrentServer server(true);
+            server.setCapabilityProfile(profile);
+            QVERIFY(server.start());
+            Remote::RemoteSession session;
+            Remote::ServerProfile remote {QStringLiteral("preview"), QStringLiteral("Preview server"),
+                server.url(), QStringLiteral("demo"), false, false};
+            QSignalSpy connected(&session, &Remote::RemoteSession::connected);
+            session.connectToServer(remote, QStringLiteral("demo-password"));
+            QTRY_COMPARE_WITH_TIMEOUT(connected.count(), 1, 6000);
+            QTemporaryDir temp;
+            QVERIFY(temp.isValid());
+            QSettings settings(temp.filePath("preview.ini"), QSettings::IniFormat);
+            RemoteAddTorrentDialog dialog(settings, remote, RemoteAddTorrentDialog::Source::Links,
+                source, {}, {}, nullptr, {}, {}, {}, [&session](const QString &) { return &session; });
+            dialog.show();
+            auto *button = dialog.findChild<QPushButton *>("retrieveTorrentMetadata");
+            auto *tree = dialog.findChild<QTreeView *>("contentTreeView");
+            auto *links = dialog.findChild<QPlainTextEdit *>("torrentLinks");
+            auto *box = dialog.findChild<QDialogButtonBox *>("buttonBox");
+            QVERIFY(button && tree && links && box);
+            QTRY_VERIFY_WITH_TIMEOUT(box->button(QDialogButtonBox::Ok)->isEnabled(), 6000);
+            if (profile == DemoQbittorrentServer::CapabilityProfile::V514)
+            {
+                QVERIFY(!button->isEnabled());
+                QCOMPARE(server.commandsFor("/api/v2/torrents/fetchMetadata"), 0);
+                continue;
+            }
+            QVERIFY(button->isEnabled());
+            button->click();
+            QVERIFY(!box->button(QDialogButtonBox::Ok)->isEnabled());
+            QTRY_VERIFY_WITH_TIMEOUT(tree->isEnabled(), 8000);
+            QCOMPARE(server.commandsFor("/api/v2/torrents/fetchMetadata"), 2);
+            QCOMPARE(tree->model()->rowCount(), 1);
+            QCOMPARE(tree->model()->rowCount(tree->model()->index(0, 0)), 2);
+            QVERIFY(box->button(QDialogButtonBox::Ok)->isEnabled());
+            QCOMPARE(server.commandsFor("/api/v2/torrents/add"), 0);
+            links->setPlainText(source + QStringLiteral("&changed=1"));
+            QVERIFY(!tree->isEnabled());
+            QCOMPARE(tree->model()->rowCount(), 0);
+            dialog.reject();
+            QCOMPARE(server.commandsFor("/api/v2/torrents/add"), 0);
+        }
     }
 
     void nativeAddTorrentOptionsUseAuthenticatedServerApi()
