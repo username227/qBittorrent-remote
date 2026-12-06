@@ -947,7 +947,8 @@ public:
                             }
                         }
                         else if (path == "/api/v2/torrents/setDownloadPath" && hasCookie
-                            && QUrlQuery(QString::fromUtf8(body)).queryItemValue("path")
+                            && QUrlQuery(QString::fromUtf8(body)).queryItemValue(
+                                QStringLiteral("path"), QUrl::FullyDecoded)
                                 == QStringLiteral("/uncreatable/incomplete"))
                         {
                             m_commands.append({path, body});
@@ -1137,10 +1138,10 @@ public:
                                             form.queryItemValue(QStringLiteral("enable")) == QStringLiteral("true"));
                                     else if (op == "setSavePath")
                                         state.insert(QStringLiteral("save_path"),
-                                            form.queryItemValue(QStringLiteral("path")));
+                                            form.queryItemValue(QStringLiteral("path"), QUrl::FullyDecoded));
                                     else if (op == "setDownloadPath")
                                         state.insert(QStringLiteral("download_path"),
-                                            form.queryItemValue(QStringLiteral("path")));
+                                            form.queryItemValue(QStringLiteral("path"), QUrl::FullyDecoded));
                                     else if (op == "setCategory")
                                         state.insert(QStringLiteral("category"),
                                             form.queryItemValue(QStringLiteral("category")));
@@ -16917,14 +16918,17 @@ private slots:
             QVERIFY(enabled && field && buttons);
             if (!enabled->isChecked()) enabled->click();
             QVERIFY(field->isEnabled());
-            field->lineEdit()->setText(path);
-            // textEdited is the user-edit signal consumed by the dialog.
-            QTest::keyClick(field->lineEdit(), Qt::Key_End);
-            QTest::keyClicks(field->lineEdit(), "x");
-            QTest::keyClick(field->lineEdit(), Qt::Key_Backspace);
+            field->lineEdit()->selectAll();
+            QTest::keyClicks(field->lineEdit(), path);
+            QCOMPARE(field->currentText(), path);
             buttons->button(QDialogButtonBox::Ok)->click();
+            QCOMPARE(dialog.result(), int(QDialog::Accepted));
         };
         editPath(QStringLiteral("/uncreatable/incomplete"));
+        QTRY_COMPARE_WITH_TIMEOUT(server.commandsFor("/api/v2/torrents/setDownloadPath"), 1, 6000);
+        const QUrlQuery submitted(QString::fromUtf8(server.lastCommandBody("/api/v2/torrents/setDownloadPath")));
+        QCOMPARE(submitted.queryItemValue("path", QUrl::FullyDecoded),
+            QStringLiteral("/uncreatable/incomplete"));
         QTRY_COMPARE_WITH_TIMEOUT(failed.count(), 1, 6000);
         const QString reason = failed.first().at(1).toString();
         QVERIFY(reason.contains("HTTP 409"));
