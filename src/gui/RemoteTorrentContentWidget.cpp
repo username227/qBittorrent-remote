@@ -62,6 +62,11 @@ void RemoteTorrentContentWidget::setTorrentFiles(
     m_model->setHorizontalHeaderLabels({
         tr("Name"), tr("Total Size"), tr("Download Priority")
     });
+    // Model reset removes section state; restore native-width columns.
+    header()->setSectionResizeMode(QHeaderView::Interactive);
+    header()->setSectionResizeMode(0, QHeaderView::Stretch);
+    header()->resizeSection(1, qMax(82, fontMetrics().horizontalAdvance(tr("Total Size")) + 24));
+    header()->resizeSection(2, qMax(99, fontMetrics().horizontalAdvance(tr("Download Priority")) + 24));
     m_previewFileCount = 0;
     QFileIconProvider icons;
     QHash<QString, QStandardItem *> folders;

@@ -815,7 +815,7 @@ void RemoteSession::fetchTorrentMetadata(const QString &source, MetadataResult r
         if (rejected) rejected(tr("Enter one valid magnet, HTTP or HTTPS link."));
         return;
     }
-    // 5.2.x explicitly percent-decodes the already form-decoded source.
+    // Stable 5.2.x and 5.3.0 explicitly percent-decode the already form-decoded source.
     const QByteArray encoded = m_capabilities.legacyMetadataSourceDecoding()
         ? QUrl::toPercentEncoding(QString::fromLatin1(QUrl::toPercentEncoding(source)))
         : QUrl::toPercentEncoding(source);
@@ -1254,6 +1254,59 @@ void RemoteSession::requestTorrentCreationStatus(const QString &taskId,
     request.reportOperation = false;
     request.onJsonArray = std::move(received);
     request.onRejected = std::move(rejected);
+    m_operations.enqueue(std::move(request));
+    pumpOperations();
+}
+
+void RemoteSession::saveTorrentMetadata(const QStringList &previewHashes,
+                                        BytesResult received, PreferencesError rejected,
+                                        std::function<bool()> stillWanted)
+{
+    const auto feature = ServerCapabilities::Feature::AddMetadataPreview;
+    if (!m_connected || !m_address || m_capabilities.status(feature) != ServerCapabilities::Status::Supported)
+    {
+        if (rejected) rejected(!m_connected ? tr("The selected server is not connected.")
+            : m_capabilities.unavailableReason(feature));
+        return;
+    }
+    static const QRegularExpression validHash(QStringLiteral("^(?:[a-fA-F0-9]{40}|[a-fA-F0-9]{64})$"));
+    QString v1, v2;
+    for (const auto &hash : previewHashes)
+    {
+        if (!validHash.match(hash).hasMatch() || (hash.size() == 40 ? !v1.isEmpty() : !v2.isEmpty()))
+        {
+            if (rejected) rejected(tr("Invalid preview infohash."));
+            return;
+        }
+        (hash.size() == 40 ? v1 : v2) = hash.toLower();
+    }
+    if (v1.isEmpty() && v2.isEmpty())
+    {
+        if (rejected) rejected(tr("Retrieve torrent metadata before saving."));
+        return;
+    }
+    // Native saveMetadata accepts full v1/v2 hashes. Use the cache's
+    // preferred v2 identity for hybrid torrents, avoiding private tracker
+    // passkeys in a request URL and version-specific URI decoding.
+    const auto hash = v2.isEmpty() ? v1 : v2;
+    QueuedOperation request;
+    request.endpoint = QStringLiteral("api/v2/torrents/saveMetadata?source=") + hash;
+    request.description = tr("Save retrieved torrent metadata");
+    request.bytesRequest = true;
+    request.reportOperation = false;
+    request.stillWanted = std::move(stillWanted);
+    request.onRejected = rejected;
+    request.onBytes = [this, v1, v2, received, rejected](const QByteArray &bytes) {
+        TorrentMetadata metadata;
+        if (!TorrentMetadataReader::read(bytes, metadata)
+            || (!v1.isEmpty() && metadata.infoHashV1 != v1)
+            || (!v2.isEmpty() && metadata.infoHashV2 != v2))
+        {
+            if (rejected) rejected(tr("The returned torrent metadata is invalid or does not match the preview."));
+            return;
+        }
+        if (received) received(bytes);
+    };
     m_operations.enqueue(std::move(request));
     pumpOperations();
 }
