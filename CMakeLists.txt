@@ -459,6 +459,7 @@ if(BUILD_TESTING)
         userForceActionsReachSelectedAuthenticatedRemoteServer
         mixedHistoricalTorrentControlWorkflows
         rejectedTorrentActionDoesNotDisconnectServer
+        rejectedIncompletePathCanBeCorrected
         userRenamesSelectedTorrentThroughActualContextMenuAndDialog
         realTorrentActionsUseAuthenticatedServerApis
         automaticTorrentManagementRequiresUserConsent
