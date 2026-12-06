@@ -16491,13 +16491,18 @@ private slots:
                 QTimer chooser;
                 chooser.setInterval(25);
                 bool picked = false;
+                QString chosenPath;
                 connect(&chooser, &QTimer::timeout, &dialog, [&]() {
                     auto *picker = qobject_cast<QFileDialog *>(QApplication::activeModalWidget());
                     if (!picker || picker->objectName() != QLatin1String("saveRetrievedTorrentDialog")) return;
                     chooser.stop();
-                    picked = true;
                     picker->setDirectory(temp.path());
-                    picker->selectFile(QStringLiteral("exported.torrent"));
+                    auto *filename = picker->findChild<QLineEdit *>(QStringLiteral("fileNameEdit"));
+                    if (!filename) { picker->reject(); return; }
+                    filename->setText(QDir::toNativeSeparators(savedPath));
+                    chosenPath = picker->selectedFiles().value(0);
+                    picked = QDir::cleanPath(QDir::fromNativeSeparators(chosenPath)) == QDir::cleanPath(savedPath);
+                    if (!picked) { picker->reject(); return; }
                     static_cast<QDialog *>(picker)->accept();
                 });
                 QTimer watchdog;
@@ -16508,8 +16513,11 @@ private slots:
                 chooser.start();
                 watchdog.start(6000);
                 save->click();
-                QVERIFY(picked);
-                QTRY_VERIFY_WITH_TIMEOUT(QFileInfo::exists(savedPath), 6000);
+                QVERIFY2(picked, qPrintable(QStringLiteral("Unexpected save destination: %1").arg(chosenPath)));
+                QTRY_COMPARE_WITH_TIMEOUT(server.commandsFor(saveEndpoint), 1, 6000);
+                QTRY_VERIFY_WITH_TIMEOUT(save->isEnabled(), 6000);
+                const auto *status = dialog.findChild<QLabel *>(QStringLiteral("lblMetaLoading"));
+                QVERIFY2(QFileInfo::exists(savedPath), qPrintable(status ? status->text() : QStringLiteral("Save status unavailable")));
             }
             QFile saved(savedPath);
             QVERIFY(saved.open(QIODevice::ReadOnly));
