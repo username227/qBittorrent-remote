@@ -3216,6 +3216,7 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
             QStringList issues;
             QSet<QString> destinations;
             const QString batch = QUuid::createUuid().toString(QUuid::WithoutBraces);
+            bool replaceAll = false, skipAll = false;
             for (const auto &file : std::as_const(completed))
             {
                 const auto relative = file.value("name").toString();
@@ -3235,13 +3236,45 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
                 const QString destination = QDir(parent).filePath(parts.last());
                 const QString key = destination.toCaseFolded();
                 const QFileInfo target(destination);
-                if (!safe || target.exists() || target.isSymLink() || destinations.contains(key))
+                if (!safe || target.isSymLink() || (target.exists() && !target.isFile()) || destinations.contains(key))
                 {
-                    issues.append(tr("%1: unsafe, duplicate or existing destination").arg(relative));
+                    issues.append(tr("%1: unsafe or duplicate destination").arg(relative));
                     continue;
                 }
                 destinations.insert(key);
-                jobs.append({hash, file.value("index").toInt(-1), file.value("size").toInteger(-1), destination, batch});
+                bool replace = false;
+                if (target.exists())
+                {
+                    if (!replaceAll && !skipAll)
+                    {
+                        QMessageBox prompt(QMessageBox::Question, tr("Replace existing file?"),
+                            tr("A file already exists at:\n%1\nReplace it after the new file has been fully downloaded?")
+                                .arg(destination), QMessageBox::NoButton, this);
+                        prompt.setTextFormat(Qt::PlainText);
+                        auto *replaceButton = prompt.addButton(tr("Replace"), QMessageBox::AcceptRole);
+                        auto *skipButton = multiple ? prompt.addButton(tr("Skip"), QMessageBox::DestructiveRole) : nullptr;
+                        auto *allButton = multiple ? prompt.addButton(tr("Replace All"), QMessageBox::AcceptRole) : nullptr;
+                        auto *skipAllButton = multiple ? prompt.addButton(tr("Skip All"), QMessageBox::DestructiveRole) : nullptr;
+                        auto *cancelButton = prompt.addButton(QMessageBox::Cancel);
+                        prompt.setDefaultButton(cancelButton);
+                        prompt.setEscapeButton(cancelButton);
+                        prompt.exec();
+                        if (!valid()) return;
+                        auto *clicked = prompt.clickedButton();
+                        if (!clicked || clicked == cancelButton) return;
+                        if (allButton && clicked == allButton) replaceAll = true;
+                        if (skipAllButton && clicked == skipAllButton) skipAll = true;
+                        replace = clicked == replaceButton || replaceAll;
+                        if (skipButton && clicked == skipButton) replace = false;
+                    }
+                    else replace = replaceAll;
+                    if (!replace)
+                    {
+                        issues.append(tr("%1: existing file skipped").arg(relative));
+                        continue;
+                    }
+                }
+                jobs.append({hash, file.value("index").toInt(-1), file.value("size").toInteger(-1), destination, batch, replace});
             }
             if (!valid()) return;
             const auto report = [this, serverName = connection->profile.name](int saved, const QStringList &errors) {

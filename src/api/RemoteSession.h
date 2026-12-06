@@ -22,6 +22,8 @@
 #include <QPointer>
 #include <QHash>
 #include <QTemporaryFile>
+#include <QSaveFile>
+#include <QElapsedTimer>
 #include <memory>
 #include <QSslCertificate>
 #include <QSslError>
@@ -101,11 +103,12 @@ public:
         qint64 size = -1;
         QString destination;
         QString batchId;
+        bool replaceExisting = false;
     };
     // One queue per authenticated server. Destinations are absolute local
     // filenames selected by the user; never derive them from HTTP headers.
     void queueFileDownloads(const QList<FileDownload> &files);
-    void cancelFileDownloads();
+    void cancelFileDownloads(const QString &batchId = {});
     explicit RemoteSession(QObject *parent = nullptr);
 
     void setCertificateTrust(QString pinnedFingerprint, CertificateConfirmation confirmation);
@@ -254,13 +257,17 @@ private:
     void attachReplyTrust(QNetworkReply *reply);
     bool ownsReply(QNetworkReply *reply) const;
     void pumpFileDownloads();
-    void stopFileDownloads(const QString &reason);
+    void stopFileDownloads(const QString &reason, const QString &batchId = {});
     struct ActiveFileDownload
     {
         FileDownload file;
-        std::shared_ptr<QTemporaryFile> output;
+        std::shared_ptr<QFileDevice> output;
+        QElapsedTimer elapsed;
         qint64 received = 0;
         QString failure;
+        void discard();
+        bool publish();
+        QString diagnostic(const QString &reason) const;
     };
     QQueue<FileDownload> m_fileDownloads;
     QHash<QNetworkReply *, std::shared_ptr<ActiveFileDownload>> m_activeDownloads;

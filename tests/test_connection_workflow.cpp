@@ -17940,6 +17940,26 @@ private slots:
             QFile original(exists);
             QVERIFY(original.open(QIODevice::ReadOnly));
             QCOMPARE(original.readAll(), QByteArray("original"));
+            original.close();
+            if (modern)
+            {
+                finished.clear();
+                // A failed authorized replacement must preserve the original.
+                session.queueFileDownloads({{hash, 2, 4, exists, "replace-bad", true}});
+                QTRY_COMPARE_WITH_TIMEOUT(finished.size(), 1, 6000);
+                QVERIFY(!finished.first().at(2).toBool());
+                QVERIFY(finished.first().at(3).toString().contains("bytes"));
+                QVERIFY(original.open(QIODevice::ReadOnly));
+                QCOMPARE(original.readAll(), QByteArray("original"));
+                original.close();
+                finished.clear();
+                session.queueFileDownloads({{hash, 0, 3, exists, "replace-good", true}});
+                QTRY_COMPARE_WITH_TIMEOUT(finished.size(), 1, 6000);
+                QVERIFY(finished.first().at(2).toBool());
+                QVERIFY(original.open(QIODevice::ReadOnly));
+                QCOMPARE(original.readAll(), QByteArray::fromHex("410042"));
+                original.close();
+            }
             QVERIFY(QDir(temp.path()).entryList({QStringLiteral(".qbt-remote-*")}, QDir::Files | QDir::Hidden).isEmpty());
         }
     }

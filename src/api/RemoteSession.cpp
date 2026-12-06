@@ -2345,6 +2345,45 @@ void RemoteSession::setTorrentAutoManagement(const QStringList &hashes, bool ena
                    tr("Automatic Torrent Management"));
 }
 
+void RemoteSession::ActiveFileDownload::discard()
+{
+    if (file.replaceExisting)
+    {
+        auto replacement = std::static_pointer_cast<QSaveFile>(output);
+        if (replacement->isOpen())
+        {
+            replacement->cancelWriting();
+            replacement->commit(); // discard the temporary file, never publish
+        }
+    }
+    else
+        std::static_pointer_cast<QTemporaryFile>(output)->remove();
+}
+
+bool RemoteSession::ActiveFileDownload::publish()
+{
+    const QFileInfo target(file.destination);
+    if (target.isSymLink()) return false;
+    if (file.replaceExisting)
+    {
+        if (!target.isFile()) return false;
+        return std::static_pointer_cast<QSaveFile>(output)->commit();
+    }
+    auto temporary = std::static_pointer_cast<QTemporaryFile>(output);
+    if (target.exists() || !temporary->flush() || !temporary->rename(file.destination))
+        return false;
+    temporary->setAutoRemove(false);
+    return true;
+}
+
+QString RemoteSession::ActiveFileDownload::diagnostic(const QString &reason) const
+{
+    const double seconds = elapsed.isValid() ? elapsed.elapsed() / 1000.0 : 0.0;
+    const double speed = seconds > 0.0 ? received / seconds : 0.0;
+    return RemoteSession::tr("%1 [received %2 of %3 bytes; elapsed %4 s; average %5 bytes/s]")
+        .arg(reason).arg(received).arg(file.size).arg(seconds, 0, 'f', 1).arg(speed, 0, 'f', 0);
+}
+
 void RemoteSession::queueFileDownloads(const QList<FileDownload> &files)
 {
     static const QRegularExpression hashPattern(QStringLiteral("\\A(?:[0-9a-fA-F]{40}|[0-9a-fA-F]{64})\\z"));
@@ -2370,9 +2409,10 @@ void RemoteSession::queueFileDownloads(const QList<FileDownload> &files)
         else if (!hashPattern.match(file.hash).hasMatch() || file.index < 0 || file.size < 0)
             error = tr("Invalid remote file identity or size.");
         else if (file.destination.isEmpty() || !target.isAbsolute()
-            || !QFileInfo(target.absolutePath()).isDir() || target.exists()
-            || target.isSymLink() || reserved.contains(key))
-            error = tr("Destination is unavailable or already reserved. Existing files are not overwritten.");
+            || !QFileInfo(target.absolutePath()).isDir()
+            || target.isSymLink() || reserved.contains(key)
+            || (file.replaceExisting ? !target.isFile() : target.exists()))
+            error = tr("Destination is unavailable or already reserved, or replacement was not authorized.");
         if (!error.isEmpty())
         {
             emit fileDownloadFinished(file.batchId, file.destination, false, error);
@@ -2395,11 +2435,27 @@ void RemoteSession::pumpFileDownloads()
         const QFileInfo target(file.destination);
         auto transfer = std::make_shared<ActiveFileDownload>();
         transfer->file = file;
-        // Same directory: temporary file rename publishes the finished
-        // file without replacing an existing destination.
-        transfer->output = std::make_shared<QTemporaryFile>(
-            QDir(target.absolutePath()).filePath(QStringLiteral(".qbt-remote-XXXXXX")));
-        if (target.exists() || target.isSymLink() || !transfer->output->open())
+        // Use QSaveFile only for explicitly approved replacement. Never
+        // fall back to writing directly into the original destination.
+        bool opened = false;
+        if (!target.isSymLink())
+        {
+            if (file.replaceExisting && target.isFile())
+            {
+                auto replacement = std::make_shared<QSaveFile>(file.destination);
+                replacement->setDirectWriteFallback(false);
+                opened = replacement->open(QIODevice::WriteOnly);
+                transfer->output = replacement;
+            }
+            else if (!file.replaceExisting && !target.exists())
+            {
+                auto temporary = std::make_shared<QTemporaryFile>(
+                    QDir(target.absolutePath()).filePath(QStringLiteral(".qbt-remote-XXXXXX")));
+                opened = temporary->open();
+                transfer->output = temporary;
+            }
+        }
+        if (!opened)
         {
             emit fileDownloadFinished(file.batchId, file.destination, false, tr("Cannot create a temporary destination file."));
             continue;
@@ -2413,6 +2469,9 @@ void RemoteSession::pumpFileDownloads()
         url.setQuery(query);
         request.setUrl(url);
         request.setRawHeader("Accept-Encoding", "identity");
+        // Inactivity only; no limit on the total transfer duration.
+        request.setTransferTimeout(120000);
+        transfer->elapsed.start();
         QNetworkReply *reply = m_network.get(request);
         reply->setReadBufferSize(256 * 1024);
         m_activeDownloads.insert(reply, transfer);
@@ -2452,16 +2511,17 @@ void RemoteSession::pumpFileDownloads()
             else if (error.isEmpty() && (status != 200
                 || reply->attribute(QNetworkRequest::RedirectionTargetAttribute).isValid()
                 || reply->error() != QNetworkReply::NoError))
-                error = tr("File retrieval failed (HTTP %1): %2").arg(status).arg(reply->errorString());
+                error = tr("File retrieval failed (HTTP %1, network error %2): %3")
+                    .arg(status).arg(static_cast<int>(reply->error())).arg(reply->errorString());
             else if (error.isEmpty() && transfer->received != transfer->file.size)
                 error = tr("The received file size does not match the server's file listing.");
-            if (error.isEmpty() && (!transfer->output->flush()
-                || QFileInfo(transfer->file.destination).exists()
-                || QFileInfo(transfer->file.destination).isSymLink()
-                || !transfer->output->rename(transfer->file.destination)))
-                error = tr("Cannot publish the downloaded file; the destination may already exist.");
-            if (error.isEmpty()) transfer->output->setAutoRemove(false);
-            else transfer->output->remove();
+            if (error.isEmpty() && !transfer->publish())
+                error = tr("Cannot publish the downloaded file safely.");
+            if (!error.isEmpty())
+            {
+                transfer->discard();
+                error = transfer->diagnostic(error);
+            }
             reply->deleteLater();
             emit fileDownloadFinished(transfer->file.batchId, transfer->file.destination, error.isEmpty(), error);
             QTimer::singleShot(0, this, &RemoteSession::pumpFileDownloads);
@@ -2469,27 +2529,39 @@ void RemoteSession::pumpFileDownloads()
     }
 }
 
-void RemoteSession::stopFileDownloads(const QString &reason)
+void RemoteSession::stopFileDownloads(const QString &reason, const QString &batchId)
 {
     if (m_stoppingDownloads) return;
     m_stoppingDownloads = true;
+    const auto matches = [&batchId](const FileDownload &file) {
+        return batchId.isEmpty() || file.batchId == batchId;
+    };
     const auto pending = std::exchange(m_fileDownloads, {});
-    const auto active = std::exchange(m_activeDownloads, {});
+    for (const auto &file : pending)
+    {
+        if (matches(file))
+            emit fileDownloadFinished(file.batchId, file.destination, false, reason);
+        else
+            m_fileDownloads.enqueue(file);
+    }
+    const auto active = m_activeDownloads;
     for (auto it = active.cbegin(); it != active.cend(); ++it)
     {
-        it.value()->output->remove();
+        if (!matches(it.value()->file)) continue;
+        m_activeDownloads.remove(it.key());
+        it.value()->discard();
         it.key()->abort();
         it.key()->deleteLater();
-        emit fileDownloadFinished(it.value()->file.batchId, it.value()->file.destination, false, reason);
+        emit fileDownloadFinished(it.value()->file.batchId, it.value()->file.destination,
+            false, it.value()->diagnostic(reason));
     }
-    for (const auto &file : pending)
-        emit fileDownloadFinished(file.batchId, file.destination, false, reason);
     m_stoppingDownloads = false;
+    if (!batchId.isEmpty()) QTimer::singleShot(0, this, &RemoteSession::pumpFileDownloads);
 }
 
-void RemoteSession::cancelFileDownloads()
+void RemoteSession::cancelFileDownloads(const QString &batchId)
 {
-    stopFileDownloads(tr("File retrieval cancelled."));
+    stopFileDownloads(tr("File retrieval cancelled."), batchId);
 }
 
 void RemoteSession::requestTorrentExport(const QString &hash)
