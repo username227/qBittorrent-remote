@@ -6,7 +6,7 @@
 #include <QDialogButtonBox>
 #include <QFormLayout>
 #include <QHBoxLayout>
-#include <QInputDialog>
+#include "gui/WideInputDialog.h"
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QLabel>
@@ -752,6 +752,7 @@ void RemoteRssWidget::addItem(bool folder)
     form->addRow(buttons);
     connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
     connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+    DialogSizing::widen(dialog);
     if (dialog.exec() != QDialog::Accepted) return;
     const QString name = path->text().trimmed();
     const QString dest = joinPath(prefix, name);
@@ -768,7 +769,7 @@ void RemoteRssWidget::editFeed()
 {
     const QString path = selectedPath();
     bool ok = false;
-    const QString url = QInputDialog::getText(this, tr("Edit feed URL"), tr("Feed URL:"),
+    const QString url = WideInputDialog::getText(this, tr("Edit feed URL"), tr("Feed URL:"),
         QLineEdit::Normal, stringValue(m_feedData.value(path), "url"), &ok).trimmed();
     if (ok && validUrl(url)) mutate(QStringLiteral("setFeedURL"), {{"path", path}, {"url", url}});
     else if (ok) QMessageBox::warning(this, tr("Invalid feed URL"), tr("Use a valid HTTP or HTTPS URL."));
@@ -777,7 +778,7 @@ void RemoteRssWidget::moveItem()
 {
     const QString path = selectedPath();
     bool ok = false;
-    const QString dest = QInputDialog::getText(this, tr("Rename or move subscription"), tr("Destination path (backslash separates folders):"),
+    const QString dest = WideInputDialog::getText(this, tr("Rename or move subscription"), tr("Destination path (backslash separates folders):"),
         QLineEdit::Normal, path, &ok).trimmed();
     if (ok && validPath(dest) && dest != path) mutate(QStringLiteral("moveItem"), {{"itemPath", path}, {"destPath", dest}});
 }
@@ -822,7 +823,7 @@ void RemoteRssWidget::editRule(bool create)
     if (create)
     {
         bool ok = false;
-        name = QInputDialog::getText(this, tr("New RSS rule"), tr("Rule name:"), QLineEdit::Normal, {}, &ok).trimmed();
+        name = WideInputDialog::getText(this, tr("New RSS rule"), tr("Rule name:"), QLineEdit::Normal, {}, &ok).trimmed();
         if (!ok || name.isEmpty()) return;
         if (m_rules.contains(name)) { QMessageBox::warning(this, tr("RSS rule"), tr("A rule with that name already exists.")); return; }
     }
@@ -885,6 +886,7 @@ void RemoteRssWidget::editRule(bool create)
     form->addRow(buttons);
     connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
     connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+    DialogSizing::widen(dialog, 660, 480, 500);
     if (dialog.exec() != QDialog::Accepted) return;
     if (regex->isChecked() && (!QRegularExpression(must->text()).isValid() || !QRegularExpression(exclude->text()).isValid()))
     { QMessageBox::warning(this, tr("Invalid rule"), tr("Check the regular expressions.")); return; }
@@ -931,7 +933,7 @@ void RemoteRssWidget::renameRule()
 {
     const QString old = selectedRule();
     bool ok = false;
-    const QString name = QInputDialog::getText(this, tr("Rename RSS rule"), tr("New name:"), QLineEdit::Normal, old, &ok).trimmed();
+    const QString name = WideInputDialog::getText(this, tr("Rename RSS rule"), tr("New name:"), QLineEdit::Normal, old, &ok).trimmed();
     if (!ok || name.isEmpty() || name == old) return;
     if (m_rules.contains(name)) { QMessageBox::warning(this, tr("RSS rule"), tr("That name already exists.")); return; }
     checkedRuleMutation(old, m_rules.value(old), QStringLiteral("renameRule"), {{"ruleName", old}, {"newRuleName", name}}, name);

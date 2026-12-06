@@ -68,7 +68,7 @@
 #include <QHostAddress>
 #include <QClipboard>
 #include <QDesktopServices>
-#include <QInputDialog>
+#include "gui/WideInputDialog.h"
 #include <QTimer>
 
 namespace
@@ -325,6 +325,7 @@ bool mappingEditor(QWidget *parent, Remote::PathMapping &mapping, QSettings &set
         mapping = candidate;
         dialog.accept();
     });
+    DialogSizing::widen(dialog, 660);
     return dialog.exec() == QDialog::Accepted;
 }
 
@@ -995,6 +996,7 @@ void RemotePreferencesDialog::bindWebUIControls()
             dialog.accept();
             remoteFieldChanged();
         });
+        DialogSizing::widen(dialog, 600, 480, 260);
         dialog.exec();
     });
 
@@ -2325,6 +2327,7 @@ void RemotePreferencesDialog::editWatchedFolder(bool existing)
             ? (custom == path ? QJsonValue(0) : QJsonValue(custom)) : QJsonValue(choice));
         dialog.accept();
     });
+    DialogSizing::widen(dialog, 660);
     if (dialog.exec() == QDialog::Accepted)
     {
         displayWatchedFolders();
@@ -3947,7 +3950,7 @@ void RemotePreferencesDialog::applyWebUITransition(const QJsonObject &changes)
     if (!changePassword)
     {
         bool entered = false;
-        password = QInputDialog::getText(this, tr("Verify server login"),
+        password = WideInputDialog::getText(this, tr("Verify server login"),
             tr("Enter the password for the new connection (blank only if authentication is bypassed):"),
             QLineEdit::Password, QString(), &entered);
         if (!entered) return;

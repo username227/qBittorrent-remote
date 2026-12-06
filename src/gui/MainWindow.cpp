@@ -60,7 +60,7 @@
 #include <QSaveFile>
 #include <QHash>
 #include <QJsonArray>
-#include <QInputDialog>
+#include "gui/WideInputDialog.h"
 #include <QItemSelectionModel>
 #include <QSortFilterProxyModel>
 #include <QSet>
@@ -1319,7 +1319,7 @@ void MainWindow::setupActions()
             if (links.trimmed().isEmpty())
             {
                 bool accepted = false;
-                links = QInputDialog::getMultiLineText(this, tr("Download from URLs — %1").arg(server->profile.name),
+                links = WideInputDialog::getMultiLineText(this, tr("Download from URLs — %1").arg(server->profile.name),
                     tr("Torrent links (one per line):"), {}, &accepted);
                 if (!accepted || links.trimmed().isEmpty()) return;
             }
@@ -1820,6 +1820,7 @@ void MainWindow::setSelectedTorrentLocation()
         chosenLocation = remote;
         dialog.accept();
     });
+    DialogSizing::widen(dialog);
     if (dialog.exec() != QDialog::Accepted || chosenLocation == previousPath)
         return;
 
@@ -3266,7 +3267,7 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
                 break;
             const QString current = record.value(QStringLiteral("name")).toString();
 
-            QInputDialog dialog(this);
+            WideInputDialog dialog(this);
             dialog.setObjectName(QStringLiteral("renameTorrentDialog"));
             dialog.setWindowTitle(tr("Rename"));
             dialog.setLabelText(tr("New name:"));
@@ -3586,7 +3587,7 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
         if (tagGroup && action == Action::Add)
         {
             bool ok = false;
-            const QString tag = QInputDialog::getText(this, tr("Add tag"), tr("Tag name:"),
+            const QString tag = WideInputDialog::getText(this, tr("Add tag"), tr("Tag name:"),
                                                       QLineEdit::Normal, {}, &ok).trimmed();
             if (!ok || tag.isEmpty() || !groupValid()) return;
             if (tag.contains(QLatin1Char(',')) || tag.contains(QLatin1Char('\n')) || tag.contains(QLatin1Char('\r')))
@@ -3708,12 +3709,12 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
         });
     connect(connection->pane, &ServerPane::torrentNewTagsRequested, this,
         [this, session, selectedForContext]() {
-            QInputDialog dialog(this);
+            WideInputDialog dialog(this);
             dialog.setObjectName(QStringLiteral("newTorrentTagsDialog"));
             dialog.setWindowTitle(tr("Add tags"));
             dialog.setLabelText(tr("Tag names (comma separated):"));
             dialog.setInputMode(QInputDialog::TextInput);
-            dialog.setMinimumWidth(440);
+            DialogSizing::widen(dialog);
             trackDialogGeometry(dialog, QStringLiteral("NewTorrentTags"));
             if (dialog.exec() != QDialog::Accepted)
                 return;
