@@ -20,6 +20,9 @@
 #include <QTimer>
 #include <QObject>
 #include <QPointer>
+#include <QHash>
+#include <QTemporaryFile>
+#include <memory>
 #include <QSslCertificate>
 #include <QSslError>
 
@@ -91,6 +94,17 @@ public:
         IncreasePriority, DecreasePriority, TopPriority, BottomPriority
     };
 
+    struct FileDownload
+    {
+        QString hash;
+        int index = -1;
+        qint64 size = -1;
+        QString destination;
+    };
+    // One queue per authenticated server. Destinations are absolute local
+    // filenames selected by the user; never derive them from HTTP headers.
+    void queueFileDownloads(const QList<FileDownload> &files);
+    void cancelFileDownloads();
     explicit RemoteSession(QObject *parent = nullptr);
 
     void setCertificateTrust(QString pinnedFingerprint, CertificateConfirmation confirmation);
@@ -204,6 +218,8 @@ public:
     void setFilePriority(const QString &hash, const QList<int> &fileIds, int priority);
 
 signals:
+    void fileDownloadFinished(const QString &destination, bool success, const QString &reason);
+    void fileDownloadProgress(const QString &destination, qint64 received, qint64 total);
     void connected(const QString &version, const QString &apiVersion);
     void failed(const QString &reason);
     void loginCredentialsRejected();
@@ -234,6 +250,20 @@ signals:
 private:
     QNetworkRequest requestFor(const QString &endpoint) const;
     void armReply(QNetworkReply *reply);
+    void attachReplyTrust(QNetworkReply *reply);
+    bool ownsReply(QNetworkReply *reply) const;
+    void pumpFileDownloads();
+    void stopFileDownloads(const QString &reason);
+    struct ActiveFileDownload
+    {
+        FileDownload file;
+        std::shared_ptr<QTemporaryFile> output;
+        qint64 received = 0;
+        QString failure;
+    };
+    QQueue<FileDownload> m_fileDownloads;
+    QHash<QNetworkReply *, std::shared_ptr<ActiveFileDownload>> m_activeDownloads;
+    bool m_stoppingDownloads = false;
     void handleSslErrors(QNetworkReply *reply, const QList<QSslError> &errors);
     void handleEncrypted(QNetworkReply *reply);
     bool approveCertificate(const QSslCertificate &certificate, const QStringList &errors,
@@ -294,7 +324,6 @@ private:
     std::optional<ServerAddress> m_address;
     QPointer<QNetworkReply> m_pendingReply;
     QString m_pinnedFingerprint;
-    QString m_tlsFailure;
     CertificateConfirmation m_confirmation;
     bool m_connected = false;
     bool m_legacySpeedModeBusy = false;

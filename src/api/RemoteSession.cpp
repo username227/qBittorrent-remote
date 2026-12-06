@@ -6,6 +6,8 @@
 #include <QCryptographicHash>
 #include <QDateTime>
 #include <QFileInfo>
+#include <QDir>
+#include <QVariant>
 #include <QRegularExpression>
 #include <QSet>
 #include <QUuid>
@@ -180,9 +182,17 @@ QNetworkRequest RemoteSession::requestFor(const QString &endpoint) const
 
 void RemoteSession::armReply(QNetworkReply *reply)
 {
-    m_tlsFailure.clear();
     m_pendingReply = reply;
+    attachReplyTrust(reply);
+}
 
+bool RemoteSession::ownsReply(QNetworkReply *reply) const
+{
+    return m_pendingReply == reply || m_activeDownloads.contains(reply);
+}
+
+void RemoteSession::attachReplyTrust(QNetworkReply *reply)
+{
     // Both callbacks run synchronously on this thread. In particular, Qt
     // requires ignoreSslErrors() inside the signal handler, not later in a
     // queued callback. Every request is guarded, including logout.
@@ -228,20 +238,20 @@ bool RemoteSession::approveCertificate(const QSslCertificate &certificate,
 void RemoteSession::handleSslErrors(QNetworkReply *reply,
                                     const QList<QSslError> &errors)
 {
-    if (m_pendingReply != reply || !m_address)
+    if (!ownsReply(reply) || !m_address)
         return;
 
     const QSslCertificate certificate = reply->sslConfiguration().peerCertificate();
     if (!withinValidityPeriod(certificate))
     {
-        m_tlsFailure = tr("TLS certificate is missing, expired or not yet valid.");
+        reply->setProperty("remoteTlsFailure", tr("TLS certificate is missing, expired or not yet valid."));
         reply->abort();
         return;
     }
 
     if (!arePinnableVerificationErrors(errors))
     {
-        m_tlsFailure = tr("TLS certificate rejected: a verification error cannot be overridden.");
+        reply->setProperty("remoteTlsFailure", tr("TLS certificate rejected: a verification error cannot be overridden."));
         reply->abort();
         return;
     }
@@ -268,24 +278,24 @@ void RemoteSession::handleSslErrors(QNetworkReply *reply,
     // an alternative identity check, not a global hostname exception.
     if (!approveCertificate(certificate, descriptions, mismatch))
     {
-        m_tlsFailure = tr("Certificate trust declined or the certificate changed.");
+        reply->setProperty("remoteTlsFailure", tr("Certificate trust declined or the certificate changed."));
         reply->abort();
         return;
     }
 
     // Never call ignoreSslErrors() without the inspected, whitelisted list.
-    reply->ignoreSslErrors(errors);
+    if (ownsReply(reply)) reply->ignoreSslErrors(errors);
 }
 
 void RemoteSession::handleEncrypted(QNetworkReply *reply)
 {
-    if (m_pendingReply != reply || !m_address)
+    if (!ownsReply(reply) || !m_address)
         return;
 
     const QSslCertificate certificate = reply->sslConfiguration().peerCertificate();
     if (!withinValidityPeriod(certificate))
     {
-        m_tlsFailure = tr("TLS certificate is invalid or expired.");
+        reply->setProperty("remoteTlsFailure", tr("TLS certificate is invalid or expired."));
         reply->abort();
         return;
     }
@@ -299,7 +309,7 @@ void RemoteSession::handleEncrypted(QNetworkReply *reply)
                 "Certificate identity mismatch: the certificate does not identify "
                 "the requested server IP address.")}, true))
         {
-            m_tlsFailure = tr("Certificate trust declined or the certificate changed.");
+            reply->setProperty("remoteTlsFailure", tr("Certificate trust declined or the certificate changed."));
             reply->abort();
         }
         return;
@@ -312,7 +322,7 @@ void RemoteSession::handleEncrypted(QNetworkReply *reply)
     // fingerprint was pinned. Qt emits encrypted before sending user data.
     if (!approveCertificate(certificate, {}))
     {
-        m_tlsFailure = tr("The server certificate changed and was not trusted.");
+        reply->setProperty("remoteTlsFailure", tr("The server certificate changed and was not trusted."));
         reply->abort();
     }
 }
@@ -413,7 +423,8 @@ void RemoteSession::checkReply(
     // diagnostics from authenticated operations; never display login bodies,
     // proxy HTML or arbitrary rich text in GUI error labels.
     QString serverDetail;
-    if (m_tlsFailure.isEmpty() && m_connected && onFailure
+    const QString tlsFailure = reply->property("remoteTlsFailure").toString();
+    if (tlsFailure.isEmpty() && m_connected && onFailure
         && status >= 400 && status < 600 && reply->isOpen()
         && reply->bytesAvailable() > 0 && reply->bytesAvailable() <= 512
         && reply->header(QNetworkRequest::ContentTypeHeader).toString()
@@ -427,11 +438,9 @@ void RemoteSession::checkReply(
     }
     reply->deleteLater();
 
-    if (!m_tlsFailure.isEmpty())
+    if (!tlsFailure.isEmpty())
     {
-        const QString failure = m_tlsFailure;
-        m_tlsFailure.clear();
-        reject(failure);
+        reject(tlsFailure);
         return;
     }
     if (redirected || (status >= 300 && status < 400))
@@ -2336,6 +2345,153 @@ void RemoteSession::setTorrentAutoManagement(const QStringList &hashes, bool ena
                    tr("Automatic Torrent Management"));
 }
 
+void RemoteSession::queueFileDownloads(const QList<FileDownload> &files)
+{
+    static const QRegularExpression hashPattern(QStringLiteral("\\A(?:[0-9a-fA-F]{40}|[0-9a-fA-F]{64})\\z"));
+    const auto destinationKey = [](const QString &path) {
+        // Conservatively reject case aliases on all filesystems.
+        return QDir::cleanPath(path).toCaseFolded();
+    };
+    QSet<QString> reserved;
+    for (const auto &file : std::as_const(m_fileDownloads))
+        reserved.insert(destinationKey(file.destination));
+    for (const auto &transfer : std::as_const(m_activeDownloads))
+        reserved.insert(destinationKey(transfer->file.destination));
+
+    for (const auto &file : files)
+    {
+        const QFileInfo target(file.destination);
+        const QString key = destinationKey(file.destination);
+        QString error;
+        if (m_stoppingDownloads || !m_connected || !m_address
+            || m_capabilities.status(ServerCapabilities::Feature::TorrentFileDownload)
+                != ServerCapabilities::Status::Supported)
+            error = tr("Remote file retrieval is not available on this connection.");
+        else if (!hashPattern.match(file.hash).hasMatch() || file.index < 0 || file.size < 0)
+            error = tr("Invalid remote file identity or size.");
+        else if (file.destination.isEmpty() || !target.isAbsolute()
+            || !QFileInfo(target.absolutePath()).isDir() || target.exists()
+            || target.isSymLink() || reserved.contains(key))
+            error = tr("Destination is unavailable or already reserved. Existing files are not overwritten.");
+        if (!error.isEmpty())
+        {
+            emit fileDownloadFinished(file.destination, false, error);
+            continue;
+        }
+        reserved.insert(key);
+        m_fileDownloads.enqueue(file);
+    }
+    pumpFileDownloads();
+}
+
+void RemoteSession::pumpFileDownloads()
+{
+    // Leave network slots available for the normal sync/command queue.
+    constexpr int MaxConcurrent = 2;
+    while (m_connected && !m_stoppingDownloads && m_address
+        && m_activeDownloads.size() < MaxConcurrent && !m_fileDownloads.isEmpty())
+    {
+        const FileDownload file = m_fileDownloads.dequeue();
+        const QFileInfo target(file.destination);
+        auto transfer = std::make_shared<ActiveFileDownload>();
+        transfer->file = file;
+        // Same directory: temporary file rename publishes the finished
+        // file without replacing an existing destination.
+        transfer->output = std::make_shared<QTemporaryFile>(
+            QDir(target.absolutePath()).filePath(QStringLiteral(".qbt-remote-XXXXXX")));
+        if (target.exists() || target.isSymLink() || !transfer->output->open())
+        {
+            emit fileDownloadFinished(file.destination, false, tr("Cannot create a temporary destination file."));
+            continue;
+        }
+
+        QNetworkRequest request = requestFor(QStringLiteral("api/v2/torrents/downloadFile"));
+        QUrl url = request.url();
+        QUrlQuery query;
+        query.addQueryItem(QStringLiteral("hash"), file.hash);
+        query.addQueryItem(QStringLiteral("file"), QString::number(file.index));
+        url.setQuery(query);
+        request.setUrl(url);
+        request.setRawHeader("Accept-Encoding", "identity");
+        QNetworkReply *reply = m_network.get(request);
+        reply->setReadBufferSize(256 * 1024);
+        m_activeDownloads.insert(reply, transfer);
+        attachReplyTrust(reply);
+
+        const auto drain = [this, reply, transfer]() {
+            if (!m_activeDownloads.contains(reply) || !transfer->failure.isEmpty()
+                || reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt() != 200
+                || reply->attribute(QNetworkRequest::RedirectionTargetAttribute).isValid())
+                return;
+            while (reply->bytesAvailable() > 0)
+            {
+                const QByteArray bytes = reply->read(64 * 1024);
+                if (bytes.isEmpty()) break;
+                if (bytes.size() > transfer->file.size - transfer->received
+                    || transfer->output->write(bytes) != bytes.size())
+                {
+                    transfer->failure = tr("Unexpected file size or local write failure.");
+                    reply->abort();
+                    return;
+                }
+                transfer->received += bytes.size();
+            }
+            emit fileDownloadProgress(transfer->file.destination, transfer->received, transfer->file.size);
+        };
+        connect(reply, &QNetworkReply::readyRead, this, drain);
+        connect(reply, &QNetworkReply::finished, this, [this, reply, transfer, drain]() {
+            if (!m_activeDownloads.contains(reply)) return;
+            // Avoid a recursive abort while handling finished.
+            if (reply->error() == QNetworkReply::NoError) drain();
+            if (!m_activeDownloads.contains(reply)) return;
+            m_activeDownloads.remove(reply);
+            QString error = transfer->failure;
+            const int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+            const QString tls = reply->property("remoteTlsFailure").toString();
+            if (!tls.isEmpty()) error = tls;
+            else if (error.isEmpty() && (status != 200
+                || reply->attribute(QNetworkRequest::RedirectionTargetAttribute).isValid()
+                || reply->error() != QNetworkReply::NoError))
+                error = tr("File retrieval failed (HTTP %1): %2").arg(status).arg(reply->errorString());
+            else if (error.isEmpty() && transfer->received != transfer->file.size)
+                error = tr("The received file size does not match the server's file listing.");
+            if (error.isEmpty() && (!transfer->output->flush()
+                || QFileInfo(transfer->file.destination).exists()
+                || QFileInfo(transfer->file.destination).isSymLink()
+                || !transfer->output->rename(transfer->file.destination)))
+                error = tr("Cannot publish the downloaded file; the destination may already exist.");
+            if (error.isEmpty()) transfer->output->setAutoRemove(false);
+            else transfer->output->remove();
+            reply->deleteLater();
+            emit fileDownloadFinished(transfer->file.destination, error.isEmpty(), error);
+            QTimer::singleShot(0, this, &RemoteSession::pumpFileDownloads);
+        });
+    }
+}
+
+void RemoteSession::stopFileDownloads(const QString &reason)
+{
+    if (m_stoppingDownloads) return;
+    m_stoppingDownloads = true;
+    const auto pending = std::exchange(m_fileDownloads, {});
+    const auto active = std::exchange(m_activeDownloads, {});
+    for (auto it = active.cbegin(); it != active.cend(); ++it)
+    {
+        it.value()->output->remove();
+        it.key()->abort();
+        it.key()->deleteLater();
+        emit fileDownloadFinished(it.value()->file.destination, false, reason);
+    }
+    for (const auto &file : pending)
+        emit fileDownloadFinished(file.destination, false, reason);
+    m_stoppingDownloads = false;
+}
+
+void RemoteSession::cancelFileDownloads()
+{
+    stopFileDownloads(tr("File retrieval cancelled."));
+}
+
 void RemoteSession::requestTorrentExport(const QString &hash)
 {
     if (m_capabilities.status(ServerCapabilities::Feature::TorrentExport) != ServerCapabilities::Status::Supported)
@@ -3503,6 +3659,7 @@ bool RemoteSession::isConnected() const noexcept
 
 void RemoteSession::disconnectFromServer()
 {
+    stopFileDownloads(tr("Server disconnected."));
     m_syncTimer.stop();
     m_operations.clear();
     m_legacySpeedModeBusy = false;
@@ -3534,6 +3691,7 @@ void RemoteSession::disconnectFromServer()
 
 void RemoteSession::fail(const QString &reason)
 {
+    stopFileDownloads(reason);
     m_syncTimer.stop();
     m_operations.clear();
     m_legacySpeedModeBusy = false;
