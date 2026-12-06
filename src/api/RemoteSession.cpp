@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "api/RemoteSession.h"
 #include "api/ServerPath.h"
+#include "api/TorrentMetadataReader.h"
 
 #include <QCryptographicHash>
 #include <QDateTime>
@@ -833,6 +834,37 @@ void RemoteSession::fetchTorrentMetadata(const QString &source, MetadataResult r
     pumpOperations();
 }
 
+void RemoteSession::parseTorrentMetadata(const QByteArray &contents, ArrayResult received,
+                                        PreferencesError rejected, std::function<bool()> stillWanted)
+{
+    const auto feature = ServerCapabilities::Feature::AddMetadataPreview;
+    if (!m_connected || !m_address || m_capabilities.status(feature) != ServerCapabilities::Status::Supported
+        || contents.isEmpty() || contents.size() > 32 * 1024 * 1024)
+    {
+        if (rejected) rejected(tr("Server-side torrent metadata parsing is unavailable, or the file exceeds the size limit."));
+        return;
+    }
+    const QByteArray boundary = QByteArrayLiteral("qbtRemote-")
+        + QUuid::createUuid().toString(QUuid::WithoutBraces).toLatin1();
+    QueuedOperation request;
+    request.endpoint = QStringLiteral("api/v2/torrents/parseMetadata");
+    request.contentType = QByteArrayLiteral("multipart/form-data; boundary=") + boundary;
+    // Use a fixed filename; no local path or filename is needed by the parser.
+    request.body = QByteArrayLiteral("--") + boundary
+        + QByteArrayLiteral("\r\nContent-Disposition: form-data; name=\"torrents\"; filename=\"metadata.torrent\"\r\n"
+                            "Content-Type: application/x-bittorrent\r\n\r\n")
+        + contents + QByteArrayLiteral("\r\n--") + boundary + QByteArrayLiteral("--\r\n");
+    request.description = tr("Parse torrent metadata");
+    request.jsonArrayRequest = true;
+    request.jsonArrayPost = true;
+    request.reportOperation = false;
+    request.onJsonArray = std::move(received);
+    request.onRejected = std::move(rejected);
+    request.stillWanted = std::move(stillWanted);
+    m_operations.enqueue(std::move(request));
+    pumpOperations();
+}
+
 void RemoteSession::rotateWebUIAPIKey(PreferencesResult received, PreferencesError rejected)
 {
     const auto feature = ServerCapabilities::Feature::WebUIApiKey;
@@ -1458,12 +1490,12 @@ void RemoteSession::pumpOperations()
     const bool peerRequest = operation.detailsRequest && operation.detailTab == 2;
     QNetworkRequest request = requestFor(operation.endpoint
         + (peerRequest ? QStringLiteral("&rid=%1").arg(m_peerRid) : QString()));
-    if (!operation.detailsRequest && !operation.exportRequest && !operation.jsonArrayRequest && !operation.bytesRequest
+    if (!operation.detailsRequest && !operation.exportRequest && (!operation.jsonArrayRequest || operation.jsonArrayPost) && !operation.bytesRequest
         && (!operation.jsonObjectRequest || operation.jsonObjectPost))
         request.setHeader(QNetworkRequest::ContentTypeHeader,
                           QString::fromLatin1(operation.contentType));
     QNetworkReply *reply = (operation.detailsRequest || operation.exportRequest
-                            || operation.bytesRequest || operation.jsonArrayRequest || (operation.jsonObjectRequest && !operation.jsonObjectPost))
+                            || operation.bytesRequest || (operation.jsonArrayRequest && !operation.jsonArrayPost) || (operation.jsonObjectRequest && !operation.jsonObjectPost))
         ? m_network.get(request) : m_network.post(request, operation.body);
     armReply(reply);
     connect(reply, &QNetworkReply::finished, this, [this, reply, operation]() {
@@ -1557,8 +1589,9 @@ void RemoteSession::pumpOperations()
             }
             else if (operation.jsonArrayRequest)
             {
-                QJsonParseError error;
-                const auto json = QJsonDocument::fromJson(response, &error);
+                QJsonParseError error{};
+                const auto json = operation.jsonArrayPost && response.size() > 32 * 1024 * 1024
+                    ? QJsonDocument{} : QJsonDocument::fromJson(response, &error);
                 if (error.error != QJsonParseError::NoError || !json.isArray())
                 {
                     if (operation.onRejected) operation.onRejected(tr("Invalid list returned by the server."));
@@ -2758,8 +2791,13 @@ void RemoteSession::addTorrentUrls(const QString &urls)
     addTorrentUrls(urls, {});
 }
 
-void RemoteSession::addTorrentUrls(const QString &urls, const AddTorrentOptions &options)
+void RemoteSession::addTorrentUrls(const QString &urls, const AddTorrentOptions &options,
+                                   std::function<void()> accepted, PreferencesError rejected)
 {
+    const auto reject = [this, &rejected](const QString &reason) {
+        emit operationFailed(tr("Add torrent links"), reason);
+        if (rejected) rejected(reason);
+    };
     const QStringList lines = urls.split(QLatin1Char('\n'));
     QStringList checked;
     bool containsHttpTorrentUrl = false;
@@ -2776,7 +2814,7 @@ void RemoteSession::addTorrentUrls(const QString &urls, const AddTorrentOptions 
             || ((scheme == QLatin1String("http") || scheme == QLatin1String("https"))
                 && url.host().isEmpty()))
         {
-            emit operationFailed(tr("Add torrent links"), tr("Use valid magnet, HTTP or HTTPS URLs."));
+            reject(tr("Use valid magnet, HTTP or HTTPS URLs."));
             return;
         }
         containsHttpTorrentUrl |= (scheme == QLatin1String("http") || scheme == QLatin1String("https"));
@@ -2784,7 +2822,7 @@ void RemoteSession::addTorrentUrls(const QString &urls, const AddTorrentOptions 
     }
     if (checked.isEmpty())
     {
-        emit operationFailed(tr("Add torrent links"), tr("No torrent URLs supplied."));
+        reject(tr("No torrent URLs supplied."));
         return;
     }
     QUrlQuery form;
@@ -2796,7 +2834,7 @@ void RemoteSession::addTorrentUrls(const QString &urls, const AddTorrentOptions 
                 return value != 0 && value != 1 && value != 6 && value != 7;
             }))
         {
-            emit operationFailed(tr("Add torrent links"), tr("File priorities require one supported link with retrieved metadata and valid priorities."));
+            reject(tr("File priorities require one supported link with retrieved metadata and valid priorities."));
             return;
         }
         QStringList values;
@@ -2807,7 +2845,7 @@ void RemoteSession::addTorrentUrls(const QString &urls, const AddTorrentOptions 
     const QString optionError = appendAddOptions(form, options, m_capabilities);
     if (!optionError.isEmpty())
     {
-        emit operationFailed(tr("Add torrent links"), optionError);
+        reject(optionError);
         return;
     }
     QByteArray body = QByteArrayLiteral("urls=") + QUrl::toPercentEncoding(checked.join(QLatin1Char('\n')));
@@ -2815,7 +2853,7 @@ void RemoteSession::addTorrentUrls(const QString &urls, const AddTorrentOptions 
     queueOperation(QStringLiteral("api/v2/torrents/add"),
                    body,
                    QByteArrayLiteral("application/x-www-form-urlencoded"),
-                   tr("Add torrent links"), true, {}, {}, true, checked.size(), containsHttpTorrentUrl);
+                   tr("Add torrent links"), true, std::move(accepted), std::move(rejected), true, checked.size(), containsHttpTorrentUrl);
 }
 
 void RemoteSession::addTorrentTrackers(const QString &hash, const QStringList &urls)
@@ -3304,9 +3342,23 @@ void RemoteSession::addTorrentFiles(const QList<TorrentUpload> &files,
         ? tr("Add torrent file") : tr("Add %1 torrent files").arg(files.size());
     if (!options.filePriorities.isEmpty())
     {
-        const QString reason = tr("Pre-add file priorities are not supported for uploaded torrent files.");
-        if (rejected) rejected(reason);
-        else emit operationFailed(description, reason);
+        // Submit the previously parsed local file by full protocol hash.
+        // Never upload with priorities or fall back to an unfiltered add.
+        TorrentMetadata metadata;
+        const auto hash = options.cachedFileHash;
+        if (files.size() != 1 || hash.isEmpty()
+            || !TorrentMetadataReader::read(files.first().contents, metadata)
+            || (hash != metadata.infoHashV1 && hash != metadata.infoHashV2))
+        {
+            const QString reason = tr("File priorities require one server-parsed torrent with a matching full infohash.");
+            if (rejected) rejected(reason);
+            else emit operationFailed(description, reason);
+            return;
+        }
+        const QString source = hash.size() == 64
+            ? QStringLiteral("magnet:?xt=urn:btmh:1220") + hash
+            : QStringLiteral("magnet:?xt=urn:btih:") + hash;
+        addTorrentUrls(source, options, std::move(accepted), std::move(rejected));
         return;
     }
     // Bound the total request before allocating the multipart body. Metadata

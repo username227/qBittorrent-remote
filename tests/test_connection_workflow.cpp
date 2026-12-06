@@ -194,6 +194,28 @@ public:
                             ++m_prohibitedCapabilityRequests;
                             response = "Outside historical fixture contract";
                         }
+                        else if (path == "/api/v2/torrents/parseMetadata" && hasCookie && fields.value(0) == "POST")
+                        {
+                            m_commands.append({path, body});
+                            const auto begin = body.indexOf("\r\n\r\n");
+                            const auto end = body.lastIndexOf("\r\n--");
+                            Remote::TorrentMetadata parsed;
+                            if (begin < 0 || end < begin + 4 || !body.contains("filename=\"metadata.torrent\"")
+                                || !Remote::TorrentMetadataReader::read(body.mid(begin + 4, end - begin - 4), parsed))
+                            { code = 400; response = "Invalid torrent metadata"; }
+                            else
+                            {
+                                QJsonArray files;
+                                for (const auto &file : parsed.files)
+                                    files.append(QJsonObject{{"path", file.path}, {"length", file.size}});
+                                m_parsedFileHash = parsed.infoHashV2.isEmpty() ? parsed.infoHashV1 : parsed.infoHashV2;
+                                m_parsedFileCount = files.size();
+                                response = QJsonDocument(QJsonArray{QJsonObject{
+                                    {"infohash_v1", parsed.infoHashV1}, {"infohash_v2", parsed.infoHashV2},
+                                    {"info", QJsonObject{{"name", parsed.name}, {"length", parsed.totalSize}, {"files", files}}}
+                                }}).toJson(QJsonDocument::Compact);
+                            }
+                        }
                         else if (path == "/api/v2/torrents/fetchMetadata" && hasCookie && fields.value(0) == "POST")
                         {
                             m_commands.append({path, body});
@@ -1296,8 +1318,12 @@ public:
 
                         const QUrlQuery addForm(QString::fromUtf8(body));
                         if (path == "/api/v2/torrents/add" && hasCookie && addForm.hasQueryItem(QStringLiteral("filePriorities"))
-                            && (commandsFor("/api/v2/torrents/fetchMetadata") < 2 || commandsFor(path) > 1
-                                || addForm.queryItemValue(QStringLiteral("filePriorities"), QUrl::FullyDecoded).split(QLatin1Char(',')).size() != 3))
+                            && (commandsFor(path) > 1
+                                || (m_parsedFileHash.isEmpty()
+                                    ? commandsFor("/api/v2/torrents/fetchMetadata") < 2
+                                        || addForm.queryItemValue(QStringLiteral("filePriorities"), QUrl::FullyDecoded).split(QLatin1Char(',')).size() != 3
+                                    : !addForm.queryItemValue(QStringLiteral("urls"), QUrl::FullyDecoded).endsWith(m_parsedFileHash)
+                                        || addForm.queryItemValue(QStringLiteral("filePriorities"), QUrl::FullyDecoded).split(QLatin1Char(',')).size() != m_parsedFileCount)))
                         {
                             code = 400;
                             response = "File priorities require cached metadata";
@@ -1609,6 +1635,11 @@ private:
             || path == "/api/v2/torrents/setSavePath" || path == "/api/v2/torrents/setDownloadPath"
             || path.startsWith("/api/v2/torrents/export?")))
             return reject(404);
+        else if (path == "/api/v2/torrents/parseMetadata" || path == "/api/v2/torrents/fetchMetadata")
+        {
+            if (!modernTracker) return reject(404);
+            if (method != "POST") return reject(400);
+        }
         else if (path == "/api/v2/torrents/editTracker")
         {
             if (earliest) return reject(404);
@@ -1667,6 +1698,8 @@ private:
     int m_buildInfoRequests = 0;
     QByteArray m_reportedQbtVersion = QByteArrayLiteral("v5.1.4");
     QByteArray m_reportedApiVersion = QByteArrayLiteral("2.11.3");
+    QString m_parsedFileHash;
+    qsizetype m_parsedFileCount = 0;
     int m_addResponseCode = 0;
     QByteArray m_addResponse;
     int m_logouts = 0;
@@ -16417,6 +16450,71 @@ private slots:
             QVERIFY(dialog.options().filePriorities.isEmpty());
             dialog.reject();
             QCOMPARE(server.commandsFor("/api/v2/torrents/add"), 2);
+        }
+    }
+
+    void nativePreAddLocalTorrentPriorities()
+    {
+        const QByteArray bytes = QByteArrayLiteral("d4:infod5:filesld6:lengthi512e4:pathl7:one.bineed6:lengthi1024e4:pathl7:two.bineee4:name7:fixture12:piece lengthi16384e6:pieces20:01234567890123456789ee");
+        Remote::TorrentMetadata parsed;
+        QVERIFY(Remote::TorrentMetadataReader::read(bytes, parsed));
+        QCOMPARE(parsed.files.size(), 2);
+        for (const auto profile : {DemoQbittorrentServer::CapabilityProfile::V514,
+                                   DemoQbittorrentServer::CapabilityProfile::V520,
+                                   DemoQbittorrentServer::CapabilityProfile::V530})
+        {
+            DemoQbittorrentServer server(true);
+            server.setCapabilityProfile(profile);
+            QVERIFY(server.start());
+            Remote::RemoteSession session;
+            Remote::ServerProfile remote {QStringLiteral("local"), QStringLiteral("Local preview"),
+                server.url(), QStringLiteral("demo"), false, false};
+            QSignalSpy connected(&session, &Remote::RemoteSession::connected);
+            session.connectToServer(remote, QStringLiteral("demo-password"));
+            QTRY_COMPARE_WITH_TIMEOUT(connected.count(), 1, 6000);
+            QTemporaryDir temp;
+            QVERIFY(temp.isValid());
+            QSettings settings(temp.filePath("local.ini"), QSettings::IniFormat);
+            RemoteAddTorrentDialog dialog(settings, remote, RemoteAddTorrentDialog::Source::TorrentFile,
+                {}, QStringLiteral("fixture.torrent"), bytes, nullptr, {}, {}, {},
+                [&session](const QString &) { return &session; });
+            dialog.show();
+            auto *box = dialog.findChild<QDialogButtonBox *>("buttonBox");
+            auto *none = dialog.findChild<QAbstractButton *>("buttonSelectNone");
+            auto *tree = dialog.findChild<QTreeView *>("contentTreeView");
+            QVERIFY(box && none && tree);
+            QTRY_VERIFY_WITH_TIMEOUT(box->button(QDialogButtonBox::Ok)->isEnabled(), 6000);
+            QCOMPARE(server.commandsFor("/api/v2/torrents/add"), 0);
+            if (profile == DemoQbittorrentServer::CapabilityProfile::V514)
+            {
+                QVERIFY(!none->isEnabled());
+                QCOMPARE(server.commandsFor("/api/v2/torrents/parseMetadata"), 0);
+                continue;
+            }
+            QCOMPARE(server.commandsFor("/api/v2/torrents/parseMetadata"), 1);
+            QVERIFY(none->isEnabled());
+            auto *model = tree->model();
+            QModelIndex first = model->index(0, 0);
+            while (model->rowCount(first) > 0) first = model->index(0, 0, first);
+            QVERIFY(model->setData(first, Qt::Unchecked, Qt::CheckStateRole));
+            const auto options = dialog.options();
+            QCOMPARE(options.filePriorities, (QList<int>{0, 1}));
+            QCOMPARE(options.cachedFileHash, parsed.infoHashV1);
+            bool accepted = false;
+            QSignalSpy failed(&session, &Remote::RemoteSession::operationFailed);
+            session.addTorrentFiles({{QStringLiteral("fixture.torrent"), bytes}}, options, [&]() { accepted = true; });
+            QTRY_VERIFY_WITH_TIMEOUT(accepted, 6000);
+            QCOMPARE(server.commandsFor("/api/v2/torrents/add"), 1);
+            const auto body = server.lastCommandBody("/api/v2/torrents/add");
+            const QUrlQuery form(QString::fromUtf8(body));
+            QCOMPARE(form.queryItemValue(QStringLiteral("urls"), QUrl::FullyDecoded),
+                     QStringLiteral("magnet:?xt=urn:btih:") + parsed.infoHashV1);
+            QCOMPARE(form.queryItemValue(QStringLiteral("filePriorities"), QUrl::FullyDecoded), QStringLiteral("0,1"));
+            QVERIFY(!body.contains("filename="));
+            session.addTorrentFiles({{QStringLiteral("fixture.torrent"), bytes}}, options);
+            QTRY_COMPARE_WITH_TIMEOUT(failed.count(), 1, 6000);
+            QCOMPARE(server.commandsFor("/api/v2/torrents/add"), 2);
+            dialog.reject();
         }
     }
 

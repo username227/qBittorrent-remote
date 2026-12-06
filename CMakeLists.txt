@@ -430,6 +430,7 @@ if(BUILD_TESTING)
         nativeAddManagementDefaults
         nativeAddIncompletePathDefaults
         nativePreAddLinkMetadataPreview
+        nativePreAddLocalTorrentPriorities
         nativeAddTorrentOptionsUseAuthenticatedServerApi
     )
 
