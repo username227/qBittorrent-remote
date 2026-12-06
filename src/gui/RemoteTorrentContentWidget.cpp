@@ -8,6 +8,8 @@
 #include <QLocale>
 #include <QStandardItem>
 #include <QStringList>
+#include <QMenu>
+#include <QScopedValueRollback>
 
 RemoteTorrentContentWidget::RemoteTorrentContentWidget(QWidget *parent)
     : QTreeView(parent)
@@ -35,12 +37,26 @@ RemoteTorrentContentWidget::RemoteTorrentContentWidget(QWidget *parent)
     });
     setToolTip(tr("File priorities can be changed after adding the torrent "
                   "in the Content tab. Pre-add changes are not supported "
-                  "on this server."));
+                  "for this source."));
+    setContextMenuPolicy(Qt::CustomContextMenu);
+    connect(this, &QWidget::customContextMenuRequested, this, &RemoteTorrentContentWidget::showPriorityMenu);
+    connect(m_model, &QStandardItemModel::itemChanged, this, [this](QStandardItem *item) {
+        if (m_updating || !m_prioritiesEditable || item->column() != 0) return;
+        const auto state = item->checkState();
+        if (state != Qt::PartiallyChecked)
+            changePriority(item, state == Qt::Checked ? 1 : 0);
+    });
 }
 
 void RemoteTorrentContentWidget::setTorrentFiles(
-    const QList<Remote::TorrentMetadataFile> &files)
+    const QList<Remote::TorrentMetadataFile> &files, const QList<int> &priorities)
 {
+    QScopedValueRollback<bool> updating(m_updating, true);
+    m_files.clear();
+    m_initialPriorities = priorities;
+    m_prioritiesEditable = !files.isEmpty() && priorities.size() == files.size();
+    setToolTip(m_prioritiesEditable ? tr("Check files or folders to select them. Right-click to set download priority.")
+        : tr("File priorities can be changed after adding the torrent in the Content tab."));
     m_model->clear();
     m_model->setHorizontalHeaderLabels({
         tr("Name"), tr("Total Size"), tr("Download Priority")
@@ -74,7 +90,8 @@ void RemoteTorrentContentWidget::setTorrentFiles(
                 {
                     auto *name = new QStandardItem(icons.icon(QFileIconProvider::Folder), part);
                     name->setData(Qt::Checked, Qt::CheckStateRole);
-                    name->setFlags(Qt::ItemIsSelectable | Qt::ItemIsEnabled);
+                    name->setFlags(Qt::ItemIsSelectable | Qt::ItemIsEnabled
+                        | (m_prioritiesEditable ? Qt::ItemIsUserCheckable : Qt::NoItemFlags));
                     name->setToolTip(toolTip());
                     auto *size = new QStandardItem;
                     auto *priority = new QStandardItem;
@@ -92,7 +109,8 @@ void RemoteTorrentContentWidget::setTorrentFiles(
             {
                 auto *name = new QStandardItem(icons.icon(QFileIconProvider::File), part);
                 name->setData(Qt::Checked, Qt::CheckStateRole);
-                name->setFlags(Qt::ItemIsSelectable | Qt::ItemIsEnabled);
+                name->setFlags(Qt::ItemIsSelectable | Qt::ItemIsEnabled
+                        | (m_prioritiesEditable ? Qt::ItemIsUserCheckable : Qt::NoItemFlags));
                 name->setToolTip(toolTip());
                 auto *size = new QStandardItem(
                     BytePresentation::dataSize(file.size));
@@ -102,6 +120,9 @@ void RemoteTorrentContentWidget::setTorrentFiles(
                     folder->appendRow({name, size, priority});
                 else
                     m_model->appendRow({name, size, priority});
+                m_files.append(name);
+                if (m_prioritiesEditable)
+                    applyPriority(name, priorities.at(m_files.size() - 1));
             }
         }
     }
@@ -117,6 +138,9 @@ void RemoteTorrentContentWidget::setTorrentFiles(
         }
     }
 
+    if (m_prioritiesEditable)
+        for (int row = 0; row < m_model->rowCount(); ++row)
+            refreshFolder(m_model->item(row, 0));
     expandToDepth(0);
     setFilterText(m_filterText);
 }
@@ -145,4 +169,84 @@ bool RemoteTorrentContentWidget::filterRows(const QModelIndex &parent,
         anyMatch |= visible;
     }
     return anyMatch;
+}
+
+namespace { constexpr int PriorityRole = Qt::UserRole + 20; }
+
+void RemoteTorrentContentWidget::applyPriority(QStandardItem *item, int priority)
+{
+    item->setData(priority, PriorityRole);
+    item->setCheckState(priority < 0 ? Qt::PartiallyChecked
+        : priority == 0 ? Qt::Unchecked : Qt::Checked);
+    auto *label = m_model->itemFromIndex(item->index().siblingAtColumn(2));
+    if (label)
+        label->setText(priority == 0 ? tr("Do not download") : priority == 1 ? tr("Normal")
+            : priority == 6 ? tr("High") : priority == 7 ? tr("Maximum") : tr("Mixed"));
+}
+
+void RemoteTorrentContentWidget::refreshFolder(QStandardItem *item)
+{
+    if (!item->hasChildren()) return;
+    int priority = -2;
+    bool allSelected = true, allSkipped = true;
+    for (int row = 0; row < item->rowCount(); ++row)
+    {
+        auto *child = item->child(row, 0);
+        refreshFolder(child);
+        const int value = child->data(PriorityRole).toInt();
+        priority = priority == -2 ? value : priority == value ? priority : -1;
+        allSelected &= child->checkState() == Qt::Checked;
+        allSkipped &= child->checkState() == Qt::Unchecked;
+    }
+    applyPriority(item, priority);
+    item->setCheckState(allSelected ? Qt::Checked : allSkipped ? Qt::Unchecked : Qt::PartiallyChecked);
+}
+
+void RemoteTorrentContentWidget::changePriority(QStandardItem *item, int priority)
+{
+    if (!m_prioritiesEditable || !item) return;
+    QScopedValueRollback<bool> updating(m_updating, true);
+    const auto apply = [this, priority](auto &&self, QStandardItem *node) -> void {
+        if (!node->hasChildren()) { applyPriority(node, priority); return; }
+        for (int row = 0; row < node->rowCount(); ++row) self(self, node->child(row, 0));
+        applyPriority(node, priority);
+    };
+    apply(apply, item);
+    // Only recompute the changed branch and its ancestors, not the full tree.
+    for (auto *parent = item->parent(); parent; parent = parent->parent())
+        refreshFolder(parent);
+}
+
+void RemoteTorrentContentWidget::selectAllFiles(bool selected)
+{
+    if (!m_prioritiesEditable) return;
+    for (int row = 0; row < m_model->rowCount(); ++row)
+        changePriority(m_model->item(row, 0), selected ? 1 : 0);
+}
+
+QList<int> RemoteTorrentContentWidget::editedPriorities() const
+{
+    if (!m_prioritiesEditable) return {};
+    QList<int> result;
+    result.reserve(m_files.size());
+    for (const auto *file : m_files) result.append(file->data(PriorityRole).toInt());
+    return result == m_initialPriorities ? QList<int>{} : result;
+}
+
+void RemoteTorrentContentWidget::showPriorityMenu(const QPoint &pos)
+{
+    if (!m_prioritiesEditable) return;
+    const auto index = indexAt(pos);
+    if (!index.isValid()) return;
+    auto *item = m_model->itemFromIndex(index.siblingAtColumn(0));
+    QMenu menu(this);
+    menu.setObjectName(QStringLiteral("preAddFilePriorityMenu"));
+    for (const int priority : {0, 1, 6, 7})
+    {
+        auto *action = menu.addAction(priority == 0 ? tr("Do not download") : priority == 1 ? tr("Normal")
+            : priority == 6 ? tr("High") : tr("Maximum"));
+        action->setData(priority);
+    }
+    if (const auto *action = menu.exec(viewport()->mapToGlobal(pos)))
+        changePriority(item, action->data().toInt());
 }

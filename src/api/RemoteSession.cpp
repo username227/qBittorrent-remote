@@ -2788,6 +2788,22 @@ void RemoteSession::addTorrentUrls(const QString &urls, const AddTorrentOptions 
         return;
     }
     QUrlQuery form;
+    if (!options.filePriorities.isEmpty())
+    {
+        if (checked.size() != 1 || options.useServerDefaults || options.filePriorities.size() > 100000
+            || m_capabilities.status(ServerCapabilities::Feature::AddMetadataPreview) != ServerCapabilities::Status::Supported
+            || std::any_of(options.filePriorities.cbegin(), options.filePriorities.cend(), [](int value) {
+                return value != 0 && value != 1 && value != 6 && value != 7;
+            }))
+        {
+            emit operationFailed(tr("Add torrent links"), tr("File priorities require one supported link with retrieved metadata and valid priorities."));
+            return;
+        }
+        QStringList values;
+        values.reserve(options.filePriorities.size());
+        for (int value : options.filePriorities) values.append(QString::number(value));
+        form.addQueryItem(QStringLiteral("filePriorities"), values.join(QLatin1Char(',')));
+    }
     const QString optionError = appendAddOptions(form, options, m_capabilities);
     if (!optionError.isEmpty())
     {
@@ -3286,6 +3302,13 @@ void RemoteSession::addTorrentFiles(const QList<TorrentUpload> &files,
 {
     const QString description = files.size() == 1
         ? tr("Add torrent file") : tr("Add %1 torrent files").arg(files.size());
+    if (!options.filePriorities.isEmpty())
+    {
+        const QString reason = tr("Pre-add file priorities are not supported for uploaded torrent files.");
+        if (rejected) rejected(reason);
+        else emit operationFailed(description, reason);
+        return;
+    }
     // Bound the total request before allocating the multipart body. Metadata
     // uploads only; never upload downloaded content or local mount paths.
     constexpr qint64 maxSingleBytes = 32LL * 1024 * 1024;

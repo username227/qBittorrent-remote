@@ -1364,6 +1364,20 @@ void MainWindow::setupActions()
                                     "could be submitted. Nothing was added."));
             return;
         }
+        const auto options = dialog.options();
+        if (!options.filePriorities.isEmpty())
+        {
+            // Explicit pre-add selection must never be repurposed as a duplicate tracker merge.
+            const auto hashes = dialog.previewHashes();
+            for (const auto &hash : hashes)
+                if (!existingHash(*target->pane->model(), {hash}).isEmpty())
+                {
+                    QMessageBox::warning(this, tr("Torrent already exists"), tr("Change file priorities in the existing torrent's Content tab. Nothing was added."));
+                    return;
+                }
+            target->session->addTorrentUrls(dialog.links(), options);
+            return;
+        }
         const bool confirm = m_settings->value(
             QStringLiteral("Preferences/Downloads/ConfirmMergeTrackers"), true).toBool();
         QStringList pending;

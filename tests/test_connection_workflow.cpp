@@ -16373,11 +16373,36 @@ private slots:
             QCOMPARE(tree->model()->rowCount(tree->model()->index(0, 0)), 2);
             QVERIFY(box->button(QDialogButtonBox::Ok)->isEnabled());
             QCOMPARE(server.commandsFor("/api/v2/torrents/add"), 0);
+            auto *model = tree->model();
+            const QModelIndex folder = model->index(0, 0);
+            const QModelIndex first = model->index(0, 0, folder);
+            const QModelIndex second = model->index(1, 0, folder);
+            QVERIFY(first.flags().testFlag(Qt::ItemIsUserCheckable));
+            QVERIFY(dialog.options().filePriorities.isEmpty());
+            QVERIFY(model->setData(second, Qt::Unchecked, Qt::CheckStateRole));
+            QCOMPARE(dialog.options().filePriorities, (QList<int>{1, 0}));
+            QCOMPARE(folder.data(Qt::CheckStateRole).toInt(), int(Qt::PartiallyChecked));
+            auto *all = dialog.findChild<QAbstractButton *>("buttonSelectAll");
+            auto *none = dialog.findChild<QAbstractButton *>("buttonSelectNone");
+            QVERIFY(all && none && all->isEnabled() && none->isEnabled());
+            none->click();
+            QCOMPARE(dialog.options().filePriorities, (QList<int>{0, 0}));
+            all->click();
+            QVERIFY(dialog.options().filePriorities.isEmpty());
+            QVERIFY(model->setData(first, Qt::Unchecked, Qt::CheckStateRole));
+            QSignalSpy submitted(&session, &Remote::RemoteSession::operationSucceeded);
+            session.addTorrentUrls(dialog.links(), dialog.options());
+            QTRY_COMPARE_WITH_TIMEOUT(submitted.count(), 1, 6000);
+            const QUrlQuery add(QString::fromUtf8(server.lastCommandBody("/api/v2/torrents/add")));
+            QCOMPARE(add.queryItemValue(QStringLiteral("filePriorities"), QUrl::FullyDecoded), QStringLiteral("0,1"));
+            QCOMPARE(add.queryItemValue(QStringLiteral("urls"), QUrl::FullyDecoded), source);
+            QCOMPARE(server.commandsFor("/api/v2/torrents/add"), 1);
             links->setPlainText(source + QStringLiteral("&changed=1"));
             QVERIFY(!tree->isEnabled());
             QCOMPARE(tree->model()->rowCount(), 0);
+            QVERIFY(dialog.options().filePriorities.isEmpty());
             dialog.reject();
-            QCOMPARE(server.commandsFor("/api/v2/torrents/add"), 0);
+            QCOMPARE(server.commandsFor("/api/v2/torrents/add"), 1);
         }
     }
 
