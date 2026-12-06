@@ -439,6 +439,10 @@ if(BUILD_TESTING)
         historicalCookieAndCreatorApiCompatibility
     )
 
+    add_remote_workflow_group(remote_file_retrieval_workflow 75
+        authenticatedRemoteFileRetrieval
+    )
+
     add_remote_workflow_group(remote_content_workflow 75
         torrentCommentsUseSelectedServerAndRespectCapability
         trackerTabActionsRespectServerVersionAndPrivateMetadata

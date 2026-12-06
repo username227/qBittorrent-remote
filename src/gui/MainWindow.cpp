@@ -58,6 +58,8 @@
 #include <QCryptographicHash>
 #include <QDeadlineTimer>
 #include <QSaveFile>
+#include <QUuid>
+#include <QStandardPaths>
 #include <QHash>
 #include <QJsonArray>
 #include "gui/WideInputDialog.h"
@@ -2847,6 +2849,7 @@ void MainWindow::disconnectConnection(const std::shared_ptr<SessionContext> &con
     connection->pane->clearQueueCapability();
     connection->pane->resetTrackerHealth();
     connection->pane->setEnabled(false);
+    session->cancelFileDownloads();
     QObject::disconnect(session, nullptr, this, nullptr);
     QObject::disconnect(session, nullptr, connection->pane, nullptr);
     QObject::disconnect(connection->pane, nullptr, session, nullptr);
@@ -3144,6 +3147,131 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
     // certificate pin and cookie jar. Inactive tabs remain independent.
     connect(connection->pane, &ServerPane::torrentDetailsRequested,
             session, &Remote::RemoteSession::requestTorrentDetails);
+    connect(connection->pane, &ServerPane::contentDownloadRequested, this,
+        [this, connection](const QString &hash, const QJsonArray &files, bool directory, quint64 generation) {
+            QPointer<Remote::RemoteSession> origin(connection->session);
+            const auto valid = [&]() {
+                return origin && containsConnection(connection) && connection->connected
+                    && connection->session == origin && activeConnection() == connection
+                    && connection->pane->contentBatchSelectionValid(hash, generation)
+                    && connection->pane->selectedDownloadFiles() == files
+                    && origin->capabilities().status(Remote::ServerCapabilities::Feature::TorrentFileDownload)
+                        == Remote::ServerCapabilities::Status::Supported;
+            };
+            if (files.isEmpty() || !valid()) return;
+            QList<QJsonObject> completed;
+            int skipped = 0;
+            for (const auto &entry : files)
+            {
+                const auto file = entry.toObject();
+                if (file.value("progress").toDouble(-1) == 1.0 && file.value("size").toInteger(-1) >= 0)
+                    completed.append(file);
+                else ++skipped;
+            }
+            if (completed.isEmpty()) return;
+            // Validate untrusted torrent-relative paths before using them as
+            // local filenames. Reject rather than silently rewrite collisions.
+            const auto safeRelative = [](const QString &path) {
+                static const QRegularExpression invalid(QStringLiteral("[<>:\"|?*\\\\\\p{C}]"));
+                static const QRegularExpression device(QStringLiteral(
+                    "^(?:CON|PRN|AUX|NUL|COM[0-9¹²³]|LPT[0-9¹²³])(?:\\.|$)"),
+                    QRegularExpression::CaseInsensitiveOption);
+                for (const auto &part : path.split(QLatin1Char('/')))
+                    if (part.isEmpty() || part == "." || part == ".." || part.endsWith('.')
+                        || part.endsWith(' ') || part.contains(invalid) || part.contains(device)) return false;
+                return !path.isEmpty();
+            };
+            for (const auto &file : std::as_const(completed))
+                if (!safeRelative(file.value("name").toString()))
+                {
+                    QMessageBox::warning(this, tr("Save files locally"), tr("A selected file has an unsafe local path."));
+                    return;
+                }
+            if (skipped && QMessageBox::question(this, tr("Save files locally"),
+                tr("%1 selected file(s) are incomplete and cannot be retrieved. Save the %2 completed file(s)?")
+                    .arg(skipped).arg(completed.size())) != QMessageBox::Yes) return;
+            if (!valid()) return;
+            QFileDialog picker(this, tr("Save files locally"));
+            picker.setObjectName(QStringLiteral("remoteContentDestinationDialog"));
+            picker.setDirectory(QStandardPaths::writableLocation(QStandardPaths::DownloadLocation));
+            if (directory || completed.size() > 1)
+            {
+                picker.setFileMode(QFileDialog::Directory);
+                picker.setOption(QFileDialog::ShowDirsOnly);
+            }
+            else
+            {
+                picker.setAcceptMode(QFileDialog::AcceptSave);
+                picker.setFileMode(QFileDialog::AnyFile);
+                picker.setOption(QFileDialog::DontConfirmOverwrite);
+                picker.selectFile(completed.first().value("name").toString().section('/', -1));
+            }
+            if (picker.exec() != QDialog::Accepted || !valid() || picker.selectedFiles().size() != 1) return;
+            const QString chosen = picker.selectedFiles().first();
+            const bool multiple = directory || completed.size() > 1;
+            const QString root = multiple ? QFileInfo(chosen).canonicalFilePath()
+                : QFileInfo(QFileInfo(chosen).absolutePath()).canonicalFilePath();
+            if (root.isEmpty() || !QFileInfo(root).isDir()) return;
+            QList<Remote::RemoteSession::FileDownload> jobs;
+            QStringList issues;
+            QSet<QString> destinations;
+            const QString batch = QUuid::createUuid().toString(QUuid::WithoutBraces);
+            for (const auto &file : std::as_const(completed))
+            {
+                const auto relative = file.value("name").toString();
+                const auto parts = (multiple ? relative : QFileInfo(chosen).fileName()).split('/');
+                QString parent = root;
+                bool safe = safeRelative(parts.join('/'));
+                for (qsizetype i = 0; safe && i + 1 < parts.size(); ++i)
+                {
+                    const QString sub = QDir(parent).filePath(parts.at(i));
+                    QFileInfo info(sub);
+                    if (info.isSymLink() || (!info.exists() && !QDir(parent).mkdir(parts.at(i))))
+                        safe = false;
+                    else if (!QFileInfo(sub).isDir() || QFileInfo(sub).isSymLink())
+                        safe = false;
+                    parent = sub;
+                }
+                const QString destination = QDir(parent).filePath(parts.last());
+                const QString key = destination.toCaseFolded();
+                const QFileInfo target(destination);
+                if (!safe || target.exists() || target.isSymLink() || destinations.contains(key))
+                {
+                    issues.append(tr("%1: unsafe, duplicate or existing destination").arg(relative));
+                    continue;
+                }
+                destinations.insert(key);
+                jobs.append({hash, file.value("index").toInt(-1), file.value("size").toInteger(-1), destination, batch});
+            }
+            if (!valid()) return;
+            const auto report = [this, serverName = connection->profile.name](int saved, const QStringList &errors) {
+                auto *message = new QMessageBox(errors.isEmpty() ? QMessageBox::Information : QMessageBox::Warning,
+                    tr("Remote file retrieval"), tr("%1: %2 file(s) saved; %3 not saved.")
+                        .arg(serverName).arg(saved).arg(errors.size()), QMessageBox::Ok, this);
+                message->setTextFormat(Qt::PlainText);
+                if (!errors.isEmpty()) message->setDetailedText(errors.join(QLatin1Char('\n')));
+                message->setAttribute(Qt::WA_DeleteOnClose);
+                message->show();
+            };
+            if (jobs.isEmpty()) { report(0, issues); return; }
+            auto remaining = std::make_shared<qsizetype>(jobs.size());
+            auto saved = std::make_shared<int>(0);
+            auto errors = std::make_shared<QStringList>(issues);
+            auto subscription = std::make_shared<QMetaObject::Connection>();
+            *subscription = connect(origin, &Remote::RemoteSession::fileDownloadFinished, this,
+                [this, batch, remaining, saved, errors, subscription, report]
+                (const QString &id, const QString &destination, bool success, const QString &reason) {
+                    if (id != batch) return;
+                    if (success) ++*saved;
+                    else errors->append(destination + QStringLiteral(": ") + reason);
+                    if (--*remaining == 0)
+                    {
+                        QObject::disconnect(*subscription);
+                        QTimer::singleShot(0, this, [saved, errors, report]() { report(*saved, *errors); });
+                    }
+                });
+            origin->queueFileDownloads(jobs);
+        });
     connect(connection->pane, &ServerPane::filePriorityRequested,
             session, &Remote::RemoteSession::setFilePriority);
     connect(connection->pane, &ServerPane::contentRenameRequested, session, &Remote::RemoteSession::renameTorrentContentItem);
@@ -3963,6 +4091,7 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
                 capabilities.unavailableReason(Feature::WebSeedEditing),
                 capabilities.unavailableReason(Feature::FileRename),
                 capabilities.unavailableReason(Feature::ContentPathRename));
+            connection->pane->setFileDownloadReason(capabilities.unavailableReason(Feature::TorrentFileDownload));
             connection->pane->setLegacyV1TorrentId(capabilities.legacyV1TorrentId());
             connection->pane->setTrackerUrlEditingSupported(
                 connection->session->supportsTrackerUrlEditing(),

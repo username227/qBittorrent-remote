@@ -715,6 +715,18 @@ public:
                                 code = 204;
                             }
                         }
+                        else if (path.startsWith("/api/v2/torrents/downloadFile?") && hasCookie)
+                        {
+                            m_commands.append({path, body});
+                            const QUrlQuery query(QString::fromLatin1(path.mid(path.indexOf('?') + 1)));
+                            const auto index = query.queryItemValue("file");
+                            if (query.queryItemValue("hash") != QString(40, QLatin1Char('a')) || index == "3")
+                            {
+                                code = 409;
+                                response = "Unavailable";
+                            }
+                            else response = index == "0" ? QByteArray("A\0B", 3) : QByteArray("other");
+                        }
                         else if (path.startsWith("/api/v2/torrents/export?") && hasCookie)
                         {
                             const QString hash = QUrlQuery(QString::fromLatin1(
@@ -17874,6 +17886,55 @@ private slots:
     void privateTrackerAdditionPolicyThroughEditor();
     void nativeManageContentAndTorrentOptionsChangeServerState();
     void remoteTorrentExportReturnsActualMetadata();
+
+    void authenticatedRemoteFileRetrieval()
+    {
+        const QString hash(40, QLatin1Char('a'));
+        for (const bool modern : {false, true})
+        {
+            DemoQbittorrentServer server(true);
+            server.setCapabilityProfile(modern ? DemoQbittorrentServer::CapabilityProfile::V530
+                : DemoQbittorrentServer::CapabilityProfile::V520);
+            QVERIFY(server.start());
+            Remote::RemoteSession session;
+            Remote::ServerProfile profile {"file-retrieval", "File retrieval", server.url(), "demo", false, false};
+            QSignalSpy connected(&session, &Remote::RemoteSession::connected);
+            session.connectToServer(profile, "demo-password");
+            QTRY_COMPARE_WITH_TIMEOUT(connected.count(), 1, 6000);
+            QTemporaryDir temp;
+            QVERIFY(temp.isValid());
+            const auto one = temp.filePath("one.bin"), two = temp.filePath("two.bin"),
+                bad = temp.filePath("bad.bin"), rejected = temp.filePath("rejected.bin"),
+                exists = temp.filePath("existing.bin");
+            { QFile f(exists); QVERIFY(f.open(QIODevice::WriteOnly)); QCOMPARE(f.write("original"), qint64(8)); }
+            QSignalSpy finished(&session, &Remote::RemoteSession::fileDownloadFinished);
+            session.queueFileDownloads({{hash, 0, 3, one, "batch"}, {hash, 1, 5, two, "batch"},
+                {hash, 2, 4, bad, "batch"}, {hash, 3, 11, rejected, "batch"},
+                {hash, 0, 3, exists, "batch"}});
+            QTRY_COMPARE_WITH_TIMEOUT(finished.size(), 5, 10000);
+            int success = 0;
+            for (const auto &event : finished)
+            {
+                QCOMPARE(event.at(0).toString(), QString("batch"));
+                if (event.at(2).toBool()) ++success;
+            }
+            QCOMPARE(success, modern ? 2 : 0);
+            QCOMPARE(server.commandsFor("/api/v2/torrents/downloadFile"), modern ? 4 : 0);
+            QVERIFY(!QFileInfo::exists(bad) && !QFileInfo::exists(rejected));
+            if (modern)
+            {
+                QFile f(one), g(two);
+                QVERIFY(f.open(QIODevice::ReadOnly) && g.open(QIODevice::ReadOnly));
+                QCOMPARE(f.readAll(), QByteArray("A\\0B", 3));
+                QCOMPARE(g.readAll(), QByteArray("other"));
+            }
+            else QVERIFY(!QFileInfo::exists(one) && !QFileInfo::exists(two));
+            QFile original(exists);
+            QVERIFY(original.open(QIODevice::ReadOnly));
+            QCOMPARE(original.readAll(), QByteArray("original"));
+            QVERIFY(QDir(temp.path()).entryList({QStringLiteral(".qbt-remote-*")}, QDir::Files | QDir::Hidden).isEmpty());
+        }
+    }
 
     void modernServerLoginAndPreferencesAcceptNoContent()
     {

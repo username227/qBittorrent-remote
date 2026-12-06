@@ -2375,7 +2375,7 @@ void RemoteSession::queueFileDownloads(const QList<FileDownload> &files)
             error = tr("Destination is unavailable or already reserved. Existing files are not overwritten.");
         if (!error.isEmpty())
         {
-            emit fileDownloadFinished(file.destination, false, error);
+            emit fileDownloadFinished(file.batchId, file.destination, false, error);
             continue;
         }
         reserved.insert(key);
@@ -2401,7 +2401,7 @@ void RemoteSession::pumpFileDownloads()
             QDir(target.absolutePath()).filePath(QStringLiteral(".qbt-remote-XXXXXX")));
         if (target.exists() || target.isSymLink() || !transfer->output->open())
         {
-            emit fileDownloadFinished(file.destination, false, tr("Cannot create a temporary destination file."));
+            emit fileDownloadFinished(file.batchId, file.destination, false, tr("Cannot create a temporary destination file."));
             continue;
         }
 
@@ -2436,7 +2436,7 @@ void RemoteSession::pumpFileDownloads()
                 }
                 transfer->received += bytes.size();
             }
-            emit fileDownloadProgress(transfer->file.destination, transfer->received, transfer->file.size);
+            emit fileDownloadProgress(transfer->file.batchId, transfer->file.destination, transfer->received, transfer->file.size);
         };
         connect(reply, &QNetworkReply::readyRead, this, drain);
         connect(reply, &QNetworkReply::finished, this, [this, reply, transfer, drain]() {
@@ -2463,7 +2463,7 @@ void RemoteSession::pumpFileDownloads()
             if (error.isEmpty()) transfer->output->setAutoRemove(false);
             else transfer->output->remove();
             reply->deleteLater();
-            emit fileDownloadFinished(transfer->file.destination, error.isEmpty(), error);
+            emit fileDownloadFinished(transfer->file.batchId, transfer->file.destination, error.isEmpty(), error);
             QTimer::singleShot(0, this, &RemoteSession::pumpFileDownloads);
         });
     }
@@ -2480,10 +2480,10 @@ void RemoteSession::stopFileDownloads(const QString &reason)
         it.value()->output->remove();
         it.key()->abort();
         it.key()->deleteLater();
-        emit fileDownloadFinished(it.value()->file.destination, false, reason);
+        emit fileDownloadFinished(it.value()->file.batchId, it.value()->file.destination, false, reason);
     }
     for (const auto &file : pending)
-        emit fileDownloadFinished(file.destination, false, reason);
+        emit fileDownloadFinished(file.batchId, file.destination, false, reason);
     m_stoppingDownloads = false;
 }
 

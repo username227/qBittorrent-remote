@@ -100,6 +100,7 @@ public:
         int index = -1;
         qint64 size = -1;
         QString destination;
+        QString batchId;
     };
     // One queue per authenticated server. Destinations are absolute local
     // filenames selected by the user; never derive them from HTTP headers.
@@ -218,8 +219,8 @@ public:
     void setFilePriority(const QString &hash, const QList<int> &fileIds, int priority);
 
 signals:
-    void fileDownloadFinished(const QString &destination, bool success, const QString &reason);
-    void fileDownloadProgress(const QString &destination, qint64 received, qint64 total);
+    void fileDownloadFinished(const QString &batchId, const QString &destination, bool success, const QString &reason);
+    void fileDownloadProgress(const QString &batchId, const QString &destination, qint64 received, qint64 total);
     void connected(const QString &version, const QString &apiVersion);
     void failed(const QString &reason);
     void loginCredentialsRejected();

@@ -528,6 +528,7 @@ ServerPane::ServerPane(QWidget *parent) : QWidget(parent)
             m_details, &TorrentDetailsWidget::showTab);
     connect(m_detailTabs, &PropTabBar::tabChanged, this,
             [this](int) { requestSelectedDetails(); });
+    connect(m_details, &TorrentDetailsWidget::contentDownloadRequested, this, &ServerPane::contentDownloadRequested);
     connect(m_details, &TorrentDetailsWidget::filePriorityRequested,
             this, &ServerPane::filePriorityRequested);
     connect(m_details, &TorrentDetailsWidget::contentRenameRequested, this, &ServerPane::contentRenameRequested);
@@ -1497,6 +1498,16 @@ void ServerPane::finishTrackerTierEdit(const QString &hash)
 {
     m_details->finishTrackerTierEdit(hash);
     requestSelectedDetails();
+}
+
+void ServerPane::setFileDownloadReason(const QString &reason)
+{
+    m_details->setFileDownloadReason(reason);
+}
+
+QJsonArray ServerPane::selectedDownloadFiles() const
+{
+    return m_details->selectedDownloadFiles();
 }
 
 bool ServerPane::contentBatchSelectionValid(const QString &hash, quint64 generation) const
