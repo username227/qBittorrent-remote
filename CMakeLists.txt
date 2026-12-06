@@ -429,6 +429,7 @@ if(BUILD_TESTING)
         nativeAddUnreadableDefaults
         nativeAddManagementDefaults
         nativeAddIncompletePathDefaults
+        nativePreAddLinkMetadataPreview
         nativeAddTorrentOptionsUseAuthenticatedServerApi
     )
 

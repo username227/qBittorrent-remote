@@ -25,6 +25,9 @@
 #include <QLabel>
 #include <QLineEdit>
 #include <QListWidget>
+#include <QJsonArray>
+#include <QTimer>
+#include <limits>
 #include <QToolButton>
 #include <QStyle>
 #include <QStandardItemModel>
@@ -289,6 +292,7 @@ void RemoteAddTorrentDialog::switchServer(const QString &id)
     if (it == m_availableServers.cend())
         return;
     m_server = *it;
+    resetLinkPreview();
     clearTargetFields();
     configurePathBrowsing();
     loadServerDefaults();
@@ -478,7 +482,17 @@ void RemoteAddTorrentDialog::refreshDefaultControls()
         && m_ui->startTorrentCheckBox->checkState() == Qt::Checked;
     m_ui->stopConditionComboBox->setEnabled(stopAvailable);
     m_ui->stopConditionLabel->setEnabled(stopAvailable);
-    m_ui->buttonBox->button(QDialogButtonBox::Ok)->setEnabled(editable);
+    m_ui->buttonBox->button(QDialogButtonBox::Ok)->setEnabled(editable && !m_metadataBusy);
+    if (m_fetchMetadata)
+    {
+        auto *session = m_sessionForServer ? m_sessionForServer(m_server.id) : nullptr;
+        const bool supported = session && session->isConnected()
+            && session->capabilities().status(Remote::ServerCapabilities::Feature::AddMetadataPreview) == Status::Supported;
+        const auto sources = links().trimmed().split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+        m_fetchMetadata->setEnabled(m_metadataBusy || (editable && supported && sources.size() == 1 && validLink(sources.first().trimmed())));
+        m_fetchMetadata->setToolTip(supported ? tr("Retrieve metadata without adding the torrent.")
+            : tr("Pre-add link metadata requires qBittorrent 5.2.0 or later with a supported Web API."));
+    }
 }
 
 void RemoteAddTorrentDialog::loadServerDefaults()
@@ -643,6 +657,14 @@ void RemoteAddTorrentDialog::setupSource(QString initialLinks)
         m_linkInput->setPlainText(std::move(initialLinks));
         m_linkInput->setMaximumHeight(100);
         layout->addWidget(m_linkInput);
+        m_fetchMetadata = new QPushButton(tr("Retrieve metadata"), group);
+        m_fetchMetadata->setObjectName(QStringLiteral("retrieveTorrentMetadata"));
+        layout->addWidget(m_fetchMetadata);
+        connect(m_fetchMetadata, &QPushButton::clicked, this, [this]() {
+            if (m_metadataBusy) { resetLinkPreview(); m_ui->lblMetaLoading->setText(tr("Preview canceled locally; the server may continue retrieving metadata.")); }
+            else startLinkPreview();
+        });
+        connect(m_linkInput, &QPlainTextEdit::textChanged, this, &RemoteAddTorrentDialog::resetLinkPreview);
         m_ui->mainlayout_addui->insertWidget(m_serverSelector ? 1 : 0, group);
         m_ui->labelSizeData->setText(tr("Not available until metadata is downloaded"));
         m_ui->labelDateData->setText(tr("Not available"));
@@ -707,6 +729,122 @@ void RemoteAddTorrentDialog::setupSource(QString initialLinks)
         displayMetadata();
     }
     m_ui->progMetaLoading->hide();
+}
+
+void RemoteAddTorrentDialog::resetLinkPreview()
+{
+    if (!m_linkInput) return;
+    ++m_metadataGeneration;
+    m_metadataBusy = false;
+    m_fetchMetadata->setText(tr("Retrieve metadata"));
+    m_ui->progMetaLoading->hide();
+    m_ui->contentTreeView->setTorrentFiles({});
+    m_ui->contentTreeView->setEnabled(false);
+    m_ui->labelSizeData->setText(tr("Not available"));
+    m_ui->labelDateData->setText(tr("Not available"));
+    m_ui->labelInfohash1Data->setText(tr("Not available"));
+    m_ui->labelInfohash2Data->setText(tr("Not available"));
+    m_ui->labelCommentData->setText(tr("Metadata has not been retrieved."));
+    m_ui->lblMetaLoading->setText(tr("File selection is available after adding, in the Content tab."));
+    setWindowTitle(tr("Add Torrent — %1").arg(m_server.name));
+    refreshDefaultControls();
+}
+
+void RemoteAddTorrentDialog::finishLinkPreview(const QString &message)
+{
+    ++m_metadataGeneration;
+    m_metadataBusy = false;
+    m_fetchMetadata->setText(tr("Retrieve metadata"));
+    m_ui->progMetaLoading->hide();
+    m_ui->lblMetaLoading->setText(message.toHtmlEscaped());
+    refreshDefaultControls();
+}
+
+void RemoteAddTorrentDialog::startLinkPreview()
+{
+    resetLinkPreview();
+    const auto sources = links().trimmed().split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+    QPointer<Remote::RemoteSession> session = m_sessionForServer ? m_sessionForServer(m_server.id) : nullptr;
+    if (!session || !session->isConnected() || sources.size() != 1
+        || !validLink(sources.first().trimmed())
+        || session->capabilities().status(Remote::ServerCapabilities::Feature::AddMetadataPreview)
+            != Remote::ServerCapabilities::Status::Supported)
+        return;
+    m_metadataBusy = true;
+    const auto generation = m_metadataGeneration;
+    m_fetchMetadata->setText(tr("Cancel retrieval"));
+    m_ui->progMetaLoading->setRange(0, 0);
+    m_ui->progMetaLoading->show();
+    m_ui->lblMetaLoading->setText(tr("Retrieving metadata on the selected server…"));
+    refreshDefaultControls();
+    QTimer::singleShot(120000, this, [this, generation]() {
+        if (m_metadataBusy && m_metadataGeneration == generation)
+            finishLinkPreview(tr("Metadata preview timed out. The server may continue retrieval."));
+    });
+    pollLinkPreview(generation, session, sources.first().trimmed());
+}
+
+void RemoteAddTorrentDialog::pollLinkPreview(quint64 generation,
+    QPointer<Remote::RemoteSession> session, const QString &source)
+{
+    if (!m_metadataBusy || m_metadataGeneration != generation) return;
+    if (!session || !session->isConnected() || !m_sessionForServer
+        || m_sessionForServer(m_server.id) != session.data())
+    {
+        finishLinkPreview(tr("The originating server is no longer connected."));
+        return;
+    }
+    const QPointer<RemoteAddTorrentDialog> dialog(this);
+    const auto wanted = [dialog, generation, session]() {
+        return dialog && session && session->isConnected() && dialog->m_metadataBusy
+            && dialog->m_metadataGeneration == generation;
+    };
+    session->fetchTorrentMetadata(source, [dialog, generation, session, source, wanted](const QJsonObject &data, bool pending) {
+        if (!wanted()) return;
+        if (pending)
+        {
+            QTimer::singleShot(2000, dialog.data(), [dialog, generation, session, source]() {
+                if (dialog) dialog->pollLinkPreview(generation, session, source);
+            });
+            return;
+        }
+        const auto info = data.value(QStringLiteral("info")).toObject();
+        const auto entries = info.value(QStringLiteral("files")).toArray();
+        const auto name = info.value(QStringLiteral("name")).toString();
+        const auto total = info.value(QStringLiteral("length")).toInteger(-1);
+        QList<Remote::TorrentMetadataFile> files;
+        qint64 sum = 0;
+        bool valid = !name.isEmpty() && !entries.isEmpty() && entries.size() <= 100000 && total >= 0;
+        for (const auto &entry : entries)
+        {
+            const auto file = entry.toObject();
+            const auto path = file.value(QStringLiteral("path")).toString();
+            const auto size = file.value(QStringLiteral("length")).toInteger(-1);
+            if (path.isEmpty() || size < 0 || size > std::numeric_limits<qint64>::max() - sum)
+            { valid = false; break; }
+            files.append({path, size});
+            sum += size;
+        }
+        if (!valid || sum != total)
+        {
+            dialog->finishLinkPreview(dialog->tr("The server returned incomplete or invalid file metadata."));
+            return;
+        }
+        auto &ui = *dialog->m_ui;
+        ui.labelSizeData->setText(displaySize(total));
+        const auto created = data.value(QStringLiteral("creation_date")).toInteger(-1);
+        ui.labelDateData->setText(created > 0 ? QLocale().toString(QDateTime::fromSecsSinceEpoch(created).toLocalTime(), QLocale::ShortFormat)
+            : dialog->tr("Not available"));
+        ui.labelInfohash1Data->setText(data.value(QStringLiteral("infohash_v1")).toString().toHtmlEscaped());
+        ui.labelInfohash2Data->setText(data.value(QStringLiteral("infohash_v2")).toString().toHtmlEscaped());
+        ui.labelCommentData->setText(data.value(QStringLiteral("comment")).toString().toHtmlEscaped());
+        ui.contentTreeView->setTorrentFiles(files);
+        ui.contentTreeView->setEnabled(true);
+        dialog->setWindowTitle(name);
+        dialog->finishLinkPreview(dialog->tr("Metadata retrieved. File priorities can be changed after adding."));
+    }, [dialog, wanted](const QString &reason) {
+        if (wanted()) dialog->finishLinkPreview(reason);
+    }, wanted);
 }
 
 void RemoteAddTorrentDialog::displayMetadata()
@@ -954,7 +1092,7 @@ QString RemoteAddTorrentDialog::links() const
 
 void RemoteAddTorrentDialog::accept()
 {
-    if (m_defaultsLoading)
+    if (m_defaultsLoading || m_metadataBusy)
         return;
     // A connection can disappear while this modal dialog is open; never
     // silently fall back to whichever main-window tab is selected now.
@@ -1051,6 +1189,8 @@ void RemoteAddTorrentDialog::showEvent(QShowEvent *event)
 
 void RemoteAddTorrentDialog::done(int result)
 {
+    ++m_metadataGeneration;
+    m_metadataBusy = false;
     m_settings.setValue(QStringLiteral("Layout/Dialogs/AddTorrent/Splitter"),
                         m_ui->splitter->saveState());
     m_settings.setValue(QStringLiteral("Layout/Dialogs/AddTorrent/SplitterVersion"), 2);

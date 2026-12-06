@@ -101,6 +101,7 @@ ServerCapabilities::Status ServerCapabilities::status(Feature feature) const noe
         case TrackerEditSyntax::Unknown: return Status::Unknown;
         }
         break;
+    case Feature::AddMetadataPreview: return sinceDaemonAndApi(5, 2, 0, 11, 9);
     case Feature::BuildInfo: return sinceDaemon(4, 2, 0);
     case Feature::ProcessInfo: return sinceDaemon(5, 2, 0);
     case Feature::TorrentStartStop: return sinceDaemon(4, 1, 0);

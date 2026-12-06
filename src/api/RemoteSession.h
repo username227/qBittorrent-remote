@@ -133,6 +133,10 @@ public:
     void deleteWebUIAPIKey(std::function<void()> accepted, PreferencesError failed);
     void requestBuildInfo(PreferencesResult received, PreferencesError failed);
     void requestProcessInfo(PreferencesResult received, PreferencesError failed);
+    // One metadata poll: HTTP 202 means pending, not a completed preview.
+    using MetadataResult = std::function<void(const QJsonObject &, bool pending)>;
+    void fetchTorrentMetadata(const QString &source, MetadataResult received,
+                              PreferencesError failed, std::function<bool()> stillWanted = {});
     using ArrayResult = std::function<void(const QJsonArray &)>;
     void requestLog(bool peers, int lastKnownId, ArrayResult received, PreferencesError failed);
     // Independent read: must not alter the selected details generation or tracker edit cache.
@@ -268,6 +272,8 @@ private:
         std::function<void()> onAccepted;
         std::function<void(const QString &)> onRejected;
         PreferencesResult onJsonObject;
+        MetadataResult onMetadata;
+        std::function<bool()> stillWanted;
         ArrayResult onJsonArray;
         BytesResult onBytes;
         bool reportOperation = true;
