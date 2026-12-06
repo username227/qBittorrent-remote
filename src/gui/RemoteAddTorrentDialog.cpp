@@ -8,6 +8,7 @@
 
 #include "ui_addnewtorrentdialog.h"
 
+#include <QAbstractButton>
 #include <QCheckBox>
 #include <QComboBox>
 #include <QCryptographicHash>
@@ -99,6 +100,7 @@ RemoteAddTorrentDialog::RemoteAddTorrentDialog(QSettings &settings,
 {
     m_ui->setupUi(this);
     m_ui->lblMetaLoading->setWordWrap(true);
+    m_ui->lblMetaLoading->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Minimum);
     if (!settings.value(QStringLiteral("Preferences/Advanced/AttachAddTorrentDialog"), true).toBool())
         setWindowFlags(Qt::Window);
     setObjectName(QStringLiteral("remoteAddTorrentDialog"));
@@ -785,6 +787,10 @@ void RemoteAddTorrentDialog::startLinkPreview()
     m_metadataBusy = true;
     const auto generation = m_metadataGeneration;
     // A reconnect may destroy the server-side cache. Never submit stale edits.
+    connect(session.data(), &Remote::RemoteSession::connected, this, [this, session]() {
+        if (m_sessionForServer && m_sessionForServer(m_server.id) == session.data())
+            refreshDefaultControls();
+    });
     connect(session.data(), &Remote::RemoteSession::disconnected, this, [this, session, generation]() {
         if (!m_sessionForServer || m_sessionForServer(m_server.id) != session.data()
             || (m_metadataGeneration != generation && m_metadataGeneration != generation + 1)) return;

@@ -9,6 +9,7 @@
 #include <QStandardItem>
 #include <QStringList>
 #include <QMenu>
+#include <QPersistentModelIndex>
 #include <QScopedValueRollback>
 
 RemoteTorrentContentWidget::RemoteTorrentContentWidget(QWidget *parent)
@@ -238,7 +239,7 @@ void RemoteTorrentContentWidget::showPriorityMenu(const QPoint &pos)
     if (!m_prioritiesEditable) return;
     const auto index = indexAt(pos);
     if (!index.isValid()) return;
-    auto *item = m_model->itemFromIndex(index.siblingAtColumn(0));
+    const QPersistentModelIndex target(index.siblingAtColumn(0));
     QMenu menu(this);
     menu.setObjectName(QStringLiteral("preAddFilePriorityMenu"));
     for (const int priority : {0, 1, 6, 7})
@@ -247,6 +248,6 @@ void RemoteTorrentContentWidget::showPriorityMenu(const QPoint &pos)
             : priority == 6 ? tr("High") : tr("Maximum"));
         action->setData(priority);
     }
-    if (const auto *action = menu.exec(viewport()->mapToGlobal(pos)))
-        changePriority(item, action->data().toInt());
+    if (const auto *action = menu.exec(viewport()->mapToGlobal(pos)); action && target.isValid())
+        changePriority(m_model->itemFromIndex(target), action->data().toInt());
 }
