@@ -114,6 +114,11 @@
 
 // A local, disposable HTTP server providing observable qBittorrent API
 // behavior; it never contacts a NAS or uses any real credentials.
+static QByteArray preAddPreviewTorrentBytes()
+{
+    return QByteArrayLiteral("d4:infod5:filesld6:lengthi512e4:pathl6:folder7:one.bineed6:lengthi512e4:pathl9:other.bineed6:lengthi1024e4:pathl6:folder7:two.bineee4:name15:Preview fixture12:piece lengthi16384e6:pieces20:01234567890123456789ee");
+}
+
 class DemoQbittorrentServer final : public QObject
 {
 public:
@@ -221,14 +226,42 @@ public:
                             m_commands.append({path, body});
                             const QUrlQuery form(QString::fromUtf8(body));
                             QString source = form.queryItemValue(QStringLiteral("source"), QUrl::FullyDecoded);
-                            if (m_capabilityProfile == CapabilityProfile::V520)
+                            if (m_reportedQbtVersion != "v5.3.1")
                                 source = QUrl::fromPercentEncoding(source.toLatin1());
                             if (source != QStringLiteral("https://example.invalid/test%2Ffile.torrent?x=1&y=2"))
                             { code = 400; response = "Incorrect metadata source"; }
                             else if (commandsFor(path) == 1)
                             { code = 202; response = "{}"; }
                             else
-                                response = R"({"infohash_v1":"0123456789abcdef0123456789abcdef01234567","infohash_v2":"","comment":"Preview comment","creation_date":1700000000,"info":{"name":"Preview fixture","length":2048,"files":[{"path":"folder/one.bin","length":512},{"path":"other.bin","length":512},{"path":"folder/two.bin","length":1024}]}})";
+                            {
+                                Remote::TorrentMetadata parsed;
+                                if (!Remote::TorrentMetadataReader::read(preAddPreviewTorrentBytes(), parsed))
+                                { code = 500; response = "Broken test fixture"; }
+                                else
+                                {
+                                    QJsonObject metadata = QJsonDocument::fromJson(R"({"infohash_v2":"","comment":"Preview comment","creation_date":1700000000,"info":{"name":"Preview fixture","length":2048,"files":[{"path":"folder/one.bin","length":512},{"path":"other.bin","length":512},{"path":"folder/two.bin","length":1024}]}})").object();
+                                    metadata.insert(QStringLiteral("infohash_v1"), parsed.infoHashV1);
+                                    response = QJsonDocument(metadata).toJson(QJsonDocument::Compact);
+                                }
+                            }
+                        }
+                        else if (path.startsWith("/api/v2/torrents/saveMetadata?") && hasCookie && fields.value(0) == "GET")
+                        {
+                            m_commands.append({path, body});
+                            Remote::TorrentMetadata parsed;
+                            const auto bytes = preAddPreviewTorrentBytes();
+                            const QUrlQuery query(QString::fromUtf8(path.mid(path.indexOf('?') + 1)));
+                            if (!Remote::TorrentMetadataReader::read(bytes, parsed)
+                                || query.queryItemValue(QStringLiteral("source"), QUrl::FullyDecoded) != parsed.infoHashV1
+                                || commandsFor("/api/v2/torrents/fetchMetadata") < 2
+                                || commandsFor("/api/v2/torrents/add") > 0)
+                            { code = 409; response = "Metadata cache unavailable"; }
+                            else if (commandsFor(path) == 2)
+                                response = "d4:infod6:lengthi1e4:name4:testee"; // Valid-looking, wrong identity.
+                            else if (commandsFor(path) > 2)
+                            { code = 409; response = "Metadata cache expired"; }
+                            else
+                                response = bytes;
                         }
                         else if (path == "/api/v2/auth/login")
                         {
@@ -1635,6 +1668,11 @@ private:
             || path == "/api/v2/torrents/setSavePath" || path == "/api/v2/torrents/setDownloadPath"
             || path.startsWith("/api/v2/torrents/export?")))
             return reject(404);
+        else if (path.startsWith("/api/v2/torrents/saveMetadata?"))
+        {
+            if (!modernTracker) return reject(404);
+            if (method != "GET") return reject(400);
+        }
         else if (path == "/api/v2/torrents/parseMetadata" || path == "/api/v2/torrents/fetchMetadata")
         {
             if (!modernTracker) return reject(404);
@@ -16374,12 +16412,16 @@ private slots:
     void nativePreAddLinkMetadataPreview()
     {
         const QString source = QStringLiteral("https://example.invalid/test%2Ffile.torrent?x=1&y=2");
-        for (const auto profile : {DemoQbittorrentServer::CapabilityProfile::V514,
-                                   DemoQbittorrentServer::CapabilityProfile::V520,
-                                   DemoQbittorrentServer::CapabilityProfile::V530})
+        Remote::TorrentMetadata fixture;
+        QVERIFY(Remote::TorrentMetadataReader::read(preAddPreviewTorrentBytes(), fixture));
+        const QByteArray saveEndpoint = QByteArrayLiteral("/api/v2/torrents/saveMetadata?source=") + fixture.infoHashV1.toLatin1();
+        for (const int version : {514, 520, 530, 531})
         {
+            using Profile = DemoQbittorrentServer::CapabilityProfile;
+            const auto profile = version == 514 ? Profile::V514 : version == 520 ? Profile::V520 : Profile::V530;
             DemoQbittorrentServer server(true);
             server.setCapabilityProfile(profile);
+            if (version == 531) server.setReportedVersions(QStringLiteral("v5.3.1"), QStringLiteral("2.16.2"));
             QVERIFY(server.start());
             Remote::RemoteSession session;
             Remote::ServerProfile remote {QStringLiteral("preview"), QStringLiteral("Preview server"),
@@ -16397,12 +16439,18 @@ private slots:
             auto *tree = dialog.findChild<QTreeView *>("contentTreeView");
             auto *links = dialog.findChild<QPlainTextEdit *>("torrentLinks");
             auto *box = dialog.findChild<QDialogButtonBox *>("buttonBox");
-            QVERIFY(button && tree && links && box);
+            auto *save = dialog.findChild<QPushButton *>("buttonSave");
+            QVERIFY(button && tree && links && box && save);
+            QVERIFY(!save->isEnabled());
             QTRY_VERIFY_WITH_TIMEOUT(box->button(QDialogButtonBox::Ok)->isEnabled(), 6000);
             if (profile == DemoQbittorrentServer::CapabilityProfile::V514)
             {
                 QVERIFY(!button->isEnabled());
                 QCOMPARE(server.commandsFor("/api/v2/torrents/fetchMetadata"), 0);
+                bool rejected = false;
+                session.saveTorrentMetadata({fixture.infoHashV1}, {}, [&](const QString &) { rejected = true; });
+                QVERIFY(rejected);
+                QCOMPARE(server.commandsFor(saveEndpoint), 0);
                 continue;
             }
             QVERIFY(button->isEnabled());
@@ -16431,6 +16479,65 @@ private slots:
             all->click();
             QVERIFY(dialog.options().filePriorities.isEmpty());
             QVERIFY(model->setData(first, Qt::Unchecked, Qt::CheckStateRole));
+            QVERIFY(save->isEnabled());
+            // Drive the actual Save button with a deterministic file chooser.
+            const auto savedPath = temp.filePath(QStringLiteral("exported.torrent"));
+            const bool native = QApplication::testAttribute(Qt::AA_DontUseNativeDialogs);
+            QApplication::setAttribute(Qt::AA_DontUseNativeDialogs, true);
+            {
+                const auto restore = qScopeGuard([native]() {
+                    QApplication::setAttribute(Qt::AA_DontUseNativeDialogs, native);
+                });
+                QTimer chooser;
+                chooser.setInterval(25);
+                bool picked = false;
+                QString chosenPath;
+                connect(&chooser, &QTimer::timeout, &dialog, [&]() {
+                    auto *picker = qobject_cast<QFileDialog *>(QApplication::activeModalWidget());
+                    if (!picker || picker->objectName() != QLatin1String("saveRetrievedTorrentDialog")) return;
+                    chooser.stop();
+                    picker->setDirectory(temp.path());
+                    auto *filename = picker->findChild<QLineEdit *>(QStringLiteral("fileNameEdit"));
+                    if (!filename) { picker->reject(); return; }
+                    filename->setText(QDir::toNativeSeparators(savedPath));
+                    chosenPath = picker->selectedFiles().value(0);
+                    picked = QDir::cleanPath(QDir::fromNativeSeparators(chosenPath)) == QDir::cleanPath(savedPath);
+                    if (!picked) { picker->reject(); return; }
+                    static_cast<QDialog *>(picker)->accept();
+                });
+                QTimer watchdog;
+                watchdog.setSingleShot(true);
+                connect(&watchdog, &QTimer::timeout, &dialog, []() {
+                    if (auto *modal = qobject_cast<QDialog *>(QApplication::activeModalWidget())) modal->reject();
+                });
+                chooser.start();
+                watchdog.start(6000);
+                save->click();
+                QVERIFY2(picked, qPrintable(QStringLiteral("Unexpected save destination: %1").arg(chosenPath)));
+                QTRY_COMPARE_WITH_TIMEOUT(server.commandsFor(saveEndpoint), 1, 6000);
+                QTRY_VERIFY_WITH_TIMEOUT(save->isEnabled(), 6000);
+                const auto *status = dialog.findChild<QLabel *>(QStringLiteral("lblMetaLoading"));
+                QVERIFY2(QFileInfo::exists(savedPath), qPrintable(status ? status->text() : QStringLiteral("Save status unavailable")));
+            }
+            QFile saved(savedPath);
+            QVERIFY(saved.open(QIODevice::ReadOnly));
+            QCOMPARE(saved.readAll(), preAddPreviewTorrentBytes());
+            saved.close();
+            QCOMPARE(server.commandsFor(saveEndpoint), 1);
+            QCOMPARE(server.commandsFor("/api/v2/torrents/add"), 0);
+            QCOMPARE(dialog.options().filePriorities, (QList<int>{0, 1, 1}));
+            QVERIFY(save->isEnabled());
+            // Wrong identity and expired cache must not deliver any bytes.
+            int failures = 0, successes = 0;
+            const auto gotBytes = [&](const QByteArray &) { ++successes; };
+            const auto rejected = [&](const QString &) { ++failures; };
+            session.saveTorrentMetadata(dialog.previewHashes(), gotBytes, rejected);
+            QTRY_COMPARE_WITH_TIMEOUT(failures, 1, 6000);
+            session.saveTorrentMetadata(dialog.previewHashes(), gotBytes, rejected);
+            QTRY_COMPARE_WITH_TIMEOUT(failures, 2, 6000);
+            QCOMPARE(successes, 0);
+            QCOMPARE(server.commandsFor(saveEndpoint), 3);
+            QCOMPARE(server.commandsFor("/api/v2/torrents/add"), 0);
             QSignalSpy submitted(&session, &Remote::RemoteSession::operationSucceeded);
             session.addTorrentUrls(dialog.links(), dialog.options());
             QTRY_COMPARE_WITH_TIMEOUT(submitted.count(), 1, 6000);
@@ -16446,6 +16553,7 @@ private slots:
             QCOMPARE(submitted.count(), 1);
             links->setPlainText(source + QStringLiteral("&changed=1"));
             QVERIFY(!tree->isEnabled());
+            QVERIFY(!save->isEnabled());
             QCOMPARE(tree->model()->rowCount(), 0);
             QVERIFY(dialog.options().filePriorities.isEmpty());
             dialog.reject();

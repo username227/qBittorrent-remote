@@ -83,6 +83,7 @@ private:
     void startLinkPreview();
     void pollLinkPreview(quint64 generation, QPointer<Remote::RemoteSession> session, const QString &source);
     void finishLinkPreview(const QString &message);
+    void savePreviewMetadata();
     void configurePathBrowsing();
     void browseMappedPath(RemoteFileSystemPathComboEdit *target, RemoteFileSystemPathComboEdit::BrowseMode mode);
     bool validateServerPath(RemoteFileSystemPathComboEdit *combo, QString *resolved, QString *error) const;
@@ -107,6 +108,8 @@ private:
     class QPushButton *m_fetchMetadata = nullptr;
     quint64 m_metadataGeneration = 0;
     bool m_metadataBusy = false;
+    bool m_metadataSaveBusy = false;
+    quint64 m_metadataSaveGeneration = 0;
     QStringList m_previewHashes;
     QString m_cachedFileHash;
     bool m_previewConnectionLost = false;

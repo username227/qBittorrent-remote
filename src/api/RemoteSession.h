@@ -156,6 +156,8 @@ public:
     void requestNetworkInterfaces(ArrayResult received, PreferencesError failed);
     void requestNetworkAddresses(const QString &iface, ArrayResult received, PreferencesError failed);
     using BytesResult = std::function<void(const QByteArray &)>;
+    void saveTorrentMetadata(const QStringList &previewHashes, BytesResult received,
+                             PreferencesError rejected, std::function<bool()> stillWanted = {});
     void createTorrentTask(const QMap<QString, QString> &params, PreferencesResult received, PreferencesError failed);
     void requestTorrentCreationStatus(const QString &taskId, ArrayResult received, PreferencesError failed);
     void downloadCreatedTorrent(const QString &taskId, BytesResult received, PreferencesError failed);
