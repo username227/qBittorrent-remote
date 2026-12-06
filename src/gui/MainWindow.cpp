@@ -3172,7 +3172,7 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
             // Validate untrusted torrent-relative paths before using them as
             // local filenames. Reject rather than silently rewrite collisions.
             const auto safeRelative = [](const QString &path) {
-                static const QRegularExpression invalid(QStringLiteral("[<>:\"|?*\\\\\\p{C}]"));
+                static const QRegularExpression invalid(QStringLiteral(R"([<>:"|?*\\\p{C}])"));
                 static const QRegularExpression device(QStringLiteral(
                     "^(?:CON|PRN|AUX|NUL|COM[0-9¹²³]|LPT[0-9¹²³])(?:\\.|$)"),
                     QRegularExpression::CaseInsensitiveOption);

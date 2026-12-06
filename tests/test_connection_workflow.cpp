@@ -17919,7 +17919,10 @@ private slots:
                 if (event.at(2).toBool()) ++success;
             }
             QCOMPARE(success, modern ? 2 : 0);
-            QCOMPARE(server.commandsFor("/api/v2/torrents/downloadFile"), modern ? 4 : 0);
+            for (int i = 0; i < 4; ++i)
+                QCOMPARE(server.commandsFor(QByteArray("/api/v2/torrents/downloadFile?hash=")
+                    + hash.toLatin1() + "&file=" + QByteArray::number(i)), modern ? 1 : 0);
+            if (!modern) QVERIFY(server.lastCommandEndpoint("/api/v2/torrents/downloadFile").isEmpty());
             QVERIFY(!QFileInfo::exists(bad) && !QFileInfo::exists(rejected));
             if (modern)
             {

@@ -2418,7 +2418,7 @@ void RemoteSession::pumpFileDownloads()
         m_activeDownloads.insert(reply, transfer);
         attachReplyTrust(reply);
 
-        const auto drain = [this, reply, transfer]() {
+        const auto drain = [this, reply, transfer](bool finishing) {
             if (!m_activeDownloads.contains(reply) || !transfer->failure.isEmpty()
                 || reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt() != 200
                 || reply->attribute(QNetworkRequest::RedirectionTargetAttribute).isValid())
@@ -2431,18 +2431,18 @@ void RemoteSession::pumpFileDownloads()
                     || transfer->output->write(bytes) != bytes.size())
                 {
                     transfer->failure = tr("Unexpected file size or local write failure.");
-                    reply->abort();
+                    if (!finishing) reply->abort();
                     return;
                 }
                 transfer->received += bytes.size();
             }
             emit fileDownloadProgress(transfer->file.batchId, transfer->file.destination, transfer->received, transfer->file.size);
         };
-        connect(reply, &QNetworkReply::readyRead, this, drain);
+        connect(reply, &QNetworkReply::readyRead, this, [drain]() { drain(false); });
         connect(reply, &QNetworkReply::finished, this, [this, reply, transfer, drain]() {
             if (!m_activeDownloads.contains(reply)) return;
             // Avoid a recursive abort while handling finished.
-            if (reply->error() == QNetworkReply::NoError) drain();
+            if (reply->error() == QNetworkReply::NoError) drain(true);
             if (!m_activeDownloads.contains(reply)) return;
             m_activeDownloads.remove(reply);
             QString error = transfer->failure;
