@@ -818,7 +818,11 @@ void RemoteAddTorrentDialog::savePreviewMetadata()
     const QString filename = picker.selectedFiles().first();
     m_metadataSaveBusy = true;
     refreshDefaultControls();
-    const auto wanted = [current, dialog]() { return current() && dialog->m_metadataSaveBusy; };
+    const auto saveGeneration = ++m_metadataSaveGeneration;
+    const auto activeSave = [dialog, saveGeneration]() {
+        return dialog && dialog->m_metadataSaveBusy && dialog->m_metadataSaveGeneration == saveGeneration;
+    };
+    const auto wanted = [current, activeSave]() { return current() && activeSave(); };
     const auto finish = [dialog](const QString &message) {
         dialog->m_metadataSaveBusy = false;
         dialog->m_ui->lblMetaLoading->setText(message.toHtmlEscaped());
@@ -834,8 +838,8 @@ void RemoteAddTorrentDialog::savePreviewMetadata()
     }, [wanted, finish](const QString &reason) {
         if (wanted()) finish(tr("Could not save torrent metadata: %1").arg(reason));
     }, wanted);
-    QTimer::singleShot(30000, this, [wanted, finish]() {
-        if (wanted()) finish(tr("Saving metadata timed out. Try retrieving metadata again."));
+    QTimer::singleShot(30000, this, [activeSave, finish]() {
+        if (activeSave()) finish(tr("Saving metadata timed out. Try retrieving metadata again."));
     });
 }
 
@@ -866,7 +870,7 @@ void RemoteAddTorrentDialog::startLinkPreview()
         if (m_sessionForServer && m_sessionForServer(m_server.id) == session.data())
             refreshDefaultControls();
     });
-    connect(session.data(), &Remote::RemoteSession::disconnected, this, [this, session, generation]() {
+    const auto lost = [this, session, generation]() {
         if (!m_sessionForServer || m_sessionForServer(m_server.id) != session.data()
             || (m_metadataGeneration != generation && m_metadataGeneration != generation + 1)) return;
         if (!m_metadataBusy && !m_ui->contentTreeView->prioritiesEditable()) return;
@@ -874,7 +878,9 @@ void RemoteAddTorrentDialog::startLinkPreview()
         m_previewConnectionLost = true;
         m_ui->lblMetaLoading->setText(tr("Server disconnected. Retrieve metadata again, or edit the link to continue without preview."));
         refreshDefaultControls();
-    });
+    };
+    connect(session.data(), &Remote::RemoteSession::disconnected, this, lost);
+    connect(session.data(), &Remote::RemoteSession::failed, this, lost);
     m_fetchMetadata->setText(tr("Cancel retrieval"));
     m_ui->progMetaLoading->setRange(0, 0);
     m_ui->progMetaLoading->show();

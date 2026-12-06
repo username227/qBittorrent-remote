@@ -109,6 +109,7 @@ private:
     quint64 m_metadataGeneration = 0;
     bool m_metadataBusy = false;
     bool m_metadataSaveBusy = false;
+    quint64 m_metadataSaveGeneration = 0;
     QStringList m_previewHashes;
     QString m_cachedFileHash;
     bool m_previewConnectionLost = false;
