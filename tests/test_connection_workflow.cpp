@@ -17959,6 +17959,31 @@ private slots:
                 QVERIFY(original.open(QIODevice::ReadOnly));
                 QCOMPARE(original.readAll(), QByteArray::fromHex("410042"));
                 original.close();
+
+                // Cancelling one batch must preserve the original file and
+                // allow unrelated transfers on the same session to finish.
+                finished.clear();
+                const auto cancelled = temp.filePath("cancelled.bin");
+                const auto independent = temp.filePath("independent.bin");
+                session.queueFileDownloads({{hash, 1, 5, exists, "cancel", true},
+                    {hash, 1, 5, cancelled, "cancel"}, {hash, 1, 5, independent, "independent"}});
+                session.cancelFileDownloads("cancel");
+                QTRY_COMPARE_WITH_TIMEOUT(finished.size(), 3, 6000);
+                int cancelledCount = 0, independentCount = 0;
+                for (const auto &event : finished)
+                {
+                    if (event.at(0).toString() == "cancel" && !event.at(2).toBool()) ++cancelledCount;
+                    if (event.at(0).toString() == "independent" && event.at(2).toBool()) ++independentCount;
+                }
+                QCOMPARE(cancelledCount, 2);
+                QCOMPARE(independentCount, 1);
+                QVERIFY(!QFileInfo::exists(cancelled));
+                QVERIFY(original.open(QIODevice::ReadOnly));
+                QCOMPARE(original.readAll(), QByteArray::fromHex("410042"));
+                original.close();
+                QFile other(independent);
+                QVERIFY(other.open(QIODevice::ReadOnly));
+                QCOMPARE(other.readAll(), QByteArray("other"));
             }
             QVERIFY(QDir(temp.path()).entryList({QStringLiteral(".qbt-remote-*")}, QDir::Files | QDir::Hidden).isEmpty());
         }
@@ -17982,6 +18007,8 @@ private slots:
             bool cancel = false;
             int opened = 0;
             int skippedPrompts = 0;
+            int replacementPrompts = 0;
+            int progressWindows = 0;
             int reports = 0;
             QString error;
         protected:
@@ -18010,9 +18037,22 @@ private slots:
                         static_cast<QDialog *>(picker)->accept();
                     });
                 }
+                else if (object->objectName() == QLatin1String("remoteFileTransferProgress"))
+                {
+                    ++progressWindows;
+                }
                 else if (auto *prompt = qobject_cast<QMessageBox *>(object))
                 {
-                    if (prompt->windowTitle() == QLatin1String("Save files locally"))
+                    if (prompt->windowTitle() == QLatin1String("Replace existing file?"))
+                    {
+                        ++replacementPrompts;
+                        QTimer::singleShot(0, prompt, [prompt]() {
+                            for (auto *button : prompt->buttons())
+                                if (button->text() == QLatin1String("Replace")) { button->click(); return; }
+                            prompt->reject();
+                        });
+                    }
+                    else if (prompt->windowTitle() == QLatin1String("Save files locally"))
                     {
                         if (prompt->standardButtons().testFlag(QMessageBox::Yes))
                         {
@@ -18195,6 +18235,22 @@ private slots:
             QCOMPARE(server.commandsFor(endpoint(2)), 0);
             QCOMPARE(server.prohibitedCapabilityRequests(), 0);
             QCOMPARE(server.contentEntries(hash), files);
+            QCOMPARE(choose.progressWindows, 3);
+
+            // Confirm overwrite through the actual native workflow.
+            tree->clearSelection();
+            one->setSelected(true);
+            choose.directory = false;
+            choose.destination = temp.filePath("single.bin");
+            { QFile existing(choose.destination); QVERIFY(existing.open(QIODevice::WriteOnly | QIODevice::Truncate));
+              QCOMPARE(existing.write("original"), qint64(8)); }
+            QVERIFY(menu(true, true));
+            QTRY_COMPARE_WITH_TIMEOUT(choose.reports, 4, 6000);
+            QCOMPARE(choose.replacementPrompts, 1);
+            QCOMPARE(choose.progressWindows, 4);
+            QVERIFY2(choose.error.isEmpty(), qPrintable(choose.error));
+            { QFile saved(choose.destination); QVERIFY(saved.open(QIODevice::ReadOnly));
+              QCOMPARE(saved.readAll(), QByteArray::fromHex("410042")); }
         }
     }
 

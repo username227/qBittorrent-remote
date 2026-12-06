@@ -57,6 +57,9 @@
 #include <QDateTime>
 #include <QCryptographicHash>
 #include <QDeadlineTimer>
+#include <QElapsedTimer>
+#include <QProgressBar>
+#include <QTreeWidget>
 #include <QSaveFile>
 #include <QUuid>
 #include <QStandardPaths>
@@ -3287,22 +3290,124 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
                 message->show();
             };
             if (jobs.isEmpty()) { report(0, issues); return; }
-            auto remaining = std::make_shared<qsizetype>(jobs.size());
-            auto saved = std::make_shared<int>(0);
-            auto errors = std::make_shared<QStringList>(issues);
-            auto subscription = std::make_shared<QMetaObject::Connection>();
-            *subscription = connect(origin, &Remote::RemoteSession::fileDownloadFinished, this,
-                [this, batch, remaining, saved, errors, subscription, report]
+            // Modeless per-batch transfer window. No dialog event loop or
+            // network request blocks the rest of the application.
+            auto *progress = new QDialog(this);
+            progress->setObjectName(QStringLiteral("remoteFileTransferProgress"));
+            progress->setWindowTitle(tr("Remote file retrieval — %1").arg(connection->profile.name));
+            auto *layout = new QVBoxLayout(progress);
+            auto *summary = new QLabel(progress);
+            summary->setTextFormat(Qt::PlainText);
+            layout->addWidget(summary);
+            auto *bar = new QProgressBar(progress);
+            bar->setRange(0, 1000);
+            bar->setFormat(QStringLiteral("%p%"));
+            layout->addWidget(bar);
+            auto *table = new QTreeWidget(progress);
+            table->setRootIsDecorated(false);
+            table->setHeaderLabels({tr("Destination"), tr("Received"), tr("Size"), tr("Status")});
+            table->setColumnWidth(0, 340);
+            layout->addWidget(table);
+            auto *cancel = new QPushButton(tr("Cancel transfers"), progress);
+            layout->addWidget(cancel, 0, Qt::AlignRight);
+            progress->resize(760, 360);
+
+            struct TransferRow
+            {
+                QTreeWidgetItem *item = nullptr;
+                qint64 size = 0;
+                qint64 received = 0;
+                bool done = false;
+            };
+            struct BatchProgress
+            {
+                QHash<QString, TransferRow> rows;
+                QElapsedTimer clock;
+                int saved = 0;
+                qsizetype remaining = 0;
+                QStringList errors;
+            };
+            auto state = std::make_shared<BatchProgress>();
+            state->remaining = jobs.size();
+            state->errors = issues;
+            for (const auto &job : jobs)
+            {
+                auto *item = new QTreeWidgetItem(table, {job.destination, BytePresentation::dataSize(0),
+                    BytePresentation::dataSize(job.size), tr("Queued")});
+                item->setToolTip(0, job.destination);
+                state->rows.insert(job.destination, {item, job.size, 0, false});
+            }
+            state->clock.start();
+            const auto refresh = [state, summary, bar]() {
+                double total = 0, received = 0, left = 0;
+                for (const auto &row : std::as_const(state->rows))
+                {
+                    total += static_cast<double>(row.size);
+                    received += static_cast<double>(row.received);
+                    if (!row.done) left += static_cast<double>(row.size - row.received);
+                }
+                const double seconds = state->clock.elapsed() / 1000.0;
+                const double speed = seconds > 0.0 ? received / seconds : 0.0;
+                QString eta = QStringLiteral("—");
+                if (speed > 0.0 && left / speed < 1.0e12)
+                {
+                    const qint64 remainingSeconds = static_cast<qint64>(std::ceil(left / speed));
+                    eta = tr("%1h %2m %3s").arg(remainingSeconds / 3600)
+                        .arg((remainingSeconds / 60) % 60).arg(remainingSeconds % 60);
+                }
+                bar->setValue(total > 0.0 ? static_cast<int>(1000.0 * received / total)
+                    : (state->remaining == 0 ? 1000 : 0));
+                summary->setText(tr("%1 / %2 • %3 saved, %4 pending • Average %5 • ETA %6")
+                    .arg(BytePresentation::format(received), BytePresentation::format(total))
+                    .arg(state->saved).arg(state->remaining)
+                    .arg(BytePresentation::format(speed, 1, true), eta));
+            };
+            auto *refreshTimer = new QTimer(progress);
+            refreshTimer->setInterval(500);
+            connect(refreshTimer, &QTimer::timeout, progress, refresh);
+            connect(cancel, &QPushButton::clicked, progress, &QDialog::reject);
+            connect(progress, &QDialog::rejected, origin, [origin, batch]() {
+                if (origin) origin->cancelFileDownloads(batch);
+            });
+            connect(origin, &Remote::RemoteSession::fileDownloadProgress, progress,
+                [state, batch](const QString &id, const QString &destination, qint64 received, qint64) {
+                    if (id != batch) return;
+                    auto it = state->rows.find(destination);
+                    if (it == state->rows.end() || it->done) return;
+                    it->received = qBound(qint64(0), received, it->size);
+                    it->item->setText(1, BytePresentation::dataSize(it->received));
+                    it->item->setText(3, tr("Downloading"));
+                });
+            connect(origin, &Remote::RemoteSession::fileDownloadFinished, progress,
+                [this, progress, state, batch, refresh, refreshTimer, report]
                 (const QString &id, const QString &destination, bool success, const QString &reason) {
                     if (id != batch) return;
-                    if (success) ++*saved;
-                    else errors->append(destination + QStringLiteral(": ") + reason);
-                    if (--*remaining == 0)
+                    auto it = state->rows.find(destination);
+                    if (it == state->rows.end() || it->done) return;
+                    it->done = true;
+                    if (success)
                     {
-                        QObject::disconnect(*subscription);
-                        QTimer::singleShot(0, this, [saved, errors, report]() { report(*saved, *errors); });
+                        ++state->saved;
+                        it->received = it->size;
+                        it->item->setText(1, BytePresentation::dataSize(it->size));
+                    }
+                    else state->errors.append(destination + QStringLiteral(": ") + reason);
+                    it->item->setText(3, success ? tr("Saved") : tr("Not saved"));
+                    it->item->setToolTip(3, reason);
+                    --state->remaining;
+                    refresh();
+                    if (state->remaining == 0)
+                    {
+                        refreshTimer->stop();
+                        progress->hide();
+                        progress->deleteLater();
+                        QTimer::singleShot(0, this, [state, report]() { report(state->saved, state->errors); });
                     }
                 });
+            connect(origin, &QObject::destroyed, progress, &QObject::deleteLater);
+            refresh();
+            refreshTimer->start();
+            progress->show();
             origin->queueFileDownloads(jobs);
         });
     connect(connection->pane, &ServerPane::filePriorityRequested,
