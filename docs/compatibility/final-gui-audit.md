@@ -1,4 +1,42 @@
-# Phase 3A.8 — Final GUI and dispatch audit, initial pass
+# Phase 3A — Compatibility acceptance and final GUI/dispatch audit
+
+## Acceptance checkpoint — 2026-12-05
+
+The maintainer accepted the representative live-testing scope and the supported server floor of **qBittorrent 4.1.0 (Web API v2)**. The reference and upper bound of the audited stable-release inventory is 5.3.1. This is acceptance of the current development checkpoint, not a beta release or a claim that every operation on every release has been live-tested. Older server support is not a recommendation to install obsolete software. Unknown, contradictory and incompatible API identities continue to receive the existing conservative treatment.
+
+### Evidence
+
+- The pinned inventory (`releases.lock.json`), action history/classification and release matrix cover 68 stable releases and 135 distinct historical actions, including all 67 adjacent release pairs at the action-inventory level.
+- The contract ledger and subsystem reviews retain source evidence, partial semantic reviews, unresolved backend/build differences and separate future-feature dispositions. Action presence does not prove identical semantics.
+- Functional CTest coverage includes release-specific capability decisions, historical request contracts, native controls, state readback, unsupported-command guards and mixed-server isolation using simulated authenticated endpoints. It does not certify real daemon behavior by itself.
+- The tested application baseline is [e6acb2f](https://github.com/username227/qBittorrent-remote/commit/e6acb2fde81b02eda00859e83f92881ec697b0d6), including PR #187. [Linux run 842](https://github.com/username227/qBittorrent-remote/actions/runs/47594133113) and [Windows run 748](https://github.com/username227/qBittorrent-remote/actions/runs/47594133093) passed on that master commit.
+
+### Representative actual-daemon testing
+
+| Daemon | Retained live evidence and scope |
+|---|---|
+| 4.1.0 | Isolated daemon; successful authenticated baseline and empty full sync recorded in the contract ledger. Live Add Torrent category selector and status-bar geometry defects led to PR #177. Targeted historical session accepted; complete per-operation readbacks not retained here. |
+| 4.3.9 | Isolated daemon; live tag membership, tracker editor sizing and RSS tiling defects led to PRs #181–183. Targeted historical session accepted; detailed per-operation and build records incomplete. |
+| 4.6.7 | Isolated daemon; incomplete-path rejection exposed HTTP 409 misclassification, fixed by PR #186. Historical target accepted; do not infer complete write/readback verification from the fix's simulated regression. |
+| 5.1.4 | Live filesystem browsing; add/edit/remove/copy HTTP sources; improved input widths (PR #187); add/edit tracker on a stopped dummy torrent; selected-tracker reannounce and tier editing correctly unavailable. |
+| 5.2.4 | Isolated daemon (reported API 2.15.1); login, synthetic torrent addition, multiple trackers, modern tracker URL editing, tier changes, selected reannounce control availability, start and tracker-error display, persisted comment and share-limit edits; newer share-limit mode correctly unavailable. No populated piece-data test; selected reannounce request acceptance was not separately captured. |
+| 5.3.0 | Existing live server; populated piece graphs user-confirmed, and large-collection tracker-error coloring defect fixed by PR #185. No blanket claim of all workflow readbacks. |
+| 5.3.1 | Existing live reference server; populated piece graphs user-confirmed. Earlier live sessions informed the comparison; detailed per-operation records incomplete. |
+
+The maintainer concluded targeted live testing on these seven versions. Exact Qt/libtorrent versions, full sanitized request captures, mixed-version live isolation and every negative case are not retained for all sessions. Retain these as evidence limitations, not automatically passing tests. No production identifiers, tracker passkeys, credentials or private paths belong in the published records.
+
+### Supported feature boundaries and follow-up
+
+- 4.x uses pause/resume, 5.x uses start/stop. Legacy and modern tracker-edit parameters differ; selected-tracker reannounce, tier editing, comment editing and piece availability are gated at their respective audited boundaries. Remote directory browsing starts at 5.0.0; web-seed writes at 5.1.0. Older and newer share-limit fields remain gated independently.
+- Support means practical use of implemented capabilities on recognized releases, not identical UI functionality across versions or automatic support of future releases. Web API v1 is out of scope. Keep persistent unsupported controls disabled with explanations and do not silently widen remote actions.
+- Raw piece-hash export and complete tag-set replacement remain explicit client gaps deferred by the maintainer to Phase 9.
+- The historical semantic/backend and fixture-fidelity gaps listed below remain open for Phase 9; this acceptance supersedes the earlier provisional floor but does not erase those evidence gaps. Repeat the expanded compatibility matrix, including actual-daemon mixed-version scenarios and release/build-dependent limitations, before beta.
+- Phase 4 is next: enhanced Add Torrent metadata retrieval and pre-download file selection. Each new feature must extend the existing evidence, capability routing, UI gating and CTest workflows.
+- Phase 10 release screenshots: create an on-demand disposable demonstration setup (not a maintained always-running server), with generated synthetic torrents/files, fictional metadata, isolated storage and a simple connection procedure. Capture only the real application window and inspect the output for sensitive information before publication.
+
+---
+
+## Historical checkpoint 3A.8 — initial GUI and dispatch audit
 
 Base: `0bf216f06d3c89bef91d9c6a2a82acfbe3b74b84` (checkpoint 7). This is an open audit, not phase acceptance. The approved provisional minimum is 4.1.0, the reference is 5.3.1, and neither the inventory nor simulated CTest implies comprehensive real-daemon certification.
 

@@ -2126,7 +2126,7 @@ private slots:
             if (version == "5.3.1")
                 QVERIFY2(caps.versionWarning().isEmpty(), qPrintable(version));
             else
-                QVERIFY2(caps.versionWarning().contains("provisional"), qPrintable(version));
+                QVERIFY2(caps.versionWarning().contains("Older server:"), qPrintable(version));
             QVERIFY(!caps.hasIncompatibleApiGeneration());
             const bool modern = version.startsWith("5.2.") || version.startsWith("5.3.");
             const bool newest = version.startsWith("5.3.");
@@ -4564,7 +4564,7 @@ private slots:
         }
     }
 
-    void incompatibleApiAndProvisionalLegacyWarning()
+    void incompatibleApiAndOlderServerWarning()
     {
         // Independent fixtures: a successful authenticated response does
         // not establish that a different API generation is usable.
@@ -4595,7 +4595,7 @@ private slots:
         QVERIFY(legacy.start() && reference.start());
         QTemporaryDir temp;
         QVERIFY(temp.isValid());
-        QSettings settings(temp.filePath("provisional-compatibility.ini"), QSettings::IniFormat);
+        QSettings settings(temp.filePath("older-server-compatibility.ini"), QSettings::IniFormat);
         DemoCredentialVault vault;
         MainWindow window(nullptr, &settings, &vault);
         window.show();
@@ -4603,22 +4603,22 @@ private slots:
         auto *tabs = window.findChild<QTabWidget *>("serverTabs");
         auto *pause = window.findChild<QAction *>("actionPauseSession");
         QVERIFY(tabs && pause);
-        QTRY_VERIFY_WITH_TIMEOUT(window.statusBar()->currentMessage().contains("compatibility is provisional"), 6000);
+        QTRY_VERIFY_WITH_TIMEOUT(window.statusBar()->currentMessage().contains("Older server:"), 6000);
         QTRY_VERIFY_WITH_TIMEOUT(legacy.syncRequests() > 0, 6000);
-        QVERIFY(tabs->tabToolTip(0).contains("compatibility is provisional"));
+        QVERIFY(tabs->tabToolTip(0).contains("Older server:"));
         QVERIFY(!pause->isEnabled() && !pause->toolTip().isEmpty());
 
         openConnectDialog(window, reference.url(), false, true, true, "Reference daemon");
         QTRY_VERIFY_WITH_TIMEOUT(window.statusBar()->currentMessage().contains("Connected to Reference daemon"), 6000);
         QTRY_VERIFY_WITH_TIMEOUT(reference.syncRequests() > 0, 6000);
-        QVERIFY(!window.statusBar()->currentMessage().contains("compatibility is provisional"));
-        QVERIFY(!tabs->tabToolTip(1).contains("compatibility is provisional"));
+        QVERIFY(!window.statusBar()->currentMessage().contains("Older server:"));
+        QVERIFY(!tabs->tabToolTip(1).contains("Older server:"));
         // Reference fixture has no session_state; the capability exists
         // but the persistent command is disabled with an explanation.
         QVERIFY(!pause->isEnabled());
         QVERIFY(pause->toolTip().contains("session pause state"));
         tabs->setCurrentIndex(0);
-        QTRY_VERIFY(window.statusBar()->currentMessage().contains("compatibility is provisional"));
+        QTRY_VERIFY(window.statusBar()->currentMessage().contains("Older server:"));
         QVERIFY(!pause->isEnabled() && pause->toolTip().contains("not supported"));
     }
 
