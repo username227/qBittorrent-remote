@@ -262,12 +262,11 @@ QString ServerCapabilities::versionWarning() const
         || status(Feature::PathFreeSpace) == Status::Unknown)
         return QCoreApplication::translate("ServerCapabilities",
             "Daemon and Web API versions disagree on some capabilities; affected operations are unavailable.");
-    // The pinned inventory is not live certification. Retain the target
-    // 4.1.0 floor without falsely implying that every older daemon has passed
-    // full integration testing. Acceptance of a tested floor is separate.
+    // The supported 4.1.0 floor is accepted. Pinned source and functional
+    // coverage do not imply that every release has been tested on a real daemon.
     if (m_daemon < QVersionNumber(5, 3, 1))
         return QCoreApplication::translate("ServerCapabilities",
-            "Older server: compatibility is provisional pending full daemon verification. "
+            "Older server: available features depend on its version and build. Not every release has been live-tested. "
             "Keep the server updated for security.");
     return {};
 }

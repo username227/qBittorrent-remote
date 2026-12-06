@@ -3,10 +3,17 @@
 An independent, cross-platform Qt 6 desktop application for controlling
 remote qBittorrent instances through their Web API.
 
-**Current status:** early remote-connection foundation. Saved server profiles,
-real Web API cookie authentication, qBittorrent/version verification and
-disconnect are available. Torrent synchronization and management are not yet
-implemented. No local torrent engine or libtorrent dependency.
+**Current status:** pre-beta development. Native remote torrent synchronization,
+management and independent concurrent server sessions are implemented. No local
+torrent engine or libtorrent dependency.
+
+**Server compatibility:** qBittorrent 4.1.0 through 5.3.1 (audited stable releases,
+Web API v2), with available features determined independently for each server.
+Older versions lack some newer operations; support is not a recommendation to
+run obsolete daemons. Representative real-daemon tests, source evidence and
+functional CTest coverage are recorded in the [Phase 3A compatibility record](docs/compatibility/final-gui-audit.md).
+Not every release or workflow has been live-tested. Unknown future versions and
+inconsistent API identities remain conservatively handled.
 
 ## Build and test
 
@@ -97,8 +104,8 @@ layouts (attribution in `src/gui/upstream/README.md`). The torrent list,
 filter models and central content remain independent Qt Widgets; the local
 torrent engine is never imported.
 
-Only working interface actions are enabled. Torrent-mutating controls and
-filtering remain disabled until remote synchronization and management exist.
+Only available interface actions are enabled. Remote controls use the selected
+server's authenticated session, observed state and version-specific capabilities.
 
 ## Connect to a server (foundation)
 
@@ -150,10 +157,8 @@ change or removal.
 HTTP itself is not encrypted unless protected by a separate trusted tunnel
 (such as an existing VPN).
 
-This initial milestone exposes **one selected visible connection**.
-Unrestricted multiple concurrent sessions with dynamic tabs are the next
-development stage, not a hardcoded architectural server limit. No fake
-torrents, server tabs or welcome screen have been added.
+Multiple concurrent sessions are supported, with independent state and dynamic
+server tabs when multiple instances are active.
 
 CTest includes a disposable local simulated qBittorrent Web API server
 to exercise real login, server/version verification, authentication
@@ -167,12 +172,9 @@ A credential-storage CTest workflow exercises remembering, reuse, opting
 out and passwordless login through the actual application UI using a
 disposable fake vault; it never modifies your personal keyring.
 
-**Future multiple-instance behavior:** saved profiles and active sessions are
-distinct; there is no arbitrary connection limit. When remote connectivity
-exists, zero active connections will show a connection screen, one active
-connection will use the regular interface without server tabs, and two or more
-active connections will show dynamic tabs. No premature welcome screen or
-placeholder server tabs are included in this GUI milestone.
+**Multiple instances:** saved profiles and active sessions are distinct.
+One active server uses the regular interface without a server tab strip; two
+or more active sessions use dynamic tabs. There is no arbitrary connection limit.
 
 **Planned startup behavior (not implemented):** Profiles will have an
 independent **Connect automatically** option. On launch, connect to those
@@ -195,7 +197,7 @@ Our code is built independently; individual upstream GUI resources are
 selectively imported and attributed, without merging the complete upstream
 application.
 
-- `src/api/`: remote server URL and (future) Web API client.
+- `src/api/`: remote Web API client, sessions and capability policy.
 - `src/gui/`: native Qt Widgets interface.
 - `tests/`: functional application tests registered through CTest.
 
