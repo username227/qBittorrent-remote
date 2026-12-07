@@ -186,6 +186,8 @@ public:
                     PreferencesResult received, PreferencesError failed);
     void changeRss(const QString &action, const QMap<QString, QString> &params,
                    std::function<void()> accepted, PreferencesError failed);
+    void exportRssRules(BytesResult received, PreferencesError failed);
+    void importRssRules(const QByteArray &contents, std::function<void()> accepted, PreferencesError failed);
     // Session-wide operations affect only this authenticated NAS connection.
     void setAlternativeSpeedLimitsEnabled(bool enabled);
     void setSessionPaused(bool paused);
