@@ -3,7 +3,6 @@
 #include "app/SingleInstance.h"
 #include "app/Diagnostics.h"
 #include "gui/GuiDiagnostics.h"
-#include <QSysInfo>
 #include "RemoteBuildVersion.h"
 
 #include <QApplication>

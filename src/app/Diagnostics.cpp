@@ -13,7 +13,6 @@ namespace
 QMutex mutex;
 QString path;
 constexpr qint64 maxBytes = 2 * 1024 * 1024;
-constexpr int backups = 2;
 }
 
 namespace Diagnostics

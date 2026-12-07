@@ -6,6 +6,7 @@
 #include <QDialog>
 #include <QEvent>
 #include <QWidget>
+#include <QTabWidget>
 #include <chrono>
 
 namespace
@@ -53,11 +54,21 @@ GuiDiagnostics::~GuiDiagnostics()
 void GuiDiagnostics::tick()
 {
     m_lastBeat.store(nowMs(), std::memory_order_relaxed);
-    const QString state = QStringLiteral("active=%1 focus=%2 modal=%3 popup=%4 mouseGrab=%5 keyboardGrab=%6 appState=%7")
+    QString serverPane = QStringLiteral("none");
+    for (const auto *window : QApplication::topLevelWidgets())
+    {
+        if (const auto *tabs = window->findChild<QTabWidget *>(QStringLiteral("serverTabs")))
+        {
+            serverPane = QStringLiteral("%1/%2:%3").arg(tabs->currentIndex()).arg(tabs->count())
+                .arg(widgetState(tabs->currentWidget()));
+            break;
+        }
+    }
+    const QString state = QStringLiteral("active=%1 focus=%2 modal=%3 popup=%4 mouseGrab=%5 keyboardGrab=%6 appState=%7 serverPane=%8")
         .arg(widgetState(QApplication::activeWindow()), widgetState(QApplication::focusWidget()),
              widgetState(QApplication::activeModalWidget()), widgetState(QApplication::activePopupWidget()),
              widgetState(QWidget::mouseGrabber()), widgetState(QWidget::keyboardGrabber()))
-        .arg(static_cast<int>(QApplication::applicationState()));
+        .arg(static_cast<int>(QApplication::applicationState())).arg(serverPane);
     if (state != m_lastState || ++m_ticks >= 30)
     {
         Diagnostics::record(QStringLiteral("gui.heartbeat %1 clicks=%2 keys=%3")

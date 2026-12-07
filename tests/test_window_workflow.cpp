@@ -1,5 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "gui/MainWindow.h"
+#include "gui/GuiDiagnostics.h"
+#include "app/Diagnostics.h"
+#include <QFile>
+#include <QScopeGuard>
 
 #include <QAction>
 #include <QIcon>
@@ -48,9 +52,22 @@ class WindowWorkflowTest final : public QObject
 private slots:
     void opensAndExitsThroughTheMenu()
     {
+        QTemporaryDir logs;
+        QVERIFY(logs.isValid());
+        QVERIFY(Diagnostics::start(logs.path()));
+        const auto stopLogging = qScopeGuard([] { Diagnostics::stop(); });
+        GuiDiagnostics monitor;
         MainWindow window;
         window.show();
         QTRY_VERIFY(window.isVisible());
+
+        // The visible application continues to dispatch heartbeat events.
+        const auto trace = [&logs]() {
+            QFile file(logs.filePath(QStringLiteral("diagnostics.log")));
+            return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray{};
+        };
+        QTRY_VERIFY_WITH_TIMEOUT(trace().contains("gui.heartbeat")
+            && trace().contains("serverPane=0/"), 4000);
 
         QAction *exit = menuAction(window, QStringLiteral("File"), QStringLiteral("Exit"));
         QVERIFY2(exit && exit->isEnabled(), "File > Exit must be available.");
