@@ -324,11 +324,6 @@ RemoteRssWidget::RemoteRssWidget(Remote::RemoteSession *session, QWidget *parent
         dialog.exec();
         if (m_session && m_session->isConnected()) reload();
     });
-    m_articleFilter = new QLineEdit(reader);
-    m_articleFilter->setObjectName(QStringLiteral("rssArticleFilter"));
-    m_articleFilter->setPlaceholderText(tr("Filter feed items..."));
-    m_articleFilter->setClearButtonEnabled(true);
-    readerLayout->addWidget(m_articleFilter);
     auto *split = new QSplitter(reader);
     m_split = split;
     m_feeds = new QTreeWidget(split);
@@ -375,16 +370,6 @@ RemoteRssWidget::RemoteRssWidget(Remote::RemoteSession *session, QWidget *parent
     m_download = button(articleTools, tr("Download torrent..."), "rssDownload", [this] { downloadArticle(); });
     articleTools->addStretch();
     connect(m_feeds, &QTreeWidget::currentItemChanged, this, [this] { showArticles(); });
-    connect(m_articleFilter, &QLineEdit::textChanged, this, [this] {
-        for (int i = 0; i < m_articles->topLevelItemCount(); ++i)
-        {
-            auto *item = m_articles->topLevelItem(i);
-            item->setHidden(!item->text(0).contains(m_articleFilter->text(), Qt::CaseInsensitive));
-        }
-        if (m_articles->currentItem() && m_articles->currentItem()->isHidden())
-            m_articles->setCurrentItem(nullptr);
-        showArticle();
-    });
     connect(m_articles, &QTreeWidget::currentItemChanged, this, [this] {
         showArticle();
         const auto a = selectedArticle();
@@ -652,7 +637,7 @@ void RemoteRssWidget::showArticles()
             row->setToolTip(0, stringValue(article, "title"));
             row->setData(0, PathRole, it.key());
             row->setData(0, ArticleRole, article);
-            row->setHidden(!row->text(0).contains(m_articleFilter->text(), Qt::CaseInsensitive));
+            row->setHidden(!row->text(0).contains(m_articleFilter, Qt::CaseInsensitive));
             if (!row->isHidden() && !previous.isEmpty() && it.key() == oldPath
                 && stringValue(previous, "id") == stringValue(article, "id"))
                 m_articles->setCurrentItem(row);
@@ -669,6 +654,24 @@ void RemoteRssWidget::showArticles()
     m_articles->verticalScrollBar()->setValue(scroll);
     showArticle();
 }
+void RemoteRssWidget::setArticleFilter(const QString &text)
+{
+    if (m_articleFilter == text) return;
+    m_articleFilter = text;
+    const QSignalBlocker blocker(m_articles);
+    for (int i = 0; i < m_articles->topLevelItemCount(); ++i)
+    {
+        auto *item = m_articles->topLevelItem(i);
+        item->setHidden(!item->text(0).contains(m_articleFilter, Qt::CaseInsensitive));
+    }
+    if (m_articles->currentItem() && m_articles->currentItem()->isHidden())
+    {
+        m_articles->clearSelection();
+        m_articles->setCurrentItem(nullptr);
+    }
+    showArticle();
+}
+
 void RemoteRssWidget::setLoadExternalImages(bool enabled)
 {
     if (m_loadExternalImages == enabled) return;

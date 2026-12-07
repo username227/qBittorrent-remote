@@ -826,7 +826,10 @@ void MainWindow::setupMainArea()
     connect(m_searchEdit, &QLineEdit::textChanged, this,
             [this](const QString &text) {
                 if (auto *pane = activePane())
-                    pane->setSearchTerm(text);
+                {
+                    if (pane->isRssSelected()) pane->setRssSearchTerm(text);
+                    else if (pane->isTransfersSelected()) pane->setSearchTerm(text);
+                }
             });
     connect(m_searchBy, &QComboBox::currentIndexChanged, this,
             [this](int index) {
@@ -2710,17 +2713,19 @@ void MainWindow::updateActiveUi()
     const auto connection = activeConnection();
     auto *pane = activePane();
 
-    // Tab switches must not overwrite another server's search filter.
+    // Separate filters for each server and section; switching sections must
+    // not change the other section's filter or the torrent filter column.
+    const bool ready = connection && connection->connected;
+    const bool transfers = ready && pane && pane->isTransfersSelected();
+    const bool rss = pane && pane->isRssSelected();
     {
         QSignalBlocker searchBlocker(m_searchEdit);
         QSignalBlocker fieldBlocker(m_searchBy);
-        m_searchEdit->setText(pane ? pane->searchTerm() : QString());
+        m_searchEdit->setText(pane ? (rss ? pane->rssSearchTerm() : pane->searchTerm()) : QString());
+        m_searchEdit->setPlaceholderText(rss ? tr("Filter feed items...") : tr("Filter torrents..."));
         m_searchBy->setCurrentIndex(pane ? pane->searchColumn() : 0);
     }
-
-    const bool ready = connection && connection->connected;
-    const bool transfers = ready && pane && pane->isTransfersSelected();
-    m_searchEdit->setEnabled(transfers);
+    m_searchEdit->setEnabled(transfers || (ready && rss));
     m_searchBy->setEnabled(transfers);
     m_disconnectAction->setEnabled(connection && connection->session);
     m_reconnectAction->setEnabled(connection && !connection->session);

@@ -626,6 +626,7 @@ void ServerPane::setRssAvailable(Remote::RemoteSession *session, bool visible)
     {
         m_rssWidget = new RemoteRssWidget(session, m_sectionTabs);
         m_rssWidget->setLoadExternalImages(m_rssLoadExternalImages);
+        m_rssWidget->setArticleFilter(m_rssSearch);
         if (m_layoutSettings && !m_layoutPrefix.isEmpty())
             m_rssWidget->restoreLayout(*m_layoutSettings, m_layoutPrefix);
         const int index = m_logWidget ? m_sectionTabs->indexOf(m_logWidget) : m_sectionTabs->count();
@@ -710,6 +711,12 @@ void ServerPane::showRss()
 {
     if (m_rssWidget && m_sectionTabs->isTabVisible(m_sectionTabs->indexOf(m_rssWidget)))
         m_sectionTabs->setCurrentWidget(m_rssWidget);
+}
+
+void ServerPane::setRssSearchTerm(const QString &text)
+{
+    m_rssSearch = text;
+    if (m_rssWidget) m_rssWidget->setArticleFilter(text);
 }
 
 bool ServerPane::isRssSelected() const

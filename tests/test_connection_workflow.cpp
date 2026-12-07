@@ -7547,9 +7547,10 @@ private slots:
             QCOMPARE(feeds->topLevelItem(0)->childCount(), 1);
             QCOMPARE(feeds->topLevelItem(0)->child(0)->text(0), QStringLiteral("News (1)"));
             QCOMPARE(articles->topLevelItemCount(), 1);
-            auto *filter = dlg->findChild<QLineEdit *>("rssArticleFilter");
+            auto *filter = window.findChild<QLineEdit *>("torrentSearch");
             auto *interval = dlg->findChild<QPushButton *>("rssRefreshInterval");
-            QVERIFY(filter && interval);
+            QVERIFY(filter && interval && filter->isEnabled());
+            QCOMPARE(filter->placeholderText(), QStringLiteral("Filter feed items..."));
             feeds->setCurrentItem(feeds->topLevelItem(0)->child(0));
             QVERIFY(!interval->isEnabled());
             filter->setText(QStringLiteral("no match"));
@@ -7639,6 +7640,16 @@ private slots:
             QTRY_VERIFY_WITH_TIMEOUT(add->isEnabled(), 6000);
         });
         QPointer<QWidget> legacyReader = tabs->currentWidget()->findChild<QWidget *>("remoteRssWidget");
+        auto *toolbarFilter = window.findChild<QLineEdit *>("torrentSearch");
+        QVERIFY(toolbarFilter && toolbarFilter->isEnabled());
+        toolbarFilter->setText(QStringLiteral("legacy article filter"));
+        auto *legacySections = tabs->currentWidget()->findChild<QTabWidget *>("serverSectionTabs");
+        QVERIFY(legacySections);
+        legacySections->setCurrentIndex(0);
+        QCOMPARE(toolbarFilter->text(), QString());
+        toolbarFilter->setText(QStringLiteral("legacy torrent filter"));
+        legacySections->setCurrentIndex(1);
+        QCOMPARE(toolbarFilter->text(), QStringLiteral("legacy article filter"));
         tabs->setCurrentIndex(1);
         withReader([&](QWidget *dlg) {
             auto *feeds = dlg->findChild<QTreeWidget *>("rssFeeds");
@@ -7647,6 +7658,8 @@ private slots:
             QCOMPARE(feeds->topLevelItem(0)->childCount(), 1);
             QCOMPARE(feeds->topLevelItem(0)->child(0)->text(0), QStringLiteral("Other"));
             QCOMPARE(rules->count(), 0);
+            QVERIFY(toolbarFilter->isEnabled());
+            QCOMPARE(toolbarFilter->text(), QString());
             auto *interval = dlg->findChild<QPushButton *>("rssRefreshInterval");
             auto *add = dlg->findChild<QPushButton *>("rssAddFeed");
             QVERIFY(interval && add);
@@ -7671,6 +7684,8 @@ private slots:
         auto *sections = tabs->currentWidget()->findChild<QTabWidget *>("serverSectionTabs");
         QVERIFY(sections && legacyReader && sections->currentWidget() == legacyReader.data());
         QCOMPARE(legacyReader->findChild<QTabWidget *>("rssTabs")->currentIndex(), 0);
+        QCOMPARE(toolbarFilter->text(), QStringLiteral("legacy article filter"));
+        toolbarFilter->clear();
         action->trigger();
         QVERIFY(!action->isChecked());
         QCOMPARE(sections->currentIndex(), 0);

@@ -62,6 +62,8 @@ public:
     void setSpeedGraphsEnabled(bool enabled);
     void showRss();
     bool isRssSelected() const;
+    QString rssSearchTerm() const { return m_rssSearch; }
+    void setRssSearchTerm(const QString &text);
     bool isTransfersSelected() const;
     void setLogAvailable(Remote::RemoteSession *session, bool visible, int types);
     void showLog();
@@ -157,6 +159,7 @@ private:
     void updateSectionTabVisibility();
     void addSectionCloseButton(QWidget *page, const QString &name, bool rss);
     bool m_rssLoadExternalImages = false;
+    QString m_rssSearch;
     FilterSidebar *m_sidebar = nullptr;
     QTableView *m_table = nullptr;
     TorrentModel *m_model = nullptr;

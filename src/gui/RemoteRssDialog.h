@@ -7,7 +7,6 @@
 #include <functional>
 
 class QLabel;
-class QLineEdit;
 class QTreeWidget;
 class QTreeWidgetItem;
 class QListWidget;
@@ -26,6 +25,7 @@ public:
     explicit RemoteRssWidget(Remote::RemoteSession *session, QWidget *parent = nullptr,
                              bool rulesFirst = false);
     void setLoadExternalImages(bool enabled);
+    void setArticleFilter(const QString &text);
     void saveLayout(QSettings &settings, const QString &prefix) const;
     void restoreLayout(QSettings &settings, const QString &prefix);
 protected:
@@ -77,7 +77,7 @@ private:
     QPlainTextEdit *m_ruleSummary = nullptr;
     QPushButton *m_reload = nullptr, *m_addFeed = nullptr, *m_addFolder = nullptr;
     QPushButton *m_editFeed = nullptr, *m_interval = nullptr, *m_move = nullptr, *m_remove = nullptr;
-    QLineEdit *m_articleFilter = nullptr;
+    QString m_articleFilter;
     QPushButton *m_refresh = nullptr, *m_markItem = nullptr, *m_markArticle = nullptr, *m_download = nullptr;
     QPushButton *m_newRule = nullptr, *m_editRule = nullptr, *m_renameRule = nullptr;
     QPushButton *m_removeRule = nullptr, *m_match = nullptr;
