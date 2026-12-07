@@ -1006,6 +1006,9 @@ void MainWindow::setupActions()
         refreshWindowTitle();
     });
     m_ui->menuView->addSeparator();
+    m_fileTransferMenu = m_ui->menuView->addMenu(tr("File Transfers"));
+    m_fileTransferMenu->setObjectName(QStringLiteral("remoteFileTransfersMenu"));
+    m_fileTransferMenu->setEnabled(false);
     m_rssAction = m_ui->menuView->addAction(tr("RSS Reader"));
     m_rssAction->setObjectName(QStringLiteral("actionRemoteRSS"));
     m_rssAction->setCheckable(true);
@@ -3341,9 +3344,41 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
             table->setHeaderLabels({tr("Destination"), tr("Received"), tr("Size"), tr("Status")});
             table->setColumnWidth(0, 340);
             layout->addWidget(table);
+            auto *buttons = new QHBoxLayout;
+            auto *background = new QPushButton(tr("Run in Background"), progress);
+            background->setObjectName(QStringLiteral("remoteFileTransferBackground"));
+            background->setToolTip(tr("Hide this window and continue downloading. Reopen it from View > File Transfers."));
             auto *cancel = new QPushButton(tr("Cancel transfers"), progress);
-            layout->addWidget(cancel, 0, Qt::AlignRight);
+            buttons->addStretch();
+            buttons->addWidget(background);
+            buttons->addWidget(cancel);
+            layout->addLayout(buttons);
             progress->resize(760, 360);
+
+            // Track each live batch independently of the selected server tab.
+            // Hiding a progress window must not reject it or cancel its jobs.
+            QString serverLabel = connection->profile.name;
+            serverLabel.replace(QLatin1Char('&'), QStringLiteral("&&"));
+            auto *reopen = m_fileTransferMenu->addAction(
+                tr("%1 — Transfer %2 (%3 file(s))")
+                    .arg(serverLabel).arg(++m_nextFileTransferBatch).arg(jobs.size()));
+            reopen->setObjectName(QStringLiteral("remoteFileTransferReopen"));
+            m_fileTransferMenu->setEnabled(true);
+            connect(background, &QPushButton::clicked, progress, &QWidget::hide);
+            connect(reopen, &QAction::triggered, progress, [progress]() {
+                if (progress->isMinimized()) progress->showNormal();
+                else progress->show();
+                progress->raise();
+                progress->activateWindow();
+            });
+            const auto removeTransferAction = [menu = QPointer<QMenu>(m_fileTransferMenu),
+                                                action = QPointer<QAction>(reopen)]() {
+                if (!menu || !action) return;
+                menu->removeAction(action.data());
+                action->deleteLater();
+                menu->setEnabled(!menu->actions().isEmpty());
+            };
+            connect(progress, &QObject::destroyed, m_fileTransferMenu, removeTransferAction);
 
             struct TransferRow
             {
@@ -3412,7 +3447,7 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
                     it->item->setText(3, tr("Downloading"));
                 });
             connect(origin, &Remote::RemoteSession::fileDownloadFinished, progress,
-                [this, progress, state, batch, refresh, refreshTimer, report]
+                [this, progress, state, batch, refresh, refreshTimer, report, removeTransferAction]
                 (const QString &id, const QString &destination, bool success, const QString &reason) {
                     if (id != batch) return;
                     auto it = state->rows.find(destination);
@@ -3432,6 +3467,7 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
                     if (state->remaining == 0)
                     {
                         refreshTimer->stop();
+                        removeTransferAction();
                         progress->hide();
                         progress->deleteLater();
                         QTimer::singleShot(0, this, [state, report]() { report(state->saved, state->errors); });

@@ -1412,7 +1412,16 @@ public:
                         result += cookieHeader;
                         result += "Connection: close\r\n\r\n";
                         result += response;
-                        if (m_preferencesDemo && (path == "/api/v2/app/preferences"
+                        if (path.startsWith("/api/v2/torrents/downloadFile?"))
+                        {
+                            // Keep the transfer in flight long enough for
+                            // the native background/reopen workflow.
+                            QTimer::singleShot(300, socket, [socket, result]() {
+                                socket->write(result);
+                                socket->disconnectFromHost();
+                            });
+                        }
+                        else if (m_preferencesDemo && (path == "/api/v2/app/preferences"
                                 || path == "/api/v2/app/setPreferences"))
                         {
                             // A delayed response lets GUI tests observe the
@@ -18228,8 +18237,26 @@ private slots:
             // Save one file with a user-selected local filename.
             choose.cancel = false;
             choose.destination = temp.filePath("single.bin");
+            auto *transfers = window.findChild<QMenu *>("remoteFileTransfersMenu");
+            QVERIFY(transfers && !transfers->isEnabled());
             QVERIFY(menu(true, true));
+            auto *progress = window.findChild<QDialog *>("remoteFileTransferProgress");
+            QVERIFY(progress && progress->isVisible());
+            auto *background = progress->findChild<QPushButton *>("remoteFileTransferBackground");
+            QVERIFY(background && transfers->isEnabled());
+            QCOMPARE(transfers->actions().size(), 1);
+            auto *reopen = transfers->actions().first();
+            background->click();
+            QVERIFY(!progress->isVisible());
+            QVERIFY(transfers->isEnabled());
+            reopen->trigger();
+            QVERIFY(progress->isVisible());
+            background->click();
+            QVERIFY(!progress->isVisible());
+            // Completion while hidden still produces its report and clears
+            // the menu entry, without starting a second download.
             QTRY_COMPARE_WITH_TIMEOUT(choose.reports, 1, 6000);
+            QVERIFY(transfers->actions().isEmpty() && !transfers->isEnabled());
             QVERIFY2(choose.error.isEmpty(), qPrintable(choose.error));
             QCOMPARE(choose.opened, 2);
             { QFile saved(choose.destination); QVERIFY(saved.open(QIODevice::ReadOnly));
@@ -18277,7 +18304,7 @@ private slots:
             QCOMPARE(server.commandsFor(endpoint(2)), 0);
             QCOMPARE(server.prohibitedCapabilityRequests(), 0);
             QCOMPARE(server.contentEntries(hash), files);
-            QCOMPARE(choose.progressWindows, 3);
+            QCOMPARE(choose.progressWindows, 4); // includes reopening the first batch
 
             // Confirm overwrite through the actual native workflow.
             tree->clearSelection();
@@ -18289,7 +18316,7 @@ private slots:
             QVERIFY(menu(true, true));
             QTRY_COMPARE_WITH_TIMEOUT(choose.reports, 4, 6000);
             QCOMPARE(choose.replacementPrompts, 1);
-            QCOMPARE(choose.progressWindows, 4);
+            QCOMPARE(choose.progressWindows, 5);
             QVERIFY2(choose.error.isEmpty(), qPrintable(choose.error));
             { QFile saved(choose.destination); QVERIFY(saved.open(QIODevice::ReadOnly));
               QCOMPARE(saved.readAll(), QByteArray::fromHex("410042")); }
