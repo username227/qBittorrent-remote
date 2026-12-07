@@ -18021,6 +18021,9 @@ private slots:
             QString destination;
             bool directory = false;
             bool cancel = false;
+            bool skipExisting = false;
+            bool errorDialogResizable = false;
+            QString reportedDetails;
             int opened = 0;
             int skippedPrompts = 0;
             int replacementPrompts = 0;
@@ -18057,14 +18060,37 @@ private slots:
                 {
                     ++progressWindows;
                 }
+                else if (object->objectName() == QLatin1String("remoteFileRetrievalErrors"))
+                {
+                    ++reports;
+                    auto *dialog = qobject_cast<QDialog *>(object);
+                    if (!dialog) { error = "Expected a resizable error dialog."; return false; }
+                    QTimer::singleShot(0, dialog, [this, dialog]() {
+                        auto *details = dialog->findChild<QPlainTextEdit *>("remoteFileRetrievalErrorDetails");
+                        if (details)
+                        {
+                            reportedDetails = details->toPlainText();
+                            const QSize before = dialog->size();
+                            const QSize detailsBefore = details->size();
+                            dialog->resize(before + QSize(80, 60));
+                            errorDialogResizable = dialog->isSizeGripEnabled()
+                                && details->isReadOnly() && dialog->width() > before.width()
+                                && dialog->height() > before.height()
+                                && details->width() > detailsBefore.width()
+                                && details->height() > detailsBefore.height();
+                        }
+                        dialog->accept();
+                    });
+                }
                 else if (auto *prompt = qobject_cast<QMessageBox *>(object))
                 {
                     if (prompt->windowTitle() == QLatin1String("Replace existing file?"))
                     {
                         ++replacementPrompts;
-                        QTimer::singleShot(0, prompt, [prompt]() {
+                        QTimer::singleShot(0, prompt, [this, prompt]() {
+                            const auto choice = skipExisting ? QStringLiteral("Skip All") : QStringLiteral("Replace");
                             for (auto *button : prompt->buttons())
-                                if (button->text() == QLatin1String("Replace")) { button->click(); return; }
+                                if (button->text() == choice) { button->click(); return; }
                             prompt->reject();
                         });
                     }
@@ -18267,6 +18293,24 @@ private slots:
             QVERIFY2(choose.error.isEmpty(), qPrintable(choose.error));
             { QFile saved(choose.destination); QVERIFY(saved.open(QIODevice::ReadOnly));
               QCOMPARE(saved.readAll(), QByteArray::fromHex("410042")); }
+
+            // Existing files skipped from the native workflow must produce
+            // a selectable report whose details grow with its window.
+            tree->clearSelection();
+            one->setSelected(true);
+            two->setSelected(true);
+            choose.directory = true;
+            choose.skipExisting = true;
+            choose.destination = temp.filePath("multiple");
+            const auto requestsBefore = server.commandsFor(endpoint(0)) + server.commandsFor(endpoint(1));
+            QVERIFY(menu(true, true));
+            QTRY_COMPARE_WITH_TIMEOUT(choose.reports, 5, 6000);
+            QTRY_VERIFY_WITH_TIMEOUT(choose.errorDialogResizable, 3000);
+            QVERIFY(choose.reportedDetails.contains("existing file skipped"));
+            QVERIFY(choose.reportedDetails.contains("Album/Disc/track.bin"));
+            QVERIFY(choose.reportedDetails.contains("Album/Bonus/track.bin"));
+            QCOMPARE(server.commandsFor(endpoint(0)) + server.commandsFor(endpoint(1)), requestsBefore);
+            QVERIFY(verifyFiles(choose.destination));
         }
     }
 

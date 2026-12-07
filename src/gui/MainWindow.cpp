@@ -60,6 +60,7 @@
 #include <QDeadlineTimer>
 #include <QElapsedTimer>
 #include <QProgressBar>
+#include <QPlainTextEdit>
 #include <QTreeWidget>
 #include <QSaveFile>
 #include <QUuid>
@@ -3286,12 +3287,39 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
             }
             if (!valid()) return;
             const auto report = [this, serverName = connection->profile.name](int saved, const QStringList &errors) {
-                auto *message = new QMessageBox(errors.isEmpty() ? QMessageBox::Information : QMessageBox::Warning,
-                    tr("Remote file retrieval"), tr("%1: %2 file(s) saved; %3 not saved.")
-                        .arg(serverName).arg(saved).arg(errors.size()), QMessageBox::Ok, this);
-                message->setTextFormat(Qt::PlainText);
-                if (!errors.isEmpty()) message->setDetailedText(errors.join(QLatin1Char('\n')));
+                const QString summary = tr("%1: %2 file(s) saved; %3 not saved.")
+                    .arg(serverName).arg(saved).arg(errors.size());
+                if (errors.isEmpty())
+                {
+                    auto *message = new QMessageBox(QMessageBox::Information,
+                        tr("Remote file retrieval"), summary, QMessageBox::Ok, this);
+                    message->setTextFormat(Qt::PlainText);
+                    message->setAttribute(Qt::WA_DeleteOnClose);
+                    message->show();
+                    return;
+                }
+                // QMessageBox uses a fixed-size layout. Use a normal
+                // modeless dialog so long paths and diagnostics can expand.
+                auto *message = new QDialog(this);
+                message->setObjectName(QStringLiteral("remoteFileRetrievalErrors"));
+                message->setWindowTitle(tr("Remote file retrieval"));
                 message->setAttribute(Qt::WA_DeleteOnClose);
+                message->setSizeGripEnabled(true);
+                auto *layout = new QVBoxLayout(message);
+                auto *heading = new QLabel(summary, message);
+                heading->setTextFormat(Qt::PlainText);
+                heading->setWordWrap(true);
+                heading->setTextInteractionFlags(Qt::TextSelectableByMouse);
+                layout->addWidget(heading);
+                auto *details = new QPlainTextEdit(message);
+                details->setObjectName(QStringLiteral("remoteFileRetrievalErrorDetails"));
+                details->setReadOnly(true);
+                details->setPlainText(errors.join(QLatin1Char('\n')));
+                layout->addWidget(details, 1);
+                auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok, message);
+                connect(buttons, &QDialogButtonBox::accepted, message, &QDialog::accept);
+                layout->addWidget(buttons);
+                message->resize(760, 360);
                 message->show();
             };
             if (jobs.isEmpty()) { report(0, issues); return; }
