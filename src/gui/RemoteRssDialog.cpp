@@ -3,6 +3,10 @@
 #include "api/RemoteSession.h"
 
 #include <QCheckBox>
+#include <QComboBox>
+#include <QFile>
+#include <QFileDialog>
+#include <QSaveFile>
 #include <QDialogButtonBox>
 #include <QFormLayout>
 #include <QHBoxLayout>
@@ -309,6 +313,7 @@ RemoteRssWidget::RemoteRssWidget(Remote::RemoteSession *session, QWidget *parent
     m_addFeed = button(tools, tr("New subscription..."), "rssAddFeed", [this] { addItem(false); });
     m_addFolder = button(tools, tr("New folder..."), "rssAddFolder", [this] { addItem(true); });
     m_editFeed = button(tools, tr("Edit URL..."), "rssEditFeed", [this] { editFeed(); });
+    m_interval = button(tools, tr("Refresh interval..."), "rssRefreshInterval", [this] { editRefreshInterval(); });
     m_move = button(tools, tr("Rename / move..."), "rssMoveItem", [this] { moveItem(); });
     m_remove = button(tools, tr("Remove"), "rssRemoveItem", [this] { removeItem(); });
     m_refresh = button(tools, tr("Refresh"), "rssRefreshItem", [this] { refreshItem(); });
@@ -319,6 +324,11 @@ RemoteRssWidget::RemoteRssWidget(Remote::RemoteSession *session, QWidget *parent
         dialog.exec();
         if (m_session && m_session->isConnected()) reload();
     });
+    m_articleFilter = new QLineEdit(reader);
+    m_articleFilter->setObjectName(QStringLiteral("rssArticleFilter"));
+    m_articleFilter->setPlaceholderText(tr("Filter feed items..."));
+    m_articleFilter->setClearButtonEnabled(true);
+    readerLayout->addWidget(m_articleFilter);
     auto *split = new QSplitter(reader);
     m_split = split;
     m_feeds = new QTreeWidget(split);
@@ -365,6 +375,16 @@ RemoteRssWidget::RemoteRssWidget(Remote::RemoteSession *session, QWidget *parent
     m_download = button(articleTools, tr("Download torrent..."), "rssDownload", [this] { downloadArticle(); });
     articleTools->addStretch();
     connect(m_feeds, &QTreeWidget::currentItemChanged, this, [this] { showArticles(); });
+    connect(m_articleFilter, &QLineEdit::textChanged, this, [this] {
+        for (int i = 0; i < m_articles->topLevelItemCount(); ++i)
+        {
+            auto *item = m_articles->topLevelItem(i);
+            item->setHidden(!item->text(0).contains(m_articleFilter->text(), Qt::CaseInsensitive));
+        }
+        if (m_articles->currentItem() && m_articles->currentItem()->isHidden())
+            m_articles->setCurrentItem(nullptr);
+        showArticle();
+    });
     connect(m_articles, &QTreeWidget::currentItemChanged, this, [this] {
         showArticle();
         const auto a = selectedArticle();
@@ -376,7 +396,7 @@ RemoteRssWidget::RemoteRssWidget(Remote::RemoteSession *session, QWidget *parent
     connect(m_feeds, &QTreeWidget::customContextMenuRequested, this, [this](const QPoint &point) {
         if (auto *item = m_feeds->itemAt(point)) m_feeds->setCurrentItem(item);
         QMenu menu(this);
-        for (auto *b : {m_addFeed, m_addFolder, m_editFeed, m_move, m_remove, m_refresh, m_markItem})
+        for (auto *b : {m_addFeed, m_addFolder, m_editFeed, m_interval, m_move, m_remove, m_refresh, m_markItem})
         {
             auto *action = menu.addAction(b->text());
             action->setEnabled(b->isEnabled());
@@ -408,6 +428,9 @@ RemoteRssWidget::RemoteRssWidget(Remote::RemoteSession *session, QWidget *parent
     m_newRule = button(ruleTools, tr("New rule..."), "rssNewRule", [this] { editRule(true); });
     m_editRule = button(ruleTools, tr("Edit rule..."), "rssEditRule", [this] { editRule(false); });
     m_renameRule = button(ruleTools, tr("Rename..."), "rssRenameRule", [this] { renameRule(); });
+    m_cloneRule = button(ruleTools, tr("Duplicate rule..."), "rssCloneRule", [this] { cloneRule(); });
+    m_importRules = button(ruleTools, tr("Import rules..."), "rssImportRules", [this] { importRules(); });
+    m_exportRules = button(ruleTools, tr("Export rules..."), "rssExportRules", [this] { exportRules(); });
     m_removeRule = button(ruleTools, tr("Remove"), "rssRemoveRule", [this] { removeRule(); });
     m_match = button(ruleTools, tr("Matching articles"), "rssMatchingArticles", [this] { matchingArticles(); });
     ruleTools->addStretch();
@@ -629,7 +652,8 @@ void RemoteRssWidget::showArticles()
             row->setToolTip(0, stringValue(article, "title"));
             row->setData(0, PathRole, it.key());
             row->setData(0, ArticleRole, article);
-            if (!previous.isEmpty() && it.key() == oldPath
+            row->setHidden(!row->text(0).contains(m_articleFilter->text(), Qt::CaseInsensitive));
+            if (!row->isHidden() && !previous.isEmpty() && it.key() == oldPath
                 && stringValue(previous, "id") == stringValue(article, "id"))
                 m_articles->setCurrentItem(row);
             if (!article.value("isRead").toBool())
@@ -713,6 +737,7 @@ void RemoteRssWidget::updateActions()
         button->setToolTip(m_session ? m_session->capabilities().unavailableReason(feature) : QString());
     };
     gate(m_editFeed, feed, Feature::RssFeedUrl);
+    gate(m_interval, feed, Feature::RssFeedRefreshInterval);
     m_move->setEnabled(selected);
     m_remove->setEnabled(selected);
     gate(m_refresh, feeds, Feature::RssRefresh);
@@ -725,6 +750,9 @@ void RemoteRssWidget::updateActions()
     const bool rule = rules && !selectedRule().isEmpty();
     for (auto *b : {m_editRule, m_renameRule, m_removeRule}) b->setEnabled(rule);
     gate(m_match, rule, Feature::RssMatchingArticles);
+    gate(m_cloneRule, rule, Feature::RssRuleTransfer);
+    gate(m_importRules, rules, Feature::RssRuleTransfer);
+    gate(m_exportRules, rules, Feature::RssRuleTransfer);
 }
 void RemoteRssWidget::mutate(const QString &action, const QMap<QString, QString> &params)
 {
@@ -774,6 +802,29 @@ void RemoteRssWidget::editFeed()
     if (ok && validUrl(url)) mutate(QStringLiteral("setFeedURL"), {{"path", path}, {"url", url}});
     else if (ok) QMessageBox::warning(this, tr("Invalid feed URL"), tr("Use a valid HTTP or HTTPS URL."));
 }
+void RemoteRssWidget::editRefreshInterval()
+{
+    const QString path = selectedPath();
+    if (!m_feedData.contains(path) || !m_session || !m_session->isConnected()) return;
+    QDialog dialog(this);
+    dialog.setObjectName(QStringLiteral("rssIntervalDialog"));
+    dialog.setWindowTitle(tr("Feed refresh interval"));
+    auto *form = new QFormLayout(&dialog);
+    auto *seconds = new QSpinBox(&dialog);
+    seconds->setObjectName(QStringLiteral("rssIntervalSeconds"));
+    seconds->setRange(0, std::numeric_limits<int>::max());
+    seconds->setSpecialValueText(tr("Use global interval"));
+    seconds->setValue(m_feedData.value(path).value("refreshInterval").toInt());
+    form->addRow(tr("Refresh interval (seconds):"), seconds);
+    auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dialog);
+    form->addRow(buttons);
+    connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
+    connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+    if (dialog.exec() == QDialog::Accepted)
+        mutate(QStringLiteral("setFeedRefreshInterval"),
+            {{"path", path}, {"refreshInterval", QString::number(seconds->value())}});
+}
+
 void RemoteRssWidget::moveItem()
 {
     const QString path = selectedPath();
@@ -879,7 +930,13 @@ void RemoteRssWidget::editRule(bool create)
     for (const QString &url : oldFeeds)
         if (!seen.contains(url)) addFeed(tr("Unavailable feed %1").arg(++missing), url);
     form->addRow(tr("Affected feeds"), feeds);
-    auto *note = new QLabel(tr("New rules use server torrent defaults. Existing torrent options and match history are preserved."), &dialog);
+    auto *options = new QPushButton(tr("Torrent options..."), &dialog);
+    options->setObjectName(QStringLiteral("rssRuleTorrentOptions"));
+    connect(options, &QPushButton::clicked, &dialog, [this, &rule, &dialog] {
+        editRuleTorrentOptions(rule, &dialog);
+    });
+    form->addRow(options);
+    auto *note = new QLabel(tr("Unchanged torrent options and match history are preserved."), &dialog);
     note->setWordWrap(true);
     form->addRow(note);
     auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dialog);
@@ -909,6 +966,125 @@ void RemoteRssWidget::editRule(bool create)
     checkedRuleMutation(name, baseline, QStringLiteral("setRule"), {{"ruleName", name},
         {"ruleDef", QString::fromUtf8(QJsonDocument(rule).toJson(QJsonDocument::Compact))}});
 }
+void RemoteRssWidget::editRuleTorrentOptions(QJsonObject &rule, QWidget *parent)
+{
+    if (!m_session || !m_session->isConnected()) return;
+    using Feature = Remote::ServerCapabilities::Feature;
+    using Status = Remote::ServerCapabilities::Status;
+    const auto caps = m_session->capabilities();
+    const bool modern = caps.status(Feature::RssRulePriority) == Status::Supported;
+    QJsonObject params = rule.value("torrentParams").toObject();
+    // Before 4.6 the same settings are top-level fields. On newer servers
+    // migrate legacy definitions only if a torrent option is actually edited.
+    if (modern && !rule.value("torrentParams").isObject())
+    {
+        if (rule.contains("assignedCategory")) params.insert("category", rule.value("assignedCategory"));
+        if (rule.contains("savePath")) params.insert("save_path", rule.value("savePath"));
+        if (rule.value("addPaused").isBool()) params.insert("stopped", rule.value("addPaused"));
+        if (!rule.value("torrentContentLayout").toString().isEmpty())
+            params.insert("content_layout", rule.value("torrentContentLayout"));
+        if (!params.value("save_path").toString().isEmpty()) params.insert("use_auto_tmm", false);
+    }
+    const QJsonObject before = modern ? params : rule;
+    QDialog dialog(parent);
+    dialog.setObjectName(QStringLiteral("rssTorrentOptionsDialog"));
+    dialog.setWindowTitle(tr("RSS rule torrent options"));
+    auto *layout = new QVBoxLayout(&dialog);
+    auto *scroll = new QScrollArea(&dialog);
+    scroll->setWidgetResizable(true);
+    auto *content = new QWidget(scroll);
+    auto *form = new QFormLayout(content);
+    scroll->setWidget(content);
+    layout->addWidget(scroll, 1);
+    QList<std::function<void(QJsonObject &)>> edits;
+    auto line = [&](const QString &key, const QString &label) {
+        auto *edit = new QLineEdit(before.value(key).toString(), content);
+        edit->setObjectName(QStringLiteral("rssOption_") + key);
+        const QString original = edit->text();
+        form->addRow(label, edit);
+        edits.append([edit, original, key](QJsonObject &out) {
+            if (edit->text() != original) out.insert(key, edit->text());
+        });
+        return edit;
+    };
+    auto choice = [&](const QString &key, const QString &label, const QList<QPair<QString, QJsonValue>> &values) {
+        auto *box = new QComboBox(content);
+        box->setObjectName(QStringLiteral("rssOption_") + key);
+        int selected = 0;
+        for (qsizetype i = 0; i < values.size(); ++i)
+        {
+            box->addItem(values[i].first);
+            if (values[i].second == before.value(key)) selected = int(i);
+        }
+        box->setCurrentIndex(selected);
+        form->addRow(label, box);
+        edits.append([box, selected, key, values, modern](QJsonObject &out) {
+            if (box->currentIndex() == selected) return;
+            const auto value = values[box->currentIndex()].second;
+            if (modern && value.isNull()) out.remove(key); else out.insert(key, value);
+        });
+        return box;
+    };
+    const QList<QPair<QString, QJsonValue>> yesNo{{tr("Server default"), QJsonValue()},
+        {tr("Yes"), true}, {tr("No"), false}};
+    line(modern ? QStringLiteral("category") : QStringLiteral("assignedCategory"), tr("Category:"));
+    auto *save = line(modern ? QStringLiteral("save_path") : QStringLiteral("savePath"), tr("Remote save path:"));
+    choice(modern ? QStringLiteral("stopped") : QStringLiteral("addPaused"), tr("Start torrent:"),
+        {{tr("Server default"), QJsonValue()}, {tr("Yes"), false}, {tr("No"), true}});
+    if (modern || before.contains("torrentContentLayout"))
+        choice(modern ? QStringLiteral("content_layout") : QStringLiteral("torrentContentLayout"), tr("Content layout:"),
+            {{tr("Server default"), QJsonValue()}, {tr("Original"), QStringLiteral("Original")},
+             {tr("Create subfolder"), QStringLiteral("Subfolder")}, {tr("Do not create subfolder"), QStringLiteral("NoSubfolder")}});
+    else if (before.contains("createSubfolder"))
+        choice(QStringLiteral("createSubfolder"), tr("Create subfolder:"), yesNo);
+    if (modern)
+    {
+        auto *management = choice(QStringLiteral("use_auto_tmm"), tr("Torrent management mode:"),
+            {{tr("Server default"), QJsonValue()}, {tr("Manual"), false}, {tr("Automatic"), true}});
+        auto *incomplete = choice(QStringLiteral("use_download_path"), tr("Use incomplete path:"), yesNo);
+        auto *download = line(QStringLiteral("download_path"), tr("Remote incomplete path:"));
+        const auto update = [management, incomplete, save, download] {
+            const bool manual = management->currentIndex() != 2;
+            save->setEnabled(manual);
+            incomplete->setEnabled(manual);
+            download->setEnabled(manual && incomplete->currentIndex() != 2);
+        };
+        connect(management, &QComboBox::currentIndexChanged, &dialog, update);
+        connect(incomplete, &QComboBox::currentIndexChanged, &dialog, update);
+        update();
+        choice(QStringLiteral("add_to_top_of_queue"), tr("Add to top of queue:"), yesNo);
+        if (caps.addStopCondition() == Status::Supported)
+            choice(QStringLiteral("stop_condition"), tr("Stop condition:"),
+                {{tr("Server default"), QJsonValue()}, {tr("None"), QStringLiteral("None")},
+                 {tr("Metadata received"), QStringLiteral("MetadataReceived")}, {tr("Files checked"), QStringLiteral("FilesChecked")}});
+        const QString seedKey = caps.addSeedModeSyntax() == Status::Supported ? QStringLiteral("seed_mode") : QStringLiteral("skip_checking");
+        choice(seedKey, tr("Seed mode:"), {{tr("No"), false}, {tr("Yes"), true}});
+        auto *tags = new QLineEdit(feedUrls(before.value("tags")).join(QStringLiteral(", ")), content);
+        tags->setObjectName(QStringLiteral("rssOption_tags"));
+        const auto original = tags->text();
+        form->addRow(tr("Tags (comma separated):"), tags);
+        edits.append([tags, original](QJsonObject &out) {
+            if (tags->text() == original) return;
+            QJsonArray values;
+            QStringList seen;
+            for (const auto &tag : tags->text().split(QLatin1Char(',')))
+                if (!tag.trimmed().isEmpty() && !seen.contains(tag.trimmed()))
+                { seen.append(tag.trimmed()); values.append(tag.trimmed()); }
+            out.insert("tags", values);
+        });
+    }
+    auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dialog);
+    layout->addWidget(buttons);
+    connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
+    connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+    dialog.resize(620, 520);
+    if (dialog.exec() != QDialog::Accepted) return;
+    QJsonObject updated = before;
+    for (const auto &apply : edits) apply(updated);
+    if (updated == before) return;
+    if (modern) rule.insert("torrentParams", updated); else rule = updated;
+}
+
 void RemoteRssWidget::checkedRuleMutation(const QString &name, const QJsonValue &baseline,
         const QString &action, const QMap<QString, QString> &params, const QString &newName)
 {
@@ -938,6 +1114,64 @@ void RemoteRssWidget::renameRule()
     if (m_rules.contains(name)) { QMessageBox::warning(this, tr("RSS rule"), tr("That name already exists.")); return; }
     checkedRuleMutation(old, m_rules.value(old), QStringLiteral("renameRule"), {{"ruleName", old}, {"newRuleName", name}}, name);
 }
+void RemoteRssWidget::cloneRule()
+{
+    const QString source = selectedRule();
+    bool ok = false;
+    const QString name = WideInputDialog::getText(this, tr("Duplicate RSS rule"), tr("New rule name:"),
+        QLineEdit::Normal, source + tr(" (copy)"), &ok).trimmed();
+    if (!ok || name.isEmpty() || source.isEmpty()) return;
+    if (m_rules.contains(name)) { QMessageBox::warning(this, tr("RSS rule"), tr("That name already exists.")); return; }
+    checkedRuleMutation(source, m_rules.value(source), QStringLiteral("cloneRule"),
+        {{"sourceName", source}, {"cloneName", name}}, name);
+}
+
+void RemoteRssWidget::exportRules()
+{
+    if (!m_session || !m_session->isConnected()) return;
+    const QString path = QFileDialog::getSaveFileName(this, tr("Export RSS rules"),
+        QStringLiteral("rss-downloader-rules.json"), tr("JSON rules (*.json)"));
+    if (path.isEmpty() || !m_session || !m_session->isConnected()) return;
+    setBusy(true);
+    const QPointer<RemoteRssWidget> self(this);
+    m_session->exportRssRules([self, path](const QByteArray &bytes) {
+        if (!self) return;
+        QSaveFile file(path);
+        file.setDirectWriteFallback(false);
+        if (!file.open(QIODevice::WriteOnly) || file.write(bytes) != bytes.size() || !file.commit())
+            self->m_status->setText(tr("Could not save the rules file."));
+        else self->m_status->setText(tr("RSS rules exported. Keep the file private; it may contain feed credentials."));
+        self->setBusy(false);
+    }, [self](const QString &) { if (self) self->failed(); });
+}
+
+void RemoteRssWidget::importRules()
+{
+    if (!m_session || !m_session->isConnected()) return;
+    const QString path = QFileDialog::getOpenFileName(this, tr("Import RSS rules"), {}, tr("JSON rules (*.json)"));
+    if (path.isEmpty()) return;
+    QFile file(path);
+    constexpr qint64 maxSize = 32 * 1024 * 1024;
+    if (!file.open(QIODevice::ReadOnly) || file.size() > maxSize)
+    { QMessageBox::warning(this, tr("RSS rules"), tr("Cannot read the rules file or it exceeds 32 MiB.")); return; }
+    const auto bytes = file.read(maxSize + 1);
+    const auto json = QJsonDocument::fromJson(bytes);
+    const auto rules = json.object();
+    bool valid = bytes.size() <= maxSize && json.isObject() && !rules.isEmpty();
+    for (auto it = rules.begin(); it != rules.end(); ++it)
+        valid = valid && !it.key().trimmed().isEmpty() && it.value().isObject();
+    if (!valid)
+    { QMessageBox::warning(this, tr("RSS rules"), tr("Select a valid nonempty qBittorrent JSON rules file.")); return; }
+    if (QMessageBox::question(this, tr("Import RSS rules"),
+        tr("Import %1 rules to this server? Existing rules with the same name may be replaced. Enabled rules may automatically add matching torrents.").arg(rules.size()),
+        QMessageBox::Yes | QMessageBox::No, QMessageBox::No) != QMessageBox::Yes) return;
+    if (!m_session || !m_session->isConnected()) { failed(); return; }
+    setBusy(true);
+    const QPointer<RemoteRssWidget> self(this);
+    m_session->importRssRules(bytes, [self] { if (self) self->reload(); },
+        [self](const QString &) { if (self) self->failed(); });
+}
+
 void RemoteRssWidget::removeRule()
 {
     const QString name = selectedRule();

@@ -1428,7 +1428,7 @@ void RemoteSession::changeRss(const QString &action, const QMap<QString, QString
     const QStringList allowed{QStringLiteral("addFeed"), QStringLiteral("addFolder"),
         QStringLiteral("setFeedURL"), QStringLiteral("moveItem"), QStringLiteral("removeItem"),
         QStringLiteral("refreshItem"), QStringLiteral("markAsRead"), QStringLiteral("setRule"),
-        QStringLiteral("renameRule"), QStringLiteral("removeRule"), QStringLiteral("setFeedRefreshInterval")};
+        QStringLiteral("renameRule"), QStringLiteral("removeRule"), QStringLiteral("setFeedRefreshInterval"), QStringLiteral("cloneRule")};
     if (!allowed.contains(action))
     {
         if (rejected) rejected(tr("Unsupported RSS operation."));
@@ -1442,6 +1442,65 @@ void RemoteSession::changeRss(const QString &action, const QMap<QString, QString
     }
     queueOperation(QStringLiteral("api/v2/rss/") + action, rssForm(params),
         QByteArrayLiteral("application/x-www-form-urlencoded"), tr("Update RSS"),
+        true, std::move(accepted), std::move(rejected), false);
+}
+
+void RemoteSession::exportRssRules(BytesResult received, PreferencesError rejected)
+{
+    const auto feature = ServerCapabilities::Feature::RssRuleTransfer;
+    if (!m_connected || !m_address || m_capabilities.status(feature) != ServerCapabilities::Status::Supported)
+    {
+        if (rejected) rejected(tr("RSS rule export is unavailable."));
+        return;
+    }
+    QueuedOperation request;
+    request.endpoint = QStringLiteral("api/v2/rss/exportRules");
+    request.description = tr("Export RSS rules");
+    request.bytesRequest = true;
+    request.reportOperation = false;
+    request.onBytes = [received = std::move(received), rejected](const QByteArray &bytes) {
+        const auto json = QJsonDocument::fromJson(bytes);
+        if (!json.isObject()) { if (rejected) rejected(tr("Invalid RSS rules returned by the server.")); return; }
+        const auto rules = json.object();
+        for (auto it = rules.begin(); it != rules.end(); ++it)
+            if (!it.value().isObject()) { if (rejected) rejected(tr("Invalid RSS rule returned by the server.")); return; }
+        if (received) received(bytes);
+    };
+    request.onRejected = std::move(rejected);
+    m_operations.enqueue(std::move(request));
+    pumpOperations();
+}
+
+void RemoteSession::importRssRules(const QByteArray &contents, std::function<void()> accepted,
+                                  PreferencesError rejected)
+{
+    const auto feature = ServerCapabilities::Feature::RssRuleTransfer;
+    if (!m_connected || !m_address || m_capabilities.status(feature) != ServerCapabilities::Status::Supported
+        || contents.isEmpty() || contents.size() > 32 * 1024 * 1024)
+    {
+        if (rejected) rejected(tr("RSS rule import is unavailable, or the file exceeds the size limit."));
+        return;
+    }
+    const auto json = QJsonDocument::fromJson(contents);
+    const auto rules = json.object();
+    if (!json.isObject() || rules.isEmpty())
+    {
+        if (rejected) rejected(tr("Select a nonempty qBittorrent JSON rules file."));
+        return;
+    }
+    for (auto it = rules.begin(); it != rules.end(); ++it)
+        if (it.key().trimmed().isEmpty() || !it.value().isObject())
+        { if (rejected) rejected(tr("Invalid RSS rule definition.")); return; }
+    QByteArray boundary;
+    do {
+        boundary = QByteArrayLiteral("qbtRemote-") + QUuid::createUuid().toString(QUuid::WithoutBraces).toLatin1();
+    } while (contents.contains(boundary));
+    const QByteArray body = QByteArrayLiteral("--") + boundary
+        + QByteArrayLiteral("\r\nContent-Disposition: form-data; name=\"file\"; filename=\"rss-downloader-rules.json\"\r\n"
+                            "Content-Type: application/json\r\n\r\n")
+        + contents + QByteArrayLiteral("\r\n--") + boundary + QByteArrayLiteral("--\r\n");
+    queueOperation(QStringLiteral("api/v2/rss/importRules"), body,
+        QByteArrayLiteral("multipart/form-data; boundary=") + boundary, tr("Import RSS rules"),
         true, std::move(accepted), std::move(rejected), false);
 }
 

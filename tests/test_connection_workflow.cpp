@@ -745,7 +745,7 @@ public:
                         {
                             if (path.startsWith("/api/v2/rss/items?"))
                                 response = QJsonDocument(m_rssItems).toJson(QJsonDocument::Compact);
-                            else if (path == "/api/v2/rss/rules")
+                            else if (path == "/api/v2/rss/rules" || path == "/api/v2/rss/exportRules")
                                 response = QJsonDocument(m_rssRules).toJson(QJsonDocument::Compact);
                             else if (path.startsWith("/api/v2/rss/matchingArticles?"))
                                 response = QJsonDocument(QJsonObject{{"News", QJsonArray{"Example article"}}}).toJson(QJsonDocument::Compact);
@@ -776,6 +776,32 @@ public:
                                 }
                                 else if (path == "/api/v2/rss/setRule")
                                     m_rssRules.insert(param("ruleName"), QJsonDocument::fromJson(param("ruleDef").toUtf8()).object());
+                                else if (path == "/api/v2/rss/setFeedRefreshInterval")
+                                {
+                                    auto feed = m_rssItems.value(param("path")).toObject();
+                                    feed.insert("refreshInterval", param("refreshInterval").toInt());
+                                    m_rssItems.insert(param("path"), feed);
+                                }
+                                else if (path == "/api/v2/rss/cloneRule")
+                                {
+                                    auto copy = m_rssRules.value(param("sourceName")).toObject();
+                                    copy.insert("enabled", false);
+                                    copy.insert("previouslyMatchedEpisodes", QJsonArray{});
+                                    copy.insert("lastMatch", QString());
+                                    m_rssRules.insert(param("cloneName"), copy);
+                                }
+                                else if (path == "/api/v2/rss/importRules")
+                                {
+                                    const auto start = body.indexOf("\r\n\r\n");
+                                    const auto end = body.lastIndexOf("\r\n--");
+                                    const auto imported = QJsonDocument::fromJson(body.mid(start + 4, end - start - 4));
+                                    if (start < 0 || end <= start || !imported.isObject()) code = 400;
+                                    else {
+                                        const auto rules = imported.object();
+                                        for (auto it = rules.begin(); it != rules.end(); ++it)
+                                            m_rssRules.insert(it.key(), it.value());
+                                    }
+                                }
                                 else if (path != "/api/v2/rss/refreshItem")
                                     code = 400;
                                 if (code == 200 && m_modernResponses) code = 204;
@@ -7521,6 +7547,16 @@ private slots:
             QCOMPARE(feeds->topLevelItem(0)->childCount(), 1);
             QCOMPARE(feeds->topLevelItem(0)->child(0)->text(0), QStringLiteral("News (1)"));
             QCOMPARE(articles->topLevelItemCount(), 1);
+            auto *filter = dlg->findChild<QLineEdit *>("rssArticleFilter");
+            auto *interval = dlg->findChild<QPushButton *>("rssRefreshInterval");
+            QVERIFY(filter && interval);
+            feeds->setCurrentItem(feeds->topLevelItem(0)->child(0));
+            QVERIFY(!interval->isEnabled());
+            filter->setText(QStringLiteral("no match"));
+            QVERIFY(articles->topLevelItem(0)->isHidden());
+            filter->setText(QStringLiteral("example"));
+            QVERIFY(!articles->topLevelItem(0)->isHidden());
+            filter->clear();
             articles->setCurrentItem(articles->topLevelItem(0));
             QVERIFY(preview->toPlainText().contains(QStringLiteral("Example description")));
             QVERIFY(preview->toHtml().contains(QStringLiteral("href=\"https://feed.example/news/story\"")));
@@ -7571,6 +7607,11 @@ private slots:
                 auto *editRule = ruleDialog->findChild<QPushButton *>("rssEditRule");
                 QVERIFY(rules && editRule);
                 QTRY_VERIFY_WITH_TIMEOUT(editRule->isEnabled(), 6000);
+                for (const char *name : {"rssCloneRule", "rssImportRules", "rssExportRules"})
+                {
+                    auto *button = ruleDialog->findChild<QPushButton *>(name);
+                    QVERIFY(button && !button->isEnabled());
+                }
                 QCOMPARE(rules->count(), 1);
                 rules->setCurrentRow(0);
                 QTimer::singleShot(0, ruleDialog, [&]() {
@@ -7606,6 +7647,25 @@ private slots:
             QCOMPARE(feeds->topLevelItem(0)->childCount(), 1);
             QCOMPARE(feeds->topLevelItem(0)->child(0)->text(0), QStringLiteral("Other"));
             QCOMPARE(rules->count(), 0);
+            auto *interval = dlg->findChild<QPushButton *>("rssRefreshInterval");
+            auto *add = dlg->findChild<QPushButton *>("rssAddFeed");
+            QVERIFY(interval && add);
+            feeds->setCurrentItem(feeds->topLevelItem(0)->child(0));
+            QVERIFY(interval->isEnabled());
+            QTimer::singleShot(0, dlg, [&] {
+                auto *editor = qobject_cast<QDialog *>(QApplication::activeModalWidget());
+                if (!editor) return;
+                const auto cleanup = qScopeGuard([editor] { if (editor->isVisible()) editor->reject(); });
+                auto *seconds = editor->findChild<QSpinBox *>("rssIntervalSeconds");
+                auto *buttons = editor->findChild<QDialogButtonBox *>();
+                QVERIFY(seconds && buttons);
+                seconds->setValue(180);
+                buttons->button(QDialogButtonBox::Ok)->click();
+            });
+            interval->click();
+            QTRY_VERIFY_WITH_TIMEOUT(add->isEnabled(), 6000);
+            QCOMPARE(modern.rssItems().value("Other").toObject().value("refreshInterval").toInt(), 180);
+            QCOMPARE(legacy.commandsFor("/api/v2/rss/setFeedRefreshInterval"), 0);
         });
         tabs->setCurrentIndex(0);
         auto *sections = tabs->currentWidget()->findChild<QTabWidget *>("serverSectionTabs");
@@ -7627,7 +7687,11 @@ private slots:
             QCOMPARE(feeds->topLevelItem(0)->childCount(), 2);
             QCOMPARE(reader->findChild<QTabWidget *>("rssTabs")->currentIndex(), 0);
         });
-        QCOMPARE(modern.rssItems(), modernItems);
+        auto expectedModern = modernItems;
+        auto updatedFeed = expectedModern.value("Other").toObject();
+        updatedFeed.insert("refreshInterval", 180);
+        expectedModern.insert("Other", updatedFeed);
+        QCOMPARE(modern.rssItems(), expectedModern);
         QCOMPARE(modern.commandsFor("/api/v2/rss/addFeed"), 0);
         QCOMPARE(legacy.commandsFor("/api/v2/rss/addFeed"), 1);
     }

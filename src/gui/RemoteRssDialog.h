@@ -7,6 +7,7 @@
 #include <functional>
 
 class QLabel;
+class QLineEdit;
 class QTreeWidget;
 class QTreeWidgetItem;
 class QListWidget;
@@ -41,6 +42,7 @@ private:
     void mutate(const QString &action, const QMap<QString, QString> &params);
     void addItem(bool folder);
     void editFeed();
+    void editRefreshInterval();
     void moveItem();
     void removeItem();
     void refreshItem();
@@ -48,6 +50,10 @@ private:
     void downloadArticle();
     void editRule(bool create);
     void renameRule();
+    void cloneRule();
+    void importRules();
+    void exportRules();
+    void editRuleTorrentOptions(QJsonObject &rule, QWidget *parent);
     void removeRule();
     void matchingArticles();
     void checkedRuleMutation(const QString &name, const QJsonValue &baseline,
@@ -70,10 +76,12 @@ private:
     QListWidget *m_ruleList = nullptr;
     QPlainTextEdit *m_ruleSummary = nullptr;
     QPushButton *m_reload = nullptr, *m_addFeed = nullptr, *m_addFolder = nullptr;
-    QPushButton *m_editFeed = nullptr, *m_move = nullptr, *m_remove = nullptr;
+    QPushButton *m_editFeed = nullptr, *m_interval = nullptr, *m_move = nullptr, *m_remove = nullptr;
+    QLineEdit *m_articleFilter = nullptr;
     QPushButton *m_refresh = nullptr, *m_markItem = nullptr, *m_markArticle = nullptr, *m_download = nullptr;
     QPushButton *m_newRule = nullptr, *m_editRule = nullptr, *m_renameRule = nullptr;
     QPushButton *m_removeRule = nullptr, *m_match = nullptr;
+    QPushButton *m_cloneRule = nullptr, *m_importRules = nullptr, *m_exportRules = nullptr;
     QJsonObject m_items, m_rules;
     QMap<QString, QJsonObject> m_feedData;
     bool m_busy = false, m_loaded = false, m_rulesLoaded = false;
