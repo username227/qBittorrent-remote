@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "gui/MainWindow.h"
+#include "app/Diagnostics.h"
 #include "api/ServerPath.h"
 #include "gui/BytePresentation.h"
 #include "RemoteBuildVersion.h"
@@ -725,7 +726,10 @@ void MainWindow::setupMainArea()
         m_emptyPane->restoreLayout(*m_settings, QStringLiteral("empty-pane"));
 
     connect(m_views, &QTabWidget::currentChanged, this,
-            [this](int) { updateActiveUi(); });
+            [this](int index) {
+                Diagnostics::record(QStringLiteral("gui.server_tab index=%1").arg(index));
+                updateActiveUi();
+            });
 
     auto *tabBar = m_views->tabBar();
     m_views->setMovable(true);
@@ -2852,6 +2856,7 @@ void MainWindow::disconnectConnection(const std::shared_ptr<SessionContext> &con
     connection->pane->clearQueueCapability();
     connection->pane->resetTrackerHealth();
     connection->pane->setEnabled(false);
+    Diagnostics::record(QStringLiteral("gui.pane_disabled index=%1").arg(m_views->indexOf(connection->pane)));
     session->cancelFileDownloads();
     QObject::disconnect(session, nullptr, this, nullptr);
     QObject::disconnect(session, nullptr, connection->pane, nullptr);
@@ -4207,6 +4212,7 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
             connection->credentialsRejected = false;
             connection->disconnectReason.clear();
             connection->pane->setEnabled(true);
+            Diagnostics::record(QStringLiteral("gui.pane_enabled index=%1").arg(m_views->indexOf(connection->pane)));
             connection->pane->setRssAvailable(connection->session, m_rssAction && m_rssAction->isChecked());
             connection->pane->setLogAvailable(connection->session, m_ui->actionExecutionLogs->isChecked(),
                 m_settings->value("Layout/ExecutionLogTypes", 15).toInt());

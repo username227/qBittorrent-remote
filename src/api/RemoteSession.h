@@ -331,6 +331,8 @@ private:
     QQueue<QueuedOperation> m_operations;
     std::optional<ServerAddress> m_address;
     QPointer<QNetworkReply> m_pendingReply;
+    quint64 m_diagnosticSession = 0;
+    QElapsedTimer m_lastSyncDiagnostic;
     QString m_pinnedFingerprint;
     CertificateConfirmation m_confirmation;
     bool m_connected = false;

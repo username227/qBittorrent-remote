@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "api/RemoteSession.h"
 #include "api/ServerPath.h"
+#include "app/Diagnostics.h"
+#include <atomic>
 #include "api/TorrentMetadataReader.h"
 
 #include <QCryptographicHash>
@@ -157,6 +159,8 @@ RemoteSession::RemoteSession(QObject *parent)
     : QObject(parent)
     , m_network(this)
 {
+    static std::atomic<quint64> nextSession{0};
+    m_diagnosticSession = ++nextSession;
     m_network.setCookieJar(new QNetworkCookieJar(&m_network));
     m_syncTimer.setInterval(2000);
     connect(&m_syncTimer, &QTimer::timeout, this, &RemoteSession::requestMainData);
@@ -184,6 +188,28 @@ void RemoteSession::armReply(QNetworkReply *reply)
 {
     m_pendingReply = reply;
     attachReplyTrust(reply);
+    // Endpoint identifiers only; never record the full URL or query.
+    static const QRegularExpression apiPath(QStringLiteral("/api/v2/([A-Za-z]+/[A-Za-z]+)$"));
+    const auto match = apiPath.match(reply->url().path());
+    const QString endpoint = match.hasMatch() ? match.captured(1) : QStringLiteral("other");
+    const bool sync = endpoint == QLatin1String("sync/maindata");
+    const auto started = std::make_shared<QElapsedTimer>();
+    started->start();
+    if (!sync)
+        Diagnostics::record(QStringLiteral("network.start session=%1 endpoint=%2")
+            .arg(m_diagnosticSession).arg(endpoint));
+    connect(reply, &QNetworkReply::finished, this, [this, reply, endpoint, sync, started]() {
+        const auto elapsed = started->elapsed();
+        const int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+        const int error = static_cast<int>(reply->error());
+        const bool sample = !m_lastSyncDiagnostic.isValid() || m_lastSyncDiagnostic.elapsed() >= 30000;
+        if (!sync || error || status >= 400 || elapsed >= 5000 || sample)
+        {
+            Diagnostics::record(QStringLiteral("network.finish session=%1 endpoint=%2 http=%3 error=%4 elapsed_ms=%5")
+                .arg(m_diagnosticSession).arg(endpoint).arg(status).arg(error).arg(elapsed));
+            if (sync) m_lastSyncDiagnostic.start();
+        }
+    });
 }
 
 bool RemoteSession::ownsReply(QNetworkReply *reply) const
@@ -336,6 +362,7 @@ void RemoteSession::connectToServer(const ServerProfile &profile,
         return;
     }
 
+    Diagnostics::record(QStringLiteral("session.connect session=%1").arg(m_diagnosticSession));
     m_syncTimer.stop();
     m_operations.clear();
     m_legacySpeedModeBusy = false;
@@ -542,6 +569,7 @@ void RemoteSession::requestApiVersion(const QString &version)
                 return;
             }
             m_connected = true;
+            Diagnostics::record(QStringLiteral("session.connected session=%1").arg(m_diagnosticSession));
             emit connected(version, apiVersion);
             // The first request uses rid=0 for the full server snapshot.
             // Later polls return only modifications/deletions.
@@ -2472,6 +2500,8 @@ void RemoteSession::pumpFileDownloads()
         // Inactivity only; no limit on the total transfer duration.
         request.setTransferTimeout(120000);
         transfer->elapsed.start();
+        Diagnostics::record(QStringLiteral("transfer.start session=%1 bytes=%2 replace=%3")
+            .arg(m_diagnosticSession).arg(file.size).arg(file.replaceExisting));
         QNetworkReply *reply = m_network.get(request);
         reply->setReadBufferSize(256 * 1024);
         m_activeDownloads.insert(reply, transfer);
@@ -2522,6 +2552,9 @@ void RemoteSession::pumpFileDownloads()
                 transfer->discard();
                 error = transfer->diagnostic(error);
             }
+            Diagnostics::record(QStringLiteral("transfer.finish session=%1 success=%2 http=%3 error=%4 received=%5 expected=%6 elapsed_ms=%7")
+                .arg(m_diagnosticSession).arg(error.isEmpty()).arg(status).arg(static_cast<int>(reply->error()))
+                .arg(transfer->received).arg(transfer->file.size).arg(transfer->elapsed.elapsed()));
             reply->deleteLater();
             emit fileDownloadFinished(transfer->file.batchId, transfer->file.destination, error.isEmpty(), error);
             QTimer::singleShot(0, this, &RemoteSession::pumpFileDownloads);
@@ -2549,6 +2582,8 @@ void RemoteSession::stopFileDownloads(const QString &reason, const QString &batc
     {
         if (!matches(it.value()->file)) continue;
         m_activeDownloads.remove(it.key());
+        Diagnostics::record(QStringLiteral("transfer.interrupted session=%1 received=%2 expected=%3 elapsed_ms=%4")
+            .arg(m_diagnosticSession).arg(it.value()->received).arg(it.value()->file.size).arg(it.value()->elapsed.elapsed()));
         it.value()->discard();
         it.key()->abort();
         it.key()->deleteLater();
@@ -2561,6 +2596,8 @@ void RemoteSession::stopFileDownloads(const QString &reason, const QString &batc
 
 void RemoteSession::cancelFileDownloads(const QString &batchId)
 {
+    if (!m_fileDownloads.isEmpty() || !m_activeDownloads.isEmpty())
+        Diagnostics::record(QStringLiteral("transfer.cancel session=%1 batch_only=%2").arg(m_diagnosticSession).arg(!batchId.isEmpty()));
     stopFileDownloads(tr("File retrieval cancelled."), batchId);
 }
 
@@ -3731,6 +3768,7 @@ bool RemoteSession::isConnected() const noexcept
 
 void RemoteSession::disconnectFromServer()
 {
+    Diagnostics::record(QStringLiteral("session.disconnect session=%1").arg(m_diagnosticSession));
     stopFileDownloads(tr("Server disconnected."));
     m_syncTimer.stop();
     m_operations.clear();
@@ -3763,6 +3801,7 @@ void RemoteSession::disconnectFromServer()
 
 void RemoteSession::fail(const QString &reason)
 {
+    Diagnostics::record(QStringLiteral("session.failed session=%1").arg(m_diagnosticSession));
     stopFileDownloads(reason);
     m_syncTimer.stop();
     m_operations.clear();

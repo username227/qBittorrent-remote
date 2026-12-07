@@ -27,6 +27,7 @@
 #include "gui/upstream/proptabbar.h"
 #include "api/CredentialVault.h"
 #include "api/RemoteSession.h"
+#include "app/Diagnostics.h"
 #include "api/PeerEndpoint.h"
 #include "api/TorrentMetadataReader.h"
 #include "api/PathMappingStore.h"
@@ -17894,6 +17895,10 @@ private slots:
 
     void authenticatedRemoteFileRetrieval()
     {
+        QTemporaryDir logDirectory;
+        QVERIFY(logDirectory.isValid());
+        QVERIFY(Diagnostics::start(logDirectory.path()));
+        const auto stopDiagnostics = qScopeGuard([] { Diagnostics::stop(); });
         const QString hash(40, QLatin1Char('a'));
         for (const bool modern : {false, true})
         {
@@ -17987,6 +17992,17 @@ private slots:
             }
             QVERIFY(QDir(temp.path()).entryList({QStringLiteral(".qbt-remote-*")}, QDir::Files | QDir::Hidden).isEmpty());
         }
+        QFile log(logDirectory.filePath("diagnostics.log"));
+        QVERIFY(log.open(QIODevice::ReadOnly));
+        const QByteArray trace = log.readAll();
+        QVERIFY(trace.contains("session.connected"));
+        QVERIFY(trace.contains("transfer.start"));
+        QVERIFY(trace.contains("transfer.finish"));
+        QVERIFY(trace.contains("transfer.interrupted"));
+        QVERIFY(trace.contains("network.finish"));
+        QVERIFY(!trace.contains("demo-password"));
+        QVERIFY(!trace.contains(hash.toLatin1()));
+        QVERIFY(!trace.contains("existing.bin"));
     }
 
     void nativeRemoteFileRetrieval()

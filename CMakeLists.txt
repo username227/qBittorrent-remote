@@ -46,6 +46,7 @@ add_custom_target(qbt_remote_build_version ALL
 # plugin on every platform. Make the dependency explicit so missing SVG
 # support fails at configure time rather than silently hiding all icons.
 find_package(Qt6 6.6 REQUIRED COMPONENTS Core Widgets Network Svg Multimedia)
+find_package(Threads REQUIRED)
 if(UNIX AND NOT APPLE)
     find_package(Qt6 6.6 REQUIRED COMPONENTS DBus)
 endif()
@@ -102,6 +103,8 @@ file(CONFIGURE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/generated/KnownServerReleases
     @ONLY)
 
 add_library(qbittorrent_remote_core STATIC
+    src/app/Diagnostics.cpp
+    src/app/Diagnostics.h
     src/app/SingleInstance.cpp
     src/app/SingleInstance.h
     src/api/ServerAddress.cpp
@@ -133,6 +136,8 @@ endif()
 
 # Shared by the real application and CTest GUI workflows.
 add_library(qbittorrent_remote_gui STATIC
+    src/gui/GuiDiagnostics.cpp
+    src/gui/GuiDiagnostics.h
     src/gui/MainWindow.cpp
     src/gui/MainWindow.h
     src/gui/CompletionNotifier.cpp
@@ -219,7 +224,7 @@ target_include_directories(qbittorrent_remote_gui PUBLIC "${CMAKE_CURRENT_BINARY
 set_target_properties(qbittorrent_remote_gui PROPERTIES
     AUTOUIC_SEARCH_PATHS "${PROJECT_SOURCE_DIR}/src/gui/upstream;${PROJECT_SOURCE_DIR}/src/gui/upstream/layouts"
 )
-target_link_libraries(qbittorrent_remote_gui PUBLIC qbittorrent_remote_core Qt6::Widgets Qt6::Svg Qt6::Multimedia)
+target_link_libraries(qbittorrent_remote_gui PUBLIC qbittorrent_remote_core Qt6::Widgets Qt6::Svg Qt6::Multimedia PRIVATE Threads::Threads)
 if(UNIX AND NOT APPLE)
     target_link_libraries(qbittorrent_remote_gui PRIVATE Qt6::DBus)
     target_compile_definitions(qbittorrent_remote_gui PRIVATE QBT_REMOTE_WITH_DBUS=1)

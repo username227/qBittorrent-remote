@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "gui/MainWindow.h"
 #include "app/SingleInstance.h"
+#include "app/Diagnostics.h"
+#include "gui/GuiDiagnostics.h"
+#include <QSysInfo>
 #include "RemoteBuildVersion.h"
 
 #include <QApplication>
@@ -8,6 +11,7 @@
 #include <QStandardPaths>
 #include <QSettings>
 #include <QStyleHints>
+#include <memory>
 
 int main(int argc, char *argv[])
 {
@@ -49,6 +53,11 @@ int main(int argc, char *argv[])
     else if (scheme == QLatin1String("dark"))
         app.styleHints()->setColorScheme(Qt::ColorScheme::Dark);
 #endif
+    const bool logging = Diagnostics::start(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation));
+    Diagnostics::record(QStringLiteral("app.start version=%1 qt=%2 platform=%3")
+        .arg(app.applicationVersion(), QString::fromLatin1(qVersion()), app.platformName()));
+    std::unique_ptr<GuiDiagnostics> monitor;
+    if (logging) monitor = std::make_unique<GuiDiagnostics>();
     MainWindow window;
     mainWindow = &window;
     window.showForStartup();
@@ -57,5 +66,8 @@ int main(int argc, char *argv[])
     earlyRequests.clear();
     const int result = app.exec();
     mainWindow = nullptr;
+    monitor.reset();
+    Diagnostics::record(QStringLiteral("app.exit code=%1").arg(result));
+    Diagnostics::stop();
     return result;
 }
