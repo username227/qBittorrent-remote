@@ -17,6 +17,7 @@ public:
     explicit CompletionNotifier(QSystemTrayIcon *tray, QObject *parent = nullptr);
     void deliver(const QString &server, const QStringList &names, bool notify, bool sound);
     void deliverAdded(const QString &server, const QStringList &names);
+    void setInterfaceLocked(bool locked);
     void setTimeout(int milliseconds) { m_timeoutMs = qMax(-1, milliseconds); }
 
 signals:
@@ -35,5 +36,6 @@ private:
     QTimer *m_hideTrayTimer = nullptr;
     QSoundEffect *m_sound = nullptr;
     bool m_soundPending = false;
+    bool m_interfaceLocked = false;
     int m_timeoutMs = -1;
 };

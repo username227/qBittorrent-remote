@@ -139,6 +139,7 @@ add_library(qbittorrent_remote_gui STATIC
     src/gui/GuiDiagnostics.cpp
     src/gui/GuiDiagnostics.h
     src/gui/MainWindow.cpp
+    src/gui/MainWindowLock.cpp
     src/gui/MainWindow.h
     src/gui/CompletionNotifier.cpp
     src/gui/CompletionNotifier.h
@@ -300,7 +301,27 @@ if(BUILD_TESTING)
         Qt6::Test
         Qt6::Network
     )
-    add_test(NAME window_open_and_quit COMMAND qbittorrent_remote_tests window)
+    file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/Testing/qt-workflows")
+    # Isolate the real-window lock workflow: it deliberately changes native
+    # focus and quits the application, unlike independent offscreen tests.
+    set(window_workflow_methods
+        opensAndExitsThroughTheMenu
+        bundledSvgIconsRenderOnToolbarAndSidebar
+        savedTrayStyleRendersReadableArtworkAcrossThemes
+        userCanHideAndRestoreFiltersSidebar
+        userCanHideAndRestoreToolbar)
+    if(WIN32)
+        list(APPEND window_workflow_methods windowsSidebarUsesCompactIconAndFontAwareRows)
+    endif()
+    add_test(NAME window_open_and_quit COMMAND qbittorrent_remote_tests window
+        ${window_workflow_methods}
+        -o "-,txt" -o "${CMAKE_CURRENT_BINARY_DIR}/Testing/qt-workflows/window_open_and_quit.txt,txt")
+    add_test(NAME window_interface_lock_workflow COMMAND qbittorrent_remote_tests window
+        interfaceLockSurvivesRestartWithoutTray
+        -o "-,txt" -o "${CMAKE_CURRENT_BINARY_DIR}/Testing/qt-workflows/window_interface_lock_workflow.txt,txt")
+    set_tests_properties(window_interface_lock_workflow PROPERTIES
+        RUN_SERIAL TRUE TIMEOUT 90 LABELS "functional")
+    set_tests_properties(window_open_and_quit PROPERTIES TIMEOUT 90)
     add_test(NAME server_profile_management COMMAND qbittorrent_remote_tests profile)
     add_test(NAME native_preferences_and_remote_paths COMMAND qbittorrent_remote_tests preferences)
     add_test(NAME native_add_torrent_and_path_mapping COMMAND qbittorrent_remote_tests add_torrent)
@@ -314,7 +335,6 @@ if(BUILD_TESTING)
     set(remote_workflow_methods "")
     # GUI QtTest processes on Windows do not always forward their console
     # output to CTest. Each independent group also writes a durable log.
-    file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/Testing/qt-workflows")
     function(add_remote_workflow_group name timeout)
         foreach(method IN LISTS ARGN)
             if(method IN_LIST remote_workflow_methods)
@@ -381,6 +401,10 @@ if(BUILD_TESTING)
         nativeExecutionLogUsesIndependentCursorsAndFilters
         historicalRssAndLogGuiCompatibility
         optionalTabCloseButtonsAndServerOrderStaySynchronized
+    )
+
+    add_remote_workflow_group(remote_interface_lock_workflow 90
+        interfaceLockPreservesSessionsAndDefersExternalOpen
     )
 
     add_remote_workflow_group(remote_tray_workflow 60
@@ -580,7 +604,7 @@ if(BUILD_TESTING)
                 -P "${PROJECT_SOURCE_DIR}/tests/check_linux_desktop_installation.cmake")
         set_tests_properties(linux_desktop_installation PROPERTIES
             TIMEOUT 30 LABELS "packaging;functional")
-        set_tests_properties(window_open_and_quit server_profile_management native_preferences_and_remote_paths native_add_torrent_and_path_mapping combined_sidebar_filter_workflow detail_tables_sorting_workflow torrent_context_menu_workflow certificate_trust_workflow PROPERTIES
+        set_tests_properties(window_open_and_quit window_interface_lock_workflow server_profile_management native_preferences_and_remote_paths native_add_torrent_and_path_mapping combined_sidebar_filter_workflow detail_tables_sorting_workflow torrent_context_menu_workflow certificate_trust_workflow PROPERTIES
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
         )
     endif()

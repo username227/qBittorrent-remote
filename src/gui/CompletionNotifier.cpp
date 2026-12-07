@@ -25,10 +25,21 @@ CompletionNotifier::CompletionNotifier(QSystemTrayIcon *tray, QObject *parent)
             this, &CompletionNotifier::playCompletionSound);
 }
 
+void CompletionNotifier::setInterfaceLocked(bool locked)
+{
+    m_interfaceLocked = locked;
+    if (locked)
+    {
+        m_soundPending = false;
+        if (m_sound) m_sound->stop();
+        if (m_temporaryTray) m_temporaryTray->hide();
+    }
+}
+
 void CompletionNotifier::deliver(const QString &server, const QStringList &names,
                                  bool notify, bool sound)
 {
-    if (names.isEmpty())
+    if (m_interfaceLocked || names.isEmpty())
         return;
     if (notify)
     {
@@ -46,7 +57,7 @@ void CompletionNotifier::deliver(const QString &server, const QStringList &names
 
 void CompletionNotifier::deliverAdded(const QString &server, const QStringList &names)
 {
-    if (names.isEmpty()) return;
+    if (m_interfaceLocked || names.isEmpty()) return;
     const QString title = names.size() == 1
         ? tr("Torrent added — %1").arg(server)
         : tr("%n torrent(s) added — %1", nullptr, names.size()).arg(server);
@@ -57,6 +68,7 @@ void CompletionNotifier::deliverAdded(const QString &server, const QStringList &
 
 void CompletionNotifier::showDesktopNotification(const QString &title, const QString &body)
 {
+    if (m_interfaceLocked) return;
 #ifdef QBT_REMOTE_WITH_DBUS
     // Native freedesktop notifications do not require a visible tray icon.
     // Suppress notification-server sounds: the separate checkbox controls
@@ -88,6 +100,7 @@ void CompletionNotifier::showDesktopNotification(const QString &title, const QSt
 
 void CompletionNotifier::showTrayNotification(const QString &title, const QString &body)
 {
+    if (m_interfaceLocked) return;
     if (!QSystemTrayIcon::isSystemTrayAvailable() || !QSystemTrayIcon::supportsMessages())
         return;
     const int duration = m_timeoutMs < 0 ? 5000 : m_timeoutMs;
@@ -114,6 +127,7 @@ void CompletionNotifier::showTrayNotification(const QString &title, const QStrin
 
 void CompletionNotifier::playCompletionSound()
 {
+    if (m_interfaceLocked) return;
     m_soundPending = true;
     if (!m_sound)
     {

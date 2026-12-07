@@ -4,6 +4,7 @@
 #include "api/CredentialVault.h"
 #include "api/ServerProfile.h"
 
+#include <QByteArray>
 #include <QList>
 #include <QMainWindow>
 #include <QSettings>
@@ -44,6 +45,16 @@ private:
 
     void setupMainArea();
     void setupActions();
+    void setupInterfaceLock();
+    void restoreInterfaceLock();
+    void configureLockPassword(bool clear = false);
+    bool saveInterfaceLockState(const QByteArray &verifier, bool locked);
+    void lockInterface();
+    void enterInterfaceLock();
+    void showUnlockScreen();
+    void unlockInterface();
+    bool filterLockedEvent(QObject *watched, QEvent *event);
+    bool canLockInterface() const;
     void applyFontPointSize(int points);
     void updateFontActionStates();
     void restoreWindowLayout();
@@ -120,6 +131,14 @@ private:
     QMenu *m_fileTransferMenu = nullptr;
     quint64 m_nextFileTransferBatch = 0;
     QAction *m_trayToggleAction = nullptr;
+    bool m_interfaceLocked = false;
+    QByteArray m_lockVerifier;
+    std::unique_ptr<QDialog> m_unlockDialog;
+    QLineEdit *m_unlockPassword = nullptr;
+    QLabel *m_unlockMessage = nullptr;
+    QPushButton *m_unlockButton = nullptr;
+    QMenu *m_lockedTrayMenu = nullptr;
+    QAction *m_clearLockPasswordAction = nullptr;
     bool m_forceExit = false;
     bool m_wasMaximizedBeforeTray = false;
     QLineEdit *m_searchEdit = nullptr;

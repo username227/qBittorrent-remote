@@ -3050,6 +3050,84 @@ private slots:
         QCOMPARE(server.commandsFor("/api/v2/torrents/setDownloadLimit"), 1);
     }
 
+    void interfaceLockPreservesSessionsAndDefersExternalOpen()
+    {
+        DemoQbittorrentServer first(true), second(true);
+        first.enableTorrentSyncDemo();
+        first.keepDemoTorrents();
+        second.enableNativePresentationDemo();
+        QVERIFY(first.start());
+        QVERIFY(second.start());
+        QTemporaryDir temp;
+        QVERIFY(temp.isValid());
+        QSettings settings(temp.filePath("interface-lock.ini"), QSettings::IniFormat);
+        DemoCredentialVault vault;
+        MainWindow window(nullptr, &settings, &vault);
+        window.show();
+        openConnectDialog(window, first.url());
+        QTRY_VERIFY_WITH_TIMEOUT(window.statusBar()->currentMessage().contains("Connected to Demo seedbox"), 6000);
+        openConnectDialog(window, second.url(), false, true, true, QStringLiteral("Red seedbox"));
+        QTRY_VERIFY_WITH_TIMEOUT(window.statusBar()->currentMessage().contains("Connected to Red seedbox"), 6000);
+        auto *tabs = window.findChild<QTabWidget *>("serverTabs");
+        auto *tray = window.findChild<QSystemTrayIcon *>("remoteTrayIcon");
+        auto *lock = window.findChild<QAction *>("actionLock");
+        QVERIFY(tabs && tray && lock);
+        QCOMPARE(tabs->count(), 2);
+        const QString password = QStringLiteral("interface-only password");
+        QTimer::singleShot(0, &window, [&] {
+            auto *dialog = QApplication::activeModalWidget();
+            if (!dialog) return;
+            auto *firstEdit = dialog->findChild<QLineEdit *>("newInterfaceLockPassword");
+            auto *confirm = dialog->findChild<QLineEdit *>("confirmInterfaceLockPassword");
+            auto *buttons = dialog->findChild<QDialogButtonBox *>();
+            if (!firstEdit || !confirm || !buttons) { qobject_cast<QDialog *>(dialog)->reject(); return; }
+            firstEdit->setText(password);
+            confirm->setText(password);
+            buttons->button(QDialogButtonBox::Ok)->click();
+        });
+        lock->trigger();
+        QTRY_VERIFY(!window.isVisible());
+        QDialog *unlock = nullptr;
+        for (auto *widget : QApplication::topLevelWidgets())
+            if (widget->objectName() == QLatin1String("interfaceUnlockDialog"))
+                unlock = qobject_cast<QDialog *>(widget);
+        QVERIFY(unlock && unlock->isVisible());
+        QVERIFY(tray->contextMenu());
+        QCOMPARE(tray->contextMenu()->actions().size(), 2);
+        QCOMPARE(tray->contextMenu()->actions().first()->objectName(), QStringLiteral("trayUnlockInterface"));
+        QCOMPARE(tray->contextMenu()->actions().last()->objectName(), QStringLiteral("trayQuitLockedInterface"));
+        tray->contextMenu()->actions().first()->trigger();
+        QVERIFY(!window.isVisible());
+        QVERIFY(!window.close());
+        QVERIFY(!window.isVisible());
+        const int beforeFirst = first.syncRequests(), beforeSecond = second.syncRequests();
+        QTRY_VERIFY_WITH_TIMEOUT(first.syncRequests() > beforeFirst && second.syncRequests() > beforeSecond, 8000);
+        QCOMPARE(first.logouts(), 0);
+        QCOMPARE(second.logouts(), 0);
+        DroppedTorrentUi driver;
+        qApp->installEventFilter(&driver);
+        const auto cleanup = qScopeGuard([&] { qApp->removeEventFilter(&driver); });
+        const QString magnet = QStringLiteral("magnet:?xt=urn:btih:fedcba9876543210fedcba9876543210fedcba98");
+        window.enqueueExternalOpen({magnet});
+        QTest::qWait(450);
+        QCOMPARE(driver.opened, 0);
+        QVERIFY(!window.isVisible());
+        QCOMPARE(second.commandsFor("/api/v2/torrents/add"), 0);
+        auto *edit = unlock->findChild<QLineEdit *>("interfaceUnlockPassword");
+        auto *button = unlock->findChild<QPushButton *>("interfaceUnlockButton");
+        QVERIFY(edit && button);
+        edit->setText(password);
+        button->click();
+        QTRY_VERIFY(window.isVisible());
+        QTRY_COMPARE_WITH_TIMEOUT(second.commandsFor("/api/v2/torrents/add"), 1, 10000);
+        QCOMPARE(first.commandsFor("/api/v2/torrents/add"), 0);
+        QCOMPARE(driver.opened, 1);
+        QCOMPARE(driver.links, 1);
+        QVERIFY2(driver.unexpected.isEmpty(), qPrintable(driver.unexpected));
+        QCOMPARE(tray->contextMenu()->objectName(), QStringLiteral("remoteTrayMenu"));
+        QCOMPARE(tabs->count(), 2);
+    }
+
     void nativeTrayMenuControlsRemoteSessionAndSpeedLimitsWhileHidden()
     {
         DemoQbittorrentServer server(true);
