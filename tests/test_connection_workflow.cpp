@@ -27,6 +27,7 @@
 #include "gui/upstream/proptabbar.h"
 #include "api/CredentialVault.h"
 #include "api/RemoteSession.h"
+#include "app/Diagnostics.h"
 #include "api/PeerEndpoint.h"
 #include "api/TorrentMetadataReader.h"
 #include "api/PathMappingStore.h"
@@ -715,6 +716,18 @@ public:
                                 code = 204;
                             }
                         }
+                        else if (path.startsWith("/api/v2/torrents/downloadFile?") && hasCookie)
+                        {
+                            m_commands.append({path, body});
+                            const QUrlQuery query(QString::fromLatin1(path.mid(path.indexOf('?') + 1)));
+                            const auto index = query.queryItemValue("file");
+                            if (query.queryItemValue("hash") != QString(40, QLatin1Char('a')) || index == "3")
+                            {
+                                code = 409;
+                                response = "Unavailable";
+                            }
+                            else response = index == "0" ? QByteArray("A\0B", 3) : QByteArray("other");
+                        }
                         else if (path.startsWith("/api/v2/torrents/export?") && hasCookie)
                         {
                             const QString hash = QUrlQuery(QString::fromLatin1(
@@ -1399,7 +1412,16 @@ public:
                         result += cookieHeader;
                         result += "Connection: close\r\n\r\n";
                         result += response;
-                        if (m_preferencesDemo && (path == "/api/v2/app/preferences"
+                        if (path.startsWith("/api/v2/torrents/downloadFile?"))
+                        {
+                            // Keep the transfer in flight long enough for
+                            // the native background/reopen workflow.
+                            QTimer::singleShot(300, socket, [socket, result]() {
+                                socket->write(result);
+                                socket->disconnectFromHost();
+                            });
+                        }
+                        else if (m_preferencesDemo && (path == "/api/v2/app/preferences"
                                 || path == "/api/v2/app/setPreferences"))
                         {
                             // A delayed response lets GUI tests observe the
@@ -1668,6 +1690,11 @@ private:
             || path == "/api/v2/torrents/setSavePath" || path == "/api/v2/torrents/setDownloadPath"
             || path.startsWith("/api/v2/torrents/export?")))
             return reject(404);
+        else if (path.startsWith("/api/v2/torrents/downloadFile?"))
+        {
+            if (m_capabilityProfile != CapabilityProfile::V530) return reject(404);
+            if (method != "GET") return reject(400);
+        }
         else if (path.startsWith("/api/v2/torrents/saveMetadata?"))
         {
             if (!modernTracker) return reject(404);
@@ -17874,6 +17901,445 @@ private slots:
     void privateTrackerAdditionPolicyThroughEditor();
     void nativeManageContentAndTorrentOptionsChangeServerState();
     void remoteTorrentExportReturnsActualMetadata();
+
+    void authenticatedRemoteFileRetrieval()
+    {
+        QTemporaryDir logDirectory;
+        QVERIFY(logDirectory.isValid());
+        QVERIFY(Diagnostics::start(logDirectory.path()));
+        const auto stopDiagnostics = qScopeGuard([] { Diagnostics::stop(); });
+        const QString hash(40, QLatin1Char('a'));
+        for (const bool modern : {false, true})
+        {
+            DemoQbittorrentServer server(true);
+            server.setCapabilityProfile(modern ? DemoQbittorrentServer::CapabilityProfile::V530
+                : DemoQbittorrentServer::CapabilityProfile::V520);
+            QVERIFY(server.start());
+            Remote::RemoteSession session;
+            Remote::ServerProfile profile {"file-retrieval", "File retrieval", server.url(), "demo", false, false};
+            QSignalSpy connected(&session, &Remote::RemoteSession::connected);
+            session.connectToServer(profile, "demo-password");
+            QTRY_COMPARE_WITH_TIMEOUT(connected.count(), 1, 6000);
+            QTemporaryDir temp;
+            QVERIFY(temp.isValid());
+            const auto one = temp.filePath("one.bin"), two = temp.filePath("two.bin"),
+                bad = temp.filePath("bad.bin"), rejected = temp.filePath("rejected.bin"),
+                exists = temp.filePath("existing.bin");
+            { QFile f(exists); QVERIFY(f.open(QIODevice::WriteOnly)); QCOMPARE(f.write("original"), qint64(8)); }
+            QSignalSpy finished(&session, &Remote::RemoteSession::fileDownloadFinished);
+            session.queueFileDownloads({{hash, 0, 3, one, "batch"}, {hash, 1, 5, two, "batch"},
+                {hash, 2, 4, bad, "batch"}, {hash, 3, 11, rejected, "batch"},
+                {hash, 0, 3, exists, "batch"}});
+            QTRY_COMPARE_WITH_TIMEOUT(finished.size(), 5, 10000);
+            int success = 0;
+            for (const auto &event : finished)
+            {
+                QCOMPARE(event.at(0).toString(), QString("batch"));
+                if (event.at(2).toBool()) ++success;
+            }
+            QCOMPARE(success, modern ? 2 : 0);
+            for (int i = 0; i < 4; ++i)
+                QCOMPARE(server.commandsFor(QByteArray("/api/v2/torrents/downloadFile?hash=")
+                    + hash.toLatin1() + "&file=" + QByteArray::number(i)), modern ? 1 : 0);
+            if (!modern) QVERIFY(server.lastCommandEndpoint("/api/v2/torrents/downloadFile").isEmpty());
+            QVERIFY(!QFileInfo::exists(bad) && !QFileInfo::exists(rejected));
+            if (modern)
+            {
+                QFile f(one), g(two);
+                QVERIFY(f.open(QIODevice::ReadOnly) && g.open(QIODevice::ReadOnly));
+                QCOMPARE(f.readAll(), QByteArray::fromHex("410042"));
+                QCOMPARE(g.readAll(), QByteArray("other"));
+            }
+            else QVERIFY(!QFileInfo::exists(one) && !QFileInfo::exists(two));
+            QFile original(exists);
+            QVERIFY(original.open(QIODevice::ReadOnly));
+            QCOMPARE(original.readAll(), QByteArray("original"));
+            original.close();
+            if (modern)
+            {
+                finished.clear();
+                // A failed authorized replacement must preserve the original.
+                session.queueFileDownloads({{hash, 2, 4, exists, "replace-bad", true}});
+                QTRY_COMPARE_WITH_TIMEOUT(finished.size(), 1, 6000);
+                QVERIFY(!finished.first().at(2).toBool());
+                QVERIFY(finished.first().at(3).toString().contains("bytes"));
+                QVERIFY(original.open(QIODevice::ReadOnly));
+                QCOMPARE(original.readAll(), QByteArray("original"));
+                original.close();
+                finished.clear();
+                session.queueFileDownloads({{hash, 0, 3, exists, "replace-good", true}});
+                QTRY_COMPARE_WITH_TIMEOUT(finished.size(), 1, 6000);
+                QVERIFY(finished.first().at(2).toBool());
+                QVERIFY(original.open(QIODevice::ReadOnly));
+                QCOMPARE(original.readAll(), QByteArray::fromHex("410042"));
+                original.close();
+
+                // Cancelling one batch must preserve the original file and
+                // allow unrelated transfers on the same session to finish.
+                finished.clear();
+                const auto cancelled = temp.filePath("cancelled.bin");
+                const auto independent = temp.filePath("independent.bin");
+                session.queueFileDownloads({{hash, 1, 5, exists, "cancel", true},
+                    {hash, 1, 5, cancelled, "cancel"}, {hash, 1, 5, independent, "independent"}});
+                session.cancelFileDownloads("cancel");
+                QTRY_COMPARE_WITH_TIMEOUT(finished.size(), 3, 6000);
+                int cancelledCount = 0, independentCount = 0;
+                for (const auto &event : finished)
+                {
+                    if (event.at(0).toString() == "cancel" && !event.at(2).toBool()) ++cancelledCount;
+                    if (event.at(0).toString() == "independent" && event.at(2).toBool()) ++independentCount;
+                }
+                QCOMPARE(cancelledCount, 2);
+                QCOMPARE(independentCount, 1);
+                QVERIFY(!QFileInfo::exists(cancelled));
+                QVERIFY(original.open(QIODevice::ReadOnly));
+                QCOMPARE(original.readAll(), QByteArray::fromHex("410042"));
+                original.close();
+                QFile other(independent);
+                QVERIFY(other.open(QIODevice::ReadOnly));
+                QCOMPARE(other.readAll(), QByteArray("other"));
+            }
+            QVERIFY(QDir(temp.path()).entryList({QStringLiteral(".qbt-remote-*")}, QDir::Files | QDir::Hidden).isEmpty());
+        }
+        QFile log(logDirectory.filePath("diagnostics.log"));
+        QVERIFY(log.open(QIODevice::ReadOnly));
+        const QByteArray trace = log.readAll();
+        QVERIFY(trace.contains("session.connected"));
+        QVERIFY(trace.contains("transfer.start"));
+        QVERIFY(trace.contains("transfer.finish"));
+        QVERIFY(trace.contains("transfer.interrupted"));
+        QVERIFY(trace.contains("network.finish"));
+        QVERIFY(!trace.contains("demo-password"));
+        QVERIFY(!trace.contains(hash.toLatin1()));
+        QVERIFY(!trace.contains("existing.bin"));
+    }
+
+    void nativeRemoteFileRetrieval()
+    {
+        // No mapping is configured. All data must arrive through the real
+        // Content action, authenticated HTTP and local destination chooser.
+        const QString hash(40, QLatin1Char('a'));
+        const auto files = QJsonDocument::fromJson(R"JSON([
+            {"index":0,"name":"Album/Disc/track.bin","size":3,"progress":1,"priority":1},
+            {"index":1,"name":"Album/Bonus/track.bin","size":5,"progress":1,"priority":1},
+            {"index":2,"name":"Album/unfinished.bin","size":5,"progress":0.5,"priority":1}
+        ])JSON").array();
+        class ChooseDestination final : public QObject
+        {
+        public:
+            QString destination;
+            bool directory = false;
+            bool cancel = false;
+            bool skipExisting = false;
+            bool errorDialogResizable = false;
+            QString reportedDetails;
+            int opened = 0;
+            int skippedPrompts = 0;
+            int replacementPrompts = 0;
+            int progressWindows = 0;
+            int reports = 0;
+            QString error;
+        protected:
+            bool eventFilter(QObject *object, QEvent *event) override
+            {
+                if (event->type() != QEvent::Show)
+                    return QObject::eventFilter(object, event);
+                if (auto *picker = qobject_cast<QFileDialog *>(object);
+                    picker && picker->objectName() == QLatin1String("remoteContentDestinationDialog"))
+                {
+                    ++opened;
+                    if (directory != (picker->fileMode() == QFileDialog::Directory)
+                        || (!directory && picker->acceptMode() != QFileDialog::AcceptSave))
+                        error = QStringLiteral("Unexpected destination chooser mode.");
+                    const auto target = destination;
+                    const bool folder = directory, reject = cancel;
+                    QTimer::singleShot(0, picker, [picker, target, folder, reject]() {
+                        if (reject) { picker->reject(); return; }
+                        if (folder)
+                            picker->setDirectory(target);
+                        else
+                        {
+                            picker->setDirectory(QFileInfo(target).absolutePath());
+                            picker->selectFile(QFileInfo(target).fileName());
+                        }
+                        static_cast<QDialog *>(picker)->accept();
+                    });
+                }
+                else if (object->objectName() == QLatin1String("remoteFileTransferProgress"))
+                {
+                    ++progressWindows;
+                }
+                else if (object->objectName() == QLatin1String("remoteFileRetrievalErrors"))
+                {
+                    ++reports;
+                    auto *dialog = qobject_cast<QDialog *>(object);
+                    if (!dialog) { error = "Expected a resizable error dialog."; return false; }
+                    QTimer::singleShot(0, dialog, [this, dialog]() {
+                        auto *details = dialog->findChild<QPlainTextEdit *>("remoteFileRetrievalErrorDetails");
+                        if (details)
+                        {
+                            reportedDetails = details->toPlainText();
+                            const QSize before = dialog->size();
+                            const QSize detailsBefore = details->size();
+                            dialog->resize(before + QSize(80, 60));
+                            errorDialogResizable = dialog->isSizeGripEnabled()
+                                && details->isReadOnly() && dialog->width() > before.width()
+                                && dialog->height() > before.height()
+                                && details->width() > detailsBefore.width()
+                                && details->height() > detailsBefore.height();
+                        }
+                        dialog->accept();
+                    });
+                }
+                else if (auto *prompt = qobject_cast<QMessageBox *>(object))
+                {
+                    if (prompt->windowTitle() == QLatin1String("Replace existing file?"))
+                    {
+                        ++replacementPrompts;
+                        QTimer::singleShot(0, prompt, [this, prompt]() {
+                            const auto choice = skipExisting ? QStringLiteral("Skip All") : QStringLiteral("Replace");
+                            for (auto *button : prompt->buttons())
+                                if (button->text() == choice) { button->click(); return; }
+                            prompt->reject();
+                        });
+                    }
+                    else if (prompt->windowTitle() == QLatin1String("Save files locally"))
+                    {
+                        if (prompt->standardButtons().testFlag(QMessageBox::Yes))
+                        {
+                            ++skippedPrompts;
+                            QTimer::singleShot(0, prompt, [prompt]() {
+                                prompt->button(QMessageBox::Yes)->click();
+                            });
+                        }
+                        else
+                        {
+                            error = prompt->text();
+                            QTimer::singleShot(0, prompt, [prompt]() { prompt->reject(); });
+                        }
+                    }
+                    else if (prompt->windowTitle() == QLatin1String("Remote file retrieval"))
+                    {
+                        ++reports;
+                        if (prompt->icon() != QMessageBox::Information)
+                            error = prompt->text() + QLatin1Char(' ') + prompt->detailedText();
+                        QTimer::singleShot(0, prompt, [prompt]() { prompt->accept(); });
+                    }
+                }
+                return QObject::eventFilter(object, event);
+            }
+        };
+
+        for (const bool modern : {false, true})
+        {
+            DemoQbittorrentServer server(true);
+            server.setCapabilityProfile(modern ? DemoQbittorrentServer::CapabilityProfile::V530
+                : DemoQbittorrentServer::CapabilityProfile::V520);
+            server.enableDetailsDemo();
+            server.enableRemoteContentAndOptionsDemo();
+            server.setExistingTorrentHash(hash);
+            server.setContentEntries(hash, files);
+            QVERIFY(server.start());
+            QTemporaryDir temp;
+            QVERIFY(temp.isValid());
+            QSettings settings(temp.filePath("settings.ini"), QSettings::IniFormat);
+            DemoCredentialVault vault;
+            MainWindow window(nullptr, &settings, &vault);
+            window.show();
+            openConnectDialog(window, server.url());
+            auto *table = window.findChild<QTableView *>("torrentList");
+            auto *tabs = window.findChild<PropTabBar *>();
+            auto *tree = window.findChild<MappedContentTreeWidget *>("torrentContent");
+            QVERIFY(table && tabs && tree);
+            QTRY_COMPARE_WITH_TIMEOUT(table->model()->rowCount(), 1, 6000);
+            table->selectRow(0);
+            tabs->setCurrentIndex(4);
+            QTRY_COMPARE_WITH_TIMEOUT(tree->topLevelItemCount(), 1, 6000);
+            auto *album = tree->topLevelItem(0);
+            QTRY_COMPARE_WITH_TIMEOUT(album->childCount(), 3, 6000);
+            tree->expandAll();
+            QTreeWidgetItem *one = nullptr, *two = nullptr, *incomplete = nullptr;
+            for (QTreeWidgetItemIterator it(tree); *it; ++it)
+            {
+                auto *item = *it;
+                const QVariant id = item->data(0, Qt::UserRole);
+                if (!id.isValid()) continue;
+                if (id.toInt() == 0) one = item;
+                else if (id.toInt() == 1) two = item;
+                else if (id.toInt() == 2) incomplete = item;
+            }
+            QVERIFY(one && two && incomplete);
+            ChooseDestination choose;
+            const bool previous = QApplication::testAttribute(Qt::AA_DontUseNativeDialogs);
+            QApplication::setAttribute(Qt::AA_DontUseNativeDialogs, true);
+            QApplication::instance()->installEventFilter(&choose);
+            const auto restore = qScopeGuard([&]() {
+                QApplication::instance()->removeEventFilter(&choose);
+                QApplication::setAttribute(Qt::AA_DontUseNativeDialogs, previous);
+            });
+            const auto menu = [&](bool expectedEnabled, bool trigger) {
+                bool found = false, enabled = false, invoked = false, timedOut = false;
+                QTimer watchdog;
+                watchdog.setSingleShot(true);
+                QObject::connect(&watchdog, &QTimer::timeout, &window, [&]() {
+                    timedOut = true;
+                    if (auto *popup = QApplication::activePopupWidget()) popup->close();
+                    for (auto *widget : QApplication::topLevelWidgets())
+                        if (auto *dialog = qobject_cast<QDialog *>(widget); dialog && dialog->isVisible())
+                            dialog->reject();
+                });
+                watchdog.start(8000);
+                QTimer::singleShot(0, &watchdog, [&]() {
+                    auto *popup = qobject_cast<QMenu *>(QApplication::activePopupWidget());
+                    if (!popup) return;
+                    for (auto *action : popup->actions())
+                    {
+                        if (action->objectName() != QLatin1String("contentDownloadFiles")) continue;
+                        found = true;
+                        enabled = action->isEnabled();
+                        if (enabled && trigger) { invoked = true; action->trigger(); }
+                        break;
+                    }
+                    popup->close();
+                });
+                const bool opened = QMetaObject::invokeMethod(tree, "customContextMenuRequested",
+                    Qt::DirectConnection, Q_ARG(QPoint, QPoint(10, 10)));
+                watchdog.stop();
+                return opened && !timedOut && found && enabled == expectedEnabled
+                    && invoked == (expectedEnabled && trigger) && choose.error.isEmpty();
+            };
+            const auto endpoint = [&](int index) {
+                return QByteArray("/api/v2/torrents/downloadFile?hash=")
+                    + hash.toLatin1() + "&file=" + QByteArray::number(index);
+            };
+            tree->clearSelection();
+            incomplete->setSelected(true);
+            QVERIFY(menu(false, false));
+            tree->clearSelection();
+            one->setSelected(true);
+            if (!modern)
+            {
+                QVERIFY(menu(false, false));
+                QCOMPARE(choose.opened, 0);
+                QCOMPARE(server.prohibitedCapabilityRequests(), 0);
+                QVERIFY(server.lastCommandEndpoint("/api/v2/torrents/downloadFile").isEmpty());
+                continue;
+            }
+
+            // Cancel the actual Save As dialog. No request or local file.
+            choose.destination = temp.filePath("cancelled.bin");
+            choose.cancel = true;
+            QVERIFY(menu(true, true));
+            QCOMPARE(choose.opened, 1);
+            QVERIFY(!QFileInfo::exists(choose.destination));
+            QVERIFY(server.lastCommandEndpoint("/api/v2/torrents/downloadFile").isEmpty());
+
+            // Save one file with a user-selected local filename.
+            choose.cancel = false;
+            choose.destination = temp.filePath("single.bin");
+            auto *transfers = window.findChild<QMenu *>("remoteFileTransfersMenu");
+            QVERIFY(transfers && !transfers->isEnabled());
+            QVERIFY(menu(true, true));
+            auto *progress = window.findChild<QDialog *>("remoteFileTransferProgress");
+            QVERIFY(progress && progress->isVisible());
+            auto *background = progress->findChild<QPushButton *>("remoteFileTransferBackground");
+            QVERIFY(background && transfers->isEnabled());
+            QCOMPARE(transfers->actions().size(), 1);
+            auto *reopen = transfers->actions().first();
+            background->click();
+            QVERIFY(!progress->isVisible());
+            QVERIFY(transfers->isEnabled());
+            reopen->trigger();
+            QVERIFY(progress->isVisible());
+            background->click();
+            QVERIFY(!progress->isVisible());
+            // Completion while hidden still produces its report and clears
+            // the menu entry, without starting a second download.
+            QTRY_COMPARE_WITH_TIMEOUT(choose.reports, 1, 6000);
+            QVERIFY(transfers->actions().isEmpty() && !transfers->isEnabled());
+            QVERIFY2(choose.error.isEmpty(), qPrintable(choose.error));
+            QCOMPARE(choose.opened, 2);
+            { QFile saved(choose.destination); QVERIFY(saved.open(QIODevice::ReadOnly));
+              QCOMPARE(saved.readAll(), QByteArray::fromHex("410042")); }
+            QCOMPARE(server.commandsFor(endpoint(0)), 1);
+
+            // Select two same-named files in different directories. The
+            // chosen directory must retain both paths, not flatten them.
+            tree->clearSelection();
+            one->setSelected(true);
+            two->setSelected(true);
+            choose.directory = true;
+            choose.destination = temp.filePath("multiple");
+            QVERIFY(QDir().mkpath(choose.destination));
+            QVERIFY(menu(true, true));
+            QTRY_COMPARE_WITH_TIMEOUT(choose.reports, 2, 6000);
+            QVERIFY2(choose.error.isEmpty(), qPrintable(choose.error));
+            const auto verifyFiles = [&](const QString &root) {
+                QFile first(QDir(root).filePath("Album/Disc/track.bin"));
+                QFile second(QDir(root).filePath("Album/Bonus/track.bin"));
+                return first.open(QIODevice::ReadOnly) && second.open(QIODevice::ReadOnly)
+                    && first.readAll() == QByteArray::fromHex("410042")
+                    && second.readAll() == QByteArray("other")
+                    && !QFileInfo::exists(QDir(root).filePath("Album/unfinished.bin"));
+            };
+            QVERIFY(verifyFiles(choose.destination));
+            QCOMPARE(server.commandsFor(endpoint(0)), 2);
+            QCOMPARE(server.commandsFor(endpoint(1)), 1);
+
+            // Folder + overlapping child: download each complete file once,
+            // and ask before skipping the unfinished descendant.
+            tree->clearSelection();
+            album->setSelected(true);
+            one->setSelected(true);
+            choose.destination = temp.filePath("folder");
+            QVERIFY(QDir().mkpath(choose.destination));
+            QVERIFY(menu(true, true));
+            QTRY_COMPARE_WITH_TIMEOUT(choose.reports, 3, 6000);
+            QVERIFY2(choose.error.isEmpty(), qPrintable(choose.error));
+            QVERIFY(verifyFiles(choose.destination));
+            QCOMPARE(choose.opened, 4);
+            QCOMPARE(choose.skippedPrompts, 1);
+            QCOMPARE(server.commandsFor(endpoint(0)), 3);
+            QCOMPARE(server.commandsFor(endpoint(1)), 2);
+            QCOMPARE(server.commandsFor(endpoint(2)), 0);
+            QCOMPARE(server.prohibitedCapabilityRequests(), 0);
+            QCOMPARE(server.contentEntries(hash), files);
+            QCOMPARE(choose.progressWindows, 4); // includes reopening the first batch
+
+            // Confirm overwrite through the actual native workflow.
+            tree->clearSelection();
+            one->setSelected(true);
+            choose.directory = false;
+            choose.destination = temp.filePath("single.bin");
+            { QFile existing(choose.destination); QVERIFY(existing.open(QIODevice::WriteOnly | QIODevice::Truncate));
+              QCOMPARE(existing.write("original"), qint64(8)); }
+            QVERIFY(menu(true, true));
+            QTRY_COMPARE_WITH_TIMEOUT(choose.reports, 4, 6000);
+            QCOMPARE(choose.replacementPrompts, 1);
+            QCOMPARE(choose.progressWindows, 5);
+            QVERIFY2(choose.error.isEmpty(), qPrintable(choose.error));
+            { QFile saved(choose.destination); QVERIFY(saved.open(QIODevice::ReadOnly));
+              QCOMPARE(saved.readAll(), QByteArray::fromHex("410042")); }
+
+            // Existing files skipped from the native workflow must produce
+            // a selectable report whose details grow with its window.
+            tree->clearSelection();
+            one->setSelected(true);
+            two->setSelected(true);
+            choose.directory = true;
+            choose.skipExisting = true;
+            choose.destination = temp.filePath("multiple");
+            const auto requestsBefore = server.commandsFor(endpoint(0)) + server.commandsFor(endpoint(1));
+            QVERIFY(menu(true, true));
+            QTRY_COMPARE_WITH_TIMEOUT(choose.reports, 5, 6000);
+            QTRY_VERIFY_WITH_TIMEOUT(choose.errorDialogResizable, 3000);
+            QVERIFY(choose.reportedDetails.contains("existing file skipped"));
+            QVERIFY(choose.reportedDetails.contains("Album/Disc/track.bin"));
+            QVERIFY(choose.reportedDetails.contains("Album/Bonus/track.bin"));
+            QCOMPARE(server.commandsFor(endpoint(0)) + server.commandsFor(endpoint(1)), requestsBefore);
+            QVERIFY(verifyFiles(choose.destination));
+        }
+    }
 
     void modernServerLoginAndPreferencesAcceptNoContent()
     {

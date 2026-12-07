@@ -55,9 +55,12 @@ public:
     void finishPeerAction(const QString &hash, const QString &message);
     void finishWebSeedAction(const QString &hash);
     void finishContentRename(const QString &hash, const QString &oldPath);
+    void setFileDownloadReason(const QString &reason) { m_fileDownloadReason = reason; }
+    QJsonArray selectedDownloadFiles() const;
     bool contentBatchSelectionValid(const QString &hash, quint64 generation) const;
 
 signals:
+    void contentDownloadRequested(const QString &hash, const QJsonArray &files, bool directory, quint64 generation);
     void filePriorityRequested(const QString &hash, const QList<int> &ids, int priority);
     void contentRenameRequested(const QString &hash, const QString &oldPath, const QString &newPath, bool folder);
     void contentBatchRenameRequested(const QString &hash, const QList<int> &ids, quint64 generation);
@@ -125,6 +128,7 @@ private:
     QString m_pendingContentHash;
     QString m_pendingContentPath;
     quint64 m_contentSelectionGeneration = 0;
+    QString m_fileDownloadReason;
     bool m_contentKnown = false;
     bool m_contentRenameDialogOpen = false;
     bool m_contentDoubleClickRename = false;

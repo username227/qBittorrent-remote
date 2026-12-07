@@ -52,6 +52,7 @@
 #include <QTableWidget>
 #include <QTreeWidget>
 #include <QSet>
+#include <QMap>
 #include <QPushButton>
 #include <QTreeWidgetItemIterator>
 #include <QVBoxLayout>
@@ -895,6 +896,30 @@ TorrentDetailsWidget::TorrentDetailsWidget(QWidget *parent)
         menu.setObjectName(QStringLiteral("torrentContentContextMenu"));
         menu.setToolTipsVisible(true);
         m_ui->filesList->addMappedOpenActions(menu);
+        auto *download = menu.addAction(tr("Save file(s) locally..."));
+        download->setObjectName(QStringLiteral("contentDownloadFiles"));
+        const auto downloadFiles = selectedDownloadFiles();
+        const bool anyComplete = std::any_of(downloadFiles.begin(), downloadFiles.end(),
+            [](const QJsonValue &entry) {
+                const auto file = entry.toObject();
+                return file.value("progress").toDouble(-1) == 1.0
+                    && file.value("size").toInteger(-1) >= 0;
+            });
+        download->setEnabled(m_fileDownloadReason.isEmpty() && anyComplete);
+        download->setToolTip(!m_fileDownloadReason.isEmpty() ? m_fileDownloadReason
+            : anyComplete ? tr("Retrieve completed files directly from this server.")
+                          : tr("Select at least one fully downloaded file."));
+        const bool directory = m_ui->filesList->selectedItems().size() != 1
+            || !m_ui->filesList->selectedItems().first()->data(0, Qt::UserRole).isValid();
+        const QString downloadHash = m_hash;
+        const quint64 downloadGeneration = m_contentSelectionGeneration;
+        connect(download, &QAction::triggered, this,
+            [this, downloadFiles, directory, downloadHash, downloadGeneration]() {
+                if (m_fileDownloadReason.isEmpty()
+                    && contentBatchSelectionValid(downloadHash, downloadGeneration)
+                    && downloadFiles == selectedDownloadFiles())
+                    emit contentDownloadRequested(downloadHash, downloadFiles, directory, downloadGeneration);
+            });
         auto *rename = menu.addAction(QIcon(QStringLiteral(":/icons/edit-rename.svg")), tr("Rename..."));
         rename->setObjectName(QStringLiteral("contentRenameItem"));
         rename->setIconVisibleInMenu(true);
@@ -2041,6 +2066,27 @@ QList<int> TorrentDetailsWidget::selectedContentFileIds() const
     return result;
 }
 
+QJsonArray TorrentDetailsWidget::selectedDownloadFiles() const
+{
+    const auto ids = selectedContentFileIds();
+    const QSet<int> wanted(ids.cbegin(), ids.cend());
+    QMap<int, QJsonObject> records;
+    for (QTreeWidgetItemIterator it(m_ui->filesList); *it; ++it)
+    {
+        const auto id = (*it)->data(0, Qt::UserRole);
+        if (id.isValid() && wanted.contains(id.toInt()))
+            records.insert(id.toInt(), (*it)->data(0, Qt::UserRole + 4).value<QJsonObject>());
+    }
+    QJsonArray result;
+    for (const auto &file : std::as_const(records))
+    {
+        // Only identity and completion metadata matter, not live priority.
+        result.append(QJsonObject{{"index", file.value("index")}, {"name", file.value("name")},
+            {"size", file.value("size")}, {"progress", file.value("progress")}});
+    }
+    return result;
+}
+
 void TorrentDetailsWidget::batchRenameSelectedContent()
 {
     if (!m_contentPathRenameReason.isEmpty()) return;
@@ -2315,6 +2361,7 @@ void TorrentDetailsWidget::displayFiles(const QJsonArray &files)
         item->setData(0, Qt::UserRole + 1, size);
         item->setData(0, Qt::UserRole + 2, fraction);
         item->setData(0, Qt::UserRole + 3, priority);
+        item->setData(0, Qt::UserRole + 4, QVariant::fromValue(file));
         item->setFlags(item->flags() | Qt::ItemIsUserCheckable);
         item->setCheckState(0, priority == 0 ? Qt::Unchecked : Qt::Checked);
     }

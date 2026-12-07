@@ -29,7 +29,7 @@ public:
         DownloadCookies, RssBasic, RssRefresh, RssMarkRead, RssMatchingArticles,
         RssFeedUrl, RssFeedRefreshInterval, RssRulePriority, RssRuleTransfer,
         TorrentCreator, CreatorEncodedUrls, CreatorIgnoreDotfiles, CreatorIndependentSource,
-        WebUIApiKey, CategoryShareLimits, AddMetadataPreview
+        WebUIApiKey, CategoryShareLimits, AddMetadataPreview, TorrentFileDownload
     };
     enum class TrackerEditSyntax { Unknown, Unsupported, LegacyOrigUrl, ModernUrl };
 

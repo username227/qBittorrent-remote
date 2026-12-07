@@ -117,6 +117,8 @@ private:
     CompletionNotifier *m_completionNotifier = nullptr;
     QMenu *m_trayMenu = nullptr;
     QMenu *m_trayDisconnectMenu = nullptr;
+    QMenu *m_fileTransferMenu = nullptr;
+    quint64 m_nextFileTransferBatch = 0;
     QAction *m_trayToggleAction = nullptr;
     bool m_forceExit = false;
     bool m_wasMaximizedBeforeTray = false;

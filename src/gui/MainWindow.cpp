@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "gui/MainWindow.h"
+#include "app/Diagnostics.h"
 #include "api/ServerPath.h"
 #include "gui/BytePresentation.h"
 #include "RemoteBuildVersion.h"
@@ -57,7 +58,13 @@
 #include <QDateTime>
 #include <QCryptographicHash>
 #include <QDeadlineTimer>
+#include <QElapsedTimer>
+#include <QProgressBar>
+#include <QPlainTextEdit>
+#include <QTreeWidget>
 #include <QSaveFile>
+#include <QUuid>
+#include <QStandardPaths>
 #include <QHash>
 #include <QJsonArray>
 #include "gui/WideInputDialog.h"
@@ -720,7 +727,10 @@ void MainWindow::setupMainArea()
         m_emptyPane->restoreLayout(*m_settings, QStringLiteral("empty-pane"));
 
     connect(m_views, &QTabWidget::currentChanged, this,
-            [this](int) { updateActiveUi(); });
+            [this](int index) {
+                Diagnostics::record(QStringLiteral("gui.server_tab index=%1").arg(index));
+                updateActiveUi();
+            });
 
     auto *tabBar = m_views->tabBar();
     m_views->setMovable(true);
@@ -996,6 +1006,9 @@ void MainWindow::setupActions()
         refreshWindowTitle();
     });
     m_ui->menuView->addSeparator();
+    m_fileTransferMenu = m_ui->menuView->addMenu(tr("File Transfers"));
+    m_fileTransferMenu->setObjectName(QStringLiteral("remoteFileTransfersMenu"));
+    m_fileTransferMenu->setEnabled(false);
     m_rssAction = m_ui->menuView->addAction(tr("RSS Reader"));
     m_rssAction->setObjectName(QStringLiteral("actionRemoteRSS"));
     m_rssAction->setCheckable(true);
@@ -2847,6 +2860,8 @@ void MainWindow::disconnectConnection(const std::shared_ptr<SessionContext> &con
     connection->pane->clearQueueCapability();
     connection->pane->resetTrackerHealth();
     connection->pane->setEnabled(false);
+    Diagnostics::record(QStringLiteral("gui.pane_disabled index=%1").arg(m_views->indexOf(connection->pane)));
+    session->cancelFileDownloads();
     QObject::disconnect(session, nullptr, this, nullptr);
     QObject::disconnect(session, nullptr, connection->pane, nullptr);
     QObject::disconnect(connection->pane, nullptr, session, nullptr);
@@ -3144,6 +3159,326 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
     // certificate pin and cookie jar. Inactive tabs remain independent.
     connect(connection->pane, &ServerPane::torrentDetailsRequested,
             session, &Remote::RemoteSession::requestTorrentDetails);
+    connect(connection->pane, &ServerPane::contentDownloadRequested, this,
+        [this, connection](const QString &hash, const QJsonArray &files, bool directory, quint64 generation) {
+            QPointer<Remote::RemoteSession> origin(connection->session);
+            const auto valid = [&]() {
+                return origin && containsConnection(connection) && connection->connected
+                    && connection->session == origin && activeConnection() == connection
+                    && connection->pane->contentBatchSelectionValid(hash, generation)
+                    && connection->pane->selectedDownloadFiles() == files
+                    && origin->capabilities().status(Remote::ServerCapabilities::Feature::TorrentFileDownload)
+                        == Remote::ServerCapabilities::Status::Supported;
+            };
+            if (files.isEmpty() || !valid()) return;
+            QList<QJsonObject> completed;
+            int skipped = 0;
+            for (const auto &entry : files)
+            {
+                const auto file = entry.toObject();
+                if (file.value("progress").toDouble(-1) == 1.0 && file.value("size").toInteger(-1) >= 0)
+                    completed.append(file);
+                else ++skipped;
+            }
+            if (completed.isEmpty()) return;
+            // Validate untrusted torrent-relative paths before using them as
+            // local filenames. Reject rather than silently rewrite collisions.
+            const auto safeRelative = [](const QString &path) {
+                static const QRegularExpression invalid(QStringLiteral(R"([<>:"|?*\\\p{C}])"));
+                static const QRegularExpression device(QStringLiteral(
+                    "^(?:CON|PRN|AUX|NUL|COM[0-9¹²³]|LPT[0-9¹²³])(?:\\.|$)"),
+                    QRegularExpression::CaseInsensitiveOption);
+                for (const auto &part : path.split(QLatin1Char('/')))
+                    if (part.isEmpty() || part == "." || part == ".." || part.endsWith('.')
+                        || part.endsWith(' ') || part.contains(invalid) || part.contains(device)) return false;
+                return !path.isEmpty();
+            };
+            for (const auto &file : std::as_const(completed))
+                if (!safeRelative(file.value("name").toString()))
+                {
+                    QMessageBox::warning(this, tr("Save files locally"), tr("A selected file has an unsafe local path."));
+                    return;
+                }
+            if (skipped && QMessageBox::question(this, tr("Save files locally"),
+                tr("%1 selected file(s) are incomplete and cannot be retrieved. Save the %2 completed file(s)?")
+                    .arg(skipped).arg(completed.size())) != QMessageBox::Yes) return;
+            if (!valid()) return;
+            QFileDialog picker(this, tr("Save files locally"));
+            picker.setObjectName(QStringLiteral("remoteContentDestinationDialog"));
+            picker.setDirectory(QStandardPaths::writableLocation(QStandardPaths::DownloadLocation));
+            if (directory || completed.size() > 1)
+            {
+                picker.setFileMode(QFileDialog::Directory);
+                picker.setOption(QFileDialog::ShowDirsOnly);
+            }
+            else
+            {
+                picker.setAcceptMode(QFileDialog::AcceptSave);
+                picker.setFileMode(QFileDialog::AnyFile);
+                picker.setOption(QFileDialog::DontConfirmOverwrite);
+                picker.selectFile(completed.first().value("name").toString().section('/', -1));
+            }
+            if (picker.exec() != QDialog::Accepted || !valid() || picker.selectedFiles().size() != 1) return;
+            const QString chosen = picker.selectedFiles().first();
+            const bool multiple = directory || completed.size() > 1;
+            const QString root = multiple ? QFileInfo(chosen).canonicalFilePath()
+                : QFileInfo(QFileInfo(chosen).absolutePath()).canonicalFilePath();
+            if (root.isEmpty() || !QFileInfo(root).isDir()) return;
+            QList<Remote::RemoteSession::FileDownload> jobs;
+            QStringList issues;
+            QSet<QString> destinations;
+            const QString batch = QUuid::createUuid().toString(QUuid::WithoutBraces);
+            bool replaceAll = false, skipAll = false;
+            for (const auto &file : std::as_const(completed))
+            {
+                const auto relative = file.value("name").toString();
+                const auto parts = (multiple ? relative : QFileInfo(chosen).fileName()).split('/');
+                QString parent = root;
+                bool safe = safeRelative(parts.join('/'));
+                for (qsizetype i = 0; safe && i + 1 < parts.size(); ++i)
+                {
+                    const QString sub = QDir(parent).filePath(parts.at(i));
+                    QFileInfo info(sub);
+                    if (info.isSymLink() || (!info.exists() && !QDir(parent).mkdir(parts.at(i))))
+                        safe = false;
+                    else if (!QFileInfo(sub).isDir() || QFileInfo(sub).isSymLink())
+                        safe = false;
+                    parent = sub;
+                }
+                const QString destination = QDir(parent).filePath(parts.last());
+                const QString key = destination.toCaseFolded();
+                const QFileInfo target(destination);
+                if (!safe || target.isSymLink() || (target.exists() && !target.isFile()) || destinations.contains(key))
+                {
+                    issues.append(tr("%1: unsafe or duplicate destination").arg(relative));
+                    continue;
+                }
+                destinations.insert(key);
+                bool replace = false;
+                if (target.exists())
+                {
+                    if (!replaceAll && !skipAll)
+                    {
+                        QMessageBox prompt(QMessageBox::Question, tr("Replace existing file?"),
+                            tr("A file already exists at:\n%1\nReplace it after the new file has been fully downloaded?")
+                                .arg(destination), QMessageBox::NoButton, this);
+                        prompt.setTextFormat(Qt::PlainText);
+                        auto *replaceButton = prompt.addButton(tr("Replace"), QMessageBox::AcceptRole);
+                        auto *skipButton = multiple ? prompt.addButton(tr("Skip"), QMessageBox::DestructiveRole) : nullptr;
+                        auto *allButton = multiple ? prompt.addButton(tr("Replace All"), QMessageBox::AcceptRole) : nullptr;
+                        auto *skipAllButton = multiple ? prompt.addButton(tr("Skip All"), QMessageBox::DestructiveRole) : nullptr;
+                        auto *cancelButton = prompt.addButton(QMessageBox::Cancel);
+                        prompt.setDefaultButton(cancelButton);
+                        prompt.setEscapeButton(cancelButton);
+                        prompt.exec();
+                        if (!valid()) return;
+                        auto *clicked = prompt.clickedButton();
+                        if (!clicked || clicked == cancelButton) return;
+                        if (allButton && clicked == allButton) replaceAll = true;
+                        if (skipAllButton && clicked == skipAllButton) skipAll = true;
+                        replace = clicked == replaceButton || replaceAll;
+                        if (skipButton && clicked == skipButton) replace = false;
+                    }
+                    else replace = replaceAll;
+                    if (!replace)
+                    {
+                        issues.append(tr("%1: existing file skipped").arg(relative));
+                        continue;
+                    }
+                }
+                jobs.append({hash, file.value("index").toInt(-1), file.value("size").toInteger(-1), destination, batch, replace});
+            }
+            if (!valid()) return;
+            const auto report = [this, serverName = connection->profile.name](int saved, const QStringList &errors) {
+                const QString summary = tr("%1: %2 file(s) saved; %3 not saved.")
+                    .arg(serverName).arg(saved).arg(errors.size());
+                if (errors.isEmpty())
+                {
+                    auto *message = new QMessageBox(QMessageBox::Information,
+                        tr("Remote file retrieval"), summary, QMessageBox::Ok, this);
+                    message->setTextFormat(Qt::PlainText);
+                    message->setAttribute(Qt::WA_DeleteOnClose);
+                    message->show();
+                    return;
+                }
+                // QMessageBox uses a fixed-size layout. Use a normal
+                // modeless dialog so long paths and diagnostics can expand.
+                auto *message = new QDialog(this);
+                message->setObjectName(QStringLiteral("remoteFileRetrievalErrors"));
+                message->setWindowTitle(tr("Remote file retrieval"));
+                message->setAttribute(Qt::WA_DeleteOnClose);
+                message->setSizeGripEnabled(true);
+                auto *layout = new QVBoxLayout(message);
+                auto *heading = new QLabel(summary, message);
+                heading->setTextFormat(Qt::PlainText);
+                heading->setWordWrap(true);
+                heading->setTextInteractionFlags(Qt::TextSelectableByMouse);
+                layout->addWidget(heading);
+                auto *details = new QPlainTextEdit(message);
+                details->setObjectName(QStringLiteral("remoteFileRetrievalErrorDetails"));
+                details->setReadOnly(true);
+                details->setPlainText(errors.join(QLatin1Char('\n')));
+                layout->addWidget(details, 1);
+                auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok, message);
+                connect(buttons, &QDialogButtonBox::accepted, message, &QDialog::accept);
+                layout->addWidget(buttons);
+                message->resize(760, 360);
+                message->show();
+            };
+            if (jobs.isEmpty()) { report(0, issues); return; }
+            // Modeless per-batch transfer window. No dialog event loop or
+            // network request blocks the rest of the application.
+            auto *progress = new QDialog(this);
+            progress->setObjectName(QStringLiteral("remoteFileTransferProgress"));
+            progress->setWindowTitle(tr("Remote file retrieval — %1").arg(connection->profile.name));
+            auto *layout = new QVBoxLayout(progress);
+            auto *summary = new QLabel(progress);
+            summary->setTextFormat(Qt::PlainText);
+            layout->addWidget(summary);
+            auto *bar = new QProgressBar(progress);
+            bar->setRange(0, 1000);
+            bar->setFormat(QStringLiteral("%p%"));
+            layout->addWidget(bar);
+            auto *table = new QTreeWidget(progress);
+            table->setRootIsDecorated(false);
+            table->setHeaderLabels({tr("Destination"), tr("Received"), tr("Size"), tr("Status")});
+            table->setColumnWidth(0, 340);
+            layout->addWidget(table);
+            auto *buttons = new QHBoxLayout;
+            auto *background = new QPushButton(tr("Run in Background"), progress);
+            background->setObjectName(QStringLiteral("remoteFileTransferBackground"));
+            background->setToolTip(tr("Hide this window and continue downloading. Reopen it from View > File Transfers."));
+            auto *cancel = new QPushButton(tr("Cancel transfers"), progress);
+            buttons->addStretch();
+            buttons->addWidget(background);
+            buttons->addWidget(cancel);
+            layout->addLayout(buttons);
+            progress->resize(760, 360);
+
+            // Track each live batch independently of the selected server tab.
+            // Hiding a progress window must not reject it or cancel its jobs.
+            QString serverLabel = connection->profile.name;
+            serverLabel.replace(QLatin1Char('&'), QStringLiteral("&&"));
+            auto *reopen = m_fileTransferMenu->addAction(
+                tr("%1 — Transfer %2 (%3 file(s))")
+                    .arg(serverLabel).arg(++m_nextFileTransferBatch).arg(jobs.size()));
+            reopen->setObjectName(QStringLiteral("remoteFileTransferReopen"));
+            m_fileTransferMenu->setEnabled(true);
+            connect(background, &QPushButton::clicked, progress, &QWidget::hide);
+            connect(reopen, &QAction::triggered, progress, [progress]() {
+                if (progress->isMinimized()) progress->showNormal();
+                else progress->show();
+                progress->raise();
+                progress->activateWindow();
+            });
+            const auto removeTransferAction = [menu = QPointer<QMenu>(m_fileTransferMenu),
+                                                action = QPointer<QAction>(reopen)]() {
+                if (!menu || !action) return;
+                menu->removeAction(action.data());
+                action->deleteLater();
+                menu->setEnabled(!menu->actions().isEmpty());
+            };
+            connect(progress, &QObject::destroyed, m_fileTransferMenu, removeTransferAction);
+
+            struct TransferRow
+            {
+                QTreeWidgetItem *item = nullptr;
+                qint64 size = 0;
+                qint64 received = 0;
+                bool done = false;
+            };
+            struct BatchProgress
+            {
+                QHash<QString, TransferRow> rows;
+                QElapsedTimer clock;
+                int saved = 0;
+                qsizetype remaining = 0;
+                QStringList errors;
+            };
+            auto state = std::make_shared<BatchProgress>();
+            state->remaining = jobs.size();
+            state->errors = issues;
+            for (const auto &job : jobs)
+            {
+                auto *item = new QTreeWidgetItem(table, {job.destination, BytePresentation::dataSize(0),
+                    BytePresentation::dataSize(job.size), tr("Queued")});
+                item->setToolTip(0, job.destination);
+                state->rows.insert(job.destination, {item, job.size, 0, false});
+            }
+            state->clock.start();
+            const auto refresh = [state, summary, bar]() {
+                double total = 0, received = 0, left = 0;
+                for (const auto &row : std::as_const(state->rows))
+                {
+                    total += static_cast<double>(row.size);
+                    received += static_cast<double>(row.received);
+                    if (!row.done) left += static_cast<double>(row.size - row.received);
+                }
+                const double seconds = state->clock.elapsed() / 1000.0;
+                const double speed = seconds > 0.0 ? received / seconds : 0.0;
+                QString eta = QStringLiteral("—");
+                if (speed > 0.0 && left / speed < 1.0e12)
+                {
+                    const qint64 remainingSeconds = static_cast<qint64>(std::ceil(left / speed));
+                    eta = tr("%1h %2m %3s").arg(remainingSeconds / 3600)
+                        .arg((remainingSeconds / 60) % 60).arg(remainingSeconds % 60);
+                }
+                bar->setValue(total > 0.0 ? static_cast<int>(1000.0 * received / total)
+                    : (state->remaining == 0 ? 1000 : 0));
+                summary->setText(tr("%1 / %2 • %3 saved, %4 pending • Average %5 • ETA %6")
+                    .arg(BytePresentation::format(received), BytePresentation::format(total))
+                    .arg(state->saved).arg(state->remaining)
+                    .arg(BytePresentation::format(speed, 1, true), eta));
+            };
+            auto *refreshTimer = new QTimer(progress);
+            refreshTimer->setInterval(500);
+            connect(refreshTimer, &QTimer::timeout, progress, refresh);
+            connect(cancel, &QPushButton::clicked, progress, &QDialog::reject);
+            connect(progress, &QDialog::rejected, origin, [origin, batch]() {
+                if (origin) origin->cancelFileDownloads(batch);
+            });
+            connect(origin, &Remote::RemoteSession::fileDownloadProgress, progress,
+                [state, batch](const QString &id, const QString &destination, qint64 received, qint64) {
+                    if (id != batch) return;
+                    auto it = state->rows.find(destination);
+                    if (it == state->rows.end() || it->done) return;
+                    it->received = qBound(qint64(0), received, it->size);
+                    it->item->setText(1, BytePresentation::dataSize(it->received));
+                    it->item->setText(3, tr("Downloading"));
+                });
+            connect(origin, &Remote::RemoteSession::fileDownloadFinished, progress,
+                [this, progress, state, batch, refresh, refreshTimer, report, removeTransferAction]
+                (const QString &id, const QString &destination, bool success, const QString &reason) {
+                    if (id != batch) return;
+                    auto it = state->rows.find(destination);
+                    if (it == state->rows.end() || it->done) return;
+                    it->done = true;
+                    if (success)
+                    {
+                        ++state->saved;
+                        it->received = it->size;
+                        it->item->setText(1, BytePresentation::dataSize(it->size));
+                    }
+                    else state->errors.append(destination + QStringLiteral(": ") + reason);
+                    it->item->setText(3, success ? tr("Saved") : tr("Not saved"));
+                    it->item->setToolTip(3, reason);
+                    --state->remaining;
+                    refresh();
+                    if (state->remaining == 0)
+                    {
+                        refreshTimer->stop();
+                        removeTransferAction();
+                        progress->hide();
+                        progress->deleteLater();
+                        QTimer::singleShot(0, this, [state, report]() { report(state->saved, state->errors); });
+                    }
+                });
+            connect(origin, &QObject::destroyed, progress, &QObject::deleteLater);
+            refresh();
+            refreshTimer->start();
+            progress->show();
+            origin->queueFileDownloads(jobs);
+        });
     connect(connection->pane, &ServerPane::filePriorityRequested,
             session, &Remote::RemoteSession::setFilePriority);
     connect(connection->pane, &ServerPane::contentRenameRequested, session, &Remote::RemoteSession::renameTorrentContentItem);
@@ -3941,6 +4276,7 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
             connection->credentialsRejected = false;
             connection->disconnectReason.clear();
             connection->pane->setEnabled(true);
+            Diagnostics::record(QStringLiteral("gui.pane_enabled index=%1").arg(m_views->indexOf(connection->pane)));
             connection->pane->setRssAvailable(connection->session, m_rssAction && m_rssAction->isChecked());
             connection->pane->setLogAvailable(connection->session, m_ui->actionExecutionLogs->isChecked(),
                 m_settings->value("Layout/ExecutionLogTypes", 15).toInt());
@@ -3963,6 +4299,7 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
                 capabilities.unavailableReason(Feature::WebSeedEditing),
                 capabilities.unavailableReason(Feature::FileRename),
                 capabilities.unavailableReason(Feature::ContentPathRename));
+            connection->pane->setFileDownloadReason(capabilities.unavailableReason(Feature::TorrentFileDownload));
             connection->pane->setLegacyV1TorrentId(capabilities.legacyV1TorrentId());
             connection->pane->setTrackerUrlEditingSupported(
                 connection->session->supportsTrackerUrlEditing(),

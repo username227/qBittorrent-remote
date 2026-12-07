@@ -5,6 +5,7 @@
 
 #include "api/PathMappingStore.h"
 #include <QJsonObject>
+#include <QJsonArray>
 #include <QJsonValue>
 #include <QHash>
 #include <QSet>
@@ -87,6 +88,8 @@ public:
     void displayTorrentDetailsError(const QString &hash, int tab, const QString &reason);
     void refreshSelectedDetails();
     void finishContentRename(const QString &hash, const QString &oldPath, bool success, const QString &reason);
+    void setFileDownloadReason(const QString &reason);
+    QJsonArray selectedDownloadFiles() const;
     bool contentBatchSelectionValid(const QString &hash, quint64 generation) const;
     void setLegacyV1TorrentId(bool legacy);
     void setTorrentControlReasons(const QString &startStop, const QString &reannounce,
@@ -123,6 +126,7 @@ signals:
     void torrentAutoManagementRequested(bool enabled);
     void torrentModeRequested(TorrentContextAction action, bool enabled);
     void torrentDetailsRequested(const QString &hash, int tab, bool availability);
+    void contentDownloadRequested(const QString &hash, const QJsonArray &files, bool directory, quint64 generation);
     void filePriorityRequested(const QString &hash, const QList<int> &ids, int priority);
     void contentRenameRequested(const QString &hash, const QString &oldPath, const QString &newPath, bool folder);
     void contentBatchRenameRequested(const QString &hash, const QList<int> &ids, quint64 generation);
