@@ -145,6 +145,8 @@ private:
     QMenu *m_lockedTrayMenu = nullptr;
     QAction *m_clearLockPasswordAction = nullptr;
     bool m_forceExit = false;
+    bool m_updateBusy = false;
+    bool m_updateExit = false;
     bool m_wasMaximizedBeforeTray = false;
     QLineEdit *m_searchEdit = nullptr;
     QComboBox *m_searchBy = nullptr;

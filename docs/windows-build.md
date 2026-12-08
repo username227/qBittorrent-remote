@@ -171,3 +171,9 @@ They log each installer/uninstaller invocation, require an already elevated
 runner, verify rejection without explicit consent, and have per-process and
 workflow-step timeouts. Do not distribute automatic migration until elevated
 filesystem removal has been reviewed.
+
+## Integrated updates (Windows only)
+
+Help > Check for Updates queries the project's public GitHub Releases API, not the remote daemon. The client accepts published numeric versions and `-beta`/`-beta.N` tags, considers beta updates for beta/development builds, and selects newer stable releases for stable builds. Publish a matching `qBittorrent-Remote-<version>-Windows-x64-Setup.exe` asset with GitHub's SHA-256 digest. A missing/mismatched asset, digest or size, network failure or cancellation prevents launch. For beta builds set `QBT_REMOTE_VERSION_SUFFIX` at CMake configuration; the generated installer name and registry display version follow the build version.
+
+The installed application identifies its current registry scope and directory, asks before downloading and again before launching the interactive NSIS installer, and closes only after Windows starts setup. The updater passes the existing scope/path; setup verifies the registered installation before overwriting files and skips scope/directory selection. The finish page offers to restart via the desktop shell (selected by default). Portable/development builds without an installed registration must update manually. UAC and SmartScreen still apply; the GitHub SHA-256 digest verifies the published asset, not an independently signed publisher identity. Successful launch retains the temporary installer for setup; the OS may clean it later. Never pass remote server credentials to GitHub.

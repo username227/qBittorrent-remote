@@ -140,9 +140,13 @@ for directory in /ucrt64/share/licenses/qt6-base /ucrt64/share/licenses/qt6-svg 
   fi
 done
 
-installer="$dist/qBittorrent-Remote-0.1.0-Windows-x64-Setup.exe"
+version="$(sed -n 's/^#define QBT_REMOTE_BUILD_VERSION "\(.*\)"$/\1/p' "$build_root/generated/RemoteBuildVersion.h")"
+[[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-beta(\.[1-9][0-9]*)?)?$ ]] || { echo "Invalid build version: $version" >&2; exit 1; }
+installer="$dist/qBittorrent-Remote-$version-Windows-x64-Setup.exe"
 echo "Installer compression started: $(date -u +%FT%TZ)"
 makensis \
+  "-DPRODUCT_VERSION=${version%%-*}" \
+  "-DPRODUCT_DISPLAY_VERSION=$version" \
   "-DPAYLOAD_DIR=$(cygpath -w "$deploy")" \
   "-DOUTPUT_FILE=$(cygpath -w "$installer")" \
   "$source_root/packaging/windows/qbittorrent-remote.nsi"
