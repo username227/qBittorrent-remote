@@ -662,6 +662,7 @@ MainWindow::MainWindow(QWidget *parent, QSettings *settings,
     updateTrayActionState();
     restoreWindowLayout();
     applyLocalBehaviorPreferences();
+    restoreInterfaceLock();
 
     // Opt-in startup connections run after the event loop begins. Each
     // profile independently uses a blank-password login or secure vault
@@ -695,7 +696,14 @@ MainWindow::MainWindow(QWidget *parent, QSettings *settings,
     });
 }
 
-MainWindow::~MainWindow() = default;
+MainWindow::~MainWindow()
+{
+    if (m_interfaceLocked)
+    {
+        qApp->removeEventFilter(this);
+        if (m_trayIcon) m_trayIcon->setContextMenu(m_trayMenu);
+    }
+}
 
 void MainWindow::showEmptyPane()
 {
@@ -864,6 +872,7 @@ void MainWindow::setupActions()
         {m_ui->actionResumeSession, "torrent-start"},
         {m_ui->actionDocumentation, "help-contents"},
         {m_ui->actionOptions, "configure"},
+        {m_ui->actionLock, "object-locked"},
         {m_ui->actionSetGlobalSpeedLimits, "speedometer"},
         {m_ui->actionExit, "application-exit"},
         {m_ui->actionAbout, "help-about"}
@@ -905,7 +914,7 @@ void MainWindow::setupActions()
         connect(proxy, &QAction::triggered, action, &QAction::trigger);
         m_queueToolbarActions.append(proxy);
     }
-    m_ui->actionLock->setVisible(false);
+    setupInterfaceLock();
     m_ui->actionPauseSession->setVisible(true);
     m_ui->actionResumeSession->setVisible(false);
     m_ui->actionPauseSession->setEnabled(false);
@@ -1673,6 +1682,8 @@ void MainWindow::enableTorrentDrops(QWidget *widget)
 
 bool MainWindow::eventFilter(QObject *watched, QEvent *event)
 {
+    if (m_interfaceLocked)
+        return filterLockedEvent(watched, event);
     if ((watched == m_downloadRateLabel || watched == m_uploadRateLabel
             || watched == m_serverFreeSpaceLabel || watched == m_dhtLabel)
         && (event->type() == QEvent::FontChange
@@ -2168,6 +2179,7 @@ void MainWindow::setupTray()
     m_trayToggleAction = m_trayMenu->addAction(tr("Show"));
     m_trayToggleAction->setObjectName(QStringLiteral("trayShowWindow"));
     connect(m_trayToggleAction, &QAction::triggered, this, [this]() {
+        if (m_interfaceLocked) { showUnlockScreen(); return; }
         if (!isVisible() || isMinimized())
         {
             if (m_wasMaximizedBeforeTray) showMaximized();
@@ -2191,6 +2203,7 @@ void MainWindow::setupTray()
     connect(m_trayDisconnectMenu, &QMenu::aboutToShow,
             this, &MainWindow::refreshTrayDisconnectMenu);
     m_trayMenu->addSeparator();
+    m_trayMenu->addAction(m_ui->actionLock);
     m_trayMenu->addAction(m_ui->actionExit);
     m_trayIcon->setContextMenu(m_trayMenu);
     updateTrayActionState();
@@ -2276,7 +2289,7 @@ void MainWindow::updateStatusBarIndicators()
 
 void MainWindow::refreshTrayDisconnectMenu()
 {
-    if (!m_trayDisconnectMenu)
+    if (m_interfaceLocked || !m_trayDisconnectMenu)
         return;
     // Populate on submenu open, not during QAction::triggered. Destroying the
     // triggered action while Qt is dispatching it would be unsafe.
@@ -2289,6 +2302,7 @@ void MainWindow::refreshTrayDisconnectMenu()
         auto *action = m_trayDisconnectMenu->addAction(connection->profile.name);
         action->setData(profileId);
         connect(action, &QAction::triggered, this, [this, profileId]() {
+            if (m_interfaceLocked) return;
             if (const auto live = connectedById(profileId))
                 disconnectConnection(live, tr("Disconnected manually."));
             // This is strictly a client-side disconnect + Web API logout;
@@ -2314,7 +2328,7 @@ void MainWindow::updateTraySettings()
     if (!enabled)
     {
         // Never strand a hidden application after its tray icon is disabled.
-        if (!isVisible() && m_trayIcon->isVisible())
+        if (!m_interfaceLocked && !isVisible() && m_trayIcon->isVisible())
             showNormal();
         m_trayIcon->hide();
         return;
@@ -2324,6 +2338,7 @@ void MainWindow::updateTraySettings()
 
 void MainWindow::toggleWindowFromTray()
 {
+    if (m_interfaceLocked) { showUnlockScreen(); return; }
     if (isVisible() && !isMinimized())
     {
         m_wasMaximizedBeforeTray = isMaximized();
@@ -2340,17 +2355,25 @@ void MainWindow::toggleWindowFromTray()
 
 void MainWindow::quitCompletely()
 {
+    // Explicit Quit is permitted while locked, but does not authenticate
+    // the user or clear the persistent lock. A normal Close is still blocked.
+    if (m_interfaceLocked) showUnlockScreen();
     m_forceExit = true;
     // closeEvent() may reject exit when the user declines confirmation.
     // QApplication::quit() must never bypass that decision.
     const bool accepted = close();
     m_forceExit = false;
     if (accepted)
+    {
+        if (m_interfaceLocked && m_unlockDialog)
+            m_unlockDialog->hide();
         QApplication::quit();
+    }
 }
 
 void MainWindow::showForStartup()
 {
+    if (m_interfaceLocked) { showUnlockScreen(); return; }
     const QString state = m_settings->value(
         QStringLiteral("Preferences/Behavior/StartupWindowState"),
         QStringLiteral("normal")).toString();
@@ -2370,15 +2393,20 @@ void MainWindow::enqueueExternalOpen(const QStringList &arguments)
 {
     // Launching the application again restores the existing window, even
     // when it was hidden in the tray. Never create another MainWindow.
-    if (!isVisible() || isMinimized())
+    if (m_interfaceLocked)
+        showUnlockScreen();
+    else
     {
-        if (m_wasMaximizedBeforeTray || windowState().testFlag(Qt::WindowMaximized))
-            showMaximized();
-        else
-            showNormal();
+        if (!isVisible() || isMinimized())
+        {
+            if (m_wasMaximizedBeforeTray || windowState().testFlag(Qt::WindowMaximized))
+                showMaximized();
+            else
+                showNormal();
+        }
+        raise();
+        activateWindow();
     }
-    raise();
-    activateWindow();
 
     // Preserve homogeneous batches in the order supplied by the launcher.
     // The existing Add Torrent workflows retain metadata limits, server
@@ -2401,7 +2429,7 @@ void MainWindow::enqueueExternalOpen(const QStringList &arguments)
 
 void MainWindow::queueTorrentAddition(const QStringList &sources, bool links, bool external)
 {
-    if ((!links && sources.isEmpty()) || m_forceExit)
+    if ((!links && sources.isEmpty()) || m_forceExit || (m_interfaceLocked && !external))
         return;
     auto server = activeConnection();
     if (!server || !server->connected)
@@ -2433,7 +2461,7 @@ void MainWindow::processTorrentAdditions()
         if (m_additionTimer) m_additionTimer->stop();
         return;
     }
-    if (!m_startupComplete || m_additionBusy || QApplication::activeModalWidget()
+    if (m_interfaceLocked || !m_startupComplete || m_additionBusy || QApplication::activeModalWidget()
         || QApplication::activePopupWidget() || m_forceExit)
         return;
     QScopedValueRollback<bool> busy(m_additionBusy, true);
@@ -2958,6 +2986,7 @@ void MainWindow::observeTorrentCompletions(SessionContext &connection,
 
 bool MainWindow::showConnectionDialog(const QString &profileId)
 {
+    if (m_interfaceLocked) return false;
     ConnectionDialog dialog(*m_settings, this, m_vault);
     if (!profileId.isEmpty())
         dialog.selectProfile(profileId);
@@ -4201,6 +4230,8 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
     session->setCertificateTrust(
         trustStore.trustedCertificateFingerprint(profile),
         [this, profile](const Remote::CertificateChallenge &challenge) {
+            // Never approve or display a trust challenge behind the interface lock.
+            if (m_interfaceLocked) return false;
             const bool changed = !challenge.previousFingerprint.isEmpty();
             QMessageBox prompt(this);
             prompt.setObjectName(QStringLiteral("certificateTrustDialog"));
@@ -4663,6 +4694,12 @@ void MainWindow::restoreWindowLayout()
 
 void MainWindow::closeEvent(QCloseEvent *event)
 {
+    if (m_interfaceLocked && !m_forceExit)
+    {
+        event->ignore();
+        showUnlockScreen();
+        return;
+    }
     if (!m_forceExit && m_trayIcon && m_trayIcon->isVisible()
         && m_settings->value(
             QStringLiteral("Preferences/Behavior/CloseToTray"), false).toBool())
@@ -4675,7 +4712,9 @@ void MainWindow::closeEvent(QCloseEvent *event)
     if (m_settings->value(
             QStringLiteral("Preferences/Behavior/ConfirmExit"), false).toBool())
     {
-        const auto response = QMessageBox::question(this,
+        QWidget *confirmationParent = m_interfaceLocked
+            ? static_cast<QWidget *>(m_unlockDialog.get()) : this;
+        const auto response = QMessageBox::question(confirmationParent,
             tr("Quit qBittorrent Remote?"),
             tr("Close qBittorrent Remote? Remote server torrents will continue running."),
             QMessageBox::Yes | QMessageBox::No, QMessageBox::No);

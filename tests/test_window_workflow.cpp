@@ -6,6 +6,13 @@
 #include <QScopeGuard>
 
 #include <QAction>
+#include <QDialog>
+#include <QDialogButtonBox>
+#include <QMessageBox>
+#include <QLineEdit>
+#include <QPushButton>
+#include <QTimer>
+#include <QWindow>
 #include <QIcon>
 #include <QImage>
 #include <QPalette>
@@ -199,6 +206,124 @@ private slots:
         const QColor windowColor = window.windowIcon().pixmap(32, 32)
             .toImage().pixelColor(16, 5);
         QVERIFY(windowColor.green() > windowColor.red() + 30);
+    }
+
+    void interfaceLockSurvivesRestartWithoutTray()
+    {
+        QTemporaryDir tmp;
+        QVERIFY(tmp.isValid());
+        QSettings settings(tmp.filePath("lock.ini"), QSettings::IniFormat);
+        settings.setValue("Preferences/Behavior/EnableTray", false);
+        const QString password = QStringLiteral("test");
+        {
+            MainWindow window(nullptr, &settings);
+            window.show();
+            auto *lock = window.findChild<QAction *>("actionLock");
+            QVERIFY(lock && lock->isVisible());
+            QTimer::singleShot(0, &window, [&] {
+                auto *dialog = QApplication::activeModalWidget();
+                if (!dialog) return;
+                auto *first = dialog->findChild<QLineEdit *>("newInterfaceLockPassword");
+                auto *confirm = dialog->findChild<QLineEdit *>("confirmInterfaceLockPassword");
+                auto *buttons = dialog->findChild<QDialogButtonBox *>();
+                if (!first || !confirm || !buttons) { qobject_cast<QDialog *>(dialog)->reject(); return; }
+                first->setText(password);
+                confirm->setText(password);
+                buttons->button(QDialogButtonBox::Ok)->click();
+            });
+            lock->trigger();
+            QTRY_VERIFY(!window.isVisible());
+            QVERIFY(settings.value("InterfaceLock/State").toMap().value("locked").toBool());
+            settings.sync();
+            QFile stored(settings.fileName());
+            QVERIFY(stored.open(QIODevice::ReadOnly));
+            QVERIFY(!stored.readAll().contains(password.toUtf8()));
+            // Windows may deny QSettings' atomic replacement of an open file.
+            // A real user does not hold the configuration open while unlocking.
+            stored.close();
+            // Exercise the initial native unlock window, not only a restored
+            // lock after restart. The user activates the native dialog.
+            QDialog *initial = nullptr;
+            for (auto *widget : QApplication::topLevelWidgets())
+                if (widget->objectName() == QLatin1String("interfaceUnlockDialog"))
+                    initial = qobject_cast<QDialog *>(widget);
+            QVERIFY(initial && initial->isVisible() && initial->isEnabled());
+            auto *initialEdit = initial->findChild<QLineEdit *>("interfaceUnlockPassword");
+            auto *initialButton = initial->findChild<QPushButton *>("interfaceUnlockButton");
+            QVERIFY(initialEdit && initialButton && initial->windowHandle());
+            QTest::mouseClick(initial->windowHandle(), Qt::LeftButton, Qt::NoModifier,
+                              initialEdit->mapTo(initial, initialEdit->rect().center()));
+            for (const auto key : {Qt::Key_T, Qt::Key_E, Qt::Key_S, Qt::Key_T})
+                QTest::keyClick(initial->windowHandle(), key);
+            QTRY_COMPARE(initialEdit->text(), password);
+            QTest::keyClick(initial->windowHandle(), Qt::Key_Return);
+            QTRY_VERIFY(window.isVisible());
+            QVERIFY(!initial->isVisible());
+            QVERIFY(!settings.value("InterfaceLock/State").toMap().value("locked").toBool());
+            lock->trigger();
+            QTRY_VERIFY(!window.isVisible());
+            QVERIFY(settings.value("InterfaceLock/State").toMap().value("locked").toBool());
+            // Explicit Quit must not require the password or clear the lock.
+            auto *quit = initial->findChild<QPushButton *>("interfaceLockedQuitButton");
+            QVERIFY(quit && quit->isVisible());
+            settings.setValue("Preferences/Behavior/ConfirmExit", true);
+            QTimer::singleShot(0, initial, [] {
+                if (auto *confirmation = qobject_cast<QMessageBox *>(QApplication::activeModalWidget()))
+                    confirmation->button(QMessageBox::No)->click();
+            });
+            quit->click();
+            QVERIFY(initial->isVisible());
+            QVERIFY(!window.isVisible());
+            QVERIFY(settings.value("InterfaceLock/State").toMap().value("locked").toBool());
+            QTimer::singleShot(0, initial, [] {
+                if (auto *confirmation = qobject_cast<QMessageBox *>(QApplication::activeModalWidget()))
+                    confirmation->button(QMessageBox::Yes)->click();
+            });
+            quit->click();
+            QTRY_VERIFY(!initial->isVisible());
+            QVERIFY(!window.isVisible());
+            QVERIFY(settings.value("InterfaceLock/State").toMap().value("locked").toBool());
+        }
+        MainWindow reopened(nullptr, &settings);
+        reopened.showForStartup();
+        QTRY_VERIFY(!reopened.isVisible());
+        QDialog *unlock = nullptr;
+        for (auto *widget : QApplication::topLevelWidgets())
+            if (widget->objectName() == QLatin1String("interfaceUnlockDialog"))
+                unlock = qobject_cast<QDialog *>(widget);
+        QVERIFY(unlock && unlock->isVisible());
+        QTest::keyClick(unlock, Qt::Key_Escape);
+        QVERIFY(unlock->isVisible());
+        QVERIFY(!unlock->close());
+        auto *edit = unlock->findChild<QLineEdit *>("interfaceUnlockPassword");
+        auto *button = unlock->findChild<QPushButton *>("interfaceUnlockButton");
+        QVERIFY(edit && button);
+        // Send events through the native QWindow, not directly to the
+        // QLineEdit or QPushButton. A global event filter can otherwise
+        // silently break desktop input while programmatic setters pass.
+        auto *handle = unlock->windowHandle();
+        QVERIFY(handle);
+        QTest::mouseClick(handle, Qt::LeftButton, Qt::NoModifier,
+                          edit->mapTo(unlock, edit->rect().center()));
+        QTest::keyClick(handle, Qt::Key_X);
+        QTRY_COMPARE(edit->text(), QStringLiteral("x"));
+        QTest::mouseClick(handle, Qt::LeftButton, Qt::NoModifier,
+                          button->mapTo(unlock, button->rect().center()));
+        QVERIFY(!reopened.isVisible());
+        QVERIFY(unlock->isVisible());
+        QVERIFY(edit->text().isEmpty());
+        QVERIFY(!button->isEnabled());
+        QTRY_VERIFY_WITH_TIMEOUT(button->isEnabled(), 5000);
+        QTest::mouseClick(handle, Qt::LeftButton, Qt::NoModifier,
+                          edit->mapTo(unlock, edit->rect().center()));
+        for (const auto key : {Qt::Key_T, Qt::Key_E, Qt::Key_S, Qt::Key_T})
+            QTest::keyClick(handle, key);
+        QTRY_COMPARE(edit->text(), password);
+        QTest::mouseClick(handle, Qt::LeftButton, Qt::NoModifier,
+                          button->mapTo(unlock, button->rect().center()));
+        QTRY_VERIFY(reopened.isVisible());
+        QVERIFY(!unlock->isVisible());
+        QVERIFY(!settings.value("InterfaceLock/State").toMap().value("locked").toBool());
     }
 
     void userCanHideAndRestoreFiltersSidebar()
