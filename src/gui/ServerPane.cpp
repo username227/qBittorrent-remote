@@ -51,6 +51,26 @@
 #include <QStyleOptionSlider>
 #endif
 
+// Shared by the context menu and keyboard actions.
+namespace
+{
+bool needsForceStart(const QJsonObject &record)
+{
+    const QString state = record.value(QStringLiteral("state")).toString();
+    return !record.value(QStringLiteral("force_start")).toBool()
+        || state == QLatin1String("error") || state == QLatin1String("missingFiles");
+}
+
+bool canRecheckTorrent(const QJsonObject &record)
+{
+    const QJsonValue metadata = record.value(QStringLiteral("has_metadata"));
+    if (metadata.isBool()) return metadata.toBool();
+    const QString state = record.value(QStringLiteral("state")).toString();
+    return !state.isEmpty() && state != QLatin1String("metaDL")
+        && state != QLatin1String("forcedMetaDL") && state != QLatin1String("unknown");
+}
+}
+
 // One composable proxy per remote server. Filtering never mutates the remote
 // torrent model, so changing selections does not affect the other servers.
 namespace
@@ -480,6 +500,50 @@ ServerPane::ServerPane(QWidget *parent) : QWidget(parent)
             emit torrentContextActionRequested(TorrentContextAction::Rename);
     });
 
+    // Table-only shortcuts must never apply to the toolbar filter, details,
+    // another server's tab, or a modal dialog. Do not auto-repeat commands.
+    const auto bind = [this](const QKeySequence &key, const QString &name, auto callback) {
+        auto *shortcut = new QShortcut(key, m_table);
+        shortcut->setObjectName(name);
+        shortcut->setContext(Qt::WidgetWithChildrenShortcut);
+        shortcut->setAutoRepeat(false);
+        connect(shortcut, &QShortcut::activated, this, callback);
+    };
+    const auto selectedMatches = [this](auto predicate) {
+        if (!m_table->selectionModel()) return false;
+        for (const QModelIndex &row : m_table->selectionModel()->selectedRows(0))
+        {
+            const QModelIndex source = m_proxy->mapToSource(row);
+            if (!source.isValid()) continue;
+            const QString hash = m_model->hashForRow(source.row());
+            if (!hash.isEmpty() && predicate(m_model->torrents().value(hash))) return true;
+        }
+        return false;
+    };
+    bind(QKeySequence(Qt::CTRL | Qt::Key_R), QStringLiteral("torrentRecheckShortcut"), [this, selectedMatches] {
+        if (selectedMatches(canRecheckTorrent))
+            emit torrentContextActionRequested(TorrentContextAction::ForceRecheck);
+    });
+    bind(QKeySequence(Qt::CTRL | Qt::Key_M), QStringLiteral("torrentForceStartShortcut"), [this, selectedMatches] {
+        if (selectedMatches(needsForceStart))
+            emit torrentContextActionRequested(TorrentContextAction::ForceStart);
+    });
+    bind(QKeySequence(Qt::Key_Delete), QStringLiteral("torrentRemoveShortcut"), [this, selectedMatches] {
+        if (selectedMatches([](const QJsonObject &) { return true; }))
+            emit torrentContextActionRequested(TorrentContextAction::Remove);
+    });
+    bind(QKeySequence(Qt::SHIFT | Qt::Key_Delete), QStringLiteral("torrentRemoveContentShortcut"), [this, selectedMatches] {
+        if (selectedMatches([](const QJsonObject &) { return true; }))
+            emit torrentContextActionRequested(TorrentContextAction::RemoveWithContent);
+    });
+    connect(m_table, &QTableView::doubleClicked, this, &ServerPane::torrentActivationRequested);
+    const auto activateSelection = [this] {
+        const auto rows = m_table->selectionModel()->selectedRows(0);
+        if (rows.size() == 1) emit torrentActivationRequested(rows.first());
+    };
+    bind(QKeySequence(Qt::Key_Return), QStringLiteral("torrentReturnShortcut"), activateSelection);
+    bind(QKeySequence(Qt::Key_Enter), QStringLiteral("torrentEnterShortcut"), activateSelection);
+
     for (int col = 13; col < m_model->columnCount(); ++col)
         m_table->hideColumn(col);
 
@@ -489,6 +553,8 @@ ServerPane::ServerPane(QWidget *parent) : QWidget(parent)
         [this, header](const QPoint &position)
         {
             QMenu menu(header);
+            menu.setObjectName(QStringLiteral("torrentHeaderContextMenu"));
+            menu.setToolTipsVisible(true);
             for (int column = 0; column < m_model->columnCount(); ++column)
             {
                 if (column == m_model->columnCount() - 1 && !queueingEnabled())
@@ -506,6 +572,14 @@ ServerPane::ServerPane(QWidget *parent) : QWidget(parent)
                         m_table->setColumnHidden(column, !checked);
                     });
             }
+            menu.addSeparator();
+            auto *resize = menu.addAction(tr("Resize columns"));
+            resize->setObjectName(QStringLiteral("resizeTorrentColumns"));
+            resize->setToolTip(tr("Resize all non-hidden columns to the size of their contents"));
+            connect(resize, &QAction::triggered, m_table, [this] {
+                for (int col = 0; col < m_model->columnCount(); ++col)
+                    if (!m_table->isColumnHidden(col)) m_table->resizeColumnToContents(col);
+            });
             menu.exec(header->mapToGlobal(position));
         });
 
@@ -1011,24 +1085,12 @@ void ServerPane::showTorrentContextMenu(const QPoint &position)
             .startsWith(QLatin1String("queued"));
     };
     const bool needsForce = std::any_of(torrents.cbegin(), torrents.cend(),
-        [&isErrored](const SelectedTorrent &t) {
-            return !t.record.value(QStringLiteral("force_start")).toBool()
-                || isErrored(t);
-        });
+        [](const SelectedTorrent &t) { return needsForceStart(t.record); });
     // The sync feed does not always provide has_metadata. Exclude the
     // explicit metadata-download states instead of assuming their files
     // can be rechecked.
     const bool hasMetadata = std::any_of(torrents.cbegin(), torrents.cend(),
-        [](const SelectedTorrent &t) {
-            const QString state = t.record.value(QStringLiteral("state")).toString();
-            const QJsonValue metadata = t.record.value(QStringLiteral("has_metadata"));
-            if (metadata.isBool())
-                return metadata.toBool();
-            return !state.isEmpty()
-                && state != QLatin1String("metaDL")
-                && state != QLatin1String("forcedMetaDL")
-                && state != QLatin1String("unknown");
-        });
+        [](const SelectedTorrent &t) { return canRecheckTorrent(t.record); });
     const bool canReannounce = std::any_of(torrents.cbegin(), torrents.cend(),
         [&stopped, &isErrored, &isChecking, &isQueued](const SelectedTorrent &t) {
             const QString state = t.record.value(QStringLiteral("state")).toString();

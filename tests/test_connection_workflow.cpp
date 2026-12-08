@@ -17285,6 +17285,90 @@ private slots:
         QCOMPARE(server.commandsFor("/api/v2/torrents/recheck"), 1);
         QCOMPARE(server.commandsFor("/api/v2/torrents/reannounce"), 1);
         QVERIFY(table->selectionModel()->hasSelection());
+
+        // Exercise the real keyboard binding and the same authenticated
+        // command paths, including the optional recheck confirmation.
+        auto *forceKey = table->findChild<QShortcut *>("torrentForceStartShortcut");
+        auto *recheckKey = table->findChild<QShortcut *>("torrentRecheckShortcut");
+        QVERIFY(forceKey && recheckKey);
+        QCOMPARE(forceKey->key(), QKeySequence(Qt::CTRL | Qt::Key_M));
+        QCOMPARE(recheckKey->key(), QKeySequence(Qt::CTRL | Qt::Key_R));
+        QCOMPARE(forceKey->context(), Qt::WidgetWithChildrenShortcut);
+        QCOMPARE(recheckKey->context(), Qt::WidgetWithChildrenShortcut);
+        settings.setValue("Preferences/Advanced/ConfirmTorrentRecheck", true);
+        bool confirmed = false;
+        QTimer driver;
+        connect(&driver, &QTimer::timeout, &window, [&] {
+            auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
+            if (box && box->windowTitle() == QStringLiteral("Confirm torrent recheck"))
+            {
+                confirmed = true;
+                box->button(QMessageBox::No)->click();
+            }
+        });
+        driver.start(20);
+        QVERIFY(QMetaObject::invokeMethod(recheckKey, "activated", Qt::DirectConnection));
+        driver.stop();
+        QVERIFY(confirmed);
+        QCOMPARE(server.commandsFor("/api/v2/torrents/recheck"), 1);
+
+        settings.setValue("Preferences/Advanced/ConfirmTorrentRecheck", false);
+        QVERIFY(QMetaObject::invokeMethod(recheckKey, "activated", Qt::DirectConnection));
+        QTRY_COMPARE_WITH_TIMEOUT(server.commandsFor("/api/v2/torrents/recheck"), 2, 6000);
+
+        // Force Start can become inapplicable after the first request, so
+        // test a fresh authenticated second server with a separate model.
+        DemoQbittorrentServer second(true);
+        second.enableTorrentSyncDemo();
+        second.keepDemoTorrents();
+        QVERIFY(second.start());
+        openConnectDialog(window, second.url(), false, true, true, QStringLiteral("Other seedbox"));
+        auto *tabs = window.findChild<QTabWidget *>("serverTabs");
+        QVERIFY(tabs);
+        QTRY_COMPARE_WITH_TIMEOUT(tabs->count(), 2, 6000);
+        auto *secondTable = tabs->currentWidget()->findChild<QTableView *>("torrentList");
+        QVERIFY(secondTable && secondTable != table);
+        QTRY_COMPARE_WITH_TIMEOUT(secondTable->model()->rowCount(), 1, 6000);
+        secondTable->selectRow(0);
+        auto *secondForceKey = secondTable->findChild<QShortcut *>("torrentForceStartShortcut");
+        QVERIFY(secondForceKey);
+        QVERIFY(QMetaObject::invokeMethod(secondForceKey, "activated", Qt::DirectConnection));
+        QTRY_COMPARE_WITH_TIMEOUT(second.commandsFor("/api/v2/torrents/setForceStart"), 1, 6000);
+        // A stale activation from the first pane must not send to either server.
+        QVERIFY(QMetaObject::invokeMethod(recheckKey, "activated", Qt::DirectConnection));
+        QCOMPARE(server.commandsFor("/api/v2/torrents/recheck"), 2);
+        QCOMPARE(second.commandsFor("/api/v2/torrents/recheck"), 0);
+
+        auto *search = window.findChild<QLineEdit *>("torrentSearch");
+        QVERIFY(search);
+        search->setFocus();
+        QTest::keyClick(search, Qt::Key_R, Qt::ControlModifier);
+        QTest::keyClick(search, Qt::Key_M, Qt::ControlModifier);
+        QCOMPARE(second.commandsFor("/api/v2/torrents/recheck"), 0);
+        QCOMPARE(second.commandsFor("/api/v2/torrents/setForceStart"), 1);
+
+        // Ctrl+F / Ctrl+E select the active toolbar filter, and cycle to the
+        // Content filter only when that section is actually visible.
+        auto *find = window.findChild<QShortcut *>("focusTorrentFilterShortcut");
+        auto *alternate = window.findChild<QShortcut *>("focusTorrentFilterAlternativeShortcut");
+        QVERIFY(find && alternate);
+        QApplication::setActiveWindow(&window);
+        secondTable->setFocus();
+        search->setText("demo");
+        QVERIFY(QMetaObject::invokeMethod(find, "activated", Qt::DirectConnection));
+        QVERIFY(search->hasFocus());
+        QCOMPARE(search->selectedText(), QStringLiteral("demo"));
+        search->clear();
+        auto *detailTabs = tabs->currentWidget()->findChild<PropTabBar *>();
+        QVERIFY(detailTabs);
+        detailTabs->setCurrentIndex(4);
+        auto *contentFilter = tabs->currentWidget()->findChild<QLineEdit *>("torrentFileFilter");
+        QVERIFY(contentFilter);
+        QTRY_VERIFY(contentFilter->isVisible());
+        QVERIFY(QMetaObject::invokeMethod(alternate, "activated", Qt::DirectConnection));
+        QVERIFY(contentFilter->hasFocus());
+        QVERIFY(QMetaObject::invokeMethod(find, "activated", Qt::DirectConnection));
+        QVERIFY(search->hasFocus());
     }
 
     void mixedHistoricalTorrentControlWorkflows()
@@ -17748,6 +17832,46 @@ private slots:
             .queryItemValue("deleteFiles"), QStringLiteral("false"));
         QCOMPARE(server.commandsFor("/api/v2/app/setPreferences"), 0);
 
+        // Shift+Delete requests content removal even when ordinary
+        // confirmation is disabled, but must still present a Cancel-default
+        // confirmation. Verify both cancellation and explicit acceptance.
+        auto *removeKey = table->findChild<QShortcut *>("torrentRemoveShortcut");
+        auto *contentKey = table->findChild<QShortcut *>("torrentRemoveContentShortcut");
+        QVERIFY(removeKey && contentKey);
+        QCOMPARE(removeKey->key(), QKeySequence(Qt::Key_Delete));
+        QCOMPARE(contentKey->key(), QKeySequence(Qt::SHIFT | Qt::Key_Delete));
+        QCOMPARE(contentKey->context(), Qt::WidgetWithChildrenShortcut);
+        for (const bool accept : {false, true})
+        {
+            table->selectRow(0);
+            bool shown = false;
+            QTimer::singleShot(0, &window, [&] {
+                auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
+                if (!box) return;
+                const auto cleanup = qScopeGuard([box] { if (box->isVisible()) box->reject(); });
+                QCOMPARE(box->objectName(), QStringLiteral("removeTorrentsDialog"));
+                QVERIFY(box->checkBox() && box->checkBox()->isChecked());
+                QCOMPARE(box->defaultButton(), box->button(QMessageBox::Cancel));
+                shown = true;
+                box->button(accept ? QMessageBox::Yes : QMessageBox::Cancel)->click();
+            });
+            QVERIFY(QMetaObject::invokeMethod(contentKey, "activated", Qt::DirectConnection));
+            QVERIFY(shown);
+            if (accept)
+            {
+                QTRY_COMPARE_WITH_TIMEOUT(server.commandsFor("/api/v2/torrents/delete"), 5, 5000);
+                QCOMPARE(QUrlQuery(QString::fromUtf8(server.lastCommandBody("/api/v2/torrents/delete")))
+                    .queryItemValue("deleteFiles"), QStringLiteral("true"));
+            }
+            else
+                QCOMPARE(server.commandsFor("/api/v2/torrents/delete"), 4);
+        }
+        table->selectRow(0);
+        QVERIFY(QMetaObject::invokeMethod(removeKey, "activated", Qt::DirectConnection));
+        QTRY_COMPARE_WITH_TIMEOUT(server.commandsFor("/api/v2/torrents/delete"), 6, 5000);
+        QCOMPARE(QUrlQuery(QString::fromUtf8(server.lastCommandBody("/api/v2/torrents/delete")))
+            .queryItemValue("deleteFiles"), QStringLiteral("false"));
+
         QTimer::singleShot(0, []() {
             auto *dialog = qobject_cast<RemoteAddTorrentDialog *>(
                 QApplication::activeModalWidget());
@@ -17852,7 +17976,15 @@ private slots:
         QTRY_COMPARE_WITH_TIMEOUT(server.commandsFor(stop), 1, 6000);
         QTRY_COMPARE_WITH_TIMEOUT(pane->model()->torrents().value(hash).value("state").toString(),
             legacy ? QStringLiteral("pausedUP") : QStringLiteral("stoppedUP"), 6000);
-        QVERIFY(click());
+        // Return activates exactly the same configured double-click action.
+        table->selectRow(0);
+        auto *returnKey = table->findChild<QShortcut *>("torrentReturnShortcut");
+        auto *enterKey = table->findChild<QShortcut *>("torrentEnterShortcut");
+        QVERIFY(returnKey && enterKey);
+        QCOMPARE(returnKey->key(), QKeySequence(Qt::Key_Return));
+        QCOMPARE(enterKey->key(), QKeySequence(Qt::Key_Enter));
+        QCOMPARE(returnKey->context(), Qt::WidgetWithChildrenShortcut);
+        QVERIFY(QMetaObject::invokeMethod(returnKey, "activated", Qt::DirectConnection));
         QTRY_COMPARE_WITH_TIMEOUT(server.commandsFor(start), 1, 6000);
         const QUrlQuery form(QString::fromUtf8(server.lastCommandBody(start)));
         QCOMPARE(form.queryItemValue("hashes"), hash);
