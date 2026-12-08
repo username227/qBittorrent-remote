@@ -1,212 +1,106 @@
 # qBittorrent Remote
 
-An independent, cross-platform Qt 6 desktop application for controlling
-remote qBittorrent instances through their Web API.
+**The familiar qBittorrent desktop experience, wherever your torrents are running.**
 
-**Current status:** pre-beta development. Native remote torrent synchronization,
-management and independent concurrent server sessions are implemented. No local
-torrent engine or libtorrent dependency.
+qBittorrent Remote is a free, open-source, native desktop application for managing remote qBittorrent servers from Linux and Windows. It brings the familiar qBittorrent interface to your computer without requiring you to run a local torrent engine or manage your downloads through a browser.
 
-**Server compatibility:** qBittorrent 4.1.0 through 5.3.1 (audited stable releases,
-Web API v2), with available features determined independently for each server.
-Older versions lack some newer operations; support is not a recommendation to
-run obsolete daemons. Representative real-daemon tests, source evidence and
-functional CTest coverage are recorded in the [Phase 3A compatibility record](docs/compatibility/final-gui-audit.md).
-Not every release or workflow has been live-tested. Unknown future versions and
-inconsistent API identities remain conservatively handled.
+Whether qBittorrent runs on a NAS, a home server, a seedbox or another computer, you can manage your torrents from a single desktop application — even when they are distributed across multiple servers.
 
-## Build and test
 
-CMake is the **sole build definition**, and CTest is the **sole test runner**.
-There are no alternate build scripts or independent test commands.
+## Why qBittorrent Remote?
 
-Requirements:
-- CMake 3.21 or newer
-- C++17 compiler
-- Qt 6.6 or newer (Core, Widgets, Network, Svg, Multimedia, DBus on Linux and Test when tests are enabled)
-- Arch Linux: `qt6-base`, `qt6-svg`, `qt6-multimedia` (with a working audio backend)
-- Ninja (for the checked-in presets)
+When I got my first NAS, I switched from qBittorrent to Transmission because that's the client that was available natively on my NAS at the time. I was impressed by the quality and quantity of the applications available to work with the remote instance of Transmission. However, I have found very few remote access desktop clients for qBittorrent. When I was compelled to switch back to qBittorrent this year due to bugs that had been introduced to Transmission, I noticed the same issues.
+
+Even though I am not a software developer, I decided to build, with the assistance of AI, this program. While developing, I was struck by how feature-rich qBittorrent is, and how many of those features are exposed by the API. This allowed a stand-alone, qBittorrent Remote program to be created with very close parity to the native qBittorrent program that runs on a local machine.
+
+I understand that some may not want to consider using this because it was built with the assistance of AI, and if that is you, then I respect that. I decided to build this anyway because I could not find any programs available that could do what this can. I invite developers to review and improve the codebase, because I understand that there are often inherent limitations to what AI can accomplish.
+
+
+## Features
+
+- **Familiar desktop interface:** Native torrent list, filtering sidebar, detailed properties, customizable columns, keyboard shortcuts, light and dark themes, system tray integration and desktop notifications.
+- **Multiple servers:** Connect to independent qBittorrent instances simultaneously, with automatic connection on startup for selected profiles and separate server tabs when needed.
+- **Torrent management:** Add torrents and magnet links, start, stop, force-start, recheck, reannounce, manage queues, set speed and share limits, and remove torrents.
+- **Categories, tags and trackers:** Organize and filter torrents, manage categories and tags, and edit tracker information.
+- **Detailed torrent information:** Inspect files, peers, trackers, HTTP sources, piece progress, availability and transfer statistics, where supported by the server.
+- **Flexible torrent addition:** Preview metadata, select files and priorities before adding supported torrents, and save retrieved torrent metadata locally.
+- **Server configuration:** Manage supported qBittorrent preferences, RSS feeds and download rules, torrent creation, execution logs and statistics from the desktop.
+- **Desktop file integration:** Open accessible files and folders through mapped network paths, preview partially downloaded media in an external player, and associate `.torrent` files and magnet links with the application.
+- **Remote file retrieval:** Save selected files locally on supported servers without a mounted network share. This feature is experimental; mapped network storage remains preferable for large transfers.
+- **Privacy and authentication:** HTTPS certificate verification, explicit trust for eligible private certificates, optional protected password storage and a local interface lock.
+
+<!-- Release screenshot: add a representative torrent properties or Preferences screenshot here if useful. -->
+
+## Installation
+
+See [GitHub Releases](https://github.com/username227/qBittorrent-remote/releases) for published builds when available.
+
+### Linux
+
+Arch Linux is the primary Linux development and testing platform. The application can also be built from source on Linux systems with the required Qt 6 development libraries and C++17 toolchain.
+
+<!-- Add confirmed Linux package names and installation commands when beta packages are published. -->
+
+### Windows
+
+The Windows x64 NSIS installer bundles the required runtime libraries. You do not need to install Qt, MSYS2 or other development tools to run the installed application.
+
+Choose installation for the current user or all users. The latter installs to Program Files by default. Server profiles and personal settings remain associated with your Windows account rather than the installation directory.
+
+**The installer is unsigned. Windows may therefore display publisher or SmartScreen warnings.**
+
+## Getting started
+
+1. Enable the Web User Interface in your existing qBittorrent server's preferences, if it is not already enabled.
+2. Open qBittorrent Remote and select **File → Connect to Server…**.
+3. Enter a profile name, the complete HTTP or HTTPS Web UI address (for example, `https://nas.example.net:8443`), and the credentials required by your server.
+4. Optionally save the profile, remember the password securely, and enable automatic connection on startup.
+5. Connect. Your server's torrents and current transfer information will appear in the familiar desktop interface.
+
+Repeat these steps to connect to additional servers. Each connection has its own authentication session, torrent state, preferences and capability detection.
+
+Use HTTPS or a trusted encrypted tunnel when accessing a server over an untrusted network. For servers using private or self-signed certificates, verify the displayed fingerprint independently before approving trust.
+
+## Working with remote files
+
+Download and save paths refer to the **server's filesystem**, not the computer running qBittorrent Remote.
+
+If your downloads are accessible through SMB, NFS or another mounted network filesystem, configure a path mapping for the server. This allows the Content tab to open accessible files and folders on your computer using the usual desktop applications. No built-in media player is required.
+
+Where supported, the experimental **Save file(s) locally** feature can retrieve selected files directly through the server's API. It is separate from path mapping and does not turn qBittorrent Remote into a local BitTorrent client. Do not depend on this feature at the current time for accurate downloads. I have noted many instances, particularly with large files, where files get dropped and do not save properly. As of now, I believe that this is an upstream issue, because failures were also observed in the WebUI.
+
+## Server compatibility
+
+The current audited compatibility range is **qBittorrent 4.1.0–5.3.1 (Web API v2)**.
+
+Features are determined independently for each connected server. Older versions do not expose every modern operation; unavailable controls are disabled or identified accordingly. **Not every qBittorrent version has undergone extensive live testing, but care was taken to review changes to the Web API across all 68 stable releases within this range and to account for version-specific differences in functionality.**
+
+The native Search interface is not yet implemented and is deferred until after the initial release.
+
+The initial beta is English-only. I do not want to import native qBittorrent translations because many of the menus are sufficiently different. If there is enough interest, then other developers can submit translations and I will be happy to implement.
+
+## Build from source
+
+Requirements: CMake 3.21+, a C++17 compiler, Qt 6.6+ (Core, Widgets, Network, SVG, Multimedia, DBus on Linux), and Ninja for the included presets. QtKeychain enables protected password storage; Qt Test is required when building the test suite.
 
 ```sh
-cmake --preset dev
-cmake --build --preset dev
-ctest --preset dev
-./build/dev/qbittorrent-remote
-```
-
-A release configuration is also available:
-
-```sh
+git clone https://github.com/username227/qBittorrent-remote.git
+cd qBittorrent-remote
 cmake --preset release
 cmake --build --preset release
 ctest --preset release
 ```
 
-Or configure manually with any supported CMake generator. Standard
-`BUILD_TESTING=OFF` disables test targets; tests default to enabled.
+On Linux, run `./build/release/qbittorrent-remote` or install with CMake. For Windows builds, see the [Windows build and installer guide](docs/windows-build.md).
 
-### Linux desktop integration
+CMake and CTest are the supported build and test system. Development includes native functional workflows and separate Linux and Windows CI.
 
-`cmake --install` installs the application's own
-`qbittorrent-remote.desktop` in the standard applications directory and its
-teal SVG icon in the hicolor scalable apps directory, respecting GNUInstallDirs
-and DESTDIR for packaging. Packages should not synthesize another desktop
-entry or icon. The desktop entry declares `application/x-bittorrent` and
-`x-scheme-handler/magnet` so file managers can discover it. Registration does
-not set or override defaults. In Preferences > Behavior > File association,
-explicitly choose qBittorrent Remote as the default for either type
-(requires an installed desktop entry and xdg-mime, usually from xdg-utils).
-These OS actions take effect immediately, independent of Apply/Cancel.
-Choose another default using your desktop settings. External requests
-are forwarded to the existing application, or open a new primary instance
-if none is running, and enter the normal Add Torrent workflow when an
-authenticated server is available and the local interface is unlocked.
-The beta interface is English-only; translations are deferred.
+## Feedback and contributing
 
-The Linux CTest installation workflow validates a staged installation and,
-when desktop-file-utils and GIO are available, checks handler discovery in
-an isolated XDG environment. Linux CI installs those utilities.
+Report bugs and suggest improvements through [GitHub Issues](https://github.com/username227/qBittorrent-remote/issues). For server-related problems, include your client version, operating system, qBittorrent server version and Web API version when available. Remove credentials, private tracker URLs, passkeys and other sensitive information from screenshots and logs.
 
-### Testing policy
+## License and acknowledgments
 
-**CTest checks real application functionality and user-visible workflows.**
-Tests should confirm observable outcomes (for example, opening the application,
-connecting to a server, or completing a torrent-management operation). They
-must not be written around individual code blocks, internal implementation
-details, or fixed example inputs merely to exercise a parser or function.
+qBittorrent Remote is an independent project, licensed under the [GNU General Public License, version 3 or later](LICENSE). It is not an official release of the qBittorrent project.
 
-Qt Test may drive GUI interactions but is invoked exclusively through CTest.
-The functional suites share one linked `qbittorrent_remote_tests` executable;
-CTest still launches each registered workflow in a separate process.
-
-All three test presets (development, release, Windows UCRT64) run up to
-four CTest workflow processes concurrently. Linux CI and the Windows
-installer build already use those presets and inherit the same setting.
-This changes scheduling only: all registered tests and their timeouts
-remain intact. Override with `ctest --preset dev --parallel 1` for
-serial diagnosis, or choose a different job count on your machine.
-For packaging or manual builds that do not use a preset, pass
-`ctest --test-dir <build-dir> --parallel 4 --output-on-failure` in the
-package check step.
-
-### Windows installer and cross-platform CI
-
-A native Windows x64 installer can be built from **MSYS2 UCRT64** using the
-same Qt 6/CMake/CTest source tree. It packages Qt, QtKeychain and compiler
-runtime DLLs, Qt SVG icon-rendering plugins, the Windows platform plugin, and the native Schannel TLS
-backend. Windows Credential Manager is used for protected password memory.
-
-Follow [the Windows build and installer guide](docs/windows-build.md).
-The build/installer workflow also runs in Windows GitHub Actions; the draft
-must be validated on a real Windows computer before distribution.
-
-## Native interface
-
-The main window uses qBittorrent's **original Qt Designer** `mainwindow.ui`,
-its collapsible filter-header widget and adapted properties-tab bar, together
-with the complete original icon resources, country flags and reference dialog
-layouts (attribution in `src/gui/upstream/README.md`). The torrent list,
-filter models and central content remain independent Qt Widgets; the local
-torrent engine is never imported.
-
-Only available interface actions are enabled. Remote controls use the selected
-server's authenticated session, observed state and version-specific capabilities.
-
-## Connect to a server (foundation)
-
-Use **File > Connect to Server...**. Enter a name, full HTTP(S) URL,
-username and an optional password. **Save** stores nonsecret profile fields,
-including the optional Remember-password choice, in Qt's per-user settings.
-When built with QtKeychain, selecting **Remember password securely** saves
-the credential only through the operating system's protected store (GNOME
-Keyring/Secret Service, KWallet, Windows Credential Manager or macOS
-Keychain). The program never writes passwords into QSettings and never
-enables QtKeychain's plaintext fallback. If QtKeychain is not available at
-build time, the app still works and the Remember-password option is
-disabled. A blank password is valid for servers that permit passwordless
-access. **Connect** performs a real Web API login, followed by
-a request for the remote qBittorrent version and Web API version.
-
-On successful login, a newly entered password is saved only if Remember
-password is enabled. On the next manual connection, leaving the password
-field empty retrieves the protected password automatically. Unchecking
-Remember password forgets the old credential; removing a profile or
-changing its URL/username also invalidates the old credential. A locked
-or inaccessible keyring is reported as an error, not silently replaced
-with plaintext storage.
-
-The status bar reports the result. **File > Disconnect** releases the
-connection and attempts a nonblocking Web API logout.
-
-Authentication uses an independent Qt Network cookie jar per session,
-an explicit same-origin Referer, no automatic redirects, bounded request
-timeouts and standard HTTPS certificate verification. When a server uses a
-valid self-signed certificate or private CA, the user may **explicitly
-inspect and trust the SHA-256 certificate fingerprint for that saved
-profile**. The trust prompt includes the address, subject, issuer, validity
-dates and verification errors. On a changed certificate, both the old and
-new fingerprints are displayed and approval is requested again. A modern
-certificate should identify the requested address in its Subject Alternative
-Name (SAN). For an IP-based connection, a legacy private certificate with
-**no SAN at all** may use an exact matching IP Common Name. A conflicting
-SAN never falls back to Common Name. If the server certificate does not
-match the address (as with some default NAS certificates), the dialog
-explicitly warns of the identity mismatch and offers an alternative:
-verify and pin that exact SHA-256 fingerprint for the saved endpoint.
-Reject is the default. Never approve an unverified fingerprint, including
-a generic certificate shared by multiple devices. Certificate expiry,
-revocation and unrelated reported TLS verification errors cannot be
-overridden, even with a stored pin. Trust is invalidated on profile URL
-change or removal.
-
-HTTP itself is not encrypted unless protected by a separate trusted tunnel
-(such as an existing VPN).
-
-Multiple concurrent sessions are supported, with independent state and dynamic
-server tabs when multiple instances are active.
-
-CTest includes a disposable local simulated qBittorrent Web API server
-to exercise real login, server/version verification, authentication
-failure and disconnect without any live NAS or passwords.
-An additional CTest workflow spins up temporary HTTPS servers and exercises
-the actual certificate approval UI, remembered trust, certificate changes
-and explicit hostname-mismatch approval/rejection, endpoint isolation and expired-certificate rejection. Test-only certificates are generated at
-runtime and **no TLS private key is committed**. The test needs the
-`openssl` command-line utility available on `PATH`.
-A credential-storage CTest workflow exercises remembering, reuse, opting
-out and passwordless login through the actual application UI using a
-disposable fake vault; it never modifies your personal keyring.
-
-**Multiple instances:** saved profiles and active sessions are distinct.
-One active server uses the regular interface without a server tab strip; two
-or more active sessions use dynamic tabs. There is no arbitrary connection limit.
-
-**Planned startup behavior (not implemented):** Profiles will have an
-independent **Connect automatically** option. On launch, connect to those
-profiles (not all saved profiles), using blank credentials when allowed or
-their protected stored passwords, and show the actual torrent view after
-synchronization. One connected server gets no tab strip; two or more get
-instance tabs. Startup failures must not prevent other saved servers from
-connecting. Do not mistake a saved profile for an active server.
-
-The remote API implementation will be developed in stages, aiming for full
-parity with server-exposed features. See [the Web API parity plan](docs/web-api-parity.md).
-
-## Repository and architecture
-
-- `master`: independent application.
-- `upstream-source`: original qBittorrent reference.
-- `feature/*`: reviewable development work.
-
-Our code is built independently; individual upstream GUI resources are
-selectively imported and attributed, without merging the complete upstream
-application.
-
-- `src/api/`: remote Web API client, sessions and capability policy.
-- `src/gui/`: native Qt Widgets interface.
-- `tests/`: functional application tests registered through CTest.
-
-## License
-
-GPL-3.0-or-later. Reused upstream components retain their original copyright
-notices and applicable license terms. See `LICENSE`.
+Thanks to the [qBittorrent](https://github.com/qbittorrent/qBittorrent) contributors for their application, Web API and reusable GPL-licensed interface resources. Imported components retain their original copyright and license notices; see [upstream attribution](src/gui/upstream/README.md).
