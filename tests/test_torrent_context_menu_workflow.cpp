@@ -62,6 +62,7 @@ private slots:
         Q_INIT_RESOURCE(qbittorrent_icons);
     }
     void contextMenuUsesNativeQbittorrentIcons();
+    void headerMenuResizesVisibleColumnsOnly();
     void rightClickUnselectedRowTargetsOnlyThatTorrent();
     void rightClickSelectedRowPreservesMultipleSelectionAndCopiesNames();
     void mixedSelectionOffersBothStartAndStop();
@@ -74,6 +75,47 @@ private slots:
     void remainingNativeContextActionsRespectSelectionAndModes();
     void missingRemoteFlagsDisableContextActionsForWholeSelection();
 };
+
+void TorrentContextMenuWorkflowTest::headerMenuResizesVisibleColumnsOnly()
+{
+    ServerPane pane;
+    pane.resize(1200, 740);
+    pane.applySync(payload(R"JSON({
+      "full_update":true,
+      "torrents":{
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa":{
+          "name":"A deliberately very long album title for fitting the name column",
+          "state":"uploading","progress":1.0
+        }
+      }
+    })JSON"));
+    pane.show();
+    auto *table = pane.table();
+    auto *header = table->horizontalHeader();
+    QVERIFY(table->model()->rowCount() == 1);
+    QVERIFY(header->count() > 2);
+    table->setColumnHidden(2, true);
+    table->setColumnWidth(0, 35);
+    const int previous = table->columnWidth(0);
+    bool triggered = false;
+    QTimer::singleShot(0, &pane, [&] {
+        auto *menu = qobject_cast<QMenu *>(QApplication::activePopupWidget());
+        if (!menu) return;
+        auto *resize = actionNamed(menu, QStringLiteral("resizeTorrentColumns"));
+        if (resize && resize->isEnabled())
+        {
+            triggered = true;
+            resize->trigger();
+        }
+        menu->close();
+    });
+    QVERIFY(QMetaObject::invokeMethod(header, "customContextMenuRequested",
+        Qt::DirectConnection, Q_ARG(QPoint, QPoint(5, 5))));
+    QVERIFY(triggered);
+    QVERIFY(table->columnWidth(0) > previous);
+    QVERIFY(table->isColumnHidden(2));
+    QCOMPARE(header->sectionResizeMode(0), QHeaderView::Interactive);
+}
 
 void TorrentContextMenuWorkflowTest::contextMenuUsesNativeQbittorrentIcons()
 {

@@ -1079,6 +1079,29 @@ void MainWindow::setupActions()
         if (!m_rssAction->isChecked()) m_rssAction->setChecked(true);
         if (const auto server = activeConnection(); server && server->connected) server->pane->showRss();
     });
+    // Match upstream filter focus cycling; on RSS the shared toolbar
+    // filters feed items, while Execution Log has no toolbar filter.
+    const auto focusFilter = [this] {
+        if (m_interfaceLocked || !m_searchEdit->isEnabled() || !m_searchEdit->isVisible()) return;
+        if (auto *pane = activePane(); pane && pane->isTransfersSelected() && m_searchEdit->hasFocus())
+        {
+            auto *content = pane->findChild<QLineEdit *>(QStringLiteral("torrentFileFilter"));
+            if (content && content->isVisible() && content->isEnabled())
+            {
+                content->setFocus(Qt::ShortcutFocusReason);
+                content->selectAll();
+                return;
+            }
+        }
+        m_searchEdit->setFocus(Qt::ShortcutFocusReason);
+        m_searchEdit->selectAll();
+    };
+    auto *findShortcut = new QShortcut(QKeySequence::Find, this);
+    findShortcut->setObjectName(QStringLiteral("focusTorrentFilterShortcut"));
+    connect(findShortcut, &QShortcut::activated, this, focusFilter);
+    auto *alternateFind = new QShortcut(QKeySequence(Qt::CTRL | Qt::Key_E), this);
+    alternateFind->setObjectName(QStringLiteral("focusTorrentFilterAlternativeShortcut"));
+    connect(alternateFind, &QShortcut::activated, this, focusFilter);
     m_ui->menuView->addSeparator();
 
     // Native modeless Statistics, one dialog bound to each authenticated session.
@@ -2796,14 +2819,16 @@ void MainWindow::updateActiveUi()
     }
 }
 
-void MainWindow::removeRemoteTorrents(const std::shared_ptr<SessionContext> &server, const QStringList &hashes)
+void MainWindow::removeRemoteTorrents(const std::shared_ptr<SessionContext> &server, const QStringList &hashes,
+                                      bool preselectContent)
 {
-    if (!server || !server->connected || hashes.isEmpty())
+    if (m_interfaceLocked || !server || !server->connected || !server->session || hashes.isEmpty())
         return;
 
     const bool confirmDeletion = m_settings->value(
         QStringLiteral("Preferences/Behavior/ConfirmTorrentDeletion"), true).toBool();
-    if (!confirmDeletion)
+    const QPointer<Remote::RemoteSession> origin(server->session);
+    if (!confirmDeletion && !preselectContent)
     {
         // With confirmations disabled, perform metadata-only deletion.
         // Never silently delete downloaded NAS content.
@@ -2822,7 +2847,9 @@ void MainWindow::removeRemoteTorrents(const std::shared_ptr<SessionContext> &ser
     auto *deleteFiles = new QCheckBox(
         tr("Also delete downloaded files from the REMOTE server"), &prompt);
     deleteFiles->setObjectName(QStringLiteral("deleteRemoteTorrentContent"));
-    deleteFiles->setChecked(m_settings->value(
+    // Shift+Delete explicitly requests content removal, but always requires
+    // confirmation on a remote server, even with ordinary confirmation off.
+    deleteFiles->setChecked(preselectContent || m_settings->value(
         QStringLiteral("Preferences/Behavior/DefaultDeleteTorrentContent"), false).toBool());
     prompt.setCheckBox(deleteFiles);
     prompt.setStandardButtons(QMessageBox::Yes | QMessageBox::Cancel);
@@ -2833,8 +2860,8 @@ void MainWindow::removeRemoteTorrents(const std::shared_ptr<SessionContext> &ser
     connect(deleteFiles, &QCheckBox::toggled, &prompt, updateChoice);
     updateChoice(deleteFiles->isChecked());
     prompt.setDefaultButton(QMessageBox::Cancel);
-    if (prompt.exec() != QMessageBox::Yes || !containsConnection(server)
-        || !server->connected)
+    if (prompt.exec() != QMessageBox::Yes || m_interfaceLocked || !origin
+        || !containsConnection(server) || !server->connected || server->session != origin.data())
         return;
 
     server->session->commandTorrents(
@@ -3130,10 +3157,11 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
 
     // The user may choose separate double-click actions for downloads and
     // completed torrents. All actions use this exact remote session.
-    connect(connection->pane->table(), &QTableView::doubleClicked,
+    connect(connection->pane, &ServerPane::torrentActivationRequested,
             this, [this, connection](const QModelIndex &index) {
-        if (!index.isValid() || !containsConnection(connection)
-            || !connection->connected || activeConnection() != connection)
+        if (m_interfaceLocked || !index.isValid() || !containsConnection(connection)
+            || !connection->connected || activeConnection() != connection
+            || !connection->pane->isTransfersSelected())
             return;
         const QStringList selected = selectedTorrentHashes();
         if (selected.size() != 1)
@@ -3414,8 +3442,8 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
         // Context-menu operations must never cross remote server tabs.
         // Reuse the existing toolbar QAction implementations, especially
         // the destructive Remove confirmation and delete-files checkbox.
-        if (!containsConnection(connection) || !connection->connected
-            || activeConnection() != connection)
+        if (m_interfaceLocked || !containsConnection(connection) || !connection->connected
+            || activeConnection() != connection || !connection->pane->isTransfersSelected())
             return;
         switch (action)
         {
@@ -3449,6 +3477,9 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
             break;
         case ServerPane::TorrentContextAction::Remove:
             m_ui->actionDelete->trigger();
+            break;
+        case ServerPane::TorrentContextAction::RemoveWithContent:
+            removeRemoteTorrents(connection, selectedTorrentHashes(), true);
             break;
         case ServerPane::TorrentContextAction::QueueTop:
             m_ui->actionTopQueuePos->trigger();

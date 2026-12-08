@@ -35,7 +35,7 @@ class ServerPane final : public QWidget
     Q_OBJECT
 public:
     enum class TorrentContextAction {
-        Start, Stop, ForceStart, Remove, ForceRecheck, ForceReannounce,
+        Start, Stop, ForceStart, Remove, RemoveWithContent, ForceRecheck, ForceReannounce,
         QueueTop, QueueUp, QueueDown, QueueBottom, OpenDestinationFolder,
         SetLocation, Rename, EditTrackers, ManageContent, TorrentOptions,
         SuperSeeding, SequentialDownload, FirstLastPieces, ExportTorrent
@@ -118,6 +118,7 @@ signals:
     // Native torrent-list context menu delegates existing actions to the
     // owning MainWindow; the active server and its selection remain isolated.
     void torrentContextActionRequested(TorrentContextAction action);
+    void torrentActivationRequested(const QModelIndex &index);
     // The menu displays server-owned categories and tags; MainWindow uses
     // the active session's selected hashes when dispatching these commands.
     void torrentCategoryRequested(const QString &category);

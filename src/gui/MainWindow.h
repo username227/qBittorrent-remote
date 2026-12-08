@@ -103,7 +103,8 @@ private:
     void refreshWindowTitle();
     QStringList selectedTorrentHashes() const;
     void openSelectedTorrentDestinations();
-    void removeRemoteTorrents(const std::shared_ptr<SessionContext> &server, const QStringList &hashes);
+    void removeRemoteTorrents(const std::shared_ptr<SessionContext> &server, const QStringList &hashes,
+                              bool preselectContent = false);
     void setSelectedTorrentLocation();
     void refreshContentPathMappings();
     void openPreferences(const std::shared_ptr<SessionContext> &server);
