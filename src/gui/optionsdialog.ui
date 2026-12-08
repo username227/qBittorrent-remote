@@ -1279,6 +1279,25 @@
              </widget>
             </item>
             <item>
+             <widget class="QGroupBox" name="groupRemoteFileRetrieval">
+              <property name="title">
+               <string>Remote file retrieval</string>
+              </property>
+              <layout class="QVBoxLayout" name="remoteFileRetrievalLayout">
+               <item>
+                <widget class="QCheckBox" name="checkPreserveRetrievalStructure">
+                 <property name="text">
+                  <string>Preserve torrent directory structure</string>
+                 </property>
+                 <property name="checked">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
              <widget class="QCheckBox" name="checkPreallocateAll">
               <property name="toolTip">
                <string>Allocate full file sizes on disk before starting downloads, to minimize fragmentation. Only useful for HDDs.</string>

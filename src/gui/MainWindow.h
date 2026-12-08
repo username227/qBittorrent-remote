@@ -3,6 +3,7 @@
 
 #include "api/CredentialVault.h"
 #include "api/ServerProfile.h"
+#include "api/RemoteSession.h"
 
 #include <QByteArray>
 #include <QList>
@@ -76,6 +77,9 @@ private:
                           bool silentReconnect = false);
     void reconnectConnection(const std::shared_ptr<SessionContext> &connection);
     void disconnectCurrentServer();
+    void startFileRetrievalBatch(const std::shared_ptr<SessionContext> &connection,
+        Remote::RemoteSession *session, QList<Remote::RemoteSession::FileDownload> jobs,
+        const QStringList &issues);
     bool showConnectionDialog(const QString &profileId = {});
     void queueTorrentAddition(const QStringList &sources, bool links, bool external = false);
     void processTorrentAdditions();

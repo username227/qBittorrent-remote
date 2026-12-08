@@ -896,7 +896,7 @@ TorrentDetailsWidget::TorrentDetailsWidget(QWidget *parent)
         menu.setObjectName(QStringLiteral("torrentContentContextMenu"));
         menu.setToolTipsVisible(true);
         m_ui->filesList->addMappedOpenActions(menu);
-        auto *download = menu.addAction(tr("Save file(s) locally..."));
+        auto *download = menu.addAction(tr("Save file(s) locally (experimental)..."));
         download->setObjectName(QStringLiteral("contentDownloadFiles"));
         const auto downloadFiles = selectedDownloadFiles();
         const bool anyComplete = std::any_of(downloadFiles.begin(), downloadFiles.end(),

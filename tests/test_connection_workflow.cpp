@@ -726,6 +726,12 @@ public:
                                 code = 409;
                                 response = "Unavailable";
                             }
+                            else if (index.toInt() == m_failNextFileDownload)
+                            {
+                                m_failNextFileDownload = -1;
+                                code = 503;
+                                response = "Temporary retrieval failure";
+                            }
                             else response = index == "0" ? QByteArray("A\0B", 3) : QByteArray("other");
                         }
                         else if (path.startsWith("/api/v2/torrents/export?") && hasCookie)
@@ -1558,6 +1564,8 @@ public:
     void enableQueueingDemo() { m_queueingEnabled = true; }
     void setSavingManagementTorrent(bool automatic) { m_savingManagementTorrent = automatic; }
     void setExistingTorrentHash(const QString &hash) { m_existingTorrentHash = hash; }
+    void failNextFileDownload(int index) { m_failNextFileDownload = index; }
+    int m_failNextFileDownload = -1;
     void setExistingTorrentPrivate(bool value) { m_existingTorrentPrivate = value; }
     void enableNativePresentationDemo() { m_demoNativePresentation = true; }
     void queueSwarmCountsUpdate() { m_pendingSwarmCountsUpdate = true; }
@@ -18189,6 +18197,8 @@ private slots:
             bool cancel = false;
             bool skipExisting = false;
             bool errorDialogResizable = false;
+            bool retryFailed = false;
+            int retries = 0;
             QString reportedDetails;
             int opened = 0;
             int skippedPrompts = 0;
@@ -18244,6 +18254,18 @@ private slots:
                                 && dialog->height() > before.height()
                                 && details->width() > detailsBefore.width()
                                 && details->height() > detailsBefore.height();
+                        }
+                        if (retryFailed)
+                        {
+                            auto *retry = dialog->findChild<QPushButton *>("remoteFileRetrievalRetry");
+                            if (retry && retry->isEnabled())
+                            {
+                                ++retries;
+                                retryFailed = false;
+                                retry->click();
+                                return;
+                            }
+                            error = "Expected enabled Retry Failed Files action.";
                         }
                         dialog->accept();
                     });
@@ -18383,17 +18405,19 @@ private slots:
                 continue;
             }
 
-            // Cancel the actual Save As dialog. No request or local file.
-            choose.destination = temp.filePath("cancelled.bin");
+            // Cancel the default directory chooser. No request or local file.
+            choose.directory = true;
+            choose.destination = temp.filePath("cancelled");
             choose.cancel = true;
             QVERIFY(menu(true, true));
             QCOMPARE(choose.opened, 1);
             QVERIFY(!QFileInfo::exists(choose.destination));
             QVERIFY(server.lastCommandEndpoint("/api/v2/torrents/downloadFile").isEmpty());
 
-            // Save one file with a user-selected local filename.
+            // Save a single nested file with its original hierarchy by default.
             choose.cancel = false;
-            choose.destination = temp.filePath("single.bin");
+            choose.destination = temp.filePath("single");
+            QVERIFY(QDir().mkpath(choose.destination));
             auto *transfers = window.findChild<QMenu *>("remoteFileTransfersMenu");
             QVERIFY(transfers && !transfers->isEnabled());
             QVERIFY(menu(true, true));
@@ -18416,8 +18440,9 @@ private slots:
             QVERIFY(transfers->actions().isEmpty() && !transfers->isEnabled());
             QVERIFY2(choose.error.isEmpty(), qPrintable(choose.error));
             QCOMPARE(choose.opened, 2);
-            { QFile saved(choose.destination); QVERIFY(saved.open(QIODevice::ReadOnly));
+            { QFile saved(QDir(choose.destination).filePath("Album/Disc/track.bin")); QVERIFY(saved.open(QIODevice::ReadOnly));
               QCOMPARE(saved.readAll(), QByteArray::fromHex("410042")); }
+            QVERIFY(!QFileInfo::exists(QDir(choose.destination).filePath("track.bin")));
             QCOMPARE(server.commandsFor(endpoint(0)), 1);
 
             // Select two same-named files in different directories. The
@@ -18463,7 +18488,9 @@ private slots:
             QCOMPARE(server.contentEntries(hash), files);
             QCOMPARE(choose.progressWindows, 4); // includes reopening the first batch
 
-            // Confirm overwrite through the actual native workflow.
+            // Opt out of hierarchy preservation and confirm overwrite
+            // through the original Save As workflow.
+            settings.setValue("Preferences/Downloads/PreserveRetrievalStructure", false);
             tree->clearSelection();
             one->setSelected(true);
             choose.directory = false;
@@ -18480,6 +18507,7 @@ private slots:
 
             // Existing files skipped from the native workflow must produce
             // a selectable report whose details grow with its window.
+            settings.setValue("Preferences/Downloads/PreserveRetrievalStructure", true);
             tree->clearSelection();
             one->setSelected(true);
             two->setSelected(true);
@@ -18494,6 +18522,26 @@ private slots:
             QVERIFY(choose.reportedDetails.contains("Album/Disc/track.bin"));
             QVERIFY(choose.reportedDetails.contains("Album/Bonus/track.bin"));
             QCOMPARE(server.commandsFor(endpoint(0)) + server.commandsFor(endpoint(1)), requestsBefore);
+            QVERIFY(verifyFiles(choose.destination));
+
+            // A transient failure must retry only the failed original file,
+            // using the exact destination even if preferences change.
+            choose.destination = temp.filePath("retry");
+            QVERIFY(QDir().mkpath(choose.destination));
+            choose.skipExisting = false;
+            choose.retryFailed = true;
+            server.failNextFileDownload(1);
+            const int firstBefore = server.commandsFor(endpoint(0));
+            const int secondBefore = server.commandsFor(endpoint(1));
+            const int pickersBefore = choose.opened;
+            QVERIFY(menu(true, true));
+            settings.setValue("Preferences/Downloads/PreserveRetrievalStructure", false);
+            QTRY_COMPARE_WITH_TIMEOUT(choose.reports, 7, 10000);
+            QCOMPARE(choose.retries, 1);
+            QCOMPARE(choose.opened, pickersBefore + 1);
+            QCOMPARE(server.commandsFor(endpoint(0)), firstBefore + 1);
+            QCOMPARE(server.commandsFor(endpoint(1)), secondBefore + 2);
+            QVERIFY2(choose.error.isEmpty(), qPrintable(choose.error));
             QVERIFY(verifyFiles(choose.destination));
         }
     }
