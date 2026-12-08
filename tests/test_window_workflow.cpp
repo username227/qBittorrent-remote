@@ -1,11 +1,23 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "gui/MainWindow.h"
+#include "gui/WindowsUpdateDialog.h"
+#include <QNetworkAccessManager>
+#include <QNetworkReply>
+#include <QNetworkRequest>
+#include <QCryptographicHash>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QFileInfo>
+#include <QDir>
+#include <cstring>
 #include "gui/GuiDiagnostics.h"
 #include "app/Diagnostics.h"
 #include <QFile>
 #include <QScopeGuard>
 
 #include <QAction>
+#include <QAbstractButton>
 #include <QDialog>
 #include <QDialogButtonBox>
 #include <QMessageBox>
@@ -50,6 +62,77 @@ QAction *menuAction(MainWindow &window, const QString &menuName, const QString &
     }
     return nullptr;
 }
+// A disposable network boundary, serving release JSON and installer bytes
+// asynchronously to the actual user-facing update dialog. Never run setup.
+class UpdateReply final : public QNetworkReply
+{
+public:
+    UpdateReply(const QNetworkRequest &request, QByteArray bytes, QObject *parent)
+        : QNetworkReply(parent), m_bytes(std::move(bytes))
+    {
+        setRequest(request);
+        setUrl(request.url());
+        setAttribute(QNetworkRequest::HttpStatusCodeAttribute, 200);
+        open(QIODevice::ReadOnly | QIODevice::Unbuffered);
+        QTimer::singleShot(0, this, [this] {
+            if (isFinished()) return;
+            emit readyRead();
+            if (isFinished()) return;
+            setFinished(true);
+            emit finished();
+        });
+    }
+    void abort() override
+    {
+        if (isFinished()) return;
+        setError(QNetworkReply::OperationCanceledError, QStringLiteral("Cancelled"));
+        setFinished(true);
+        emit finished();
+    }
+    qint64 bytesAvailable() const override { return m_bytes.size() - m_offset + QNetworkReply::bytesAvailable(); }
+protected:
+    qint64 readData(char *data, qint64 max) override
+    {
+        const auto count = qMin(max, qint64(m_bytes.size()) - m_offset);
+        if (count <= 0) return -1;
+        std::memcpy(data, m_bytes.constData() + m_offset, size_t(count));
+        m_offset += count;
+        return count;
+    }
+private:
+    QByteArray m_bytes;
+    qint64 m_offset = 0;
+};
+
+class UpdateNetwork final : public QNetworkAccessManager
+{
+public:
+    QByteArray installer = "disposable test installer bytes";
+    bool corrupt = false;
+    bool omitDigest = false;
+    int downloads = 0;
+protected:
+    QNetworkReply *createRequest(Operation op, const QNetworkRequest &request, QIODevice *out) override
+    {
+        Q_UNUSED(op)
+        Q_UNUSED(out)
+        if (request.url().host() == QLatin1String("api.github.com"))
+        {
+            QJsonObject asset{{"name", "qBittorrent-Remote-9.0.0-beta.2-Windows-x64-Setup.exe"},
+                {"state", "uploaded"}, {"size", qint64(installer.size())},
+                {"browser_download_url", "https://github.com/username227/qBittorrent-remote/releases/download/v9.0.0-beta.2/qBittorrent-Remote-9.0.0-beta.2-Windows-x64-Setup.exe"}};
+            if (!omitDigest) asset.insert("digest", QStringLiteral("sha256:")
+                + QString::fromLatin1(QCryptographicHash::hash(installer, QCryptographicHash::Sha256).toHex()));
+            const QJsonObject release{{"tag_name", "v9.0.0-beta.2"}, {"draft", false},
+                {"prerelease", true}, {"assets", QJsonArray{asset}}};
+            return new UpdateReply(request, QJsonDocument(QJsonArray{release}).toJson(), this);
+        }
+        ++downloads;
+        QByteArray body = installer;
+        if (corrupt) body[0] = 'X';
+        return new UpdateReply(request, body, this);
+    }
+};
 } // namespace
 
 class WindowWorkflowTest final : public QObject
@@ -81,6 +164,77 @@ private slots:
         exit->trigger();
 
         QTRY_VERIFY(!window.isVisible());
+    }
+
+    void windowsUpdateMenuMatchesPlatform()
+    {
+        MainWindow window;
+        window.show();
+        QTRY_VERIFY(window.isVisible());
+        auto *action = menuAction(window, QStringLiteral("Help"), QStringLiteral("Check for Updates..."));
+#ifdef Q_OS_WIN
+        QVERIFY(action && action->isEnabled());
+#else
+        QVERIFY(!action);
+#endif
+    }
+
+    void updateDialogVerifiesReleaseBeforeLaunch()
+    {
+        QWidget parent;
+        parent.show();
+        UpdateNetwork network;
+        int launches = 0;
+        QString retained;
+        bool correctBytes = false;
+        int confirmation = 0;
+        bool decline = false;
+        QTimer driver;
+        driver.setInterval(5);
+        connect(&driver, &QTimer::timeout, &parent, [&] {
+            auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
+            if (!box) return;
+            if (box->standardButtons().testFlag(QMessageBox::Yes))
+            {
+                ++confirmation;
+                box->button(decline ? QMessageBox::No : QMessageBox::Yes)->click();
+            }
+            else if (box->button(QMessageBox::Ok))
+                box->button(QMessageBox::Ok)->click();
+        });
+        driver.start();
+        const auto launch = [&](const QString &path, QString &) {
+            ++launches;
+            retained = path;
+            QFile file(path);
+            correctBytes = file.open(QIODevice::ReadOnly) && file.readAll() == network.installer;
+            return true;
+        };
+        QVERIFY(WindowsUpdate::check(&parent, QStringLiteral("9.0.0-beta.1"), network, launch));
+        QCOMPARE(launches, 1);
+        QCOMPARE(confirmation, 2);
+        QVERIFY(correctBytes);
+        const QString temp = QFileInfo(retained).absolutePath();
+        QVERIFY(QFile::remove(retained));
+        QVERIFY(QDir().rmdir(temp));
+
+        network.corrupt = true;
+        QVERIFY(!WindowsUpdate::check(&parent, QStringLiteral("9.0.0-beta.1"), network, launch));
+        QCOMPARE(launches, 1);
+        QCOMPARE(network.downloads, 2);
+        network.corrupt = false;
+        network.omitDigest = true;
+        QVERIFY(!WindowsUpdate::check(&parent, QStringLiteral("9.0.0-beta.1"), network, launch));
+        QCOMPARE(network.downloads, 2);
+        network.omitDigest = false;
+        QVERIFY(!WindowsUpdate::check(&parent, QStringLiteral("8.0.0"), network, launch));
+        QCOMPARE(network.downloads, 2);
+        QVERIFY(!WindowsUpdate::check(&parent, QStringLiteral("9.0.0-beta.2"), network, launch));
+        QCOMPARE(network.downloads, 2);
+        decline = true;
+        QVERIFY(!WindowsUpdate::check(&parent, QStringLiteral("9.0.0-beta.1"), network, launch));
+        QCOMPARE(network.downloads, 2);
+        QCOMPARE(launches, 1);
     }
 
     void bundledSvgIconsRenderOnToolbarAndSidebar()

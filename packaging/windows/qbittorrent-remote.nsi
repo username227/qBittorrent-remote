@@ -33,6 +33,7 @@ Unicode true
 !define MULTIUSER_INSTALLMODEPAGE_SHOWUSERNAME
 !define MULTIUSER_INSTALLMODEPAGE_TEXT_TOP "Choose who can use qBittorrent Remote. Settings and passwords stay in each Windows user's profile regardless of this choice."
 !define MULTIUSER_PAGE_CUSTOMFUNCTION_LEAVE CheckScopeSwitch
+!define MULTIUSER_PAGE_CUSTOMFUNCTION_PRE SkipUpdatePage
 
 !include "MultiUser.nsh"
 !include "MUI2.nsh"
@@ -44,13 +45,20 @@ InstallDir "$LOCALAPPDATA\Programs\qBittorrent Remote"
 ; runtime files and installer scope/upgrade behavior remain unchanged.
 SetCompressor zlib
 BrandingText "qBittorrent Remote"
-VIProductVersion "0.1.0.0"
+!ifndef PRODUCT_VERSION
+  !define PRODUCT_VERSION "0.1.0"
+!endif
+!ifndef PRODUCT_DISPLAY_VERSION
+  !define PRODUCT_DISPLAY_VERSION "${PRODUCT_VERSION}"
+!endif
+VIProductVersion "${PRODUCT_VERSION}.0"
 VIAddVersionKey "ProductName" "qBittorrent Remote"
 VIAddVersionKey "FileDescription" "qBittorrent Remote installer"
 
 Var OldScopePath
 Var OldScopeMode
 Var OldScopeApproved
+Var UpdateExpectedPath
 
 !include "FileFunc.nsh"
 !include "LogicLib.nsh"
@@ -92,6 +100,7 @@ Var OldScopeApproved
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_LICENSE "${PAYLOAD_DIR}\LICENSE.txt"
 !insertmacro MULTIUSER_PAGE_INSTALLMODE
+!define MUI_PAGE_CUSTOMFUNCTION_PRE SkipUpdatePage
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
 ; The user decides whether to start the app; skip automatically in silent CI.
@@ -99,7 +108,6 @@ Var OldScopeApproved
 ; elevated setup executable directly.
 !define MUI_FINISHPAGE_RUN
 !define MUI_FINISHPAGE_RUN_TEXT "Start qBittorrent Remote now"
-!define MUI_FINISHPAGE_RUN_NOTCHECKED
 !define MUI_FINISHPAGE_RUN_FUNCTION LaunchFromDesktopShell
 !insertmacro MUI_PAGE_FINISH
 
@@ -110,6 +118,48 @@ Var OldScopeApproved
 Function .onInit
   SetRegView 64
   !insertmacro MULTIUSER_INIT
+  ${GetParameters} $R0
+  ClearErrors
+  ${GetOptions} $R0 "/UpdateExisting=" $UpdateExpectedPath
+  IfErrors ordinary_install
+  ; An update may never create a new installation or change scope/path.
+  Call CheckUpdateTarget
+  Return
+ ordinary_install:
+  StrCpy $UpdateExpectedPath ""
+FunctionEnd
+
+Function SkipUpdatePage
+  ${If} $UpdateExpectedPath != ""
+    Abort
+  ${EndIf}
+FunctionEnd
+
+Function CheckUpdateTarget
+  ReadRegStr $0 ShCtx "${UNINSTKEY}" "InstallLocation"
+  ReadRegStr $1 ShCtx "${UNINSTKEY}" "DisplayName"
+  ${If} $UpdateExpectedPath == ""
+  ${OrIf} $0 != $UpdateExpectedPath
+  ${OrIf} $1 != "qBittorrent Remote"
+    Goto update_error
+  ${EndIf}
+  IfFileExists "$0\qbittorrent-remote.exe" +2 0
+    Goto update_error
+  IfFileExists "$0\Uninstall.exe" +2 0
+    Goto update_error
+  System::Call 'kernel32::GetFileAttributesW(w "$0") i.r3'
+  IntOp $R4 $3 & 0x400
+  ${If} $3 == -1
+  ${OrIf} $R4 != 0
+    Goto update_error
+  ${EndIf}
+  StrCpy $INSTDIR $0
+  Return
+ update_error:
+  SetErrorLevel 3
+  IfSilent +2
+    MessageBox MB_OK|MB_ICONSTOP "The existing installation could not be verified under this account and scope. No update was installed."
+  Quit
 FunctionEnd
 
 Function un.onInit
@@ -275,13 +325,21 @@ FunctionEnd
 
 Section "Install"
   ; Recheck for silent (/S) installation: wizard callbacks are skipped then.
-  Call CheckScopeSwitch
-  Call RemovePreviousScope
+  ${If} $UpdateExpectedPath != ""
+    Call CheckUpdateTarget
+  ${Else}
+    Call CheckScopeSwitch
+    Call RemovePreviousScope
+  ${EndIf}
 
   ; Scope was selected on the preceding wizard page. SetShellVarContext and
   ; $INSTDIR are managed by MultiUser.nsh (and preserve old per-user paths).
   SetOutPath "$INSTDIR"
+  ClearErrors
   File /r "${PAYLOAD_DIR}\*.*"
+  IfErrors 0 +3
+    SetErrorLevel 4
+    Abort "Could not install all application files. Close qBittorrent Remote and retry setup."
   WriteUninstaller "$INSTDIR\Uninstall.exe"
 
   CreateDirectory "$SMPROGRAMS\qBittorrent Remote"
@@ -290,7 +348,7 @@ Section "Install"
 
   ; ShCtx selects HKCU for Current user and HKLM for All users.
   WriteRegStr ShCtx "${UNINSTKEY}" "DisplayName" "qBittorrent Remote"
-  WriteRegStr ShCtx "${UNINSTKEY}" "DisplayVersion" "0.1.0"
+  WriteRegStr ShCtx "${UNINSTKEY}" "DisplayVersion" "${PRODUCT_DISPLAY_VERSION}"
   WriteRegStr ShCtx "${UNINSTKEY}" "Publisher" "qBittorrent Remote"
   WriteRegStr ShCtx "${UNINSTKEY}" "InstallLocation" "$INSTDIR"
   WriteRegStr ShCtx "${UNINSTKEY}" "DisplayIcon" "$INSTDIR\qbittorrent-remote.exe"

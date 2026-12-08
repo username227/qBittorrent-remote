@@ -130,6 +130,13 @@ try {
     $expectedUserDir = Join-Path $env:LOCALAPPDATA "Programs\qBittorrent Remote"
     if ($userDir -ne $expectedUserDir) { throw "Unexpected per-user default: $userDir; expected $expectedUserDir" }
 
+    # Integrated updater mode must verify the existing scope and path.
+    $bad = Start-Process -FilePath $installerPath -ArgumentList '/S /CurrentUser /UpdateExisting="C:\Nonexistent Qbt Update"' -PassThru -Wait
+    if ($bad.ExitCode -ne 3) { throw "Update accepted an incorrect installation path." }
+    $bad.Dispose()
+    $update = Start-Process -FilePath $installerPath -ArgumentList ('/S /CurrentUser /UpdateExisting="' + $userDir + '"') -PassThru -Wait
+    if ($update.ExitCode -ne 0) { throw "Current-user integrated update failed: $($update.ExitCode)" }
+    $update.Dispose()
     # Upgrade the same scope, verifying it doesn't redirect the install path.
     Run-Setup $installerPath "CurrentUser"
     $upgradedDir = Assert-Installed $perUserKey $allUsersKey
@@ -151,6 +158,10 @@ try {
         throw "System-wide install reused the per-user installation directory."
     }
 
+    $update = Start-Process -FilePath $installerPath -ArgumentList ('/S /AllUsers /UpdateExisting="' + $machineDir + '"') -PassThru -Wait
+    if ($update.ExitCode -ne 0) { throw "All-users integrated update failed: $($update.ExitCode)" }
+    $update.Dispose()
+    if ((Assert-Installed $allUsersKey $perUserKey) -ne $machineDir) { throw "Machine update changed installation scope/path." }
     $expectedMachineDir = Join-Path $env:ProgramFiles "qBittorrent Remote"
     if ($machineDir -ne $expectedMachineDir) { throw "Unexpected machine default: $machineDir; expected $expectedMachineDir" }
     Write-Host "Functional installer smoke test: reject reverse unapproved scope switch"

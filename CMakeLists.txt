@@ -29,12 +29,16 @@ include(CTest)
 # checkout cannot accidentally retain the previous revision.
 option(QBT_REMOTE_RELEASE_BUILD "Build an official release without a development revision" OFF)
 find_package(Git QUIET)
+set(QBT_REMOTE_VERSION_SUFFIX "" CACHE STRING "Optional beta release suffix, e.g. -beta.1")
+if(NOT QBT_REMOTE_VERSION_SUFFIX MATCHES "^(-beta(\\.[1-9][0-9]*)?)?$")
+    message(FATAL_ERROR "Unsupported qBittorrent Remote version suffix")
+endif()
 set(QBT_REMOTE_VERSION_HEADER "${CMAKE_CURRENT_BINARY_DIR}/generated/RemoteBuildVersion.h")
 add_custom_target(qbt_remote_build_version ALL
     COMMAND "${CMAKE_COMMAND}"
         "-DREPO_DIR=${PROJECT_SOURCE_DIR}"
         "-DOUTPUT=${QBT_REMOTE_VERSION_HEADER}"
-        "-DVERSION=${PROJECT_VERSION}"
+        "-DVERSION=${PROJECT_VERSION}${QBT_REMOTE_VERSION_SUFFIX}"
         "-DGIT_EXECUTABLE=${GIT_EXECUTABLE}"
         "-DRELEASE_BUILD=${QBT_REMOTE_RELEASE_BUILD}"
         -P "${PROJECT_SOURCE_DIR}/cmake/GenerateBuildVersion.cmake"
@@ -141,6 +145,8 @@ add_library(qbittorrent_remote_gui STATIC
     src/gui/MainWindow.cpp
     src/gui/MainWindowLock.cpp
     src/gui/MainWindow.h
+    src/gui/WindowsUpdateDialog.cpp
+    src/gui/WindowsUpdateDialog.h
     src/gui/CompletionNotifier.cpp
     src/gui/CompletionNotifier.h
     src/gui/completion_sounds.qrc
@@ -232,6 +238,7 @@ if(UNIX AND NOT APPLE)
 endif()
 
 if(WIN32)
+    target_link_libraries(qbittorrent_remote_gui PRIVATE shell32)
     enable_language(RC)
     set(QBT_WINDOWS_ICON_PATH "${PROJECT_SOURCE_DIR}/src/gui/icons/qbittorrent.ico")
     set(QBT_REMOTE_WINDOWS_ICON_RESOURCE "${CMAKE_CURRENT_BINARY_DIR}/qbittorrent-remote-icon.rc")
@@ -307,6 +314,8 @@ if(BUILD_TESTING)
     set(window_workflow_methods
         opensAndExitsThroughTheMenu
         bundledSvgIconsRenderOnToolbarAndSidebar
+        windowsUpdateMenuMatchesPlatform
+        updateDialogVerifiesReleaseBeforeLaunch
         savedTrayStyleRendersReadableArtworkAcrossThemes
         userCanHideAndRestoreFiltersSidebar
         userCanHideAndRestoreToolbar)

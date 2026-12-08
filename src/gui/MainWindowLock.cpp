@@ -208,7 +208,7 @@ void MainWindow::configureLockPassword(bool clear)
 
 bool MainWindow::canLockInterface() const
 {
-    if (m_additionBusy || QApplication::activeModalWidget()) return false;
+    if (m_updateBusy || m_additionBusy || QApplication::activeModalWidget()) return false;
     // Do not obscure or suspend an already active confirmation, preferences,
     // statistics or transfer window. The user can close it before locking.
     for (auto *widget : QApplication::topLevelWidgets())

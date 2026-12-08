@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "gui/MainWindow.h"
+#include "gui/WindowsUpdateDialog.h"
+#include <QNetworkAccessManager>
 #include "app/Diagnostics.h"
 #include "api/ServerPath.h"
 #include "gui/BytePresentation.h"
@@ -1191,6 +1193,41 @@ void MainWindow::setupActions()
     connect(m_ui->actionDocumentation, &QAction::triggered, this, [] {
         QDesktopServices::openUrl(QUrl(QStringLiteral("https://github.com/username227/qBittorrent-remote#readme")));
     });
+#ifdef Q_OS_WIN
+    m_ui->actionCheckForUpdates->setText(tr("Check for Updates..."));
+    m_ui->actionCheckForUpdates->setVisible(true);
+    m_ui->actionCheckForUpdates->setEnabled(true);
+    m_ui->menuHelp->addAction(m_ui->actionCheckForUpdates);
+    connect(m_ui->actionCheckForUpdates, &QAction::triggered, this, [this] {
+        if (m_interfaceLocked || m_updateBusy || m_additionBusy || !m_additionQueue.isEmpty()
+            || !canLockInterface()) return;
+        const QString scope = WindowsUpdate::installedScope();
+        if (scope.isEmpty())
+        {
+            QMessageBox::information(this, tr("Check for Updates"),
+                tr("Install qBittorrent Remote with its Windows installer before using integrated updates."));
+            return;
+        }
+        m_updateBusy = true;
+        QNetworkAccessManager network;
+        const bool launched = WindowsUpdate::check(this, QStringLiteral(QBT_REMOTE_DISPLAY_VERSION), network,
+            [this, scope](const QString &path, QString &error) {
+                if (m_interfaceLocked || m_additionBusy || !m_additionQueue.isEmpty())
+                {
+                    error = tr("Another operation is pending. Finish it before installing an update.");
+                    return false;
+                }
+                return WindowsUpdate::launchInstaller(path, scope, error);
+            });
+        m_updateBusy = false;
+        if (launched)
+        {
+            m_updateExit = true;
+            quitCompletely();
+            m_updateExit = false;
+        }
+    });
+#endif
     m_ui->menuHelp->addSeparator();
     m_ui->menuHelp->addAction(m_ui->actionAbout);
 
@@ -2484,7 +2521,7 @@ void MainWindow::processTorrentAdditions()
         if (m_additionTimer) m_additionTimer->stop();
         return;
     }
-    if (m_interfaceLocked || !m_startupComplete || m_additionBusy || QApplication::activeModalWidget()
+    if (m_interfaceLocked || m_updateBusy || !m_startupComplete || m_additionBusy || QApplication::activeModalWidget()
         || QApplication::activePopupWidget() || m_forceExit)
         return;
     QScopedValueRollback<bool> busy(m_additionBusy, true);
@@ -4807,6 +4844,11 @@ void MainWindow::restoreWindowLayout()
 
 void MainWindow::closeEvent(QCloseEvent *event)
 {
+    if (m_updateBusy && !m_updateExit)
+    {
+        event->ignore();
+        return;
+    }
     if (m_interfaceLocked && !m_forceExit)
     {
         event->ignore();
@@ -4822,7 +4864,7 @@ void MainWindow::closeEvent(QCloseEvent *event)
         hide();
         return;
     }
-    if (m_settings->value(
+    if (!m_updateExit && m_settings->value(
             QStringLiteral("Preferences/Behavior/ConfirmExit"), false).toBool())
     {
         QWidget *confirmationParent = m_interfaceLocked
