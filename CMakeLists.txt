@@ -45,10 +45,10 @@ add_custom_target(qbt_remote_build_version ALL
 # SVG icons from the bundled qBittorrent UI require the QtSvg icon-engine
 # plugin on every platform. Make the dependency explicit so missing SVG
 # support fails at configure time rather than silently hiding all icons.
-find_package(Qt6 6.6 REQUIRED COMPONENTS Core Widgets Network Svg Multimedia)
+find_package(Qt6 6.4 REQUIRED COMPONENTS Core Widgets Network Svg Multimedia)
 find_package(Threads REQUIRED)
 if(UNIX AND NOT APPLE)
-    find_package(Qt6 6.6 REQUIRED COMPONENTS DBus)
+    find_package(Qt6 6.4 REQUIRED COMPONENTS DBus)
 endif()
 
 # Optional cross-platform OS credential vault: libsecret/Secret Service,
@@ -268,7 +268,7 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
 endif()
 
 if(BUILD_TESTING)
-    find_package(Qt6 6.6 REQUIRED COMPONENTS Test)
+    find_package(Qt6 6.4 REQUIRED COMPONENTS Test)
     include(cmake/CompatibilityTests.cmake)
 
 

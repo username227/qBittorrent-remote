@@ -12946,6 +12946,17 @@ private slots:
         filter->setText(QStringLiteral("FILE-t?o.*"));
         QVERIFY(fileOne->isHidden());
         QVERIFY(!fileTwo->isHidden());
+        filter->setText(QStringLiteral("file-[o-p]ne.*"));
+        QVERIFY(!fileOne->isHidden() && fileTwo->isHidden());
+        filter->setText(QStringLiteral("file-[!o]*"));
+        QVERIFY(fileOne->isHidden() && !fileTwo->isHidden());
+        // Non-path globs allow separators inside character classes, even
+        // when matching only a displayed file name.
+        filter->setText(QStringLiteral("file-[t/]*"));
+        QVERIFY(fileOne->isHidden() && !fileTwo->isHidden());
+        filter->setText(QStringLiteral("["));
+        QVERIFY(fileOne->isHidden() && fileTwo->isHidden());
+        QVERIFY(!filter->toolTip().isEmpty());
         const auto chooseFormat = [&](const QString &format) {
             bool found = false;
             QTimer::singleShot(0, &window, [&]() {
