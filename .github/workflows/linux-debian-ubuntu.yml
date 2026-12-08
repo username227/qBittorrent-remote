@@ -1,0 +1,118 @@
+name: Debian and Ubuntu native packages
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: linux-deb-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Native source package, .deb and CTest — ${{ matrix.target }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: ubuntu24.04
+            image: ubuntu:24.04
+          - target: ubuntu26.04
+            image: ubuntu:26.04
+          - target: debian13
+            image: debian:trixie
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build exact source package and run CTest in target distribution
+        shell: bash
+        env:
+          IMAGE: ${{ matrix.image }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          set -Eeuo pipefail
+          bash -n packaging/debian/build-package.sh
+          bash -n packaging/debian/test-installed-package.sh
+          mkdir -p "$RUNNER_TEMP/packages"
+          docker run --rm --cap-add=SYS_PTRACE \
+            -v "$GITHUB_WORKSPACE:/workspace:ro" \
+            -v "$RUNNER_TEMP/packages:/packages:rw" \
+            -e TARGET -e DEBIAN_FRONTEND=noninteractive \
+            "$IMAGE" bash -euc '
+              apt-get update
+              svg_plugins=qt6-svg-plugins
+              if [ "$TARGET" = ubuntu24.04 ]; then svg_plugins=libqt6svg6; fi
+              apt-get install -y --no-install-recommends \
+                build-essential debhelper dpkg-dev fakeroot gdb \
+                cmake ninja-build pkg-config git python3 openssl \
+                qt6-base-dev qt6-svg-dev qt6-multimedia-dev qtkeychain-qt6-dev \
+                qt6-qpa-plugins "$svg_plugins" desktop-file-utils \
+                libglib2.0-bin xdg-utils ca-certificates xz-utils fonts-dejavu-core
+              useradd -m qbt-builder
+              chown qbt-builder /packages
+              runuser -u qbt-builder -- bash /workspace/packaging/debian/build-package.sh \
+                /workspace "$TARGET" /packages
+            '
+          (cd "$RUNNER_TEMP/packages/binary" && sha256sum -c SHA256SUMS)
+          (cd "$RUNNER_TEMP/packages/source" && sha256sum -c SHA256SUMS)
+      - name: Upload native binary package (validation only)
+        uses: actions/upload-artifact@v4
+        with:
+          name: qbittorrent-remote-deb-${{ matrix.target }}
+          retention-days: 7
+          if-no-files-found: error
+          path: ${{ runner.temp }}/packages/binary/
+      - name: Upload unsigned source package (validation only)
+        uses: actions/upload-artifact@v4
+        with:
+          name: qbittorrent-remote-source-${{ matrix.target }}
+          retention-days: 7
+          if-no-files-found: error
+          path: ${{ runner.temp }}/packages/source/
+
+  install-smoke:
+    name: Clean install and native GUI startup — ${{ matrix.target }}
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: ubuntu24.04
+            image: ubuntu:24.04
+          - target: ubuntu26.04
+            image: ubuntu:26.04
+          - target: debian13
+            image: debian:trixie
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: qbittorrent-remote-deb-${{ matrix.target }}
+          path: packages
+      - name: Install the exact tested package in a fresh distribution container
+        env:
+          IMAGE: ${{ matrix.image }}
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          (cd packages && sha256sum -c SHA256SUMS)
+          shopt -s nullglob
+          packages=(packages/*.deb)
+          test "${#packages[@]}" -eq 1
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/workspace:ro" \
+            "$IMAGE" bash /workspace/packaging/debian/test-installed-package.sh \
+            "/workspace/${packages[0]}"

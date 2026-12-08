@@ -2,6 +2,7 @@
 #include "gui/RemotePreferencesDialog.h"
 #include "api/ServerPath.h"
 #include "gui/DatePresentation.h"
+#include "gui/WildcardPattern.h"
 #include "gui/RemoteBanListDialog.h"
 #include "gui/RemoteRssDialog.h"
 #include <QFileInfo>
@@ -3920,7 +3921,7 @@ void RemotePreferencesDialog::applyWebUITransition(const QJsonObject &changes)
                 for (const QString &domain : domains)
                 {
                     const QRegularExpression pattern(
-                        QRegularExpression::wildcardToRegularExpression(domain.trimmed(), QRegularExpression::NonPathWildcardConversion),
+                        WildcardPattern::nonPath(domain.trimmed(), true),
                         QRegularExpression::CaseInsensitiveOption);
                     match |= pattern.match(host).hasMatch();
                 }

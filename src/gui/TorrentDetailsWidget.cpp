@@ -3,6 +3,7 @@
 #include "api/TorrentInfoHash.h"
 #include "gui/BytePresentation.h"
 #include "gui/DatePresentation.h"
+#include "gui/WildcardPattern.h"
 #include "gui/MappedContentTreeWidget.h"
 #include "gui/NaturalNameSort.h"
 #include "gui/ProgressDisplay.h"
@@ -2190,13 +2191,7 @@ void TorrentDetailsWidget::applyContentFilter(bool adjustExpansion)
         pattern = QRegularExpression::escape(needle);
     else if (m_contentFilterFormat == QLatin1String("wildcards"))
     {
-#if QT_VERSION >= QT_VERSION_CHECK(6, 6, 1)
-        pattern = QRegularExpression::wildcardToRegularExpression(needle,
-            QRegularExpression::UnanchoredWildcardConversion | QRegularExpression::NonPathWildcardConversion);
-#else
-        pattern = QRegularExpression::wildcardToRegularExpression(needle,
-            QRegularExpression::UnanchoredWildcardConversion);
-#endif
+        pattern = WildcardPattern::nonPath(needle, false);
     }
     const QRegularExpression re(pattern, QRegularExpression::CaseInsensitiveOption);
     filter->setToolTip(re.isValid() ? QString() : re.errorString());

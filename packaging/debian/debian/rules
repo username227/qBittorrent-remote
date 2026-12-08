@@ -1,0 +1,18 @@
+#!/usr/bin/make -f
+%:
+	dh $@ --buildsystem=cmake+ninja --builddirectory=build-debian
+
+override_dh_auto_configure:
+	dh_auto_configure -- -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DQBT_REMOTE_REQUIRE_KEYCHAIN=ON
+
+override_dh_auto_build:
+	dh_auto_build -- -k 0
+
+override_dh_auto_test:
+	LC_ALL=C.UTF-8 QT_QPA_PLATFORM=offscreen ctest --test-dir build-debian --parallel 2 --output-on-failure --no-tests=error
+	cmake --preset audit
+	ctest --preset audit --no-tests=error
+
+override_dh_auto_clean:
+	dh_auto_clean
+	rm -rf build/audit

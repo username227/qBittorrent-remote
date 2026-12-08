@@ -441,8 +441,13 @@ private slots:
             QStringLiteral("torrentLinks"));
         QVERIFY(links);
         QCOMPARE(dialog.links(), magnet);
-        QVERIFY(!dialog.findChild<RemoteTorrentContentWidget *>(
-            QStringLiteral("contentTreeView"))->isEnabled());
+        auto *tree = dialog.findChild<RemoteTorrentContentWidget *>(
+            QStringLiteral("contentTreeView"));
+        QVERIFY(tree && !tree->isEnabled());
+        // Even before metadata arrives, the native header has valid sections.
+        QCOMPARE(tree->model()->columnCount(), 3);
+        QCOMPARE(tree->header()->count(), 3);
+        QCOMPARE(tree->header()->sectionResizeMode(0), QHeaderView::Stretch);
         QVERIFY(!dialog.findChild<QPushButton *>(
             QStringLiteral("buttonSave"))->isEnabled());
 

@@ -1,0 +1,21 @@
+Source: qbittorrent-remote
+Section: net
+Priority: optional
+Maintainer: qBittorrent Remote contributors <noreply@github.com>
+Build-Depends: debhelper-compat (= 13),
+ cmake (>= 3.21), ninja-build, pkg-config, git, python3, openssl,
+ qt6-base-dev (>= 6.4), qt6-svg-dev (>= 6.4), qt6-multimedia-dev (>= 6.4),
+ qtkeychain-qt6-dev, qt6-qpa-plugins, qt6-svg-plugins | libqt6svg6 (<< 6.6),
+ desktop-file-utils, libglib2.0-bin, xdg-utils
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://github.com/username227/qBittorrent-remote
+
+Package: qbittorrent-remote
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, qt6-qpa-plugins,
+ qt6-svg-plugins | libqt6svg6 (<< 6.6), ca-certificates, xdg-utils
+Recommends: qt6-wayland
+Description: Native desktop client for remote qBittorrent servers
+ Manage one or more remote qBittorrent instances through their Web API
+ using a native Qt desktop interface. No local torrent engine is required.

@@ -19,6 +19,11 @@ RemoteTorrentContentWidget::RemoteTorrentContentWidget(QWidget *parent)
     // Original qBittorrent TorrentContentWidget is a QTreeView with a
     // three-column model and icons/check states, not a QTreeWidget.
     setObjectName(QStringLiteral("contentTreeView"));
+    // Create the model sections before configuring the header: older Qt
+    // versions require a valid logical index in setSectionResizeMode().
+    m_model->setHorizontalHeaderLabels({
+        tr("Name"), tr("Total Size"), tr("Download Priority")
+    });
     setModel(m_model);
     setRootIsDecorated(true);
     setUniformRowHeights(true);
@@ -33,9 +38,6 @@ RemoteTorrentContentWidget::RemoteTorrentContentWidget(QWidget *parent)
     header()->setSectionResizeMode(0, QHeaderView::Stretch);
     header()->resizeSection(1, 82);
     header()->resizeSection(2, 99);
-    m_model->setHorizontalHeaderLabels({
-        tr("Name"), tr("Total Size"), tr("Download Priority")
-    });
     setToolTip(tr("File priorities can be changed after adding the torrent "
                   "in the Content tab. Pre-add changes are not supported "
                   "for this source."));
