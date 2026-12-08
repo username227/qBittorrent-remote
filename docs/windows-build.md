@@ -118,7 +118,13 @@ The installer bundles the Qt libraries/plugins, QtKeychain and applicable
 MinGW runtime DLLs. It uses the built-in Windows Schannel TLS provider,
 not a separately installed OpenSSL runtime. It does **not** require MSYS2,
 Qt, or CMake on the target PC. It creates Start Menu shortcuts and an
-uninstaller. Uninstalling does **not** erase server profiles or Windows
+uninstaller. The installer registers distinct qBittorrent Remote handlers
+for .torrent files and magnet links in the chosen installation scope. It
+does not change existing defaults. Use Preferences > Behavior > File
+association > Open Windows Default Apps settings page to choose the
+application for either type. Uninstall and scope migration remove the
+old application's own registration, not other torrent clients or Windows
+UserChoice records. Uninstalling does **not** erase server profiles or Windows
 credentials; those remain under the user's account.
 
 **Run the installed application from the Start menu, not the build folder:**

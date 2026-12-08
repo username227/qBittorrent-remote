@@ -749,16 +749,36 @@
                       <number>0</number>
                      </property>
                      <item>
-                      <widget class="QCheckBox" name="checkAssociateTorrents">
+                      <widget class="QPushButton" name="buttonAssociateTorrents">
                        <property name="text">
-                        <string>Use qBittorrent for .torrent files</string>
+                        <string>Set qBittorrent Remote as default for .torrent files</string>
                        </property>
                       </widget>
                      </item>
                      <item>
-                      <widget class="QCheckBox" name="checkAssociateMagnetLinks">
+                      <widget class="QLabel" name="torrentAssociationStatus">
+                       <property name="textFormat">
+                        <enum>Qt::TextFormat::PlainText</enum>
+                       </property>
+                       <property name="wordWrap">
+                        <bool>true</bool>
+                       </property>
+                      </widget>
+                     </item>
+                     <item>
+                      <widget class="QPushButton" name="buttonAssociateMagnetLinks">
                        <property name="text">
-                        <string>Use qBittorrent for magnet links</string>
+                        <string>Set qBittorrent Remote as default for magnet links</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item>
+                      <widget class="QLabel" name="magnetAssociationStatus">
+                       <property name="textFormat">
+                        <enum>Qt::TextFormat::PlainText</enum>
+                       </property>
+                       <property name="wordWrap">
+                        <bool>true</bool>
                        </property>
                       </widget>
                      </item>

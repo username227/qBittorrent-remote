@@ -53,10 +53,15 @@ teal SVG icon in the hicolor scalable apps directory, respecting GNUInstallDirs
 and DESTDIR for packaging. Packages should not synthesize another desktop
 entry or icon. The desktop entry declares `application/x-bittorrent` and
 `x-scheme-handler/magnet` so file managers can discover it. Registration does
-not set or override defaults; external file/magnet activation and the
-Preferences association controls remain a separate milestone. Until external
-activation is implemented, choosing this application as the default will
-launch it but not add the passed torrent or magnet.
+not set or override defaults. In Preferences > Behavior > File association,
+explicitly choose qBittorrent Remote as the default for either type
+(requires an installed desktop entry and xdg-mime, usually from xdg-utils).
+These OS actions take effect immediately, independent of Apply/Cancel.
+Choose another default using your desktop settings. External requests
+are forwarded to the existing application, or open a new primary instance
+if none is running, and enter the normal Add Torrent workflow when an
+authenticated server is available and the local interface is unlocked.
+The beta interface is English-only; translations are deferred.
 
 The Linux CTest installation workflow validates a staged installation and,
 when desktop-file-utils and GIO are available, checks handler discovery in

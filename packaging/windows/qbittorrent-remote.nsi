@@ -11,6 +11,9 @@ Unicode true
 !endif
 
 !define UNINSTKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\qBittorrent Remote"
+!define CAPKEY "Software\qBittorrent Remote\Capabilities"
+!define TORRENTPROGID "qBittorrentRemote.Torrent"
+!define MAGNETPROGID "qBittorrentRemote.Magnet"
 !define MUI_ICON "${__FILEDIR__}\..\..\src\gui\icons\qbittorrent.ico"
 !define MUI_UNICON "${__FILEDIR__}\..\..\src\gui\icons\qbittorrent.ico"
 
@@ -51,6 +54,38 @@ Var OldScopeApproved
 
 !include "FileFunc.nsh"
 !include "LogicLib.nsh"
+
+; Register separate ProgIDs, not the .torrent/magnet default values or
+; Windows UserChoice. Windows alone manages the user's default selection.
+!macro RegisterAssociations ROOT
+  WriteRegStr ${ROOT} "Software\Classes\${TORRENTPROGID}" "" "BitTorrent file (qBittorrent Remote)"
+  WriteRegStr ${ROOT} "Software\Classes\${TORRENTPROGID}\DefaultIcon" "" '"$INSTDIR\qbittorrent-remote.exe",0'
+  WriteRegStr ${ROOT} "Software\Classes\${TORRENTPROGID}\shell\open\command" "" '"$INSTDIR\qbittorrent-remote.exe" "%1"'
+  WriteRegStr ${ROOT} "Software\Classes\.torrent\OpenWithProgids" "${TORRENTPROGID}" ""
+  WriteRegStr ${ROOT} "Software\Classes\${MAGNETPROGID}" "" "Magnet link (qBittorrent Remote)"
+  WriteRegStr ${ROOT} "Software\Classes\${MAGNETPROGID}" "URL Protocol" ""
+  WriteRegStr ${ROOT} "Software\Classes\${MAGNETPROGID}\DefaultIcon" "" '"$INSTDIR\qbittorrent-remote.exe",0'
+  WriteRegStr ${ROOT} "Software\Classes\${MAGNETPROGID}\shell\open\command" "" '"$INSTDIR\qbittorrent-remote.exe" "%1"'
+  WriteRegStr ${ROOT} "${CAPKEY}" "ApplicationName" "qBittorrent Remote"
+  WriteRegStr ${ROOT} "${CAPKEY}" "ApplicationDescription" "Control remote qBittorrent servers"
+  WriteRegStr ${ROOT} "${CAPKEY}" "ApplicationIcon" '"$INSTDIR\qbittorrent-remote.exe",0'
+  WriteRegStr ${ROOT} "${CAPKEY}\FileAssociations" ".torrent" "${TORRENTPROGID}"
+  WriteRegStr ${ROOT} "${CAPKEY}\URLAssociations" "magnet" "${MAGNETPROGID}"
+  WriteRegStr ${ROOT} "Software\RegisteredApplications" "qBittorrent Remote" "${CAPKEY}"
+!macroend
+
+!macro RemoveAssociations ROOT
+  DeleteRegValue ${ROOT} "Software\Classes\.torrent\OpenWithProgids" "${TORRENTPROGID}"
+  DeleteRegKey /ifempty ${ROOT} "Software\Classes\.torrent\OpenWithProgids"
+  DeleteRegKey ${ROOT} "Software\Classes\${TORRENTPROGID}"
+  DeleteRegKey ${ROOT} "Software\Classes\${MAGNETPROGID}"
+  DeleteRegKey ${ROOT} "${CAPKEY}"
+  DeleteRegValue ${ROOT} "Software\RegisteredApplications" "qBittorrent Remote"
+!macroend
+
+!macro NotifyAssociations
+  System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0, p 0, p 0)'
+!macroend
 
 !define MUI_ABORTWARNING
 !define MUI_LICENSEPAGE_RADIOBUTTONS
@@ -208,9 +243,11 @@ Function RemovePreviousScope
 
   ${If} $OldScopeMode == "CurrentUser"
     SetShellVarContext current
+    !insertmacro RemoveAssociations HKCU
     DeleteRegKey HKCU "${UNINSTKEY}"
   ${Else}
     SetShellVarContext all
+    !insertmacro RemoveAssociations HKLM
     DeleteRegKey HKLM "${UNINSTKEY}"
   ${EndIf}
   Delete "$SMPROGRAMS\qBittorrent Remote\qBittorrent Remote.lnk"
@@ -261,6 +298,8 @@ Section "Install"
   WriteRegStr ShCtx "${UNINSTKEY}" "QuietUninstallString" '"$INSTDIR\Uninstall.exe" /$MultiUser.InstallMode /S'
   WriteRegDWORD ShCtx "${UNINSTKEY}" "NoModify" 1
   WriteRegDWORD ShCtx "${UNINSTKEY}" "NoRepair" 1
+  !insertmacro RegisterAssociations ShCtx
+  !insertmacro NotifyAssociations
 SectionEnd
 
 Section "Uninstall"
@@ -273,5 +312,7 @@ Section "Uninstall"
   ; The installed payload is a self-contained application directory.
   ; Never touch QSettings or any Windows Credential Manager records.
   RMDir /r "$INSTDIR"
+  !insertmacro RemoveAssociations ShCtx
+  !insertmacro NotifyAssociations
   DeleteRegKey ShCtx "${UNINSTKEY}"
 SectionEnd

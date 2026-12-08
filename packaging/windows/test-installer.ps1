@@ -51,6 +51,50 @@ if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administra
     throw "Installer CI must already be elevated; refusing to trigger a UAC prompt."
 }
 
+function Assert-NoAssociations([string]$root) {
+    foreach ($key in @("Software\Classes\qBittorrentRemote.Torrent", "Software\Classes\qBittorrentRemote.Magnet", "Software\qBittorrent Remote\Capabilities")) {
+        if (Test-Path "$root\$key") { throw "Stale association registration: $root\$key" }
+    }
+    foreach ($entry in @(@("Software\RegisteredApplications", "qBittorrent Remote"), @("Software\Classes\.torrent\OpenWithProgids", "qBittorrentRemote.Torrent"))) {
+        $key = Get-Item -LiteralPath "$root\$($entry[0])" -ErrorAction SilentlyContinue
+        if ($key -and $key.GetValueNames() -contains $entry[1]) { throw "Stale association value: $root\$($entry[0])" }
+    }
+}
+function Assert-Associations([string]$root, [string]$dir) {
+    $cap = "$root\Software\qBittorrent Remote\Capabilities"
+    $registered = Get-Item -LiteralPath "$root\Software\RegisteredApplications"
+    if ($registered.GetValue("qBittorrent Remote") -ne "Software\qBittorrent Remote\Capabilities") { throw "Missing RegisteredApplications entry" }
+    if ((Get-Item -LiteralPath "$cap\FileAssociations").GetValue(".torrent") -ne "qBittorrentRemote.Torrent") { throw "Missing torrent capability" }
+    if ((Get-Item -LiteralPath "$cap\URLAssociations").GetValue("magnet") -ne "qBittorrentRemote.Magnet") { throw "Missing magnet capability" }
+    $expected = '"' + (Join-Path $dir "qbittorrent-remote.exe") + '" "%1"'
+    foreach ($id in @("qBittorrentRemote.Torrent", "qBittorrentRemote.Magnet")) {
+        $command = (Get-Item -LiteralPath "$root\Software\Classes\$id\shell\open\command").GetValue("")
+        if ($command -ne $expected) { throw "Invalid open command: $command" }
+    }
+    $magnet = Get-Item -LiteralPath "$root\Software\Classes\qBittorrentRemote.Magnet"
+    if ($magnet.GetValueNames() -notcontains "URL Protocol") { throw "Missing URL Protocol" }
+    $openWith = Get-Item -LiteralPath "$root\Software\Classes\.torrent\OpenWithProgids"
+    if ($openWith.GetValueNames() -notcontains "qBittorrentRemote.Torrent") { throw "Missing Open With registration" }
+}
+function Get-DefaultSnapshot {
+    $result = @()
+    foreach ($root in @("HKCU:", "HKLM:")) {
+        foreach ($suffix in @("Software\Classes\.torrent", "Software\Classes\magnet")) {
+            $key = Get-Item -LiteralPath "$root\$suffix" -ErrorAction SilentlyContinue
+            $result += if ($key) { [string]$key.GetValue("") } else { "" }
+        }
+    }
+    foreach ($suffix in @("Software\Microsoft\Windows\CurrentVersion\Explorer\FileExts\.torrent\UserChoice", "Software\Microsoft\Windows\Shell\Associations\UrlAssociations\magnet\UserChoice")) {
+        $key = Get-Item -LiteralPath "HKCU:\$suffix" -ErrorAction SilentlyContinue
+        $result += if ($key) { [string]$key.GetValue("ProgId") } else { "" }
+    }
+    return ($result -join "|")
+}
+$initialDefaults = Get-DefaultSnapshot
+function Assert-DefaultsUnchanged {
+    if ((Get-DefaultSnapshot) -ne $initialDefaults) { throw "Installer changed an existing default handler." }
+}
+
 function Assert-Installed([string]$registryKey, [string]$oppositeKey) {
     if (-not (Test-Path $registryKey)) {
         throw "Missing uninstall registration: $registryKey"
@@ -65,6 +109,9 @@ function Assert-Installed([string]$registryKey, [string]$oppositeKey) {
     if (-not (Test-Path (Join-Path $dir "Uninstall.exe"))) {
         throw "Missing uninstaller at: $dir"
     }
+    Assert-Associations ($registryKey.Split("\")[0]) $dir
+    Assert-NoAssociations ($oppositeKey.Split("\")[0])
+    Assert-DefaultsUnchanged
     return $dir
 }
 
@@ -118,11 +165,15 @@ try {
     $backToUserDir = Assert-Installed $perUserKey $allUsersKey
     Run-Uninstall $backToUserDir "CurrentUser"
     if (Test-Path $perUserKey) { throw "Current-user uninstall registration remains." }
+    Assert-NoAssociations "HKCU:"
+    Assert-DefaultsUnchanged
     Write-Host "Functional installer smoke test: standalone All users uninstall"
     Run-Setup $installerPath "AllUsers"
     $machineDir = Assert-Installed $allUsersKey $perUserKey
     Run-Uninstall $machineDir "AllUsers"
     if (Test-Path $allUsersKey) { throw "All-users uninstall registration remains." }
+    Assert-NoAssociations "HKLM:"
+    Assert-DefaultsUnchanged
 
     $actual = (Get-ItemProperty -LiteralPath $settingsKey).$sentinelName
     if ($actual -ne $sentinelValue) {
