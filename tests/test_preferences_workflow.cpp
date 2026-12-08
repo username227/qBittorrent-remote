@@ -33,6 +33,37 @@ class PreferencesWorkflowTest final : public QObject
 {
     Q_OBJECT
 private slots:
+    void remoteRetrievalStructurePreferenceIsLocalAndPersistent()
+    {
+        QTemporaryDir tmp;
+        QVERIFY(tmp.isValid());
+        QSettings settings(tmp.filePath("retrieval.ini"), QSettings::IniFormat);
+        const QString key = QStringLiteral("Preferences/Downloads/PreserveRetrievalStructure");
+        {
+            RemotePreferencesDialog dialog(settings);
+            dialog.show();
+            auto *sections = dialog.findChild<QListWidget *>("preferencesSections");
+            auto *preserve = dialog.findChild<QCheckBox *>("checkPreserveRetrievalStructure");
+            auto *apply = dialog.findChild<QPushButton *>("preferencesApply");
+            QVERIFY(sections && preserve && apply);
+            sections->setCurrentRow(2);
+            QVERIFY(preserve->isEnabled() && preserve->isChecked());
+            preserve->click();
+            QVERIFY(apply->isEnabled());
+            apply->click();
+            QTRY_VERIFY(!apply->isEnabled());
+            QVERIFY(!settings.value(key, true).toBool());
+        }
+        {
+            RemotePreferencesDialog dialog(settings);
+            auto *preserve = dialog.findChild<QCheckBox *>("checkPreserveRetrievalStructure");
+            QVERIFY(preserve && !preserve->isChecked());
+            preserve->click();
+            dialog.reject();
+            QVERIFY(!settings.value(key, true).toBool());
+        }
+    }
+
     void pathMappingsArePerServerAndUseDirectoryBoundaries()
     {
         QTemporaryDir tmp;

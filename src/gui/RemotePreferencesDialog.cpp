@@ -1924,6 +1924,8 @@ void RemotePreferencesDialog::bindStringCombo(const char *key, QComboBox *combo,
 
 void RemotePreferencesDialog::loadLocalAdditionControls()
 {
+    m_ui->checkPreserveRetrievalStructure->setChecked(m_settings.value(
+        QStringLiteral("Preferences/Downloads/PreserveRetrievalStructure"), true).toBool());
     const auto show = m_settings.value(QStringLiteral("Preferences/Downloads/ShowAdditionDialog"), true).toBool();
     m_ui->checkAdditionDialog->setChecked(show);
     m_ui->checkAdditionDialog->setEnabled(true);
@@ -1969,6 +1971,9 @@ void RemotePreferencesDialog::loadLocalAdditionControls()
     connect(m_ui->checkConfirmMergeTrackers, &QCheckBox::toggled, this, changed);
     connect(m_ui->deleteTorrentBox, &QGroupBox::toggled, this, changed);
     connect(m_ui->deleteCancelledTorrentBox, &QCheckBox::toggled, this, changed);
+    m_ui->checkPreserveRetrievalStructure->setEnabled(true);
+    m_ui->checkPreserveRetrievalStructure->setToolTip(tr("Local desktop preference. Preserve the original torrent-relative folders when saving remote files, including a single selected file. Does not affect server downloads."));
+    connect(m_ui->checkPreserveRetrievalStructure, &QCheckBox::toggled, this, changed);
 }
 
 void RemotePreferencesDialog::bindTorrentAdditionDefaults()
@@ -4162,6 +4167,8 @@ bool RemotePreferencesDialog::applyLocalChanges()
     m_changedProfiles.clear();
     if (m_additionDirty)
     {
+        m_settings.setValue(QStringLiteral("Preferences/Downloads/PreserveRetrievalStructure"),
+            m_ui->checkPreserveRetrievalStructure->isChecked());
         m_settings.setValue(QStringLiteral("Preferences/Downloads/ShowAdditionDialog"),
             m_ui->checkAdditionDialog->isChecked());
         m_settings.setValue(QStringLiteral("Preferences/Downloads/AdditionDialogFront"),
