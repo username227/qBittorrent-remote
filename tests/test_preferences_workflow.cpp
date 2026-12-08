@@ -24,6 +24,12 @@
 #include <QTableWidget>
 #include <QTreeWidget>
 #include <QTemporaryDir>
+#include <QFile>
+#include <QFileInfo>
+#include <QProcess>
+#include <QScopeGuard>
+#include <QStandardPaths>
+#include <QMessageBox>
 #include <QTimer>
 #include <limits>
 #include <QScrollBar>
@@ -63,6 +69,90 @@ private slots:
             QVERIFY(!settings.value(key, true).toBool());
         }
     }
+
+#ifdef Q_OS_LINUX
+    void localFileAssociationsUseExplicitDesktopActions()
+    {
+        const QString tool = QStandardPaths::findExecutable(QStringLiteral("xdg-mime"));
+        if (tool.isEmpty()) QSKIP("xdg-utils not installed");
+        QTemporaryDir tmp;
+        QVERIFY(tmp.isValid());
+        const QString data = tmp.filePath("data"), config = tmp.filePath("config");
+        QVERIFY(QDir().mkpath(data + "/applications"));
+        QVERIFY(QDir().mkpath(config));
+        const QString desktop = QFINDTESTDATA("../packaging/linux/qbittorrent-remote.desktop");
+        QVERIFY(!desktop.isEmpty());
+        QVERIFY(QFile::copy(desktop, data + "/applications/qbittorrent-remote.desktop"));
+        QFile other(data + "/applications/other-torrent.desktop");
+        QVERIFY(other.open(QIODevice::WriteOnly));
+        QVERIFY(other.write("[Desktop Entry]\nType=Application\nName=Other torrent client\nExec=true %U\nMimeType=application/x-bittorrent;x-scheme-handler/magnet;\n") > 0);
+        other.close();
+        const QString exe = QCoreApplication::applicationDirPath() + "/qbittorrent-remote";
+        QVERIFY(QFile::exists(exe));
+        const QList<QPair<QByteArray, QByteArray>> env = {
+            {"HOME", tmp.path().toUtf8()}, {"XDG_DATA_HOME", data.toUtf8()},
+            {"XDG_DATA_DIRS", data.toUtf8()}, {"XDG_CONFIG_HOME", config.toUtf8()},
+            {"XDG_CONFIG_DIRS", config.toUtf8()}, {"XDG_CURRENT_DESKTOP", "generic"},
+            {"DE", "generic"}, {"PATH", QFileInfo(exe).absolutePath().toUtf8() + ":" + qgetenv("PATH")}
+        };
+        QList<QPair<QByteArray, QByteArray>> previous;
+        for (const auto &item : env)
+        {
+            previous.append({item.first, qgetenv(item.first.constData())});
+            qputenv(item.first.constData(), item.second);
+        }
+        const auto restore = qScopeGuard([&] {
+            for (const auto &item : previous)
+                if (item.second.isNull()) qunsetenv(item.first.constData());
+                else qputenv(item.first.constData(), item.second);
+        });
+        const auto command = [&](const QStringList &args, QString *output = nullptr) {
+            QProcess p;
+            p.start(tool, args);
+            if (!p.waitForStarted(1000)) return false;
+            if (!p.waitForFinished(5000)) { p.kill(); p.waitForFinished(1000); return false; }
+            if (output) *output = QString::fromUtf8(p.readAllStandardOutput()).trimmed();
+            return p.exitStatus() == QProcess::NormalExit && p.exitCode() == 0;
+        };
+        const auto currentDefault = [&](const QString &mime) {
+            QString result;
+            if (!command({"query", "default", mime}, &result)) return QString();
+            return result;
+        };
+        const QString torrent = "application/x-bittorrent", magnet = "x-scheme-handler/magnet";
+        QVERIFY(command({"default", "other-torrent.desktop", torrent}));
+        QVERIFY(command({"default", "other-torrent.desktop", magnet}));
+        QCOMPARE(currentDefault(torrent), QString("other-torrent.desktop"));
+        QCOMPARE(currentDefault(magnet), QString("other-torrent.desktop"));
+        QSettings settings(tmp.filePath("preferences.ini"), QSettings::IniFormat);
+        RemotePreferencesDialog dialog(settings);
+        dialog.show();
+        auto *navigation = dialog.findChild<QListWidget *>("preferencesSections");
+        auto *torrentButton = dialog.findChild<QPushButton *>("buttonAssociateTorrents");
+        auto *magnetButton = dialog.findChild<QPushButton *>("buttonAssociateMagnetLinks");
+        QVERIFY(navigation && torrentButton && magnetButton);
+        navigation->setCurrentRow(1);
+        QVERIFY(torrentButton->isVisible() && torrentButton->isEnabled());
+        QVERIFY(magnetButton->isVisible() && magnetButton->isEnabled());
+        QCOMPARE(currentDefault(torrent), QString("other-torrent.desktop"));
+        QCOMPARE(currentDefault(magnet), QString("other-torrent.desktop"));
+        // A failed desktop action shows a warning; dismiss it so the
+        // readback assertions fail rather than leaving a modal loop.
+        QTimer dismiss;
+        connect(&dismiss, &QTimer::timeout, &dialog, [] {
+            if (auto *warning = qobject_cast<QMessageBox *>(QApplication::activeModalWidget()))
+                warning->reject();
+        });
+        dismiss.start(100);
+        torrentButton->click();
+        QCOMPARE(currentDefault(torrent), QString("qbittorrent-remote.desktop"));
+        QCOMPARE(currentDefault(magnet), QString("other-torrent.desktop"));
+        QVERIFY(!torrentButton->isEnabled() && magnetButton->isEnabled());
+        magnetButton->click();
+        QCOMPARE(currentDefault(magnet), QString("qbittorrent-remote.desktop"));
+        QVERIFY(!magnetButton->isEnabled());
+    }
+#endif
 
     void pathMappingsArePerServerAndUseDirectoryBoundaries()
     {

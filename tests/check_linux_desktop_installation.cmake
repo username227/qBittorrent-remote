@@ -29,6 +29,7 @@ endforeach()
 find_program(validator desktop-file-validate)
 find_program(database update-desktop-database)
 find_program(gio gio)
+find_program(xdg_mime xdg-mime)
 if(validator)
     execute_process(COMMAND "${validator}" "${desktop}"
         RESULT_VARIABLE result)
@@ -55,6 +56,24 @@ if(database AND gio)
             RESULT_VARIABLE result OUTPUT_VARIABLE handlers ERROR_VARIABLE errors)
         if(NOT result EQUAL 0 OR NOT handlers MATCHES "qbittorrent-remote\\.desktop")
             message(FATAL_ERROR "GIO cannot discover the installed ${mime} handler: ${handlers} ${errors}")
+        endif()
+        if(xdg_mime)
+            set(mime_env "XDG_DATA_HOME=${stage}/user-data"
+                "XDG_CONFIG_HOME=${stage}/user-config" "XDG_DATA_DIRS=${data}"
+                "XDG_CONFIG_DIRS=${stage}/user-config" "XDG_CURRENT_DESKTOP=generic"
+                "DE=generic" "PATH=${bin}:$ENV{PATH}")
+            execute_process(COMMAND "${CMAKE_COMMAND}" -E env ${mime_env}
+                "${xdg_mime}" default qbittorrent-remote.desktop "${mime}"
+                RESULT_VARIABLE result TIMEOUT 10)
+            if(NOT result EQUAL 0)
+                message(FATAL_ERROR "Cannot select staged handler for ${mime}")
+            endif()
+            execute_process(COMMAND "${CMAKE_COMMAND}" -E env ${mime_env}
+                "${xdg_mime}" query default "${mime}"
+                RESULT_VARIABLE result OUTPUT_VARIABLE current OUTPUT_STRIP_TRAILING_WHITESPACE TIMEOUT 10)
+            if(NOT result EQUAL 0 OR NOT current STREQUAL "qbittorrent-remote.desktop")
+                message(FATAL_ERROR "Staged default handler not confirmed: ${mime}: ${current}")
+            endif()
         endif()
     endforeach()
 endif()

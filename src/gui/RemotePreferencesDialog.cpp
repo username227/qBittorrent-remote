@@ -68,6 +68,9 @@
 #include <QHostAddress>
 #include <QClipboard>
 #include <QDesktopServices>
+#include <QProcess>
+#include <QStandardPaths>
+#include <QUrl>
 #include "gui/WideInputDialog.h"
 #include <QTimer>
 
@@ -567,6 +570,66 @@ void RemotePreferencesDialog::loadLocalBehaviorControls()
         if (auto *combo = qobject_cast<QComboBox *>(widget))
             combo->view()->setEnabled(true);
     };
+    // Associations are OS-level actions, independent of staged server settings.
+#if defined(Q_OS_LINUX)
+    m_ui->defaultProgramPanel->hide();
+    const QString xdgMime = QStandardPaths::findExecutable(QStringLiteral("xdg-mime"));
+    const bool registered = !QStandardPaths::locate(QStandardPaths::GenericDataLocation,
+        QStringLiteral("applications/qbittorrent-remote.desktop")).isEmpty();
+    const auto mimeCommand = [xdgMime](const QStringList &args, QString *output) {
+        QProcess process;
+        process.start(xdgMime, args);
+        if (!process.waitForStarted(1000)) return false;
+        if (!process.waitForFinished(3000))
+        {
+            process.kill();
+            process.waitForFinished(1000);
+            return false;
+        }
+        if (output) *output = QString::fromUtf8(process.readAllStandardOutput()).trimmed();
+        return process.exitStatus() == QProcess::NormalExit && process.exitCode() == 0;
+    };
+    const auto setupAssociation = [this, xdgMime, registered, mimeCommand](QPushButton *button,
+        QLabel *status, const QString &mime) {
+        const bool available = registered && !xdgMime.isEmpty();
+        const auto refresh = [this, button, status, mime, available, mimeCommand]() {
+            QString handler;
+            const bool read = available && mimeCommand({QStringLiteral("query"), QStringLiteral("default"), mime}, &handler);
+            const bool ours = read && handler == QLatin1String("qbittorrent-remote.desktop");
+            status->setText(!available ? tr("Requires an installed desktop entry and xdg-mime.")
+                : !read ? tr("Default handler could not be determined.")
+                : ours ? tr("Current default: qBittorrent Remote")
+                : handler.isEmpty() ? tr("No default handler") : tr("Current default: %1").arg(handler));
+            button->setEnabled(available && !ours);
+            return ours;
+        };
+        button->setToolTip(tr("Change the current user's desktop default immediately. To select another application later, use your desktop's default application settings."));
+        refresh();
+        connect(button, &QPushButton::clicked, this, [this, mime, mimeCommand, refresh] {
+            const bool changed = mimeCommand({QStringLiteral("default"),
+                QStringLiteral("qbittorrent-remote.desktop"), mime}, nullptr);
+            const bool verified = refresh();
+            if (!changed || !verified)
+                QMessageBox::warning(this, tr("File association"),
+                    tr("The desktop did not confirm the requested default handler. Use your desktop's default application settings."));
+        });
+    };
+    setupAssociation(m_ui->buttonAssociateTorrents, m_ui->torrentAssociationStatus,
+        QStringLiteral("application/x-bittorrent"));
+    setupAssociation(m_ui->buttonAssociateMagnetLinks, m_ui->magnetAssociationStatus,
+        QStringLiteral("x-scheme-handler/magnet"));
+#elif defined(Q_OS_WIN)
+    m_ui->assocPanel->hide();
+    m_ui->labelSetAssoc->setText(tr("Choose qBittorrent Remote for .torrent files and magnet links in Windows Default Apps. The installed application is registered as an available handler; existing defaults are not changed automatically."));
+    unlock(m_ui->buttonOpenDefaultApps);
+    connect(m_ui->buttonOpenDefaultApps, &QPushButton::clicked, this, [this] {
+        if (!QDesktopServices::openUrl(QUrl(QStringLiteral("ms-settings:defaultapps"))))
+            QMessageBox::warning(this, tr("File association"),
+                tr("Could not open Windows Default Apps. Open Settings > Apps > Default apps manually."));
+    });
+#else
+    m_ui->groupFileAssociation->setToolTip(tr("File association controls are unavailable on this platform."));
+#endif
     unlock(m_ui->confirmDeletion);
     unlock(m_ui->checkDefaultDeleteTorrentContent, tr("Preselect removal of remote downloaded files in the confirmation dialog. With confirmation disabled, only the torrent is removed."));
     unlock(m_ui->checkBoxFullTrackerURL, tr("Show the complete tracker URL in the transfer list. URLs may contain private tracker passkeys."));
