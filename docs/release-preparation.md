@@ -10,7 +10,9 @@ version, release notes in `docs/releases/<version>.md`, and tag must agree.
 3. After review, tag the exact master commit (e.g. `git tag -a v0.9.0 -m "v0.9.0"`
    and `git push origin v0.9.0`).
 4. Run Prepare Release on master with **Create draft** checked. It requires
-   the existing tag to resolve to the exact selected master commit.
+   the existing tag to resolve to a commit in the selected master history.
+   Release assets are built from the tag, not the workflow revision, so
+   later CI-only or documentation changes do not require moving a tag.
 5. Review the generated draft, assets, checksums and installed application.
    Publish manually when ready. Keep the GitHub prerelease flag **off**
    for plain numeric tags; the Windows updater checks tag/flag consistency.
