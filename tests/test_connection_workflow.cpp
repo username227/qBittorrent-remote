@@ -163,10 +163,17 @@ public:
         , m_acceptPassword(acceptPassword)
         , m_acceptBlank(acceptBlank)
     {
-        connect(&m_server, &QTcpServer::newConnection, this, [this]() {
-            while (m_server.hasPendingConnections())
+        attachListener(&m_server);
+        attachListener(&m_webUITransitionListener);
+    }
+
+private:
+    void attachListener(QTcpServer *listener)
+    {
+        connect(listener, &QTcpServer::newConnection, this, [this, listener]() {
+            while (listener->hasPendingConnections())
             {
-                auto *socket = m_server.nextPendingConnection();
+                auto *socket = listener->nextPendingConnection();
                 auto incoming = std::make_shared<QByteArray>();
                 connect(socket, &QTcpSocket::readyRead, this,
                     [this, socket, incoming]() {
@@ -832,6 +839,15 @@ public:
                                 code = 400;
                                 response = "Rejected";
                             }
+                            else if (m_webUITransitionDemo && !m_ignorePreferences
+                                && parsed.object().contains("web_ui_port")
+                                && (!m_webUITransitionListener.isListening()
+                                    || parsed.object().value("web_ui_port").toInt() != m_webUITransitionListener.serverPort()))
+                            {
+                                qWarning("WebUI transition fixture: requested port is not owned by the reserved listener");
+                                code = 400;
+                                response = "Transition listener is not reserved";
+                            }
                             else
                             {
                                 if (!m_ignorePreferences)
@@ -860,9 +876,11 @@ public:
                                             m_loginPassword = updates.value("web_ui_password").toString();
                                         if (updates.contains("web_ui_port"))
                                         {
-                                            const auto port = quint16(updates.value("web_ui_port").toInt());
+                                            // The replacement listener already owns the requested port.
+                                            // Never release and rebind it while parallel tests are running.
                                             m_server.close();
-                                            m_server.listen(QHostAddress::LocalHost, port);
+                                            m_webUITransitionActive = true;
+                                            m_webUITransitionListener.resumeAccepting();
                                         }
                                     }
                                     for (auto it = updates.constBegin(); it != updates.constEnd(); ++it)
@@ -1474,6 +1492,7 @@ public:
         });
     }
 
+public:
     bool start()
     {
         if (!m_server.listen(QHostAddress::LocalHost, 0)) return false;
@@ -1481,7 +1500,26 @@ public:
             m_sessionCookie = "QBT_SID_" + QByteArray::number(m_server.serverPort());
         return true;
     }
-    QString url() const { return QStringLiteral("http://127.0.0.1:%1").arg(m_server.serverPort()); }
+    QString url() const
+    {
+        return QStringLiteral("http://127.0.0.1:%1").arg(
+            m_webUITransitionActive ? m_webUITransitionListener.serverPort() : m_server.serverPort());
+    }
+    quint16 reserveWebUITransitionPort()
+    {
+        if (!m_webUITransitionListener.listen(QHostAddress::LocalHost, 0))
+        {
+            qWarning() << "Cannot reserve WebUI transition listener:" << m_webUITransitionListener.errorString();
+            return 0;
+        }
+        m_webUITransitionListener.pauseAccepting();
+        return m_webUITransitionListener.serverPort();
+    }
+    bool webUITransitionListenerActive() const
+    {
+        return m_webUITransitionActive && !m_server.isListening()
+            && m_webUITransitionListener.isListening();
+    }
     int logouts() const noexcept { return m_logouts; }
     int syncRequests() const noexcept { return m_syncRequests; }
     void rejectSync(bool reject) { m_rejectSync = reject; }
@@ -1783,6 +1821,8 @@ private:
     CapabilityProfile m_capabilityProfile = CapabilityProfile::Synthetic;
     int m_prohibitedCapabilityRequests = 0;
     QTcpServer m_server;
+    QTcpServer m_webUITransitionListener;
+    bool m_webUITransitionActive = false;
     bool m_acceptPassword;
     bool m_acceptBlank;
     bool m_modernResponses = false;
@@ -7836,10 +7876,11 @@ private slots:
         const QString originalId = original.id;
         const QList<Remote::PathMapping> mappings{{temp.path(), QStringLiteral("/share/downloads")}};
         QVERIFY(Remote::PathMappingStore(settings).replace(originalId, mappings));
-        QTcpServer reserve;
-        QVERIFY(reserve.listen(QHostAddress::LocalHost, 0));
-        const int newPort = reserve.serverPort();
-        reserve.close();
+        const int newPort = server.reserveWebUITransitionPort();
+        QVERIFY2(newPort != 0, "Could not reserve the replacement WebUI listener");
+        QVERIFY(newPort != QUrl(oldUrl).port());
+        QVERIFY(!server.webUITransitionListenerActive());
+        QCOMPARE(server.url(), oldUrl);
         auto *prefs = window.findChild<QAction *>("actionOptions");
         QVERIFY(prefs);
         const QString newPassword = QStringLiteral("changed+&%password");
@@ -7927,6 +7968,7 @@ private slots:
         prefs->trigger();
         watchdog.stop();
         modalDriver.stop();
+        QVERIFY2(server.webUITransitionListenerActive(), "Fixture did not activate the reserved WebUI listener");
         QVERIFY2(unexpected.isEmpty(), qPrintable(unexpected));
         QVERIFY(edited && confirmed && !passwordEntered);
         QCOMPARE(verificationLimited, bypassLocal || bypassSubnet);
@@ -7935,6 +7977,7 @@ private slots:
         QCOMPARE(saved.size(), 1);
         QCOMPARE(saved.first().id, originalId);
         QCOMPARE(QUrl(saved.first().url).port(), newPort);
+        QCOMPARE(saved.first().url, server.url() + QLatin1Char('/'));
         QCOMPARE(saved.first().username, QStringLiteral("new-user"));
         QTRY_COMPARE_WITH_TIMEOUT(vault.data.value(vault.keyFor(saved.first())), newPassword, 6000);
         QVERIFY(!vault.data.contains(vault.keyFor(original)));
@@ -7953,9 +7996,13 @@ private slots:
 
         // A write can return success even if the listener remains unchanged.
         // The proposed endpoint must not replace the verified saved profile.
-        QVERIFY(reserve.listen(QHostAddress::LocalHost, 0));
-        const int unavailablePort = reserve.serverPort();
-        reserve.close();
+        // Bind without listening: keep the unavailable port exclusively owned
+        // for the entire negative test, so a parallel fixture cannot claim it.
+        QTcpSocket unavailable;
+        QVERIFY2(unavailable.bind(QHostAddress::LocalHost, 0, QAbstractSocket::DontShareAddress),
+            qPrintable(unavailable.errorString()));
+        const int unavailablePort = unavailable.localPort();
+        QVERIFY(unavailablePort != newPort);
         server.ignorePreferenceWrites(true);
         expectFailure = true;
         modalDriver.start();
@@ -7976,6 +8023,9 @@ private slots:
         QVERIFY2(unexpected.isEmpty(), qPrintable(unexpected));
         QVERIFY(failureReported);
         QVERIFY(passwordEntered);
+        QCOMPARE(unavailable.state(), QAbstractSocket::BoundState);
+        QVERIFY(server.webUITransitionListenerActive());
+        QCOMPARE(server.url() + QLatin1Char('/'), saved.first().url);
         const auto retained = Remote::ProfileStore(settings).profiles().first();
         QCOMPARE(retained.url, saved.first().url);
         QCOMPARE(retained.username, saved.first().username);
