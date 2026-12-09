@@ -6,6 +6,13 @@ qBittorrent Remote is a free, open-source, native desktop application for managi
 
 Whether qBittorrent runs on a NAS, a home server, a seedbox or another computer, you can manage your torrents from a single desktop application — even when they are distributed across multiple servers.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dark.png">
+  <img alt="qBittorrent Remote showing a demonstration server with sample torrents and transfer statistics" src="docs/screenshots/light.png">
+</picture>
+
+*Screenshots show fictional demonstration data.*
+
 
 ## Why qBittorrent Remote?
 
@@ -28,8 +35,6 @@ I understand that some may not want to consider using this because it was built 
 - **Desktop file integration:** Open accessible files and folders through mapped network paths, preview partially downloaded media in an external player, and associate `.torrent` files and magnet links with the application.
 - **Remote file retrieval:** Save selected files locally on supported servers without a mounted network share. This feature is experimental; mapped network storage remains preferable for large transfers.
 - **Privacy and authentication:** HTTPS certificate verification, explicit trust for eligible private certificates, optional protected password storage and a local interface lock.
-
-<!-- Release screenshot: add a representative torrent properties or Preferences screenshot here if useful. -->
 
 ## Installation
 
