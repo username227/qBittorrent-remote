@@ -28,14 +28,14 @@ The rehearsal's generated assets are not a public release.
 - Arch x86_64 package, stable PKGBUILD and SRCINFO.
 - Native amd64 Debian 13, Ubuntu 24.04 and Ubuntu 26.04 packages.
 - Common Git source archive and complete unsigned source package bundles
-  per distribution, including the two Ubuntu PPA upload sets.
+  per distribution, including the three Ubuntu PPA upload sets.
 - SHA256SUMS and BUILD-INFO.txt (exact Git commit).
 
 ## Launchpad PPA
 
 Extract each Ubuntu source bundle into its own directory. Verify
 `sha256sum -c SHA256SUMS` before signing. The source archive is identical
-across the two series; the .dsc, .debian.tar.xz, .changes and .buildinfo
+across the three series; the .dsc, .debian.tar.xz, .changes and .buildinfo
 are specific to the series. The existing distribution revisions are retained.
 
 On a machine with the maintainer's registered Launchpad signing key,
@@ -46,10 +46,10 @@ debsign -k YOUR_KEY_ID qbittorrent-remote_*_source.changes
 dput ppa:plenty-boot4220/qbittorrent-remote qbittorrent-remote_*_source.changes
 ```
 
-Inspect the changes file first and confirm the correct series (noble or
-resolute). Signing changes the checksums of the signed metadata; do not
+Inspect the changes file first and confirm the correct series (noble,
+resolute or stonking). Signing changes the checksums of the signed metadata; do not
 reuse the unsigned SHA256SUMS afterward. Verify Launchpad accepts and
-builds both uploads before advertising the PPA. Never upload the Debian
+builds all uploads before advertising the PPA. Never upload the Debian
 Trixie source bundle to the Ubuntu PPA. No signing keys are used by CI.
 
 The stable Arch recipe refers to the GitHub release source asset; upload
