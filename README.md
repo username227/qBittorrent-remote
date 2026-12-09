@@ -86,7 +86,7 @@ The initial beta is English-only. I do not want to import native qBittorrent tra
 
 ## Build from source
 
-Requirements: CMake 3.21+, a C++17 compiler, Qt 6.6+ (Core, Widgets, Network, SVG, Multimedia, DBus on Linux), and Ninja for the included presets. QtKeychain enables protected password storage; Qt Test is required when building the test suite.
+Requirements: CMake 3.21+, a C++17 compiler, Qt 6.4+ (Core, Widgets, Network, SVG, Multimedia, DBus on Linux), and Ninja for the included presets. QtKeychain enables protected password storage; Qt Test is required when building the test suite.
 
 ```sh
 git clone https://github.com/username227/qBittorrent-remote.git

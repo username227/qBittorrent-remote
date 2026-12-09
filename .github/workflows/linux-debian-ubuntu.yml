@@ -7,6 +7,15 @@ on:
     branches: [master]
   workflow_dispatch:
 
+  workflow_call:
+    inputs:
+      source_sha:
+        type: string
+        default: ''
+      release_version:
+        type: string
+        default: ''
+
 permissions:
   contents: read
 
@@ -32,21 +41,32 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ inputs.source_sha || github.sha }}
           persist-credentials: false
+      - uses: actions/download-artifact@v4
+        if: inputs.release_version != ''
+        with:
+          name: release-source
+          path: ${{ runner.temp }}/release-input
       - name: Build exact source package and run CTest in target distribution
         shell: bash
         env:
           IMAGE: ${{ matrix.image }}
           TARGET: ${{ matrix.target }}
+          RELEASE_VERSION: ${{ inputs.release_version }}
         run: |
           set -Eeuo pipefail
           bash -n packaging/debian/build-package.sh
           bash -n packaging/debian/test-installed-package.sh
-          mkdir -p "$RUNNER_TEMP/packages"
+          mkdir -p "$RUNNER_TEMP/packages" "$RUNNER_TEMP/release-input"
+          if [[ -n "$RELEASE_VERSION" ]]; then
+            (cd "$RUNNER_TEMP/release-input" && sha256sum -c SHA256SUMS)
+          fi
           docker run --rm --cap-add=SYS_PTRACE \
             -v "$GITHUB_WORKSPACE:/workspace:ro" \
             -v "$RUNNER_TEMP/packages:/packages:rw" \
-            -e TARGET -e DEBIAN_FRONTEND=noninteractive \
+            -v "$RUNNER_TEMP/release-input:/release-input:ro" \
+            -e TARGET -e RELEASE_VERSION -e DEBIAN_FRONTEND=noninteractive \
             "$IMAGE" bash -euc '
               apt-get update
               svg_plugins=qt6-svg-plugins
@@ -59,19 +79,21 @@ jobs:
                 libglib2.0-bin xdg-utils ca-certificates xz-utils fonts-dejavu-core
               useradd -m qbt-builder
               chown qbt-builder /packages
-              runuser -u qbt-builder -- bash /workspace/packaging/debian/build-package.sh \
+              runuser -u qbt-builder -- env QBT_REMOTE_RELEASE_VERSION="$RELEASE_VERSION" \
+                QBT_REMOTE_RELEASE_ARCHIVE="/release-input/qbittorrent-remote_${RELEASE_VERSION}.orig.tar.xz" \
+                bash /workspace/packaging/debian/build-package.sh \
                 /workspace "$TARGET" /packages
             '
           (cd "$RUNNER_TEMP/packages/binary" && sha256sum -c SHA256SUMS)
           (cd "$RUNNER_TEMP/packages/source" && sha256sum -c SHA256SUMS)
-      - name: Upload native binary package (validation only)
+      - name: Upload native binary package
         uses: actions/upload-artifact@v4
         with:
           name: qbittorrent-remote-deb-${{ matrix.target }}
           retention-days: 7
           if-no-files-found: error
           path: ${{ runner.temp }}/packages/binary/
-      - name: Upload unsigned source package (validation only)
+      - name: Upload unsigned source package
         uses: actions/upload-artifact@v4
         with:
           name: qbittorrent-remote-source-${{ matrix.target }}
@@ -97,6 +119,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ inputs.source_sha || github.sha }}
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:

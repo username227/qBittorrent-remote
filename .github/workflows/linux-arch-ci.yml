@@ -9,11 +9,21 @@ on:
       - master
       - 'feature/**'
 
+  workflow_call:
+    inputs:
+      source_sha:
+        type: string
+        default: ''
+      release_version:
+        type: string
+        default: ''
+
 permissions:
   contents: read
 
 jobs:
   arch-build-and-test:
+    if: inputs.release_version == ''
     runs-on: ubuntu-latest
     container: archlinux:latest
     timeout-minutes: 25
@@ -44,3 +54,65 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
         run: ctest --preset dev --output-on-failure
+
+  arch-release-package:
+    if: inputs.release_version != ''
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    timeout-minutes: 45
+    env:
+      VERSION: ${{ inputs.release_version }}
+      SOURCE_SHA: ${{ inputs.source_sha }}
+    steps:
+      - name: Install Arch packaging dependencies
+        run: pacman -Syu --noconfirm --needed base-devel git cmake ninja python pkgconf qt6-base qt6-svg qt6-multimedia qtkeychain-qt6 openssl desktop-file-utils glib2 ca-certificates xdg-utils
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_sha }}
+          persist-credentials: false
+      - name: Run offline CTest audit
+        run: |
+          cmake --preset audit
+          ctest --preset audit --no-tests=error
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-source
+          path: release-source
+      - name: Build native Arch package and exercise CTest
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          (cd release-source && sha256sum -c SHA256SUMS)
+          work=/tmp/qbt-arch-package
+          mkdir -p "$work"
+          archive="qbittorrent-remote_${VERSION}.orig.tar.xz"
+          cp "release-source/$archive" "$work/"
+          hash=$(sha256sum "$work/$archive" | cut -d ' ' -f1)
+          sed -e "s/@VERSION@/$VERSION/g" -e "s/@SHA256@/$hash/g" packaging/arch/PKGBUILD.in > "$work/PKGBUILD"
+          useradd -m qbt-builder
+          chown -R qbt-builder "$work"
+          runuser -u qbt-builder -- env QBT_REMOTE_PACKAGE_TESTING=ON bash -euc '
+            cd /tmp/qbt-arch-package
+            makepkg --noconfirm
+            QT_QPA_PLATFORM=offscreen ctest --test-dir src/build --parallel 2 --output-on-failure --no-tests=error
+            makepkg --printsrcinfo > SRCINFO
+          '
+          pkg="$work/qbittorrent-remote-$VERSION-1-x86_64.pkg.tar.zst"
+          test -s "$pkg"
+          pacman -U --noconfirm "$pkg"
+          test "$(pacman -Q qbittorrent-remote)" = "qbittorrent-remote $VERSION-1"
+          test -x /usr/bin/qbittorrent-remote
+          test -s /usr/share/icons/hicolor/scalable/apps/qbittorrent-remote.svg
+          desktop-file-validate /usr/share/applications/qbittorrent-remote.desktop
+          ldd /usr/bin/qbittorrent-remote > "$work/ldd.txt"
+          if grep -F 'not found' "$work/ldd.txt"; then exit 1; fi
+          mkdir release-arch
+          cp "$pkg" "$work/PKGBUILD" "$work/SRCINFO" release-arch/
+          (cd release-arch && sha256sum -- * > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-arch
+          path: release-arch/
+          if-no-files-found: error
