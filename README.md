@@ -38,21 +38,104 @@ I understand that some may not want to consider using this because it was built 
 
 ## Installation
 
-See [GitHub Releases](https://github.com/username227/qBittorrent-remote/releases) for published builds when available.
+Download the package for your operating system from [GitHub Releases](https://github.com/username227/qBittorrent-remote/releases). Prebuilt packages target x86_64 (amd64 on Debian/Ubuntu).
 
-### Linux
+### Arch Linux
 
-Arch Linux is the primary Linux development and testing platform. The application can also be built from source on Linux systems with the required Qt 6 development libraries and C++17 toolchain.
+Two packages are available in the Arch User Repository (AUR):
 
-<!-- Add confirmed Linux package names and installation commands when beta packages are published. -->
+- `qbittorrent-remote` — the latest numbered release, built from the checksummed release source archive.
+- `qbittorrent-remote-git` — development snapshots from the Git repository.
+
+Install **one** of them with your preferred AUR helper, for example:
+
+```sh
+yay -S qbittorrent-remote
+# Or, for development snapshots:
+yay -S qbittorrent-remote-git
+```
+
+Alternatively, build the desired package using `makepkg -si` from its AUR checkout.
+
+To install the prebuilt Arch package instead, download the `.pkg.tar.zst` file from GitHub Releases and install it using pacman. For example, for version 0.9.0:
+
+```sh
+sudo pacman -U ./qbittorrent-remote-0.9.0-1-x86_64.pkg.tar.zst
+```
+
+### Ubuntu and Linux Mint
+
+The [Launchpad PPA](https://launchpad.net/~plenty-boot4220/+archive/ubuntu/qbittorrent-remote) provides packages for Ubuntu 24.04 (Noble), Ubuntu 26.04 (Resolute) and compatible Ubuntu-based Linux Mint releases. Add the PPA and install:
+
+```sh
+sudo add-apt-repository ppa:plenty-boot4220/qbittorrent-remote
+sudo apt update
+sudo apt install qbittorrent-remote
+```
+
+If `add-apt-repository` is missing, install `software-properties-common` first. PPA installations receive package updates through APT.
+
+Linux Mint 22 uses the Ubuntu 24.04 package base. LMDE uses Debian instead; do not add the Ubuntu PPA to LMDE.
+
+Alternatively, download the matching amd64 `.deb` from GitHub Releases and use APT to install it with its dependencies:
+
+**Ubuntu 24.04 / Linux Mint 22:**
+
+```sh
+sudo apt install ./qbittorrent-remote_0.9.0-1~ubuntu24.04mint22+ppa1_amd64.deb
+```
+
+**Ubuntu 26.04:**
+
+```sh
+sudo apt install ./qbittorrent-remote_0.9.0-1~ubuntu26.04+ppa1_amd64.deb
+```
+
+### Debian and LMDE
+
+For Debian 13 (Trixie) or LMDE 7, download the Debian 13 amd64 `.deb` from GitHub Releases:
+
+```sh
+sudo apt install ./qbittorrent-remote_0.9.0-1~debian13_amd64.deb
+```
+
+The Ubuntu and Debian packages are built and tested separately against their target distributions. Mint and LMDE share the corresponding Ubuntu and Debian bases but have not been independently tested.
+
+For directly downloaded packages, use the matching file from each newer release to upgrade. Do not mix packages intended for different distributions.
 
 ### Windows
 
-The Windows x64 NSIS installer bundles the required runtime libraries. You do not need to install Qt, MSYS2 or other development tools to run the installed application.
+For Windows 10 or 11 (64-bit), download and run `qBittorrent-Remote-0.9.0-Windows-x64-Setup.exe` from GitHub Releases. The NSIS installer bundles the required runtime libraries; Qt, MSYS2 and other development tools are not required.
 
 Choose installation for the current user or all users. The latter installs to Program Files by default. Server profiles and personal settings remain associated with your Windows account rather than the installation directory.
 
 **The installer is unsigned. Windows may therefore display publisher or SmartScreen warnings.**
+
+For subsequent releases, use **Help → Check for Updates** or download and run the new installer.
+
+### macOS
+
+macOS support may be added in the future if there is sufficient demand and we find volunteers willing to test the application on macOS.
+
+### Other Linux distributions
+
+The application can also be compiled from source with Qt 6.4 or newer. See [Build from source](#build-from-source) below.
+
+### Verifying downloaded packages
+
+Each release includes a SHA256SUMS file. To verify a downloaded asset on Linux, download SHA256SUMS alongside it and compare its SHA-256 checksum with the corresponding entry:
+
+```sh
+sha256sum filename
+```
+
+On Windows, the equivalent PowerShell command is:
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\filename
+```
+
+Replace `filename` with the downloaded package or installer name.
 
 ## Getting started
 
