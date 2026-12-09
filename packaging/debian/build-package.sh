@@ -23,13 +23,27 @@ base=$(sed -nE 's/^project\(qBittorrentRemote VERSION ([0-9]+\.[0-9]+\.[0-9]+) L
 [[ $base =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
 commit=$("${git_repo[@]}" rev-parse HEAD)
 [[ $commit =~ ^[0-9a-f]{40}$ ]]
-upstream="$base~ci+${commit:0:12}"
+release_version=${QBT_REMOTE_RELEASE_VERSION:-}
+if [[ -n "$release_version" ]]; then
+    [[ "$release_version" == "$base" ]]
+    test -s "${QBT_REMOTE_RELEASE_ARCHIVE:?Missing release source archive}"
+    upstream="$base"
+    changelog_message="Release $base (Git commit $commit)."
+else
+    upstream="$base~ci+${commit:0:12}"
+    changelog_message="Unpublished packaging validation of Git commit $commit."
+fi
 version="$upstream-$revision"
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 tree="$work/qbittorrent-remote-$upstream"
 orig="$work/qbittorrent-remote_${upstream}.orig.tar.xz"
-"${git_repo[@]}" archive --format=tar --prefix="qbittorrent-remote-$upstream/" "$commit" | xz -T2 > "$orig"
+if [[ -n "$release_version" ]]; then
+    cp "$QBT_REMOTE_RELEASE_ARCHIVE" "$orig"
+    xz -dc "$orig" | cmp - <("${git_repo[@]}" archive --format=tar --prefix="qbittorrent-remote-$upstream/" "$commit")
+else
+    "${git_repo[@]}" archive --format=tar --prefix="qbittorrent-remote-$upstream/" "$commit" | xz -T2 > "$orig"
+fi
 tar -xJf "$orig" -C "$work"
 test ! -e "$tree/debian"
 cp -a "$tree/packaging/debian/debian" "$tree/debian"
@@ -37,7 +51,7 @@ chmod 0755 "$tree/debian/rules"
 cat > "$tree/debian/changelog" <<EOF
 qbittorrent-remote ($version) $series; urgency=medium
 
-  * Unpublished packaging validation of Git commit $commit.
+  * $changelog_message
 
  -- qBittorrent Remote contributors <noreply@github.com>  $(LC_ALL=C date -Ru)
 EOF

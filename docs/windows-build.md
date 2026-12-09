@@ -72,7 +72,7 @@ If tests fail, stop and report the output instead of installing the build.
 The installer is at:
 
 ```text
-build/windows-ucrt/dist/qBittorrent-Remote-0.1.0-Windows-x64-Setup.exe
+build/windows-ucrt/dist/qBittorrent-Remote-0.9.0-Windows-x64-Setup.exe
 ```
 
 Double-click it in Windows Explorer. Windows requests administrator approval **before**

@@ -11,6 +11,15 @@ on:
       - master
   workflow_dispatch:
 
+  workflow_call:
+    inputs:
+      source_sha:
+        type: string
+        default: ''
+      release_version:
+        type: string
+        default: ''
+
 concurrency:
   group: windows-installer-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -31,6 +40,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
+          ref: ${{ inputs.source_sha || github.sha }}
           fetch-depth: 2
 
       - name: Set up native Windows Python for offline tests
@@ -102,6 +112,7 @@ jobs:
           CMAKE_CXX_COMPILER_LAUNCHER: ccache
           QBT_REMOTE_FAST_TEST_BUILD: "ON"
           QBT_REMOTE_STATUS_STRESS_RUNS: "3"
+          QBT_REMOTE_RELEASE_VERSION: ${{ inputs.release_version }}
         run: |
           ccache --zero-stats
           ccache --show-config

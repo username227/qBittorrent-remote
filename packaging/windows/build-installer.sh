@@ -28,6 +28,10 @@ if [[ -n "${QBT_REMOTE_GIT_EXECUTABLE:-}" ]]; then
 fi
 # Keep regular local/release builds unchanged unless explicitly opted in.
 configure_args+=("-DQBT_REMOTE_FAST_TEST_BUILD=${QBT_REMOTE_FAST_TEST_BUILD:-OFF}")
+if [[ -n "${QBT_REMOTE_RELEASE_VERSION:-}" ]]; then
+  [[ "$QBT_REMOTE_RELEASE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+  configure_args+=("-DQBT_REMOTE_RELEASE_BUILD=ON" "-DQBT_REMOTE_VERSION_SUFFIX=")
+fi
 cmake --preset windows-ucrt "${configure_args[@]}"
 echo "Build started: $(date -u +%FT%TZ)"
 cmake --build --preset windows-ucrt
@@ -142,6 +146,10 @@ done
 
 version="$(sed -n 's/^#define QBT_REMOTE_BUILD_VERSION "\(.*\)"$/\1/p' "$build_root/generated/RemoteBuildVersion.h")"
 [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-beta(\.[1-9][0-9]*)?)?$ ]] || { echo "Invalid build version: $version" >&2; exit 1; }
+if [[ -n "${QBT_REMOTE_RELEASE_VERSION:-}" ]]; then
+  [[ "$version" == "$QBT_REMOTE_RELEASE_VERSION" ]]
+  grep -Fx "#define QBT_REMOTE_DISPLAY_VERSION \"$version\"" "$build_root/generated/RemoteBuildVersion.h"
+fi
 installer="$dist/qBittorrent-Remote-$version-Windows-x64-Setup.exe"
 echo "Installer compression started: $(date -u +%FT%TZ)"
 makensis \

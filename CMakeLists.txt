@@ -12,7 +12,7 @@ if(QBT_REMOTE_AUDIT_ONLY)
     return()
 endif()
 
-project(qBittorrentRemote VERSION 0.1.0 LANGUAGES CXX)
+project(qBittorrentRemote VERSION 0.9.0 LANGUAGES CXX)
 
 # CMake is the sole build definition; CTest is the sole test runner.
 set(CMAKE_CXX_STANDARD 17)

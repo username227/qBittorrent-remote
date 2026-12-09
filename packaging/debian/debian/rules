@@ -2,8 +2,10 @@
 %:
 	dh $@ --buildsystem=cmake+ninja --builddirectory=build-debian
 
+release_build = $(if $(findstring ~ci+,$(shell dpkg-parsechangelog -SVersion)),OFF,ON)
+
 override_dh_auto_configure:
-	dh_auto_configure -- -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DQBT_REMOTE_REQUIRE_KEYCHAIN=ON
+	dh_auto_configure -- -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DQBT_REMOTE_REQUIRE_KEYCHAIN=ON -DQBT_REMOTE_RELEASE_BUILD=$(release_build)
 
 override_dh_auto_build:
 	dh_auto_build -- -k 0
