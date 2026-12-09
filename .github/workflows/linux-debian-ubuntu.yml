@@ -6,6 +6,21 @@ on:
   pull_request:
     branches: [master]
   workflow_dispatch:
+    inputs:
+      target:
+        description: Distribution to build
+        type: choice
+        default: all
+        options:
+          - all
+          - ubuntu24.04
+          - ubuntu26.04
+          - ubuntu26.10
+          - debian13
+      release_tag:
+        description: Existing published release tag (leave empty for CI validation)
+        type: string
+        default: ''
 
   workflow_call:
     inputs:
@@ -31,32 +46,53 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - target: ubuntu24.04
-            image: ubuntu:24.04
-          - target: ubuntu26.04
-            image: ubuntu:26.04
-          - target: debian13
-            image: debian:trixie
+        target: ${{ fromJSON((inputs.target != '' && inputs.target != 'all') && format('["{0}"]', inputs.target) || '["ubuntu24.04","ubuntu26.04","ubuntu26.10","debian13"]') }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.source_sha || github.sha }}
+          ref: ${{ inputs.source_sha || (inputs.release_tag != '' && format('refs/tags/{0}', inputs.release_tag)) || github.sha }}
+          persist-credentials: false
+      - name: Checkout current packaging tooling
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: .ci-tooling
           persist-credentials: false
       - uses: actions/download-artifact@v4
         if: inputs.release_version != ''
         with:
           name: release-source
           path: ${{ runner.temp }}/release-input
+      - name: Download and verify the published release source archive
+        if: inputs.release_tag != ''
+        shell: bash
+        env:
+          TAG: ${{ inputs.release_tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          archive="qbittorrent-remote_${TAG#v}.orig.tar.xz"
+          dir="$RUNNER_TEMP/release-input"
+          mkdir -p "$dir"
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$archive" --pattern SHA256SUMS --dir "$dir"
+          cd "$dir"
+          awk -v name="$archive" '$2 == name { print }' SHA256SUMS > source.SHA256SUMS
+          test "$(wc -l < source.SHA256SUMS)" -eq 1
+          sha256sum -c source.SHA256SUMS
+          mv source.SHA256SUMS SHA256SUMS
       - name: Build exact source package and run CTest in target distribution
         shell: bash
         env:
-          IMAGE: ${{ matrix.image }}
+          IMAGE: ${{ fromJSON('{"ubuntu24.04":"ubuntu:24.04","ubuntu26.04":"ubuntu:26.04","ubuntu26.10":"ubuntu:26.10","debian13":"debian:trixie"}')[matrix.target] }}
           TARGET: ${{ matrix.target }}
           RELEASE_VERSION: ${{ inputs.release_version }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
           set -Eeuo pipefail
-          bash -n packaging/debian/build-package.sh
+          if [[ -n "$RELEASE_TAG" ]]; then RELEASE_VERSION="${RELEASE_TAG#v}"; fi
+          export RELEASE_VERSION
+          bash -n .ci-tooling/packaging/debian/build-package.sh
           bash -n packaging/debian/test-installed-package.sh
           mkdir -p "$RUNNER_TEMP/packages" "$RUNNER_TEMP/release-input"
           if [[ -n "$RELEASE_VERSION" ]]; then
@@ -81,7 +117,7 @@ jobs:
               chown qbt-builder /packages
               runuser -u qbt-builder -- env QBT_REMOTE_RELEASE_VERSION="$RELEASE_VERSION" \
                 QBT_REMOTE_RELEASE_ARCHIVE="/release-input/qbittorrent-remote_${RELEASE_VERSION}.orig.tar.xz" \
-                bash /workspace/packaging/debian/build-package.sh \
+                bash /workspace/.ci-tooling/packaging/debian/build-package.sh \
                 /workspace "$TARGET" /packages
             '
           (cd "$RUNNER_TEMP/packages/binary" && sha256sum -c SHA256SUMS)
@@ -109,17 +145,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - target: ubuntu24.04
-            image: ubuntu:24.04
-          - target: ubuntu26.04
-            image: ubuntu:26.04
-          - target: debian13
-            image: debian:trixie
+        target: ${{ fromJSON((inputs.target != '' && inputs.target != 'all') && format('["{0}"]', inputs.target) || '["ubuntu24.04","ubuntu26.04","ubuntu26.10","debian13"]') }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.source_sha || github.sha }}
+          ref: ${{ inputs.source_sha || (inputs.release_tag != '' && format('refs/tags/{0}', inputs.release_tag)) || github.sha }}
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
@@ -127,7 +157,7 @@ jobs:
           path: packages
       - name: Install the exact tested package in a fresh distribution container
         env:
-          IMAGE: ${{ matrix.image }}
+          IMAGE: ${{ fromJSON('{"ubuntu24.04":"ubuntu:24.04","ubuntu26.04":"ubuntu:26.04","ubuntu26.10":"ubuntu:26.10","debian13":"debian:trixie"}')[matrix.target] }}
         shell: bash
         run: |
           set -Eeuo pipefail

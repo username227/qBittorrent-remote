@@ -12,6 +12,7 @@ out=$(realpath -- "$3")
 case "$target" in
     ubuntu24.04) os=ubuntu; os_version=24.04; series=noble; revision='1~ubuntu24.04mint22+ppa1' ;;
     ubuntu26.04) os=ubuntu; os_version=26.04; series=resolute; revision='1~ubuntu26.04+ppa1' ;;
+    ubuntu26.10) os=ubuntu; os_version=26.10; series=stonking; revision='1~ubuntu26.10+ppa1' ;;
     debian13) os=debian; os_version=13; series=trixie; revision='1~debian13' ;;
     *) echo "Unsupported target: $target" >&2; exit 2 ;;
 esac

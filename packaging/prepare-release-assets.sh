@@ -18,10 +18,11 @@ cp "$artifacts/release-arch/$arch" "$out/"
 cp "$artifacts/release-arch/PKGBUILD" "$out/qbittorrent-remote-$version-PKGBUILD"
 cp "$artifacts/release-arch/SRCINFO" "$out/qbittorrent-remote-$version-SRCINFO"
 cp "$artifacts/qBittorrent-Remote-Windows-x64-Setup/qBittorrent-Remote-$version-Windows-x64-Setup.exe" "$out/"
-for target in ubuntu24.04 ubuntu26.04 debian13; do
+for target in ubuntu24.04 ubuntu26.04 ubuntu26.10 debian13; do
     case "$target" in
         ubuntu24.04) revision='1~ubuntu24.04mint22+ppa1' ;;
         ubuntu26.04) revision='1~ubuntu26.04+ppa1' ;;
+        ubuntu26.10) revision='1~ubuntu26.10+ppa1' ;;
         debian13) revision='1~debian13' ;;
     esac
     package="qbittorrent-remote_${version}-$revision"
