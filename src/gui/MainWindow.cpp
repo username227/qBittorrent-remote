@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "gui/MainWindow.h"
+#include "gui/Localization.h"
 #include "gui/WindowsUpdateDialog.h"
 #include <QNetworkAccessManager>
 #include "app/Diagnostics.h"
@@ -1130,6 +1131,11 @@ void MainWindow::setupActions()
 
     // Local usability enhancement, absent from upstream qBittorrent.
     // Native Qt fonts retain the active desktop theme and DPI scaling.
+    auto *languageAction = m_ui->menuView->addAction(tr("Language..."));
+    languageAction->setObjectName(QStringLiteral("interfaceLanguageAction"));
+    connect(languageAction, &QAction::triggered, this, [this] {
+        Localization::showLanguageDialog(this, *m_settings);
+    });
     QMenu *fontMenu = m_ui->menuView->addMenu(tr("Font Size"));
     fontMenu->setObjectName(QStringLiteral("fontSizeMenu"));
     m_increaseFontAction = fontMenu->addAction(tr("Increase Font Size"));

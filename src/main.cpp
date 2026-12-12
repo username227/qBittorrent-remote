@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "gui/MainWindow.h"
+#include "gui/Localization.h"
 #include "app/SingleInstance.h"
 #include "app/Diagnostics.h"
 #include "gui/GuiDiagnostics.h"
@@ -22,6 +23,7 @@ int main(int argc, char *argv[])
     app.setDesktopFileName(QStringLiteral("qbittorrent-remote"));
 #endif
     app.setOrganizationName(QStringLiteral("qBittorrent Remote"));
+    const auto translation = Localization::install(app, QSettings());
 
     QStringList arguments;
     QString error;

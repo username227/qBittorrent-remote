@@ -165,11 +165,11 @@ Features are determined independently for each connected server. Older versions 
 
 The native Search interface is not yet implemented and is deferred until after the initial release.
 
-The initial beta is English-only. I do not want to import native qBittorrent translations because many of the menus are sufficiently different. If there is enough interest, then other developers can submit translations and I will be happy to implement.
+English is the original interface language. Experimental and user-supplied translations can be selected under **View → Language…**. See [translation instructions](docs/translations.md) for contributing and testing.
 
 ## Build from source
 
-Requirements: CMake 3.21+, a C++17 compiler, Qt 6.4+ (Core, Widgets, Network, SVG, Multimedia, DBus on Linux), and Ninja for the included presets. QtKeychain enables protected password storage; Qt Test is required when building the test suite.
+Requirements: CMake 3.21+, a C++17 compiler, Qt 6.4+ (Core, Widgets, Network, SVG, Multimedia, DBus on Linux), and Ninja for the included presets. QtKeychain enables protected password storage; Qt Linguist tools are required to compile translations; Qt Test is required when building the test suite.
 
 ```sh
 git clone https://github.com/username227/qBittorrent-remote.git

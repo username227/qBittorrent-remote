@@ -49,7 +49,7 @@ add_custom_target(qbt_remote_build_version ALL
 # SVG icons from the bundled qBittorrent UI require the QtSvg icon-engine
 # plugin on every platform. Make the dependency explicit so missing SVG
 # support fails at configure time rather than silently hiding all icons.
-find_package(Qt6 6.4 REQUIRED COMPONENTS Core Widgets Network Svg Multimedia)
+find_package(Qt6 6.4 REQUIRED COMPONENTS Core Widgets Network Svg Multimedia LinguistTools)
 find_package(Threads REQUIRED)
 if(UNIX AND NOT APPLE)
     find_package(Qt6 6.4 REQUIRED COMPONENTS DBus)
@@ -143,6 +143,8 @@ add_library(qbittorrent_remote_gui STATIC
     src/gui/GuiDiagnostics.cpp
     src/gui/GuiDiagnostics.h
     src/gui/MainWindow.cpp
+    src/gui/Localization.cpp
+    src/gui/Localization.h
     src/gui/MainWindowLock.cpp
     src/gui/MainWindow.h
     src/gui/WindowsUpdateDialog.cpp
@@ -236,6 +238,21 @@ if(UNIX AND NOT APPLE)
     target_link_libraries(qbittorrent_remote_gui PRIVATE Qt6::DBus)
     target_compile_definitions(qbittorrent_remote_gui PRIVATE QBT_REMOTE_WITH_DBUS=1)
 endif()
+
+# Compile checked-in Qt catalogs and embed them in the native application.
+file(GLOB remote_ts CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/translations/qbittorrent-remote_*.ts")
+qt_add_lrelease(qbittorrent_remote_gui TS_FILES ${remote_ts}
+    QM_FILES_OUTPUT_VARIABLE remote_qm OPTIONS -nounfinished)
+qt_add_resources(qbittorrent_remote_gui "remote_translations"
+    PREFIX "/i18n" BASE "${CMAKE_CURRENT_BINARY_DIR}" FILES ${remote_qm})
+get_target_property(remote_gui_sources qbittorrent_remote_gui SOURCES)
+get_target_property(remote_core_sources qbittorrent_remote_core SOURCES)
+list(FILTER remote_gui_sources INCLUDE REGEX "^src/")
+list(FILTER remote_core_sources INCLUDE REGEX "^src/")
+add_custom_target(update_remote_translations
+    COMMAND Qt6::lupdate ${remote_gui_sources} ${remote_core_sources} src/main.cpp
+        -locations none -ts ${remote_ts}
+    WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}" VERBATIM)
 
 if(WIN32)
     target_link_libraries(qbittorrent_remote_gui PRIVATE shell32)
