@@ -6968,11 +6968,11 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Invalid torrent metadata (HTTP 415). Earlier items may already have been submitted.</source>
-            <translation>Geçersiz torrent metadata (HTTP 415). önceki öğeler zaten gönderilmiş olabilir.</translation>
+            <translation>Geçersiz torrent üst verileri (HTTP 415). Önceki öğeler zaten gönderilmiş olabilir.</translation>
         </message>
         <message>
             <source>Invalid torrent addition parameters (HTTP 400). Earlier items may already have been submitted.</source>
-            <translation>Geçersiz torrent ekleme parametreleri (HTTP 400). önceki öğeler zaten sunulmuş olabilir.</translation>
+            <translation>Geçersiz torrent ekleme parametreleri (HTTP 400). Önceki öğeler zaten gönderilmiş olabilir.</translation>
         </message>
         <message>
             <source>Set file priorities</source>
@@ -6988,7 +6988,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Refresh the selected torrent's file list first.</source>
-            <translation>Öncelikle seçilen torrent dosya listesini yenilemek.</translation>
+            <translation>Önce seçilen torrentin dosya listesini yenileyin.</translation>
         </message>
         <message>
             <source>The selected file index is no longer available.</source>
@@ -7024,11 +7024,11 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Force recheck torrents</source>
-            <translation>Güç torrentleri geri çekiyor</translation>
+            <translation>Torrentleri yeniden denetlemeye zorla</translation>
         </message>
         <message>
             <source>Force reannounce torrents</source>
-            <translation>Güç torrentleri yeniden canlandırıyor</translation>
+            <translation>Torrentleri yeniden duyurmaya zorla</translation>
         </message>
         <message>
             <source>Remove torrents</source>
@@ -7036,19 +7036,19 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Increase queue priority</source>
-            <translation>Öncelikli çerçeve artışı</translation>
+            <translation>Kuyruk önceliğini artır</translation>
         </message>
         <message>
             <source>Decrease queue priority</source>
-            <translation>Öncelikli çerçeve düşüşü</translation>
+            <translation>Kuyruk önceliğini azalt</translation>
         </message>
         <message>
             <source>Move to top of queue</source>
-            <translation>Yukarıdan yukarıya doğru ilerleyin</translation>
+            <translation>Kuyruğun başına taşı</translation>
         </message>
         <message>
             <source>Move to bottom of queue</source>
-            <translation>Coue'un alt kısmına doğru hareket edin</translation>
+            <translation>Kuyruğun sonuna taşı</translation>
         </message>
         <message>
             <source>Set torrent location</source>
@@ -7056,11 +7056,11 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Select valid torrents and a non-root absolute folder on the remote server.</source>
-            <translation>Geçerli torrentleri ve uzaktan sunucuda kök olmayan bir mutlak klasörü seçin.</translation>
+            <translation>Geçerli torrentleri ve uzak sunucuda kök dizin dışında mutlak yola sahip bir klasörü seçin.</translation>
         </message>
         <message>
             <source>This qBittorrent version silently ignores nonexistent remote directories. Verify the updated save path; the server does not confirm the move.</source>
-            <translation>Bu qBittorrent versiyonu sessizce mevcut olmayan uzaktan dizinleri görmezden gelir. güncellenmiş kaydetme yolu kontrol edin; sunucu hareketi onaylamaz.</translation>
+            <translation>Bu qBittorrent sürümü var olmayan uzak dizinleri uyarı vermeden yok sayar. Güncellenen kayıt yolunu doğrulayın; sunucu taşıma işlemini onaylamaz.</translation>
         </message>
         <message>
             <source>Set torrent category</source>
@@ -7072,7 +7072,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>This server cannot safely preserve leading or trailing spaces in category names.</source>
-            <translation>Bu sunucu, kategorilerdeki isimlerde lider veya izleme alanlarını güvenli bir şekilde koruyamaz.</translation>
+            <translation>Bu sunucu kategori adlarının başındaki veya sonundaki boşlukları güvenli biçimde koruyamaz.</translation>
         </message>
         <message>
             <source>Create torrent category</source>
@@ -7084,7 +7084,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Save torrent category</source>
-            <translation>Torrent kategorisini kaydedin</translation>
+            <translation>Torrent kategorisini kaydet</translation>
         </message>
         <message>
             <source>Invalid category name or torrent selection.</source>
@@ -7092,7 +7092,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Edit torrent category</source>
-            <translation>Edit torrent kategorisi</translation>
+            <translation>Torrent kategorisini düzenle</translation>
         </message>
         <message>
             <source>This server replaces category paths. Both current path settings must be supplied to preserve them.</source>

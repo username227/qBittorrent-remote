@@ -6976,11 +6976,11 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Invalid torrent metadata (HTTP 415). Earlier items may already have been submitted.</source>
-            <translation>Nieprawidłowe metadane torrentowe (HTTP 415). wcześniejsze elementy mogą być już przedstawione.</translation>
+            <translation>Nieprawidłowe metadane torrenta (HTTP 415). Wcześniejsze elementy mogły już zostać przesłane.</translation>
         </message>
         <message>
             <source>Invalid torrent addition parameters (HTTP 400). Earlier items may already have been submitted.</source>
-            <translation>Nieważne parametry dodania torrentów (HTTP 400). wcześniejsze elementy mogą być już przedstawione.</translation>
+            <translation>Nieprawidłowe parametry dodawania torrenta (HTTP 400). Wcześniejsze elementy mogły już zostać przesłane.</translation>
         </message>
         <message>
             <source>Set file priorities</source>
@@ -6996,7 +6996,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Refresh the selected torrent's file list first.</source>
-            <translation>Najpierw odśwież wybrany listę plików torrent.</translation>
+            <translation>Najpierw odśwież listę plików wybranego torrenta.</translation>
         </message>
         <message>
             <source>The selected file index is no longer available.</source>
@@ -7032,11 +7032,11 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Force recheck torrents</source>
-            <translation>Siła odrzuca torrenty</translation>
+            <translation>Wymuś ponowne sprawdzenie torrentów</translation>
         </message>
         <message>
             <source>Force reannounce torrents</source>
-            <translation>Powrót do torrentów</translation>
+            <translation>Wymuś ponowne ogłoszenie torrentów</translation>
         </message>
         <message>
             <source>Remove torrents</source>
@@ -7044,19 +7044,19 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Increase queue priority</source>
-            <translation>Zwiększ priorytet</translation>
+            <translation>Zwiększ priorytet w kolejce</translation>
         </message>
         <message>
             <source>Decrease queue priority</source>
-            <translation>Zmniejszenie priorytetów</translation>
+            <translation>Zmniejsz priorytet w kolejce</translation>
         </message>
         <message>
             <source>Move to top of queue</source>
-            <translation>Przeprowadź się na szczyt koła</translation>
+            <translation>Przenieś na początek kolejki</translation>
         </message>
         <message>
             <source>Move to bottom of queue</source>
-            <translation>Przejdź do dolnej części Queue</translation>
+            <translation>Przenieś na koniec kolejki</translation>
         </message>
         <message>
             <source>Set torrent location</source>
@@ -7064,11 +7064,11 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Select valid torrents and a non-root absolute folder on the remote server.</source>
-            <translation>Wybierz ważny torrent i bezrodzony folder absolutny na serwerze zdalnym.</translation>
+            <translation>Wybierz prawidłowe torrenty i folder na serwerze zdalnym o ścieżce bezwzględnej innej niż katalog główny.</translation>
         </message>
         <message>
             <source>This qBittorrent version silently ignores nonexistent remote directories. Verify the updated save path; the server does not confirm the move.</source>
-            <translation>Ta wersja qBittorrent cicho ignoruje nieistniejące dyrektywy zdalne. sprawdź zaktualizowaną ścieżkę przechowywania; serwer nie potwierdza ruchu.</translation>
+            <translation>Ta wersja qBittorrent bez ostrzeżenia ignoruje nieistniejące katalogi zdalne. Sprawdź zaktualizowaną ścieżkę zapisu; serwer nie potwierdza przeniesienia.</translation>
         </message>
         <message>
             <source>Set torrent category</source>
@@ -7080,7 +7080,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>This server cannot safely preserve leading or trailing spaces in category names.</source>
-            <translation>Ten serwer nie może bezpiecznie przechowywać wiodących lub śledzących przestrzeni w nazwach kategorii.</translation>
+            <translation>Ten serwer nie może bezpiecznie zachować spacji na początku lub końcu nazw kategorii.</translation>
         </message>
         <message>
             <source>Create torrent category</source>
@@ -7092,7 +7092,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Save torrent category</source>
-            <translation>Zapisz kategorię torrentów</translation>
+            <translation>Zapisz kategorię torrenta</translation>
         </message>
         <message>
             <source>Invalid category name or torrent selection.</source>
@@ -7100,7 +7100,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Edit torrent category</source>
-            <translation>Wyświetlanie kategorii torrent</translation>
+            <translation>Edytuj kategorię torrenta</translation>
         </message>
         <message>
             <source>This server replaces category paths. Both current path settings must be supplied to preserve them.</source>

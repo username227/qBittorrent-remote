@@ -6960,11 +6960,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid torrent metadata (HTTP 415). Earlier items may already have been submitted.</source>
-            <translation>無效的託倫特資料(HTTP 415)。以前的專案可能已經提交。</translation>
+            <translation>種子中繼資料無效（HTTP 415）。先前的項目可能已提交。</translation>
         </message>
         <message>
             <source>Invalid torrent addition parameters (HTTP 400). Earlier items may already have been submitted.</source>
-            <translation>無效的託倫特新增引數(HTTP 400)。以前的專案可能已經提交。</translation>
+            <translation>新增種子的參數無效（HTTP 400）。先前的項目可能已提交。</translation>
         </message>
         <message>
             <source>Set file priorities</source>
@@ -6980,7 +6980,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Refresh the selected torrent's file list first.</source>
-            <translation>首先更新所選擇的 torrent 檔案列表。</translation>
+            <translation>請先重新整理所選種子的檔案清單。</translation>
         </message>
         <message>
             <source>The selected file index is no longer available.</source>
@@ -7016,11 +7016,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Force recheck torrents</source>
-            <translation>強力迴歸Torrents</translation>
+            <translation>強制重新檢查種子</translation>
         </message>
         <message>
             <source>Force reannounce torrents</source>
-            <translation>重定向 重定向 torrents</translation>
+            <translation>強制向 Tracker 重新回報</translation>
         </message>
         <message>
             <source>Remove torrents</source>
@@ -7028,19 +7028,19 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Increase queue priority</source>
-            <translation>提高首要任務</translation>
+            <translation>提高佇列優先順序</translation>
         </message>
         <message>
             <source>Decrease queue priority</source>
-            <translation>低估首要任務</translation>
+            <translation>降低佇列優先順序</translation>
         </message>
         <message>
             <source>Move to top of queue</source>
-            <translation>移動到首頂</translation>
+            <translation>移至佇列頂端</translation>
         </message>
         <message>
             <source>Move to bottom of queue</source>
-            <translation>移動到尾巴底部</translation>
+            <translation>移至佇列底端</translation>
         </message>
         <message>
             <source>Set torrent location</source>
@@ -7048,11 +7048,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Select valid torrents and a non-root absolute folder on the remote server.</source>
-            <translation>在遠端伺服器上選擇有效的託倫特和非根絕對資料夾。</translation>
+            <translation>請選擇有效的種子以及遠端伺服器上使用絕對路徑且不是根目錄的資料夾。</translation>
         </message>
         <message>
             <source>This qBittorrent version silently ignores nonexistent remote directories. Verify the updated save path; the server does not confirm the move.</source>
-            <translation>此 qBittorrent 版本靜靜地忽略不存在的遠端目錄. 檢查更新儲存路徑; 伺服器不確認移動。</translation>
+            <translation>此版本的 qBittorrent 會在不發出警告的情況下忽略不存在的遠端目錄。請確認更新後的儲存路徑；伺服器不會確認移動操作。</translation>
         </message>
         <message>
             <source>Set torrent category</source>
@@ -7064,7 +7064,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>This server cannot safely preserve leading or trailing spaces in category names.</source>
-            <translation>此伺服器無法安全儲存類別名稱中的引導或跟蹤空間。</translation>
+            <translation>此伺服器無法可靠保留分類名稱開頭或結尾的空格。</translation>
         </message>
         <message>
             <source>Create torrent category</source>
@@ -7076,7 +7076,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Save torrent category</source>
-            <translation>儲存Torrent類別</translation>
+            <translation>儲存種子分類</translation>
         </message>
         <message>
             <source>Invalid category name or torrent selection.</source>
@@ -7084,7 +7084,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Edit torrent category</source>
-            <translation>編輯 torrent 類別</translation>
+            <translation>編輯種子分類</translation>
         </message>
         <message>
             <source>This server replaces category paths. Both current path settings must be supplied to preserve them.</source>

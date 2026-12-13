@@ -6968,11 +6968,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid torrent metadata (HTTP 415). Earlier items may already have been submitted.</source>
-            <translation>Невалидные метаданные торрента (HTTP 415). предыдущие предметы могут быть уже представлены.</translation>
+            <translation>Недействительные метаданные торрента (HTTP 415). Предыдущие элементы могли быть уже отправлены.</translation>
         </message>
         <message>
             <source>Invalid torrent addition parameters (HTTP 400). Earlier items may already have been submitted.</source>
-            <translation>Невалидные параметры добавления торрента (HTTP 400). предыдущие предметы могут быть уже представлены.</translation>
+            <translation>Недействительные параметры добавления торрента (HTTP 400). Предыдущие элементы могли быть уже отправлены.</translation>
         </message>
         <message>
             <source>Set file priorities</source>
@@ -6988,7 +6988,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Refresh the selected torrent's file list first.</source>
-            <translation>Сначала обновляйте список файлов выбранного торрента.</translation>
+            <translation>Сначала обновите список файлов выбранного торрента.</translation>
         </message>
         <message>
             <source>The selected file index is no longer available.</source>
@@ -7024,11 +7024,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Force recheck torrents</source>
-            <translation>Сила восстанавливает торренты</translation>
+            <translation>Принудительно перепроверить торренты</translation>
         </message>
         <message>
             <source>Force reannounce torrents</source>
-            <translation>Сила восстанавливает торренты</translation>
+            <translation>Принудительно повторить анонс торрентов</translation>
         </message>
         <message>
             <source>Remove torrents</source>
@@ -7036,19 +7036,19 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Increase queue priority</source>
-            <translation>Увеличение приоритета ковчега</translation>
+            <translation>Повысить приоритет в очереди</translation>
         </message>
         <message>
             <source>Decrease queue priority</source>
-            <translation>Снижение приоритета ковчега</translation>
+            <translation>Понизить приоритет в очереди</translation>
         </message>
         <message>
             <source>Move to top of queue</source>
-            <translation>Перейти на вершину купола</translation>
+            <translation>Переместить в начало очереди</translation>
         </message>
         <message>
             <source>Move to bottom of queue</source>
-            <translation>Перейти вниз к краю</translation>
+            <translation>Переместить в конец очереди</translation>
         </message>
         <message>
             <source>Set torrent location</source>
@@ -7056,11 +7056,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Select valid torrents and a non-root absolute folder on the remote server.</source>
-            <translation>Выберите валидные торренты и абсолютную папку без корня на удаленном сервере.</translation>
+            <translation>Выберите допустимые торренты и папку на удалённом сервере с абсолютным путём, отличным от корневого каталога.</translation>
         </message>
         <message>
             <source>This qBittorrent version silently ignores nonexistent remote directories. Verify the updated save path; the server does not confirm the move.</source>
-            <translation>Эта версия qBittorrent тихо игнорирует несуществующие удаленные каталоги. Проверьте обновленный маршрут сохранения; сервер не подтверждает движение.</translation>
+            <translation>Эта версия qBittorrent без предупреждения игнорирует несуществующие удалённые каталоги. Проверьте обновлённый путь сохранения; сервер не подтверждает перемещение.</translation>
         </message>
         <message>
             <source>Set torrent category</source>
@@ -7072,7 +7072,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>This server cannot safely preserve leading or trailing spaces in category names.</source>
-            <translation>Этот сервер не может безопасно сохранять ведущие или прослеживающие пространства в названиях категорий.</translation>
+            <translation>Этот сервер не может надёжно сохранять пробелы в начале или конце названий категорий.</translation>
         </message>
         <message>
             <source>Create torrent category</source>
@@ -7084,7 +7084,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Save torrent category</source>
-            <translation>Скачать Torrent Category</translation>
+            <translation>Сохранить категорию торрента</translation>
         </message>
         <message>
             <source>Invalid category name or torrent selection.</source>
@@ -7092,7 +7092,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Edit torrent category</source>
-            <translation>Речь идет о категории Torrent</translation>
+            <translation>Изменить категорию торрента</translation>
         </message>
         <message>
             <source>This server replaces category paths. Both current path settings must be supplied to preserve them.</source>

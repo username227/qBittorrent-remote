@@ -6960,11 +6960,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid torrent metadata (HTTP 415). Earlier items may already have been submitted.</source>
-            <translation>무효 토렌트 메타 데이터 (HTTP 415). 이전 항목이 이미 제출되었을 수도 있습니다.</translation>
+            <translation>유효하지 않은 토렌트 메타데이터입니다(HTTP 415). 이전 항목은 이미 전송되었을 수 있습니다.</translation>
         </message>
         <message>
             <source>Invalid torrent addition parameters (HTTP 400). Earlier items may already have been submitted.</source>
-            <translation>무효 토렌트 추가 매개 변수 (HTTP 400) 이전 항목이 이미 제출되었을 수 있습니다.</translation>
+            <translation>유효하지 않은 토렌트 추가 매개변수입니다(HTTP 400). 이전 항목은 이미 전송되었을 수 있습니다.</translation>
         </message>
         <message>
             <source>Set file priorities</source>
@@ -6980,7 +6980,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Refresh the selected torrent's file list first.</source>
-            <translation>먼저 선택한 토렌트의 파일 목록을 새롭게 합니다.</translation>
+            <translation>먼저 선택한 토렌트의 파일 목록을 새로 고치세요.</translation>
         </message>
         <message>
             <source>The selected file index is no longer available.</source>
@@ -7016,11 +7016,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Force recheck torrents</source>
-            <translation>강력한 토렌트 추락</translation>
+            <translation>토렌트 강제 재검사</translation>
         </message>
         <message>
             <source>Force reannounce torrents</source>
-            <translation>강력한 토렌트를 반복</translation>
+            <translation>토렌트 강제 재알림</translation>
         </message>
         <message>
             <source>Remove torrents</source>
@@ -7028,19 +7028,19 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Increase queue priority</source>
-            <translation>우선 순위를 높이기 위하여</translation>
+            <translation>대기열 우선순위 높이기</translation>
         </message>
         <message>
             <source>Decrease queue priority</source>
-            <translation>우선 순위가 줄어든다.</translation>
+            <translation>대기열 우선순위 낮추기</translation>
         </message>
         <message>
             <source>Move to top of queue</source>
-            <translation>퀴즈 위로 이동</translation>
+            <translation>대기열 맨 위로 이동</translation>
         </message>
         <message>
             <source>Move to bottom of queue</source>
-            <translation>꼬리 아래로 이동</translation>
+            <translation>대기열 맨 아래로 이동</translation>
         </message>
         <message>
             <source>Set torrent location</source>
@@ -7048,11 +7048,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Select valid torrents and a non-root absolute folder on the remote server.</source>
-            <translation>원격 서버에서 유효한 토렌트와 비 뿌리 절대 폴더를 선택합니다.</translation>
+            <translation>유효한 토렌트와 원격 서버에서 루트 디렉터리가 아닌 절대 경로의 폴더를 선택하세요.</translation>
         </message>
         <message>
             <source>This qBittorrent version silently ignores nonexistent remote directories. Verify the updated save path; the server does not confirm the move.</source>
-            <translation>이 qBittorrent 버전은 조용히 존재하지 않는 원격 디렉토리를 무시합니다. 업데이트 된 저장 경로를 확인하십시오; 서버는 이동을 확인하지 않습니다.</translation>
+            <translation>이 qBittorrent 버전은 존재하지 않는 원격 디렉터리를 경고 없이 무시합니다. 변경된 저장 경로를 확인하세요. 서버는 이동 작업을 확인해 주지 않습니다.</translation>
         </message>
         <message>
             <source>Set torrent category</source>
@@ -7064,7 +7064,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>This server cannot safely preserve leading or trailing spaces in category names.</source>
-            <translation>이 서버는 카테고리 이름의 리더 또는 추적 공간을 안전하게 보관할 수 없습니다.</translation>
+            <translation>이 서버는 카테고리 이름의 앞뒤 공백을 안전하게 유지할 수 없습니다.</translation>
         </message>
         <message>
             <source>Create torrent category</source>
@@ -7084,7 +7084,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Edit torrent category</source>
-            <translation>토렌트 분류 편집</translation>
+            <translation>토렌트 카테고리 편집</translation>
         </message>
         <message>
             <source>This server replaces category paths. Both current path settings must be supplied to preserve them.</source>

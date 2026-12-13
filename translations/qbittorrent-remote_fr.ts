@@ -6972,11 +6972,11 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Invalid torrent metadata (HTTP 415). Earlier items may already have been submitted.</source>
-            <translation>Métadonnées de torrent invalides (HTTP 415). les articles antérieurs peuvent déjà être soumis.</translation>
+            <translation>Métadonnées du torrent non valides (HTTP 415). Les éléments précédents ont peut-être déjà été envoyés.</translation>
         </message>
         <message>
             <source>Invalid torrent addition parameters (HTTP 400). Earlier items may already have been submitted.</source>
-            <translation>Paramètres d'ajout de torrent invalides (HTTP 400). les articles antérieurs peuvent déjà être soumis.</translation>
+            <translation>Paramètres d’ajout de torrent non valides (HTTP 400). Les éléments précédents ont peut-être déjà été envoyés.</translation>
         </message>
         <message>
             <source>Set file priorities</source>
@@ -6992,7 +6992,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Refresh the selected torrent's file list first.</source>
-            <translation>Rénover la liste de fichiers de torrent sélectionnée d'abord.</translation>
+            <translation>Actualisez d’abord la liste des fichiers du torrent sélectionné.</translation>
         </message>
         <message>
             <source>The selected file index is no longer available.</source>
@@ -7028,11 +7028,11 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Force recheck torrents</source>
-            <translation>La force rejette les torrents</translation>
+            <translation>Forcer la revérification des torrents</translation>
         </message>
         <message>
             <source>Force reannounce torrents</source>
-            <translation>La force reprend les torrents</translation>
+            <translation>Forcer la réannonce des torrents</translation>
         </message>
         <message>
             <source>Remove torrents</source>
@@ -7040,19 +7040,19 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Increase queue priority</source>
-            <translation>Augmentation de la priorité</translation>
+            <translation>Augmenter la priorité dans la file d’attente</translation>
         </message>
         <message>
             <source>Decrease queue priority</source>
-            <translation>Réduire la priorité</translation>
+            <translation>Diminuer la priorité dans la file d’attente</translation>
         </message>
         <message>
             <source>Move to top of queue</source>
-            <translation>Mouvez-vous au-dessus de la queue</translation>
+            <translation>Déplacer en tête de la file d’attente</translation>
         </message>
         <message>
             <source>Move to bottom of queue</source>
-            <translation>Mouvez-vous vers le bas de la queue</translation>
+            <translation>Déplacer en fin de file d’attente</translation>
         </message>
         <message>
             <source>Set torrent location</source>
@@ -7060,11 +7060,11 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Select valid torrents and a non-root absolute folder on the remote server.</source>
-            <translation>Sélectionnez des torrents valides et un dossier absolu non-root sur le serveur à distance.</translation>
+            <translation>Sélectionnez des torrents valides et un dossier sur le serveur distant dont le chemin est absolu et ne désigne pas la racine.</translation>
         </message>
         <message>
             <source>This qBittorrent version silently ignores nonexistent remote directories. Verify the updated save path; the server does not confirm the move.</source>
-            <translation>Cette version qBittorrent ignore silencieusement les directories à distance inexistantes. Vérifiez la voie de sauvegarde mis à jour; le serveur ne confirme pas le mouvement.</translation>
+            <translation>Cette version de qBittorrent ignore sans avertissement les dossiers distants inexistants. Vérifiez le chemin d’enregistrement mis à jour ; le serveur ne confirme pas le déplacement.</translation>
         </message>
         <message>
             <source>Set torrent category</source>
@@ -7076,7 +7076,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>This server cannot safely preserve leading or trailing spaces in category names.</source>
-            <translation>Ce serveur ne peut pas préserver en toute sécurité des espaces de direction ou de traction dans les noms de catégories.</translation>
+            <translation>Ce serveur ne peut pas conserver de manière fiable les espaces au début ou à la fin des noms de catégorie.</translation>
         </message>
         <message>
             <source>Create torrent category</source>
@@ -7088,7 +7088,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Save torrent category</source>
-            <translation>Réserver la catégorie torrent</translation>
+            <translation>Enregistrer la catégorie du torrent</translation>
         </message>
         <message>
             <source>Invalid category name or torrent selection.</source>
@@ -7096,7 +7096,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Edit torrent category</source>
-            <translation>Création de la catégorie torrent</translation>
+            <translation>Modifier la catégorie du torrent</translation>
         </message>
         <message>
             <source>This server replaces category paths. Both current path settings must be supplied to preserve them.</source>

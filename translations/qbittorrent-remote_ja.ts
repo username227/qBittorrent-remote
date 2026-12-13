@@ -6968,11 +6968,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid torrent metadata (HTTP 415). Earlier items may already have been submitted.</source>
-            <translation>無効なトレントメタデータ(HTTP 415) 以前の項目はすでに提出されている可能性があります。</translation>
+            <translation>トレントのメタデータが無効です (HTTP 415)。それ以前の項目はすでに送信されている可能性があります。</translation>
         </message>
         <message>
             <source>Invalid torrent addition parameters (HTTP 400). Earlier items may already have been submitted.</source>
-            <translation>無効のトレント追加パラメーター(HTTP 400) 以前の項目はすでに提出されている可能性があります。</translation>
+            <translation>トレントの追加パラメーターが無効です (HTTP 400)。それ以前の項目はすでに送信されている可能性があります。</translation>
         </message>
         <message>
             <source>Set file priorities</source>
@@ -6988,7 +6988,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Refresh the selected torrent's file list first.</source>
-            <translation>最初に選択したトレントのファイルリストを更新します。</translation>
+            <translation>先に選択したトレントのファイル一覧を更新してください。</translation>
         </message>
         <message>
             <source>The selected file index is no longer available.</source>
@@ -7024,11 +7024,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Force recheck torrents</source>
-            <translation>強力なトレーニング</translation>
+            <translation>トレントを強制再チェック</translation>
         </message>
         <message>
             <source>Force reannounce torrents</source>
-            <translation>暴力がトレントを再開</translation>
+            <translation>トレントを強制再アナウンス</translation>
         </message>
         <message>
             <source>Remove torrents</source>
@@ -7036,19 +7036,19 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Increase queue priority</source>
-            <translation>優先順位を上げる</translation>
+            <translation>キューの優先度を上げる</translation>
         </message>
         <message>
             <source>Decrease queue priority</source>
-            <translation>優先順位を減らす</translation>
+            <translation>キューの優先度を下げる</translation>
         </message>
         <message>
             <source>Move to top of queue</source>
-            <translation>コウモリの頂点へ移動</translation>
+            <translation>キューの先頭に移動</translation>
         </message>
         <message>
             <source>Move to bottom of queue</source>
-            <translation>コウモリの底へ移動</translation>
+            <translation>キューの末尾に移動</translation>
         </message>
         <message>
             <source>Set torrent location</source>
@@ -7056,11 +7056,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Select valid torrents and a non-root absolute folder on the remote server.</source>
-            <translation>遠隔サーバーで有効なトーレンと非根の絶対フォルダーを選択します。</translation>
+            <translation>有効なトレントと、リモートサーバー上のルートではない絶対パスのフォルダーを選択してください。</translation>
         </message>
         <message>
             <source>This qBittorrent version silently ignores nonexistent remote directories. Verify the updated save path; the server does not confirm the move.</source>
-            <translation>この qBittorrent バージョンは静かに存在しないリモート ディレクトリを無視します. 更新された保存ルートを確認します. サーバーは動きを確認しません。</translation>
+            <translation>このバージョンの qBittorrent は存在しないリモートディレクトリを警告せずに無視します。更新後の保存先を確認してください。サーバーは移動の完了を確認しません。</translation>
         </message>
         <message>
             <source>Set torrent category</source>
@@ -7072,7 +7072,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>This server cannot safely preserve leading or trailing spaces in category names.</source>
-            <translation>このサーバーは、カテゴリ名のトップまたはトラッキングスペースを安全に保存することはできません。</translation>
+            <translation>このサーバーではカテゴリ名の先頭または末尾の空白を安全に保持できません。</translation>
         </message>
         <message>
             <source>Create torrent category</source>
@@ -7084,7 +7084,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Save torrent category</source>
-            <translation>トレントカテゴリー保存</translation>
+            <translation>トレントのカテゴリを保存</translation>
         </message>
         <message>
             <source>Invalid category name or torrent selection.</source>
@@ -7092,7 +7092,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Edit torrent category</source>
-            <translation>トレントカテゴリー編集</translation>
+            <translation>トレントのカテゴリを編集</translation>
         </message>
         <message>
             <source>This server replaces category paths. Both current path settings must be supplied to preserve them.</source>
