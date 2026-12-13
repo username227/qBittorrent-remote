@@ -8,6 +8,7 @@
 #include <QDir>
 #include <QFileInfo>
 #include <QMessageBox>
+#include <QLocale>
 #include <QSettings>
 #include <QStandardPaths>
 #include <QUrl>
@@ -15,6 +16,7 @@
 static void initializeTranslationResources()
 {
     Q_INIT_RESOURCE(remote_translations);
+    Q_INIT_RESOURCE(remote_qt_translations);
 }
 
 namespace Localization
@@ -24,11 +26,33 @@ namespace
 const QString settingKey = QStringLiteral("Appearance/Language");
 const QString englishId = QStringLiteral("en");
 struct Locale { const char *id; const char *name; };
+
+// Keep Qt-owned controls in the same language as the application. The base
+// catalog supplies standard dialog buttons and other framework-owned text.
+class InterfaceTranslator final : public QTranslator
+{
+public:
+    QTranslator framework;
+    QString translate(const char *context, const char *sourceText,
+                      const char *disambiguation = nullptr, int n = -1) const override
+    {
+        const QString text = QTranslator::translate(context, sourceText, disambiguation, n);
+        return text.isNull() ? framework.translate(context, sourceText, disambiguation, n) : text;
+    }
+};
 const Locale locales[] = {
-    {"de", "Deutsch"}, {"fr", "Français"}, {"es", "Español"},
-    {"pt_BR", "Português (Brasil)"}, {"it", "Italiano"}, {"ru", "Русский"},
-    {"pl", "Polski"}, {"zh_CN", "简体中文"}, {"zh_TW", "繁體中文"},
-    {"ja", "日本語"}, {"ko", "한국어"}, {"tr", "Türkçe"}
+    {"de", "Deutsch (Experimentell)"},
+    {"fr", "Français (Expérimental)"},
+    {"es", "Español (Experimental)"},
+    {"pt_BR", "Português (Brasil) (Experimental)"},
+    {"it", "Italiano (Sperimentale)"},
+    {"ru", "Русский (Экспериментальный)"},
+    {"pl", "Polski (Eksperymentalny)"},
+    {"zh_CN", "简体中文（实验性）"},
+    {"zh_TW", "繁體中文（實驗性）"},
+    {"ja", "日本語（試験的）"},
+    {"ko", "한국어 (실험적)"},
+    {"tr", "Türkçe (Deneysel)"}
 };
 }
 
@@ -68,10 +92,21 @@ std::unique_ptr<QTranslator> install(QApplication &app, const QSettings &setting
     for (const auto &language : languages(directory))
     {
         if (language.id != selected) continue;
-        auto translator = std::make_unique<QTranslator>();
-        if (translator->load(language.file, QString(), QStringLiteral(""), QStringLiteral(""))
-            && app.installTranslator(translator.get()))
-            return translator;
+        auto translator = std::make_unique<InterfaceTranslator>();
+        if (translator->load(language.file, QString(), QStringLiteral(""), QStringLiteral("")))
+        {
+            const QString locale = language.external
+                ? translator->language() : language.id;
+            if (!locale.isEmpty())
+            {
+                const QLocale qtLocale(locale);
+                if (!translator->framework.load(qtLocale, QStringLiteral("qtbase"),
+                        QStringLiteral("_"), QStringLiteral(":/qt-i18n")))
+                    qWarning("Qt framework translation unavailable for selected interface language.");
+            }
+            if (app.installTranslator(translator.get()))
+                return translator;
+        }
         break;
     }
     qWarning("Selected interface translation is unavailable; using English.");
@@ -83,9 +118,9 @@ void populateLanguageCombo(QComboBox &combo, const QSettings &settings, const QS
     combo.clear();
     for (const auto &language : languages(directory))
     {
-        const QString label = language.id == englishId ? QCoreApplication::translate("Localization", "English")
-            : (language.external ? QCoreApplication::translate("Localization", "External — %1")
-                : QCoreApplication::translate("Localization", "Experimental — %1")).arg(language.name);
+        const QString label = language.external
+            ? QCoreApplication::translate("Localization", "External — %1").arg(language.name)
+            : language.name;
         combo.addItem(label, language.id);
     }
     const int index = combo.findData(settings.value(settingKey, englishId).toString());

@@ -245,6 +245,25 @@ qt_add_lrelease(qbittorrent_remote_gui TS_FILES ${remote_ts}
     QM_FILES_OUTPUT_VARIABLE remote_qm OPTIONS -nounfinished)
 qt_add_resources(qbittorrent_remote_gui "remote_translations"
     PREFIX "/i18n" BASE "${CMAKE_CURRENT_BINARY_DIR}" FILES ${remote_qm})
+# Embed Qt's own widget translations so every supported package has the
+# same standard dialog labels, without relying on the desktop locale.
+get_target_property(remote_qmake Qt6::qmake IMPORTED_LOCATION)
+execute_process(COMMAND "${remote_qmake}" -query QT_INSTALL_TRANSLATIONS
+    OUTPUT_VARIABLE remote_qt_translation_dir OUTPUT_STRIP_TRAILING_WHITESPACE
+    RESULT_VARIABLE remote_qt_translation_result)
+if(NOT remote_qt_translation_result EQUAL 0)
+    message(FATAL_ERROR "Cannot locate Qt framework translations")
+endif()
+set(remote_qt_qm)
+foreach(locale de fr es pt_BR it ru pl zh_CN zh_TW ja ko tr)
+    set(qm "${remote_qt_translation_dir}/qtbase_${locale}.qm")
+    if(NOT EXISTS "${qm}")
+        message(FATAL_ERROR "Missing ${qm}; install the Qt 6 translations package")
+    endif()
+    list(APPEND remote_qt_qm "${qm}")
+endforeach()
+qt_add_resources(qbittorrent_remote_gui "remote_qt_translations"
+    PREFIX "/qt-i18n" BASE "${remote_qt_translation_dir}" FILES ${remote_qt_qm})
 get_target_property(remote_gui_sources qbittorrent_remote_gui SOURCES)
 get_target_property(remote_core_sources qbittorrent_remote_core SOURCES)
 list(FILTER remote_gui_sources INCLUDE REGEX "^src/")

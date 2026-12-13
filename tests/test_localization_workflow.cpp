@@ -50,7 +50,8 @@ private slots:
             {
                 const int index = combo->findData(id);
                 QVERIFY2(index >= 0, qPrintable(id));
-                QVERIFY(combo->itemText(index).contains(QStringLiteral("Experimental")));
+                QCOMPARE(combo->itemText(index), std::find_if(available.cbegin(), available.cend(),
+                    [&id](const auto &language) { return language.id == id; })->name);
             }
             combo->setCurrentIndex(combo->findData(QStringLiteral("de")));
             buttons->button(QDialogButtonBox::Cancel)->click();
@@ -77,6 +78,10 @@ private slots:
             auto *combo = preferences.findChild<QComboBox *>("comboLanguage");
             QVERIFY(combo);
             QCOMPARE(combo->currentData().toString(), QStringLiteral("de"));
+            QCOMPARE(combo->currentText(), QStringLiteral("Deutsch (Experimentell)"));
+            auto *buttons = preferences.findChild<QDialogButtonBox *>("buttonBox");
+            QVERIFY(buttons);
+            QCOMPARE(buttons->button(QDialogButtonBox::Cancel)->text().remove(QLatin1Char('&')), QStringLiteral("Abbrechen"));
         }
 
         for (const auto &language : available)
@@ -85,6 +90,12 @@ private slots:
             settings.setValue("Appearance/Language", language.id);
             auto translation = Localization::install(*qApp, settings, dir.path());
             QVERIFY2(translation != nullptr, qPrintable(language.id));
+            QDialogButtonBox standard(QDialogButtonBox::Cancel | QDialogButtonBox::Apply
+                | QDialogButtonBox::Open | QDialogButtonBox::Save | QDialogButtonBox::Yes | QDialogButtonBox::No);
+            for (auto *button : standard.buttons())
+                QVERIFY(!button->text().isEmpty());
+            QVERIFY2(standard.button(QDialogButtonBox::Cancel)->text().remove(QLatin1Char('&'))
+                != QStringLiteral("Cancel"), qPrintable(language.id));
         }
 
         const QString externalName = QStringLiteral("qbittorrent-remote_custom.qm");
