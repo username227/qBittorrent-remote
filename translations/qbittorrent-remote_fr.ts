@@ -3997,7 +3997,7 @@ Séparez les entrées par ';'. Le caractère générique '*' est autorisé.</tra
         </message>
         <message>
             <source>Server disconnected.</source>
-            <translation>Le serveur disconnecté.</translation>
+            <translation>Serveur déconnecté.</translation>
         </message>
         <message>
             <source>Server disconnected. No further changes can be saved.</source>
@@ -7440,7 +7440,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>This server cannot preserve tracker tier groups during replacement.</source>
-            <translation>Ce serveur ne peut pas préserver les groupes de niveau de tracker pendant le remplacement.</translation>
+            <translation>Ce serveur ne peut pas conserver les groupes de niveaux des trackers lors du remplacement.</translation>
         </message>
         <message>
             <source>Restore original torrent trackers</source>
@@ -7464,7 +7464,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>File priorities require one server-parsed torrent with a matching full infohash.</source>
-            <translation>Les priorités des fichiers nécessitent un torrent parcelé sur le serveur avec une infohash complète.</translation>
+            <translation>Les priorités des fichiers nécessitent un seul torrent analysé par le serveur dont l’infohash complet correspond.</translation>
         </message>
         <message>
             <source>Select between 1 and 256 torrent files.</source>
@@ -7472,11 +7472,11 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Torrent metadata must be nonempty, at most 32 MiB each and 128 MiB total.</source>
-            <translation>Les métadonnées de torrent doivent être non épuisées, à un maximum de 32 MiB chacun et au total de 128 MiB.</translation>
+            <translation>Les métadonnées des torrents ne doivent pas être vides et sont limitées à 32 MiB chacune et à 128 MiB au total.</translation>
         </message>
         <message>
             <source>Server disconnected.</source>
-            <translation>Le serveur disconnecté.</translation>
+            <translation>Serveur déconnecté.</translation>
         </message>
         <message>
             <source>Tags</source>
@@ -7491,7 +7491,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>The server did not supply a usable %1 rate limit.</source>
-            <translation>Le serveur n'a pas fourni une limite de taux utilisable %1.</translation>
+            <translation>Le serveur n’a pas fourni de limite de débit exploitable pour %1.</translation>
         </message>
         <message>
             <source>Unavailable</source>
@@ -7507,7 +7507,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Cannot change remote speed limits</source>
-            <translation>On ne peut pas changer les limites de vitesse à distance</translation>
+            <translation>Impossible de modifier les limites de débit du serveur</translation>
         </message>
         <message>
             <source>The selected server is no longer connected.</source>
@@ -7653,7 +7653,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Could not retrieve the remote torrent's files: %1</source>
-            <translation>Il ne pouvait pas récupérer les fichiers de torrent à distance: %1</translation>
+            <translation>Impossible de récupérer les fichiers du torrent distant : %1</translation>
         </message>
         <message>
             <source>Index</source>
@@ -7696,11 +7696,11 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>File priorities can be changed after adding the torrent in the Content tab. Pre-add changes are not supported for this source.</source>
-            <translation>Les priorités des fichiers peuvent être modifiées après avoir ajouté le torrent dans la rubrique Contenu. les modifications pré-ajoutées ne sont pas soutenues pour cette source.</translation>
+            <translation>Les priorités des fichiers peuvent être modifiées dans l’onglet Contenu après l’ajout du torrent. Cette source ne permet pas de les modifier avant l’ajout.</translation>
         </message>
         <message>
             <source>Check files or folders to select them. Right-click to set download priority.</source>
-            <translation>Vérifiez les fichiers ou les dossiers pour les sélectionner. cliquez droit pour définir la priorité de téléchargement.</translation>
+            <translation>Cochez les fichiers ou dossiers pour les sélectionner. Faites un clic droit pour définir la priorité de téléchargement.</translation>
         </message>
         <message>
             <source>File priorities can be changed after adding the torrent in the Content tab.</source>
@@ -7783,7 +7783,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Server that will seed the completed torrent</source>
-            <translation>Un serveur qui va semer le torrent terminé</translation>
+            <translation>Serveur qui partagera le torrent une fois créé</translation>
         </message>
         <message>
             <source>Existing data on seeding server:</source>

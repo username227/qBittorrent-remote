@@ -7440,7 +7440,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>This server cannot preserve tracker tier groups during replacement.</source>
-            <translation>Este servidor no puede preservar los grupos de nivel de seguidor durante el cambio.</translation>
+            <translation>Este servidor no puede conservar los grupos de niveles de los trackers durante el reemplazo.</translation>
         </message>
         <message>
             <source>Restore original torrent trackers</source>
@@ -7464,7 +7464,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>File priorities require one server-parsed torrent with a matching full infohash.</source>
-            <translation>Las prioridades de los archivos requieren un torrente compartido por el servidor con una infohash completa.</translation>
+            <translation>Las prioridades de archivos requieren un único torrent analizado por el servidor cuyo infohash completo coincida.</translation>
         </message>
         <message>
             <source>Select between 1 and 256 torrent files.</source>
@@ -7472,7 +7472,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Torrent metadata must be nonempty, at most 32 MiB each and 128 MiB total.</source>
-            <translation>Los metadatos de torrente deben ser no libres, con un máximo de 32 MiB cada uno y un total de 128 MiB.</translation>
+            <translation>Los metadatos de los torrents no pueden estar vacíos y deben ocupar como máximo 32 MiB cada uno y 128 MiB en total.</translation>
         </message>
         <message>
             <source>Server disconnected.</source>
@@ -7491,7 +7491,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>The server did not supply a usable %1 rate limit.</source>
-            <translation>El servidor no proporcionó un límite de tasa usable %1.</translation>
+            <translation>El servidor no proporcionó un límite de velocidad válido para %1.</translation>
         </message>
         <message>
             <source>Unavailable</source>
@@ -7507,7 +7507,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Cannot change remote speed limits</source>
-            <translation>No se pueden cambiar los límites de velocidad a distancia</translation>
+            <translation>No se pueden cambiar los límites de velocidad del servidor</translation>
         </message>
         <message>
             <source>The selected server is no longer connected.</source>
@@ -7653,7 +7653,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Could not retrieve the remote torrent's files: %1</source>
-            <translation>No podría recuperar los archivos de torrent remoto: %1</translation>
+            <translation>No se pudieron obtener los archivos del torrent remoto: %1</translation>
         </message>
         <message>
             <source>Index</source>
@@ -7696,11 +7696,11 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>File priorities can be changed after adding the torrent in the Content tab. Pre-add changes are not supported for this source.</source>
-            <translation>Las prioridades de archivo se pueden cambiar después de agregar el torrent en la tabla Contenido. los cambios pre-add no se soportan para esta fuente.</translation>
+            <translation>Las prioridades de los archivos se pueden cambiar después de añadir el torrent, en la pestaña Contenido. Esta fuente no admite cambios antes de añadirlo.</translation>
         </message>
         <message>
             <source>Check files or folders to select them. Right-click to set download priority.</source>
-            <translation>Véase los archivos o las carpetas para seleccionarlos.Click derecha para definir la prioridad de descarga.</translation>
+            <translation>Marque las casillas de los archivos o carpetas para seleccionarlos. Haga clic con el botón derecho para establecer la prioridad de descarga.</translation>
         </message>
         <message>
             <source>File priorities can be changed after adding the torrent in the Content tab.</source>
@@ -7783,7 +7783,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Server that will seed the completed torrent</source>
-            <translation>El servidor que sementará el torrent terminado</translation>
+            <translation>Servidor que compartirá el torrent una vez creado</translation>
         </message>
         <message>
             <source>Existing data on seeding server:</source>

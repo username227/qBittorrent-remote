@@ -3993,7 +3993,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Server disconnected.</source>
-            <translation>伺服器不連線。</translation>
+            <translation>伺服器連線已中斷。</translation>
         </message>
         <message>
             <source>Server disconnected. No further changes can be saved.</source>
@@ -7436,7 +7436,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>This server cannot preserve tracker tier groups during replacement.</source>
-            <translation>此伺服器無法在更換期間儲存跟蹤層組。</translation>
+            <translation>此伺服器在取代 Tracker 時無法保留層級群組。</translation>
         </message>
         <message>
             <source>Restore original torrent trackers</source>
@@ -7460,7 +7460,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>File priorities require one server-parsed torrent with a matching full infohash.</source>
-            <translation>檔案優先事項需要一個伺服器分配的 torrent 與匹配完整的 infohash。</translation>
+            <translation>設定檔案優先順序需要一個由伺服器解析且完整 infohash 相符的 Torrent。</translation>
         </message>
         <message>
             <source>Select between 1 and 256 torrent files.</source>
@@ -7468,11 +7468,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Torrent metadata must be nonempty, at most 32 MiB each and 128 MiB total.</source>
-            <translation>託倫特金屬資料必須是無限的,最多為32 MiB,總數為128 MiB。</translation>
+            <translation>Torrent 中繼資料不得為空，每個最多 32 MiB，總計最多 128 MiB。</translation>
         </message>
         <message>
             <source>Server disconnected.</source>
-            <translation>伺服器不連線。</translation>
+            <translation>伺服器連線已中斷。</translation>
         </message>
         <message>
             <source>Tags</source>
@@ -7487,7 +7487,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>The server did not supply a usable %1 rate limit.</source>
-            <translation>伺服器沒有提供可用的 %1 利率限制。</translation>
+            <translation>伺服器未提供可用的 %1 速率限制。</translation>
         </message>
         <message>
             <source>Unavailable</source>
@@ -7649,7 +7649,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Could not retrieve the remote torrent's files: %1</source>
-            <translation>無法獲取遠端託倫特的檔案:%1</translation>
+            <translation>無法擷取遠端 Torrent 的檔案：%1</translation>
         </message>
         <message>
             <source>Index</source>
@@ -7692,11 +7692,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>File priorities can be changed after adding the torrent in the Content tab. Pre-add changes are not supported for this source.</source>
-            <translation>檔案優先事項可以在內容選項卡中新增 torrent 後進行更改. 此源源未支援預新增的更改。</translation>
+            <translation>新增 Torrent 後，可以在「內容」分頁中變更檔案優先順序。此來源不支援在新增前變更。</translation>
         </message>
         <message>
             <source>Check files or folders to select them. Right-click to set download priority.</source>
-            <translation>檢視檔案或資料夾以選擇它們. 右鍵單擊下載優先設定。</translation>
+            <translation>勾選檔案或資料夾以選取它們。按滑鼠右鍵可設定下載優先順序。</translation>
         </message>
         <message>
             <source>File priorities can be changed after adding the torrent in the Content tab.</source>
@@ -7779,7 +7779,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Server that will seed the completed torrent</source>
-            <translation>伺服器將種植完成的託倫特</translation>
+            <translation>將為建立完成的 Torrent 做種的伺服器</translation>
         </message>
         <message>
             <source>Existing data on seeding server:</source>

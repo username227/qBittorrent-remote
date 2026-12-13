@@ -3993,7 +3993,7 @@ sunucusu tarafından kullanılan etki alanı adlarına eklemelisiniz.
         </message>
         <message>
             <source>Server disconnected.</source>
-            <translation>Sunucu bağlanmıştır.</translation>
+            <translation>Sunucu bağlantısı kesildi.</translation>
         </message>
         <message>
             <source>Server disconnected. No further changes can be saved.</source>
@@ -7436,7 +7436,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>This server cannot preserve tracker tier groups during replacement.</source>
-            <translation>Bu sunucu değiştirme sırasında tracker tier gruplarını koruyamaz.</translation>
+            <translation>Bu sunucu, izleyicileri değiştirirken katman gruplarını koruyamaz.</translation>
         </message>
         <message>
             <source>Restore original torrent trackers</source>
@@ -7460,7 +7460,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>File priorities require one server-parsed torrent with a matching full infohash.</source>
-            <translation>Dosya öncelikleri, tam bir infohash ile eşleşen bir sunucu-parsed torrent gerektirir.</translation>
+            <translation>Dosya önceliklerini ayarlamak için sunucu tarafından ayrıştırılmış, tam infohash değeri eşleşen tek bir torrent gerekir.</translation>
         </message>
         <message>
             <source>Select between 1 and 256 torrent files.</source>
@@ -7468,11 +7468,11 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Torrent metadata must be nonempty, at most 32 MiB each and 128 MiB total.</source>
-            <translation>Torrent metadata boş olmalıdır, en fazla 32 MiB her ve toplam 128 MiB.</translation>
+            <translation>Torrent üst verileri boş olamaz; her biri en fazla 32 MiB, toplamda en fazla 128 MiB olabilir.</translation>
         </message>
         <message>
             <source>Server disconnected.</source>
-            <translation>Sunucu bağlanmıştır.</translation>
+            <translation>Sunucu bağlantısı kesildi.</translation>
         </message>
         <message>
             <source>Tags</source>
@@ -7487,7 +7487,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>The server did not supply a usable %1 rate limit.</source>
-            <translation>Sunucu kullanılabilir %1 oran sınırı sağlamadı.</translation>
+            <translation>Sunucu %1 için kullanılabilir bir hız sınırı sağlamadı.</translation>
         </message>
         <message>
             <source>Unavailable</source>
@@ -7503,7 +7503,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Cannot change remote speed limits</source>
-            <translation>Uzaktan Hız Sınırları Değişemez</translation>
+            <translation>Sunucunun hız sınırları değiştirilemiyor</translation>
         </message>
         <message>
             <source>The selected server is no longer connected.</source>
@@ -7649,7 +7649,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Could not retrieve the remote torrent's files: %1</source>
-            <translation>Uzaktan torrent dosyalarını geri alamazdı: %1</translation>
+            <translation>Uzak torrentin dosyaları alınamadı: %1</translation>
         </message>
         <message>
             <source>Index</source>
@@ -7692,11 +7692,11 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>File priorities can be changed after adding the torrent in the Content tab. Pre-add changes are not supported for this source.</source>
-            <translation>Dosya öncelikleri içerik sekmesinde torrent ekledikten sonra değiştirilebilir. önceden eklenen değişiklikler bu kaynak için desteklenmez.</translation>
+            <translation>Dosya öncelikleri, torrent eklendikten sonra İçerik sekmesinde değiştirilebilir. Bu kaynak, ekleme öncesi değişiklikleri desteklemiyor.</translation>
         </message>
         <message>
             <source>Check files or folders to select them. Right-click to set download priority.</source>
-            <translation>Onları seçmek için dosyaları veya klasörleri kontrol edin. indirme önceliklerini ayarlamak için sağ tıklayın.</translation>
+            <translation>Dosya veya klasörleri seçmek için onay kutularını işaretleyin. İndirme önceliğini ayarlamak için sağ tıklayın.</translation>
         </message>
         <message>
             <source>File priorities can be changed after adding the torrent in the Content tab.</source>
@@ -7779,7 +7779,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Server that will seed the completed torrent</source>
-            <translation>Tamamlanmış torrent'i toplayacak sunucu</translation>
+            <translation>Oluşturulan torrenti paylaşacak sunucu</translation>
         </message>
         <message>
             <source>Existing data on seeding server:</source>

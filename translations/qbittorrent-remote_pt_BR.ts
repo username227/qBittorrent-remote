@@ -3997,7 +3997,7 @@ Use ';' pra dividir múltiplas entradas. Pode usar o wildcard '*'.</translation>
         </message>
         <message>
             <source>Server disconnected.</source>
-            <translation>Serviço desconectado.</translation>
+            <translation>Servidor desconectado.</translation>
         </message>
         <message>
             <source>Server disconnected. No further changes can be saved.</source>
@@ -7464,7 +7464,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>File priorities require one server-parsed torrent with a matching full infohash.</source>
-            <translation>As prioridades de arquivo exigem um torrent de servidor-parsed com um infohash completo.</translation>
+            <translation>As prioridades dos arquivos exigem um único torrent analisado pelo servidor, cujo infohash completo corresponda.</translation>
         </message>
         <message>
             <source>Select between 1 and 256 torrent files.</source>
@@ -7472,11 +7472,11 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Torrent metadata must be nonempty, at most 32 MiB each and 128 MiB total.</source>
-            <translation>Os metadados de torrente devem ser sem fio, com um máximo de 32 MiB cada e um total de 128 MiB.</translation>
+            <translation>Os metadados dos torrents não podem estar vazios e estão limitados a 32 MiB cada e 128 MiB no total.</translation>
         </message>
         <message>
             <source>Server disconnected.</source>
-            <translation>Serviço desconectado.</translation>
+            <translation>Servidor desconectado.</translation>
         </message>
         <message>
             <source>Tags</source>
@@ -7491,7 +7491,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>The server did not supply a usable %1 rate limit.</source>
-            <translation>O servidor não forneceu um limite de taxa usável %1.</translation>
+            <translation>O servidor não forneceu um limite de velocidade válido para %1.</translation>
         </message>
         <message>
             <source>Unavailable</source>
@@ -7653,7 +7653,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Could not retrieve the remote torrent's files: %1</source>
-            <translation>Não poderia recuperar os arquivos do torrent remoto: %1</translation>
+            <translation>Não foi possível obter os arquivos do torrent remoto: %1</translation>
         </message>
         <message>
             <source>Index</source>
@@ -7696,11 +7696,11 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>File priorities can be changed after adding the torrent in the Content tab. Pre-add changes are not supported for this source.</source>
-            <translation>As prioridades de arquivo podem ser alteradas após adicionar o torrent na guia Conteúdo. alterações pré-add não são suportadas para esta fonte.</translation>
+            <translation>As prioridades dos arquivos podem ser alteradas na aba Conteúdo após adicionar o torrent. Esta fonte não permite alterações antes da adição.</translation>
         </message>
         <message>
             <source>Check files or folders to select them. Right-click to set download priority.</source>
-            <translation>Verifique os arquivos ou pastas para selecioná-los. clique direito para definir a prioridade de download.</translation>
+            <translation>Marque as caixas de seleção dos arquivos ou pastas. Clique com o botão direito para definir a prioridade de download.</translation>
         </message>
         <message>
             <source>File priorities can be changed after adding the torrent in the Content tab.</source>
@@ -7783,7 +7783,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Server that will seed the completed torrent</source>
-            <translation>Servidor que semeará o torrent concluído</translation>
+            <translation>Servidor que fará o seeding do torrent após sua criação</translation>
         </message>
         <message>
             <source>Existing data on seeding server:</source>

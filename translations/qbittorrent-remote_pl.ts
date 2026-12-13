@@ -7444,7 +7444,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>This server cannot preserve tracker tier groups during replacement.</source>
-            <translation>Ten serwer nie może przechowywać grup poziomu śledzącego podczas zastąpienia.</translation>
+            <translation>Ten serwer nie może zachować grup poziomów trackerów podczas ich zastępowania.</translation>
         </message>
         <message>
             <source>Restore original torrent trackers</source>
@@ -7468,7 +7468,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>File priorities require one server-parsed torrent with a matching full infohash.</source>
-            <translation>Priorytety plików wymagają jednego serwer-parsed torrent z dopasowanym pełnym infohash.</translation>
+            <translation>Ustawienie priorytetów plików wymaga jednego torrenta przeanalizowanego przez serwer, którego pełny infohash jest zgodny.</translation>
         </message>
         <message>
             <source>Select between 1 and 256 torrent files.</source>
@@ -7476,7 +7476,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Torrent metadata must be nonempty, at most 32 MiB each and 128 MiB total.</source>
-            <translation>Metadane torrentowe muszą być niepowtarzalne, maksymalnie 32 MiB każda i łącznie 128 MiB.</translation>
+            <translation>Metadane torrentów nie mogą być puste; limit wynosi 32 MiB na każdy torrent i 128 MiB łącznie.</translation>
         </message>
         <message>
             <source>Server disconnected.</source>
@@ -7495,7 +7495,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>The server did not supply a usable %1 rate limit.</source>
-            <translation>Serwer nie dostarczył użytecznego limitu stawki %1.</translation>
+            <translation>Serwer nie udostępnił prawidłowego limitu prędkości dla %1.</translation>
         </message>
         <message>
             <source>Unavailable</source>
@@ -7511,7 +7511,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Cannot change remote speed limits</source>
-            <translation>Nie można zmieniać limitu prędkości na odległość</translation>
+            <translation>Nie można zmienić limitów prędkości serwera</translation>
         </message>
         <message>
             <source>The selected server is no longer connected.</source>
@@ -7657,7 +7657,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Could not retrieve the remote torrent's files: %1</source>
-            <translation>Nie można odzyskać plików z daleka torrent: %1</translation>
+            <translation>Nie udało się pobrać plików zdalnego torrenta: %1</translation>
         </message>
         <message>
             <source>Index</source>
@@ -7700,11 +7700,11 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>File priorities can be changed after adding the torrent in the Content tab. Pre-add changes are not supported for this source.</source>
-            <translation>Priorytety plików mogą zostać zmienione po dodaniu torrent w zakładce Zawartość. zmiany wstępnie dodane nie są obsługiwane dla tego źródła.</translation>
+            <translation>Priorytety plików można zmienić na karcie Zawartość po dodaniu torrenta. To źródło nie obsługuje zmian przed dodaniem.</translation>
         </message>
         <message>
             <source>Check files or folders to select them. Right-click to set download priority.</source>
-            <translation>Sprawdź pliki lub foldery, aby je wybrać. kliknij prawym przyciskiem, aby ustawić priorytet pobierania.</translation>
+            <translation>Zaznacz pola wyboru plików lub folderów. Kliknij prawym przyciskiem myszy, aby ustawić priorytet pobierania.</translation>
         </message>
         <message>
             <source>File priorities can be changed after adding the torrent in the Content tab.</source>
@@ -7787,7 +7787,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Server that will seed the completed torrent</source>
-            <translation>Serwer, który będzie sadzić zakończony torrent</translation>
+            <translation>Serwer, który będzie seedował utworzony torrent</translation>
         </message>
         <message>
             <source>Existing data on seeding server:</source>

@@ -3993,7 +3993,7 @@ DNSリバインディング攻撃を防ぐために、Web UIサーバーが使�
         </message>
         <message>
             <source>Server disconnected.</source>
-            <translation>サーバーが切り離された。</translation>
+            <translation>サーバーとの接続が切断されました。</translation>
         </message>
         <message>
             <source>Server disconnected. No further changes can be saved.</source>
@@ -7440,7 +7440,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>This server cannot preserve tracker tier groups during replacement.</source>
-            <translation>このサーバーは、トラッカーレベルグループを置き換える間に保存することはできません。</translation>
+            <translation>このサーバーでは、トラッカーの置き換え時にティアごとのグループを維持できません。</translation>
         </message>
         <message>
             <source>Restore original torrent trackers</source>
@@ -7464,7 +7464,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>File priorities require one server-parsed torrent with a matching full infohash.</source>
-            <translation>ファイルの優先順位には、完全なインフォハッシュと一つのサーバーパーストレントが必要です。</translation>
+            <translation>ファイルの優先度を設定するには、サーバーで解析されたトレントが1つあり、その完全な infohash が一致している必要があります。</translation>
         </message>
         <message>
             <source>Select between 1 and 256 torrent files.</source>
@@ -7472,11 +7472,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Torrent metadata must be nonempty, at most 32 MiB each and 128 MiB total.</source>
-            <translation>トレントのメタデータは無効でなければならず、最大32MBと128MBの合計でなければならない。</translation>
+            <translation>トレントのメタデータは空であってはならず、1件あたり最大32 MiB、合計最大128 MiBです。</translation>
         </message>
         <message>
             <source>Server disconnected.</source>
-            <translation>サーバーが切り離された。</translation>
+            <translation>サーバーとの接続が切断されました。</translation>
         </message>
     </context>
     <context>
@@ -7487,7 +7487,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>The server did not supply a usable %1 rate limit.</source>
-            <translation>サーバーは使用可能な %1 レート 制限を提供していませんでした。</translation>
+            <translation>サーバーから有効な %1 速度制限を取得できませんでした。</translation>
         </message>
         <message>
             <source>Unavailable</source>
@@ -7649,7 +7649,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Could not retrieve the remote torrent's files: %1</source>
-            <translation>遠隔トレントのファイルを取り戻すことはできません: %1</translation>
+            <translation>リモートトレントのファイルを取得できませんでした: %1</translation>
         </message>
         <message>
             <source>Index</source>
@@ -7692,11 +7692,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>File priorities can be changed after adding the torrent in the Content tab. Pre-add changes are not supported for this source.</source>
-            <translation>ファイルの優先順位は、コンテンツ タブにトーレントを追加した後に変更することができます 事前に追加された変更は、このソースではサポートされません。</translation>
+            <translation>トレントを追加した後に、コンテンツタブでファイルの優先度を変更できます。このソースでは追加前の変更はサポートされていません。</translation>
         </message>
         <message>
             <source>Check files or folders to select them. Right-click to set download priority.</source>
-            <translation>ファイルやフォルダーをチェックしてそれらを選択します. ダウンロードの優先順位を設定するために右クリックします。</translation>
+            <translation>チェックボックスでファイルやフォルダーを選択します。右クリックしてダウンロードの優先度を設定します。</translation>
         </message>
         <message>
             <source>File priorities can be changed after adding the torrent in the Content tab.</source>
@@ -7819,7 +7819,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Server that will seed the completed torrent</source>
-            <translation>完成したトレントを種植するサーバー</translation>
+            <translation>作成が完了したトレントをシードするサーバー</translation>
         </message>
         <message>
             <source>Existing data on seeding server:</source>

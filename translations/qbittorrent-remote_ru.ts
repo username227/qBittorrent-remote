@@ -7444,7 +7444,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>This server cannot preserve tracker tier groups during replacement.</source>
-            <translation>Этот сервер не может сохранять группы уровня отслеживания во время замены.</translation>
+            <translation>Этот сервер не может сохранить группировку трекеров по уровням при их замене.</translation>
         </message>
         <message>
             <source>Restore original torrent trackers</source>
@@ -7468,7 +7468,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>File priorities require one server-parsed torrent with a matching full infohash.</source>
-            <translation>Приоритеты файлов требуют одного сервер-парседа торрента с соответствующим полным инфохашем.</translation>
+            <translation>Для задания приоритетов файлов требуется один торрент, разобранный сервером, с совпадающим полным infohash.</translation>
         </message>
         <message>
             <source>Select between 1 and 256 torrent files.</source>
@@ -7476,7 +7476,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Torrent metadata must be nonempty, at most 32 MiB each and 128 MiB total.</source>
-            <translation>Метаданные торрента должны быть неполными, не более 32 МБ каждый и 128 МБ в общей сложности.</translation>
+            <translation>Метаданные торрентов не должны быть пустыми; не более 32 МиБ на каждый торрент и 128 МиБ суммарно.</translation>
         </message>
         <message>
             <source>Server disconnected.</source>
@@ -7495,7 +7495,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>The server did not supply a usable %1 rate limit.</source>
-            <translation>Сервер не обеспечивал доступный %1 лимит ставки.</translation>
+            <translation>Сервер не предоставил допустимое ограничение скорости для %1.</translation>
         </message>
         <message>
             <source>Unavailable</source>
@@ -7511,7 +7511,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Cannot change remote speed limits</source>
-            <translation>Нельзя менять дистанционные ограничения скорости</translation>
+            <translation>Не удалось изменить ограничения скорости на сервере</translation>
         </message>
         <message>
             <source>The selected server is no longer connected.</source>
@@ -7657,7 +7657,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Could not retrieve the remote torrent's files: %1</source>
-            <translation>Не смог бы восстановить файлы удаленного торрента: %1</translation>
+            <translation>Не удалось получить файлы удалённого торрента: %1</translation>
         </message>
         <message>
             <source>Index</source>
@@ -7700,11 +7700,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>File priorities can be changed after adding the torrent in the Content tab. Pre-add changes are not supported for this source.</source>
-            <translation>Приоритеты файла могут быть изменены после добавления торрента в раздел Контент. Изменения, предварительно добавленные, не поддерживаются для этого источника.</translation>
+            <translation>Приоритеты файлов можно изменить на вкладке «Содержимое» после добавления торрента. Для этого источника изменения до добавления не поддерживаются.</translation>
         </message>
         <message>
             <source>Check files or folders to select them. Right-click to set download priority.</source>
-            <translation>Проверьте файлы или папки, чтобы выбрать их. правой кнопкой, чтобы установить приоритет загрузки.</translation>
+            <translation>Отметьте файлы или папки флажками. Щёлкните правой кнопкой мыши, чтобы задать приоритет загрузки.</translation>
         </message>
         <message>
             <source>File priorities can be changed after adding the torrent in the Content tab.</source>
@@ -7787,7 +7787,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Server that will seed the completed torrent</source>
-            <translation>Сервер, который будет посеять завершенный торрент</translation>
+            <translation>Сервер, который будет раздавать созданный торрент</translation>
         </message>
         <message>
             <source>Existing data on seeding server:</source>

@@ -3997,7 +3997,7 @@ Trennen Sie mehrere Einträge mit ';'. Der Platzhalter '*' ist zulässig.</trans
         </message>
         <message>
             <source>Server disconnected.</source>
-            <translation>Server ist abgeschlossen.</translation>
+            <translation>Verbindung zum Server getrennt.</translation>
         </message>
         <message>
             <source>Server disconnected. No further changes can be saved.</source>
@@ -7440,7 +7440,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>This server cannot preserve tracker tier groups during replacement.</source>
-            <translation>Dieser Server kann während des Ersatzes keine Tracker-Tier-Gruppen bewahren.</translation>
+            <translation>Dieser Server kann beim Ersetzen der Tracker deren Gruppierung nach Tiers nicht beibehalten.</translation>
         </message>
         <message>
             <source>Restore original torrent trackers</source>
@@ -7464,7 +7464,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>File priorities require one server-parsed torrent with a matching full infohash.</source>
-            <translation>Die Dateiprioritäten erfordern einen server-parsed torrent mit einem matching vollständigen infohash.</translation>
+            <translation>Dateiprioritäten erfordern genau einen vom Server eingelesenen Torrent mit übereinstimmendem vollständigem Infohash.</translation>
         </message>
         <message>
             <source>Select between 1 and 256 torrent files.</source>
@@ -7472,11 +7472,11 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Torrent metadata must be nonempty, at most 32 MiB each and 128 MiB total.</source>
-            <translation>Die Torrent-Metadaten müssen nicht enthalten sein, bei maximal 32 MiB jeweils und insgesamt 128 MiB.</translation>
+            <translation>Torrent-Metadaten dürfen nicht leer sein und dürfen je Datei höchstens 32 MiB und insgesamt 128 MiB umfassen.</translation>
         </message>
         <message>
             <source>Server disconnected.</source>
-            <translation>Server ist abgeschlossen.</translation>
+            <translation>Verbindung zum Server getrennt.</translation>
         </message>
         <message>
             <source>Tags</source>
@@ -7491,7 +7491,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>The server did not supply a usable %1 rate limit.</source>
-            <translation>Der Server liefert keine benutzerdefinierte %1-Rate Limit.</translation>
+            <translation>Der Server hat kein verwendbares Geschwindigkeitslimit für %1 geliefert.</translation>
         </message>
         <message>
             <source>Unavailable</source>
@@ -7507,7 +7507,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Cannot change remote speed limits</source>
-            <translation>Veränderung von Ferngeschwindigkeitsgrenzen</translation>
+            <translation>Geschwindigkeitslimits des Servers können nicht geändert werden</translation>
         </message>
         <message>
             <source>The selected server is no longer connected.</source>
@@ -7653,7 +7653,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Could not retrieve the remote torrent's files: %1</source>
-            <translation>Kann nicht die fern Torrent-Dateien wiederholen: %1</translation>
+            <translation>Dateien des entfernten Torrents konnten nicht abgerufen werden: %1</translation>
         </message>
         <message>
             <source>Index</source>
@@ -7696,11 +7696,11 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>File priorities can be changed after adding the torrent in the Content tab. Pre-add changes are not supported for this source.</source>
-            <translation>Die Datei Prioritäten können nach dem Hinzufügen des Torrents in der Tab Inhalte geändert werden.</translation>
+            <translation>Die Dateiprioritäten können nach dem Hinzufügen des Torrents im Tab Inhalt geändert werden. Änderungen vor dem Hinzufügen werden für diese Quelle nicht unterstützt.</translation>
         </message>
         <message>
             <source>Check files or folders to select them. Right-click to set download priority.</source>
-            <translation>Überprüfen Sie Dateien oder Ordner, um sie auszuwählen. rechte Klicken, um die Download-Priorität festzulegen.</translation>
+            <translation>Markieren Sie Dateien oder Ordner über die Kontrollkästchen. Legen Sie die Download-Priorität per Rechtsklick fest.</translation>
         </message>
         <message>
             <source>File priorities can be changed after adding the torrent in the Content tab.</source>
@@ -7783,7 +7783,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Server that will seed the completed torrent</source>
-            <translation>Server, der den abgeschlossenen Torrent sätet</translation>
+            <translation>Server, der den fertig erstellten Torrent seeden wird</translation>
         </message>
         <message>
             <source>Existing data on seeding server:</source>

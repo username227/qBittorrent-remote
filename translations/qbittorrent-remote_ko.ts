@@ -3993,7 +3993,7 @@ DNS 재결합 공격을 방어하기 위해
         </message>
         <message>
             <source>Server disconnected.</source>
-            <translation>서버가 분리되어 있습니다.</translation>
+            <translation>서버 연결이 끊겼습니다.</translation>
         </message>
         <message>
             <source>Server disconnected. No further changes can be saved.</source>
@@ -7436,7 +7436,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>This server cannot preserve tracker tier groups during replacement.</source>
-            <translation>이 서버는 교체하는 동안 트레이커 레인 그룹을 저장할 수 없습니다.</translation>
+            <translation>이 서버는 트래커를 교체할 때 티어 그룹을 유지할 수 없습니다.</translation>
         </message>
         <message>
             <source>Restore original torrent trackers</source>
@@ -7460,7 +7460,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>File priorities require one server-parsed torrent with a matching full infohash.</source>
-            <translation>파일 우선 순위는 완전한 infohash와 일치하는 하나의 서버-parsed 토렌트가 필요합니다.</translation>
+            <translation>파일 우선순위를 설정하려면 서버에서 분석한 토렌트가 하나 있어야 하며 전체 infohash가 일치해야 합니다.</translation>
         </message>
         <message>
             <source>Select between 1 and 256 torrent files.</source>
@@ -7468,11 +7468,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Torrent metadata must be nonempty, at most 32 MiB each and 128 MiB total.</source>
-            <translation>토렌트 메타 데이터는 최대 32 MiB 각 및 총 128 MiB이어야 합니다.</translation>
+            <translation>토렌트 메타데이터는 비어 있으면 안 되며, 각각 최대 32 MiB, 전체 최대 128 MiB입니다.</translation>
         </message>
         <message>
             <source>Server disconnected.</source>
-            <translation>서버가 분리되어 있습니다.</translation>
+            <translation>서버 연결이 끊겼습니다.</translation>
         </message>
         <message>
             <source>Tags</source>
@@ -7649,7 +7649,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Could not retrieve the remote torrent's files: %1</source>
-            <translation>원격 토렌트 파일을 복구 할 수 없습니다 : %1</translation>
+            <translation>원격 토렌트의 파일을 가져올 수 없습니다: %1</translation>
         </message>
         <message>
             <source>Index</source>
@@ -7692,11 +7692,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>File priorities can be changed after adding the torrent in the Content tab. Pre-add changes are not supported for this source.</source>
-            <translation>파일 우선 순위는 콘텐츠 탭에 토렌트를 추가한 후 변경될 수 있습니다.</translation>
+            <translation>토렌트를 추가한 후 콘텐츠 탭에서 파일 우선순위를 변경할 수 있습니다. 이 소스는 추가 전 변경을 지원하지 않습니다.</translation>
         </message>
         <message>
             <source>Check files or folders to select them. Right-click to set download priority.</source>
-            <translation>파일 또는 폴더를 확인하여 선택합니다.오른쪽 클릭으로 다운로드 우선 순위를 설정합니다.</translation>
+            <translation>체크박스를 선택하여 파일 또는 폴더를 선택합니다. 마우스 오른쪽 버튼을 클릭하여 다운로드 우선순위를 설정합니다.</translation>
         </message>
         <message>
             <source>File priorities can be changed after adding the torrent in the Content tab.</source>
@@ -7779,7 +7779,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Server that will seed the completed torrent</source>
-            <translation>완성된 토렌트를 뿌리는 서버</translation>
+            <translation>생성이 완료된 토렌트를 시딩할 서버</translation>
         </message>
         <message>
             <source>Existing data on seeding server:</source>
