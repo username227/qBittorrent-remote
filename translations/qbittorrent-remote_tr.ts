@@ -8269,7 +8269,7 @@ Torrentler değişmemiştir.</translation>
         <name>ServerCapabilities</name>
         <message>
             <source>Editing categories on qBittorrent %1 can reset their share limits. Use the server's native interface or upgrade the server to 5.3 or later.</source>
-            <translation>qBittorrent %1 üzerinde kategorileri düzenlemek pay sınırlarını yeniden ayarlayabilir. sunucunun yerli arayüzünü kullanın veya sunucuyu 5.3 veya daha sonra yükseltin.</translation>
+            <translation>qBittorrent %1 üzerinde kategorileri düzenlemek paylaşım sınırlarını sıfırlayabilir. Sunucunun kendi arayüzünü kullanın veya sunucuyu 5.3 ya da daha yeni bir sürüme güncelleyin.</translation>
         </message>
         <message>
             <source>This operation is not supported by qBittorrent %1.</source>
@@ -8293,7 +8293,7 @@ Torrentler değişmemiştir.</translation>
         </message>
         <message>
             <source>Older server: available features depend on its version and build. Not every release has been live-tested. Keep the server updated for security.</source>
-            <translation>Yaşlı sunucular: mevcut özellikler versiyonu ve yapıya bağlıdır. her sürüm canlı test edilmemiştir. güvenliği için sunucuyu güncelleştirin.</translation>
+            <translation>Eski sunucu: kullanılabilir özellikler sürümüne ve derlemesine bağlıdır. Her sürüm gerçek bir sunucuda test edilmemiştir. Güvenlik için sunucuyu güncel tutun.</translation>
         </message>
     </context>
     <context>
@@ -8491,7 +8491,7 @@ Torrentler değişmemiştir.</translation>
         <name>SingleInstance</name>
         <message>
             <source>Select no more than 256 torrent files or magnet links at once.</source>
-            <translation>Aynı anda 256 torrent dosyasını veya manyetik bağlantıyı seçmeyin.</translation>
+            <translation>Bir defada en fazla 256 torrent dosyası veya magnet bağlantısı seçin.</translation>
         </message>
         <message>
             <source>Invalid local file URL.</source>
@@ -8503,11 +8503,11 @@ Torrentler değişmemiştir.</translation>
         </message>
         <message>
             <source>Cannot create the application data directory.</source>
-            <translation>Uygulama veri dizinini oluşturamaz.</translation>
+            <translation>Uygulama veri dizini oluşturulamıyor.</translation>
         </message>
         <message>
             <source>Cannot resolve the application data directory.</source>
-            <translation>Başvuru veri dizinini çözemezsiniz.</translation>
+            <translation>Uygulama veri dizini belirlenemiyor.</translation>
         </message>
         <message>
             <source>The file-opening request is too large.</source>
@@ -8523,7 +8523,7 @@ Torrentler değişmemiştir.</translation>
         </message>
         <message>
             <source>The existing qBittorrent Remote instance is not responding. No second instance was opened.</source>
-            <translation>Mevcut qBittorrent Remote örneği cevap vermiyor.</translation>
+            <translation>Çalışmakta olan qBittorrent Remote örneği yanıt vermiyor. İkinci bir örnek başlatılmadı.</translation>
         </message>
         <message>
             <source>Cannot send the file-opening request.</source>
@@ -8531,7 +8531,7 @@ Torrentler değişmemiştir.</translation>
         </message>
         <message>
             <source>The existing instance did not acknowledge the file-opening request. Check its window before retrying.</source>
-            <translation>Mevcut örnek dosya açma isteğini kabul etmedi. geri çekilmeden önce penceresini kontrol edin.</translation>
+            <translation>Çalışmakta olan örnek dosya açma isteğini onaylamadı. Yeniden denemeden önce penceresini kontrol edin.</translation>
         </message>
     </context>
     <context>
@@ -9373,7 +9373,7 @@ Torrentler değişmemiştir.</translation>
         </message>
         <message>
             <source>The update request timed out.</source>
-            <translation>Güncelleştirme talepleri zamanlanmıştır.</translation>
+            <translation>Güncelleme isteği zaman aşımına uğradı.</translation>
         </message>
         <message>
             <source>The update server returned an unexpected response.</source>
@@ -9381,7 +9381,7 @@ Torrentler değişmemiştir.</translation>
         </message>
         <message>
             <source>The downloaded installer size does not match its release asset.</source>
-            <translation>İndirilmiş yükleme boyutu serbest bırakma varlığına uymuyor.</translation>
+            <translation>İndirilen kurulum programının boyutu yayımlanan dosyanın boyutuyla eşleşmiyor.</translation>
         </message>
         <message>
             <source>Check for Updates</source>
@@ -9389,7 +9389,7 @@ Torrentler değişmemiştir.</translation>
         </message>
         <message>
             <source>This build has an unrecognized version. Check the project releases manually.</source>
-            <translation>Bu yapı tanımlanmamış bir versiyona sahiptir. proje yayınlarını manuel olarak kontrol edin.</translation>
+            <translation>Bu derlemenin sürümü tanınmıyor. Projenin yayımlanan sürümlerini elle kontrol edin.</translation>
         </message>
         <message>
             <source>Checking GitHub for updates...</source>
@@ -9401,7 +9401,7 @@ Torrentler değişmemiştir.</translation>
         </message>
         <message>
             <source>No newer compatible release was found.</source>
-            <translation>Daha uyumlu bir serbest bırakma bulunamadı.</translation>
+            <translation>Daha yeni ve uyumlu bir sürüm bulunamadı.</translation>
         </message>
         <message>
             <source>Version %1 is available, but its Windows installer or SHA-256 digest is missing or invalid. No installer was downloaded.</source>
@@ -9413,7 +9413,7 @@ Torrentler değişmemiştir.</translation>
         </message>
         <message>
             <source>Version %1 is available (installed: %2). Download the Windows installer and verify its GitHub SHA-256 digest?</source>
-            <translation>%1 versiyonu mevcuttur (yüklendi: %2). Windows yükleri indirin ve GitHub SHA-256 digest doğrulayın?</translation>
+            <translation>%1 sürümü kullanılabilir (yüklü: %2). Windows kurulum programı indirilsin ve GitHub’da yayımlanan SHA-256 özeti doğrulansın mı?</translation>
         </message>
         <message>
             <source>Could not create a temporary installer file.</source>
@@ -9433,7 +9433,7 @@ Torrentler değişmemiştir.</translation>
         </message>
         <message>
             <source>The installer matches the published SHA-256 digest. Close qBittorrent Remote and start the installer? Remote torrents will continue running. Windows may display its usual publisher and elevation warnings.</source>
-            <translation>Yüklemeci yayınlanan SHA-256 digest ile eşleşir. qBittorrent Remote'yi yakalayın ve yüklemeyi başlatın? uzaktan torrentler çalışmaya devam edecek. Windows sıradan yayıncı ve yükseliş uyarılarını gösterebilir.</translation>
+            <translation>Kurulum programının SHA-256 özeti yayımlanan özetle eşleşiyor. qBittorrent Remote kapatılsın ve kurulum programı başlatılsın mı? Uzak sunucudaki torrentler çalışmaya devam edecek. Windows olağan yayımcı ve yetki yükseltme uyarılarını gösterebilir.</translation>
         </message>
         <message>
             <source>Could not protect the downloaded installer for verification.</source>
@@ -9457,7 +9457,7 @@ Torrentler değişmemiştir.</translation>
         </message>
         <message>
             <source>Windows did not start the installer (error %1).</source>
-            <translation>Windows yüklemeyi başlatmadı (%1 hatası).</translation>
+            <translation>Windows kurulum programını başlatmadı (hata %1).</translation>
         </message>
     </context>
 </TS>

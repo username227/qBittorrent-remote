@@ -8277,7 +8277,7 @@ Nie zmieniły się torrenty.</translation>
         <name>ServerCapabilities</name>
         <message>
             <source>Editing categories on qBittorrent %1 can reset their share limits. Use the server's native interface or upgrade the server to 5.3 or later.</source>
-            <translation>Redakcja kategorii na qBittorrent %1 może ponownie ustawić swoje limity udziału. Użyj oryginalnego interfejsu serwera lub uaktualnij serwer do 5.3 lub później.</translation>
+            <translation>Edytowanie kategorii w qBittorrent %1 może zresetować ich limity udostępniania. Użyj natywnego interfejsu serwera lub zaktualizuj serwer do wersji 5.3 lub nowszej.</translation>
         </message>
         <message>
             <source>This operation is not supported by qBittorrent %1.</source>
@@ -8301,7 +8301,7 @@ Nie zmieniły się torrenty.</translation>
         </message>
         <message>
             <source>Older server: available features depend on its version and build. Not every release has been live-tested. Keep the server updated for security.</source>
-            <translation>Starzy serwer: dostępne funkcje zależą od jego wersji i budowania. nie każde wydanie zostało przetestowane na żywo.</translation>
+            <translation>Starszy serwer: dostępne funkcje zależą od wersji i kompilacji. Nie wszystkie wydania przetestowano na rzeczywistym serwerze. Ze względów bezpieczeństwa aktualizuj serwer.</translation>
         </message>
     </context>
     <context>
@@ -8499,7 +8499,7 @@ Nie zmieniły się torrenty.</translation>
         <name>SingleInstance</name>
         <message>
             <source>Select no more than 256 torrent files or magnet links at once.</source>
-            <translation>Wybierz nie więcej niż 256 plików torrentowych lub linków magnetycznych na raz.</translation>
+            <translation>Wybierz maksymalnie 256 plików torrent lub linków magnet jednocześnie.</translation>
         </message>
         <message>
             <source>Invalid local file URL.</source>
@@ -8511,11 +8511,11 @@ Nie zmieniły się torrenty.</translation>
         </message>
         <message>
             <source>Cannot create the application data directory.</source>
-            <translation>Nie można utworzyć adresatu danych aplikacji.</translation>
+            <translation>Nie można utworzyć katalogu danych aplikacji.</translation>
         </message>
         <message>
             <source>Cannot resolve the application data directory.</source>
-            <translation>Nie można rozwiązać dyrektora danych aplikacji.</translation>
+            <translation>Nie można ustalić ścieżki do katalogu danych aplikacji.</translation>
         </message>
         <message>
             <source>The file-opening request is too large.</source>
@@ -8531,7 +8531,7 @@ Nie zmieniły się torrenty.</translation>
         </message>
         <message>
             <source>The existing qBittorrent Remote instance is not responding. No second instance was opened.</source>
-            <translation>Istniejąca instancja qBittorrent Remote nie reaguje. żadna druga instancja nie została otwarta.</translation>
+            <translation>Uruchomiona instancja qBittorrent Remote nie odpowiada. Nie uruchomiono drugiej instancji.</translation>
         </message>
         <message>
             <source>Cannot send the file-opening request.</source>
@@ -8539,7 +8539,7 @@ Nie zmieniły się torrenty.</translation>
         </message>
         <message>
             <source>The existing instance did not acknowledge the file-opening request. Check its window before retrying.</source>
-            <translation>Istniejąca instancja nie uznała prośby o otwarcie pliku. sprawdź jej okno przed wycofaniem.</translation>
+            <translation>Uruchomiona instancja nie potwierdziła żądania otwarcia pliku. Sprawdź jej okno przed ponowną próbą.</translation>
         </message>
     </context>
     <context>
@@ -9381,7 +9381,7 @@ Nie zmieniły się torrenty.</translation>
         </message>
         <message>
             <source>The update request timed out.</source>
-            <translation>Wniosek o aktualizację został wyczerpany.</translation>
+            <translation>Upłynął limit czasu żądania aktualizacji.</translation>
         </message>
         <message>
             <source>The update server returned an unexpected response.</source>
@@ -9389,7 +9389,7 @@ Nie zmieniły się torrenty.</translation>
         </message>
         <message>
             <source>The downloaded installer size does not match its release asset.</source>
-            <translation>Rozmiar pobranego instalera nie odpowiada jego aktywowi wydania.</translation>
+            <translation>Rozmiar pobranego instalatora nie zgadza się z rozmiarem opublikowanego pliku.</translation>
         </message>
         <message>
             <source>Check for Updates</source>
@@ -9397,7 +9397,7 @@ Nie zmieniły się torrenty.</translation>
         </message>
         <message>
             <source>This build has an unrecognized version. Check the project releases manually.</source>
-            <translation>Ten budynek ma nieznaną wersję. sprawdź publikacje projektu ręcznie.</translation>
+            <translation>Wersja tej kompilacji jest nierozpoznana. Sprawdź ręcznie wydania projektu.</translation>
         </message>
         <message>
             <source>Checking GitHub for updates...</source>
@@ -9409,7 +9409,7 @@ Nie zmieniły się torrenty.</translation>
         </message>
         <message>
             <source>No newer compatible release was found.</source>
-            <translation>Nie znaleziono nowej kompatybilnej wersji.</translation>
+            <translation>Nie znaleziono nowszej zgodnej wersji.</translation>
         </message>
         <message>
             <source>Version %1 is available, but its Windows installer or SHA-256 digest is missing or invalid. No installer was downloaded.</source>
@@ -9421,7 +9421,7 @@ Nie zmieniły się torrenty.</translation>
         </message>
         <message>
             <source>Version %1 is available (installed: %2). Download the Windows installer and verify its GitHub SHA-256 digest?</source>
-            <translation>Wersja %1 jest dostępna (instalowana: %2). Pobierz instalator systemu Windows i sprawdzić jego GitHub SHA-256 digest?</translation>
+            <translation>Dostępna jest wersja %1 (zainstalowana: %2). Pobrać instalator Windows i zweryfikować jego sumę SHA-256 opublikowaną w GitHub?</translation>
         </message>
         <message>
             <source>Could not create a temporary installer file.</source>
@@ -9441,7 +9441,7 @@ Nie zmieniły się torrenty.</translation>
         </message>
         <message>
             <source>The installer matches the published SHA-256 digest. Close qBittorrent Remote and start the installer? Remote torrents will continue running. Windows may display its usual publisher and elevation warnings.</source>
-            <translation>Instalator odpowiada publikowanemu wydaniu SHA-256. Zbliż qBittorrent Remote i uruchom instalator? Remote torrents będzie nadal działać. Windows może wyświetlić zwykły wydawca i ostrzeżenia o podniesieniu.</translation>
+            <translation>Suma SHA-256 instalatora jest zgodna z opublikowaną. Zamknąć qBittorrent Remote i uruchomić instalator? Zdalne torrenty będą nadal działać. Windows może wyświetlić standardowe ostrzeżenia o wydawcy i podniesieniu uprawnień.</translation>
         </message>
         <message>
             <source>Could not protect the downloaded installer for verification.</source>

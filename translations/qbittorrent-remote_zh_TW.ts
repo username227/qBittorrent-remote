@@ -8269,7 +8269,7 @@ No torrents were changed.</source>
         <name>ServerCapabilities</name>
         <message>
             <source>Editing categories on qBittorrent %1 can reset their share limits. Use the server's native interface or upgrade the server to 5.3 or later.</source>
-            <translation>在 qBittorrent %1 上編輯類別可以重新設定共享限制. 使用伺服器的本地介面或升級伺服器到 5.3 或更晚。</translation>
+            <translation>在 qBittorrent %1 中編輯分類可能會重設其分享限制。請使用伺服器原生介面，或將伺服器升級至 5.3 或更新版本。</translation>
         </message>
         <message>
             <source>This operation is not supported by qBittorrent %1.</source>
@@ -8293,7 +8293,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Older server: available features depend on its version and build. Not every release has been live-tested. Keep the server updated for security.</source>
-            <translation>老式伺服器:可用的功能取決於其版本和構建. 不是每個版本都被直播測試。</translation>
+            <translation>舊版伺服器：可用功能取決於版本與建置方式。並非每個版本都經過實際伺服器測試。為確保安全，請保持伺服器更新。</translation>
         </message>
     </context>
     <context>
@@ -8491,11 +8491,11 @@ No torrents were changed.</source>
         <name>SingleInstance</name>
         <message>
             <source>Select no more than 256 torrent files or magnet links at once.</source>
-            <translation>選擇不超過 256 個 torrent 檔案或磁性連結。</translation>
+            <translation>每次最多選取 256 個 torrent 檔案或磁力連結。</translation>
         </message>
         <message>
             <source>Invalid local file URL.</source>
-            <translation>不有效的本地檔案URL。</translation>
+            <translation>本機檔案 URL 無效。</translation>
         </message>
         <message>
             <source>Only local .torrent files and magnet links can be opened.</source>
@@ -8507,7 +8507,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Cannot resolve the application data directory.</source>
-            <translation>無法解決申請資料目錄。</translation>
+            <translation>無法確定應用程式資料目錄。</translation>
         </message>
         <message>
             <source>The file-opening request is too large.</source>
@@ -8523,7 +8523,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>The existing qBittorrent Remote instance is not responding. No second instance was opened.</source>
-            <translation>現有 qBittorrent Remote 例子不響應. 沒有第二例子被開啟。</translation>
+            <translation>已執行的 qBittorrent Remote 執行個體沒有回應。未啟動第二個執行個體。</translation>
         </message>
         <message>
             <source>Cannot send the file-opening request.</source>
@@ -8531,7 +8531,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>The existing instance did not acknowledge the file-opening request. Check its window before retrying.</source>
-            <translation>現有例子未承認檔案開啟請求,在退出之前檢查其視窗。</translation>
+            <translation>已執行的執行個體未確認收到檔案開啟請求。請先檢查其視窗，再重試。</translation>
         </message>
     </context>
     <context>
@@ -9369,11 +9369,11 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Download exceeded its allowed size or could not be written.</source>
-            <translation>下載超過了允許的尺寸,或者無法寫下。</translation>
+            <translation>下載內容超過允許的大小，或無法寫入檔案。</translation>
         </message>
         <message>
             <source>The update request timed out.</source>
-            <translation>更新請求已提交。</translation>
+            <translation>更新請求逾時。</translation>
         </message>
         <message>
             <source>The update server returned an unexpected response.</source>
@@ -9381,7 +9381,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>The downloaded installer size does not match its release asset.</source>
-            <translation>下載的安裝器大小不符合其釋出資產。</translation>
+            <translation>下載的安裝程式大小與發佈檔案的大小不符。</translation>
         </message>
         <message>
             <source>Check for Updates</source>
@@ -9389,7 +9389,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>This build has an unrecognized version. Check the project releases manually.</source>
-            <translation>此構建具有未識別的版本. 手動檢視專案釋出。</translation>
+            <translation>無法辨識此建置版本。請手動查看專案發佈的版本。</translation>
         </message>
         <message>
             <source>Checking GitHub for updates...</source>
@@ -9401,7 +9401,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>No newer compatible release was found.</source>
-            <translation>沒有找到更新的相容的釋放。</translation>
+            <translation>未找到較新的相容版本。</translation>
         </message>
         <message>
             <source>Version %1 is available, but its Windows installer or SHA-256 digest is missing or invalid. No installer was downloaded.</source>
@@ -9413,7 +9413,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Version %1 is available (installed: %2). Download the Windows installer and verify its GitHub SHA-256 digest?</source>
-            <translation>版本 %1 可用(安裝: %2)。下載 Windows 安裝器並驗證其 GitHub SHA-256 消化?</translation>
+            <translation>版本 %1 可用（已安裝：%2）。是否下載 Windows 安裝程式並驗證 GitHub 上公布的 SHA-256 雜湊值？</translation>
         </message>
         <message>
             <source>Could not create a temporary installer file.</source>
@@ -9421,7 +9421,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Downloading and verifying the Windows installer...</source>
-            <translation>下載和驗證Windows安裝器...</translation>
+            <translation>正在下載並驗證 Windows 安裝程式...</translation>
         </message>
         <message>
             <source>Installer verification failed. Nothing will be executed.</source>
@@ -9433,7 +9433,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>The installer matches the published SHA-256 digest. Close qBittorrent Remote and start the installer? Remote torrents will continue running. Windows may display its usual publisher and elevation warnings.</source>
-            <translation>安裝器符合釋出的 SHA-256 消化器. 接近 qBittorrent Remote 並啟動安裝器? 遠端旋轉器將繼續執行。</translation>
+            <translation>安裝程式的 SHA-256 雜湊值與公布的雜湊值相符。是否關閉 qBittorrent Remote 並啟動安裝程式？遠端 torrent 工作將繼續執行。Windows 可能顯示一般的發行者及權限提升警告。</translation>
         </message>
         <message>
             <source>Could not protect the downloaded installer for verification.</source>
@@ -9445,7 +9445,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>The installer could not be started.</source>
-            <translation>安裝器無法啟動。</translation>
+            <translation>無法啟動安裝程式。</translation>
         </message>
         <message>
             <source>The existing installation could not be verified. Download the installer manually.</source>
@@ -9453,7 +9453,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>The existing installation path is invalid.</source>
-            <translation>現有安裝路線是無效的。</translation>
+            <translation>現有安裝路徑無效。</translation>
         </message>
         <message>
             <source>Windows did not start the installer (error %1).</source>

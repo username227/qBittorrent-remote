@@ -8269,7 +8269,7 @@ No torrents were changed.</source>
         <name>ServerCapabilities</name>
         <message>
             <source>Editing categories on qBittorrent %1 can reset their share limits. Use the server's native interface or upgrade the server to 5.3 or later.</source>
-            <translation>qBittorrent %1 でカテゴリを編集するには、共有制限を再設定することができます. サーバーの先住民インターフェイスを使用するか、サーバーを 5.3 またはそれ以降にアップグレードします。</translation>
+            <translation>qBittorrent %1 でカテゴリを編集すると、共有制限がリセットされる場合があります。サーバー標準のインターフェイスを使用するか、サーバーを 5.3 以降に更新してください。</translation>
         </message>
         <message>
             <source>This operation is not supported by qBittorrent %1.</source>
@@ -8293,7 +8293,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Older server: available features depend on its version and build. Not every release has been live-tested. Keep the server updated for security.</source>
-            <translation>古いサーバー:利用可能な機能はそのバージョンと構築に依存します. すべてのリリースはライブテストされていません. セキュリティのためにサーバーを更新します。</translation>
+            <translation>古いサーバーです。利用できる機能はバージョンとビルドによって異なります。すべてのリリースを実際のサーバーでテストしたわけではありません。セキュリティのためサーバーを最新の状態に保ってください。</translation>
         </message>
     </context>
     <context>
@@ -8491,11 +8491,11 @@ No torrents were changed.</source>
         <name>SingleInstance</name>
         <message>
             <source>Select no more than 256 torrent files or magnet links at once.</source>
-            <translation>256 以上のトレントファイルまたは磁気リンクを同時に選択しないでください。</translation>
+            <translation>一度に選択できる torrent ファイルまたはマグネットリンクは最大 256 個です。</translation>
         </message>
         <message>
             <source>Invalid local file URL.</source>
-            <translation>地元のファイル URL が有効です。</translation>
+            <translation>ローカルファイルの URL が無効です。</translation>
         </message>
         <message>
             <source>Only local .torrent files and magnet links can be opened.</source>
@@ -8507,7 +8507,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Cannot resolve the application data directory.</source>
-            <translation>アプリケーションデータディレクトリを解決することはできません。</translation>
+            <translation>アプリケーションデータのディレクトリを特定できません。</translation>
         </message>
         <message>
             <source>The file-opening request is too large.</source>
@@ -8523,7 +8523,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>The existing qBittorrent Remote instance is not responding. No second instance was opened.</source>
-            <translation>既存の qBittorrent Remote インスタンスは応答しません. 2 インスタンスは開かれていません。</translation>
+            <translation>起動済みの qBittorrent Remote インスタンスが応答していません。2 つ目のインスタンスは起動していません。</translation>
         </message>
         <message>
             <source>Cannot send the file-opening request.</source>
@@ -8531,7 +8531,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>The existing instance did not acknowledge the file-opening request. Check its window before retrying.</source>
-            <translation>既存の例は、ファイル開設の要請を認めていません. リリース前にそのウィンドウをチェックします。</translation>
+            <translation>起動済みのインスタンスからファイルを開く要求への確認応答がありませんでした。再試行する前にそのウィンドウを確認してください。</translation>
         </message>
     </context>
     <context>
@@ -9369,11 +9369,11 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Download exceeded its allowed size or could not be written.</source>
-            <translation>ダウンロードは許可されたサイズを超え、または書くことはできませんでした。</translation>
+            <translation>ダウンロードが許容サイズを超えたか、ファイルに書き込めませんでした。</translation>
         </message>
         <message>
             <source>The update request timed out.</source>
-            <translation>更新の要請が終了しました。</translation>
+            <translation>更新要求がタイムアウトしました。</translation>
         </message>
         <message>
             <source>The update server returned an unexpected response.</source>
@@ -9381,7 +9381,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>The downloaded installer size does not match its release asset.</source>
-            <translation>ダウンロードされたインストラクターサイズはリリース資産と一致しません。</translation>
+            <translation>ダウンロードしたインストーラーのサイズが公開ファイルのサイズと一致しません。</translation>
         </message>
         <message>
             <source>Check for Updates</source>
@@ -9389,7 +9389,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>This build has an unrecognized version. Check the project releases manually.</source>
-            <translation>この構造には未確認のバージョンがあります. プロジェクトのリリースを手動でチェックします。</translation>
+            <translation>このビルドのバージョンを認識できません。プロジェクトのリリースを手動で確認してください。</translation>
         </message>
         <message>
             <source>Checking GitHub for updates...</source>
@@ -9401,7 +9401,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>No newer compatible release was found.</source>
-            <translation>互換性のあるリリースは見つかりませんでした。</translation>
+            <translation>より新しい互換リリースは見つかりませんでした。</translation>
         </message>
         <message>
             <source>Version %1 is available, but its Windows installer or SHA-256 digest is missing or invalid. No installer was downloaded.</source>
@@ -9413,7 +9413,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Version %1 is available (installed: %2). Download the Windows installer and verify its GitHub SHA-256 digest?</source>
-            <translation>バージョン %1 は利用可能です(インストール: %2)。Windows インストールをダウンロードして、その GitHub SHA-256 消化を確認しますか?</translation>
+            <translation>バージョン %1 が利用できます（インストール済み: %2）。Windows インストーラーをダウンロードし、GitHub で公開された SHA-256 ハッシュ値を検証しますか？</translation>
         </message>
         <message>
             <source>Could not create a temporary installer file.</source>
@@ -9421,7 +9421,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Downloading and verifying the Windows installer...</source>
-            <translation>Windows インストラクターのダウンロードと検証...</translation>
+            <translation>Windows インストーラーをダウンロードして検証しています...</translation>
         </message>
         <message>
             <source>Installer verification failed. Nothing will be executed.</source>
@@ -9433,7 +9433,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>The installer matches the published SHA-256 digest. Close qBittorrent Remote and start the installer? Remote torrents will continue running. Windows may display its usual publisher and elevation warnings.</source>
-            <translation>インストラクターは SHA-256 に合致します. qBittorrent Remote を閉じてインストラクターを起動しますか? リモート トーレントは継続します. Windows は通常の編集者とエレベーション 警告を表示することができます。</translation>
+            <translation>インストーラーの SHA-256 ハッシュ値が公開された値と一致しました。qBittorrent Remote を終了してインストーラーを起動しますか？ リモートサーバー上のトレントは動作を続けます。Windows が通常の発行元や権限昇格に関する警告を表示する場合があります。</translation>
         </message>
         <message>
             <source>Could not protect the downloaded installer for verification.</source>
@@ -9445,7 +9445,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>The installer could not be started.</source>
-            <translation>インストラクターは起動できませんでした。</translation>
+            <translation>インストーラーを起動できませんでした。</translation>
         </message>
         <message>
             <source>The existing installation could not be verified. Download the installer manually.</source>
@@ -9453,7 +9453,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>The existing installation path is invalid.</source>
-            <translation>既存のインストールルートは無効です。</translation>
+            <translation>既存のインストールパスが無効です。</translation>
         </message>
         <message>
             <source>Windows did not start the installer (error %1).</source>

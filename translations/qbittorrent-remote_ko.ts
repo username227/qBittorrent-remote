@@ -8269,7 +8269,7 @@ No torrents were changed.</source>
         <name>ServerCapabilities</name>
         <message>
             <source>Editing categories on qBittorrent %1 can reset their share limits. Use the server's native interface or upgrade the server to 5.3 or later.</source>
-            <translation>qBittorrent %1에서 카테고리를 편집하면 공유 한도를 다시 설정할 수 있습니다. 서버의 원주민 인터페이스를 사용하거나 서버를 5.3 또는 이후로 업그레이드하십시오.</translation>
+            <translation>qBittorrent %1에서 범주를 편집하면 공유 제한이 초기화될 수 있습니다. 서버 자체 인터페이스를 사용하거나 서버를 5.3 이상으로 업데이트하세요.</translation>
         </message>
         <message>
             <source>This operation is not supported by qBittorrent %1.</source>
@@ -8293,7 +8293,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Older server: available features depend on its version and build. Not every release has been live-tested. Keep the server updated for security.</source>
-            <translation>오래된 서버: 사용 가능한 기능은 버전과 구축에 따라 달라집니다.모든 릴리스가 라이브 테스트되지 않았습니다.안전을 위해 서버를 업데이트하십시오.</translation>
+            <translation>이전 버전의 서버입니다. 사용 가능한 기능은 버전과 빌드에 따라 다릅니다. 모든 릴리스를 실제 서버에서 테스트한 것은 아닙니다. 보안을 위해 서버를 최신 상태로 유지하세요.</translation>
         </message>
     </context>
     <context>
@@ -8491,11 +8491,11 @@ No torrents were changed.</source>
         <name>SingleInstance</name>
         <message>
             <source>Select no more than 256 torrent files or magnet links at once.</source>
-            <translation>한 번에 256 개 이상의 토렌트 파일 또는 마그네틱 링크를 선택하지 마십시오.</translation>
+            <translation>한 번에 토렌트 파일 또는 마그넷 링크를 최대 256개까지 선택하세요.</translation>
         </message>
         <message>
             <source>Invalid local file URL.</source>
-            <translation>유효한 지역 파일 URL.</translation>
+            <translation>잘못된 로컬 파일 URL입니다.</translation>
         </message>
         <message>
             <source>Only local .torrent files and magnet links can be opened.</source>
@@ -8507,7 +8507,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Cannot resolve the application data directory.</source>
-            <translation>응용 프로그램 데이터 디렉토리를 해결할 수 없습니다.</translation>
+            <translation>애플리케이션 데이터 디렉터리를 확인할 수 없습니다.</translation>
         </message>
         <message>
             <source>The file-opening request is too large.</source>
@@ -8523,7 +8523,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>The existing qBittorrent Remote instance is not responding. No second instance was opened.</source>
-            <translation>기존 qBittorrent Remote 사례는 응답하지 않습니다.두 번째 사례는 열리지 않았습니다.</translation>
+            <translation>이미 실행 중인 qBittorrent Remote 인스턴스가 응답하지 않습니다. 두 번째 인스턴스는 실행되지 않았습니다.</translation>
         </message>
         <message>
             <source>Cannot send the file-opening request.</source>
@@ -8531,7 +8531,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>The existing instance did not acknowledge the file-opening request. Check its window before retrying.</source>
-            <translation>기존 사례는 파일 열기 요청을 인정하지 않았습니다. 회복하기 전에 창을 확인합니다.</translation>
+            <translation>실행 중인 인스턴스가 파일 열기 요청 수신을 확인하지 않았습니다. 다시 시도하기 전에 해당 창을 확인하세요.</translation>
         </message>
     </context>
     <context>
@@ -9369,11 +9369,11 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Download exceeded its allowed size or could not be written.</source>
-            <translation>다운로드는 허용 크기를 초과하거나 글을 쓰지 않을 수 있습니다.</translation>
+            <translation>다운로드가 허용된 크기를 초과했거나 파일을 기록할 수 없었습니다.</translation>
         </message>
         <message>
             <source>The update request timed out.</source>
-            <translation>업데이트 요청이 정기화되었습니다.</translation>
+            <translation>업데이트 요청 시간이 초과되었습니다.</translation>
         </message>
         <message>
             <source>The update server returned an unexpected response.</source>
@@ -9381,7 +9381,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>The downloaded installer size does not match its release asset.</source>
-            <translation>다운로드한 설치기 크기는 출시 자산과 일치하지 않습니다.</translation>
+            <translation>다운로드한 설치 프로그램의 크기가 공개된 파일의 크기와 일치하지 않습니다.</translation>
         </message>
         <message>
             <source>Check for Updates</source>
@@ -9389,7 +9389,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>This build has an unrecognized version. Check the project releases manually.</source>
-            <translation>이 구조에는 인식되지 않은 버전이 있습니다.프로젝트 출시를 수동으로 확인합니다.</translation>
+            <translation>이 빌드의 버전을 인식할 수 없습니다. 프로젝트 릴리스를 직접 확인하세요.</translation>
         </message>
         <message>
             <source>Checking GitHub for updates...</source>
@@ -9401,7 +9401,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>No newer compatible release was found.</source>
-            <translation>새롭게 호환되는 릴리스가 발견되지 않았습니다.</translation>
+            <translation>더 최신의 호환 릴리스를 찾지 못했습니다.</translation>
         </message>
         <message>
             <source>Version %1 is available, but its Windows installer or SHA-256 digest is missing or invalid. No installer was downloaded.</source>
@@ -9413,7 +9413,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Version %1 is available (installed: %2). Download the Windows installer and verify its GitHub SHA-256 digest?</source>
-            <translation>버전 %1는 사용할 수 있습니다 (설치: %2). Windows 설치기를 다운로드하고 GitHub SHA-256 섭취를 확인합니까?</translation>
+            <translation>버전 %1을 사용할 수 있습니다(설치된 버전: %2). Windows 설치 프로그램을 다운로드하고 GitHub에 게시된 SHA-256 해시를 검증하시겠습니까?</translation>
         </message>
         <message>
             <source>Could not create a temporary installer file.</source>
@@ -9421,7 +9421,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Downloading and verifying the Windows installer...</source>
-            <translation>윈도우 설치를 다운로드하고 확인하십시오 ...</translation>
+            <translation>Windows 설치 프로그램을 다운로드하고 검증하는 중...</translation>
         </message>
         <message>
             <source>Installer verification failed. Nothing will be executed.</source>
@@ -9433,7 +9433,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>The installer matches the published SHA-256 digest. Close qBittorrent Remote and start the installer? Remote torrents will continue running. Windows may display its usual publisher and elevation warnings.</source>
-            <translation>설치자는 출판된 SHA-256 소화와 일치합니다.qBittorrent Remote를 닫고 설치기를 시작하십시오.Remote torrents는 계속 실행됩니다.Windows는 일반적인 출판사와 상승 경고를 표시할 수 있습니다.</translation>
+            <translation>설치 프로그램의 SHA-256 해시가 게시된 값과 일치합니다. qBittorrent Remote를 닫고 설치 프로그램을 시작하시겠습니까? 원격 서버의 토렌트는 계속 실행됩니다. Windows에서 일반적인 게시자 및 권한 상승 경고를 표시할 수 있습니다.</translation>
         </message>
         <message>
             <source>Could not protect the downloaded installer for verification.</source>
@@ -9445,7 +9445,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>The installer could not be started.</source>
-            <translation>설치는 시작할 수 없었다.</translation>
+            <translation>설치 프로그램을 시작할 수 없습니다.</translation>
         </message>
         <message>
             <source>The existing installation could not be verified. Download the installer manually.</source>
@@ -9453,7 +9453,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>The existing installation path is invalid.</source>
-            <translation>기존 설치 경로는 무효입니다.</translation>
+            <translation>기존 설치 경로가 잘못되었습니다.</translation>
         </message>
         <message>
             <source>Windows did not start the installer (error %1).</source>

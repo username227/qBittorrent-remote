@@ -8273,7 +8273,7 @@ Aucun torrent n’a été changé.</translation>
         <name>ServerCapabilities</name>
         <message>
             <source>Editing categories on qBittorrent %1 can reset their share limits. Use the server's native interface or upgrade the server to 5.3 or later.</source>
-            <translation>Editer les catégories sur qBittorrent %1 peut réinstaller leurs limites de participation. Utilisez l'interface native du serveur ou ajoutez le serveur à 5.3 ou plus tard.</translation>
+            <translation>Modifier les catégories dans qBittorrent %1 peut réinitialiser leurs limites de partage. Utilisez l’interface native du serveur ou mettez-le à jour vers la version 5.3 ou ultérieure.</translation>
         </message>
         <message>
             <source>This operation is not supported by qBittorrent %1.</source>
@@ -8297,7 +8297,7 @@ Aucun torrent n’a été changé.</translation>
         </message>
         <message>
             <source>Older server: available features depend on its version and build. Not every release has been live-tested. Keep the server updated for security.</source>
-            <translation>Plus ancien serveur: les fonctionnalités disponibles dépendent de sa version et de la construction. pas chaque édition a été testée en direct.</translation>
+            <translation>Serveur ancien : les fonctionnalités disponibles dépendent de sa version et de sa compilation. Toutes les versions n’ont pas été testées sur un serveur réel. Maintenez le serveur à jour pour votre sécurité.</translation>
         </message>
     </context>
     <context>
@@ -8507,11 +8507,11 @@ Aucun torrent n’a été changé.</translation>
         </message>
         <message>
             <source>Cannot create the application data directory.</source>
-            <translation>Il n’est pas possible de créer le fichier de données d’application.</translation>
+            <translation>Impossible de créer le répertoire de données de l’application.</translation>
         </message>
         <message>
             <source>Cannot resolve the application data directory.</source>
-            <translation>Il n’est pas possible de résoudre le fichier de données d’application.</translation>
+            <translation>Impossible de déterminer le répertoire de données de l’application.</translation>
         </message>
         <message>
             <source>The file-opening request is too large.</source>
@@ -8527,7 +8527,7 @@ Aucun torrent n’a été changé.</translation>
         </message>
         <message>
             <source>The existing qBittorrent Remote instance is not responding. No second instance was opened.</source>
-            <translation>L'exemple qBittorrent Remote existant ne répond pas. aucun second n'a été ouvert.</translation>
+            <translation>L’instance de qBittorrent Remote déjà ouverte ne répond pas. Aucune seconde instance n’a été lancée.</translation>
         </message>
         <message>
             <source>Cannot send the file-opening request.</source>
@@ -8535,7 +8535,7 @@ Aucun torrent n’a été changé.</translation>
         </message>
         <message>
             <source>The existing instance did not acknowledge the file-opening request. Check its window before retrying.</source>
-            <translation>L'instance existante n'a pas reconnu la demande d'ouverture du fichier. Vérifier sa fenêtre avant de retraire.</translation>
+            <translation>L’instance déjà ouverte n’a pas confirmé la demande d’ouverture du fichier. Vérifiez sa fenêtre avant de réessayer.</translation>
         </message>
     </context>
     <context>
@@ -9377,7 +9377,7 @@ Aucun torrent n’a été changé.</translation>
         </message>
         <message>
             <source>The update request timed out.</source>
-            <translation>La demande d’actualisation est terminée.</translation>
+            <translation>La demande de mise à jour a dépassé le délai d’attente.</translation>
         </message>
         <message>
             <source>The update server returned an unexpected response.</source>
@@ -9385,7 +9385,7 @@ Aucun torrent n’a été changé.</translation>
         </message>
         <message>
             <source>The downloaded installer size does not match its release asset.</source>
-            <translation>La taille de l'installateur téléchargé ne correspond pas à son actif de sortie.</translation>
+            <translation>La taille du programme d’installation téléchargé ne correspond pas à celle du fichier publié.</translation>
         </message>
         <message>
             <source>Check for Updates</source>
@@ -9393,7 +9393,7 @@ Aucun torrent n’a été changé.</translation>
         </message>
         <message>
             <source>This build has an unrecognized version. Check the project releases manually.</source>
-            <translation>Cette structure a une version non reconnue. vérifier les sorties du projet manuellement.</translation>
+            <translation>La version de cette compilation n’est pas reconnue. Consultez manuellement les versions publiées du projet.</translation>
         </message>
         <message>
             <source>Checking GitHub for updates...</source>
@@ -9417,7 +9417,7 @@ Aucun torrent n’a été changé.</translation>
         </message>
         <message>
             <source>Version %1 is available (installed: %2). Download the Windows installer and verify its GitHub SHA-256 digest?</source>
-            <translation>Version %1 est disponible (installé: %2). télécharger l'installateur Windows et vérifier son digest GitHub SHA-256?</translation>
+            <translation>La version %1 est disponible (installée : %2). Télécharger le programme d’installation Windows et vérifier son empreinte SHA-256 publiée sur GitHub ?</translation>
         </message>
         <message>
             <source>Could not create a temporary installer file.</source>
@@ -9437,7 +9437,7 @@ Aucun torrent n’a été changé.</translation>
         </message>
         <message>
             <source>The installer matches the published SHA-256 digest. Close qBittorrent Remote and start the installer? Remote torrents will continue running. Windows may display its usual publisher and elevation warnings.</source>
-            <translation>L'installateur correspond au digest publié SHA-256. Close qBittorrent Remote et démarre l'installateur? Les torrents à distance continueront à fonctionner. Windows peut afficher son éditeur habituel et les alertes d'élévation.</translation>
+            <translation>L’empreinte SHA-256 du programme d’installation correspond à celle publiée. Fermer qBittorrent Remote et lancer le programme d’installation ? Les torrents distants continueront à fonctionner. Windows peut afficher ses avertissements habituels concernant l’éditeur et l’élévation de privilèges.</translation>
         </message>
         <message>
             <source>Could not protect the downloaded installer for verification.</source>
@@ -9457,7 +9457,7 @@ Aucun torrent n’a été changé.</translation>
         </message>
         <message>
             <source>The existing installation path is invalid.</source>
-            <translation>Le parcours d’installation existant est invalide.</translation>
+            <translation>Le chemin de l’installation existante est non valide.</translation>
         </message>
         <message>
             <source>Windows did not start the installer (error %1).</source>
