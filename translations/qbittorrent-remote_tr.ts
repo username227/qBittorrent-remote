@@ -150,7 +150,7 @@
         </message>
         <message>
             <source>When checked, the .torrent file will not be deleted regardless of the settings at the "Download" page of the Options dialog</source>
-            <translation>İşaretlendiğinde, .torrent dosyası, Seçenekler ileti penceresinin "İndirmeler" sayfasındaki ayarlardan bağımsız olarak silinmeyecektir.</translation>
+            <translation>Bu seçenek işaretlendiğinde Seçenekler penceresinin İndirmeler sayfasındaki ayarlardan bağımsız olarak .torrent dosyası silinmez.</translation>
         </message>
     </context>
     <context>
@@ -247,7 +247,7 @@
         </message>
         <message>
             <source>Passwords are never stored in profile settings. When Remember password is selected, the operating system's protected credential store is used. A blank password is allowed for servers configured for passwordless access. HTTPS certificate trust remains separate.</source>
-            <translation>Şifre hiçbir zaman profil ayarlarında kaydedilmez. Şifreyi Hatırlayın seçildiğinde, işletim sisteminin korunan kimlik kaynağı kullanılır. Şifresiz erişim için yapılandırılmış sunucular için boş bir şifre izin verilir. HTTPS sertifikası güven ayrı kalır.</translation>
+            <translation>Parolalar hiçbir zaman profil ayarlarında saklanmaz. Parolayı hatırla seçildiğinde işletim sisteminin korumalı kimlik bilgisi deposu kullanılır. Parolasız erişim için yapılandırılan sunucularda boş parolaya izin verilir. HTTPS sertifikası güveni ayrı olarak yönetilir.</translation>
         </message>
         <message>
             <source>Provide a name and a valid http:// or https:// server URL.</source>
@@ -353,7 +353,7 @@
         </message>
         <message>
             <source>Select All to show every torrent. Directory counts and filtering match only their exact save paths unless Include subfolders is enabled in the right-click menu.</source>
-            <translation>Her torrent'i görüntülemek için Tüm'i seçin. dizin sayar ve filtre yalnızca doğru kaydetme yolları ile eşleşir, sağ tıklama menüsünde Altlayıcılar etkinleştirilmediği sürece.</translation>
+            <translation>Tüm torrentleri göstermek için Tümü seçeneğini seçin. Sağ tıklama menüsünde Alt klasörleri dahil et etkin değilse dizin sayımı ve filtreleme yalnızca tam olarak eşleşen kaydetme yollarını kapsar.</translation>
         </message>
         <message>
             <source>%1 (%2)</source>
@@ -1281,7 +1281,7 @@ Remote torrents devam ediyor.</translation>
         </message>
         <message>
             <source>This torrent is already present on %1, but its private status is not available. Trackers were not merged.</source>
-            <translation>Bu torrent %1'de zaten mevcuttur, ancak özel statüsü mevcut değildir.</translation>
+            <translation>Bu torrent zaten %1 üzerinde var, ancak özel olup olmadığı belirlenemiyor. İzleyiciler birleştirilmedi.</translation>
         </message>
         <message>
             <source>This torrent is already present on %1. No trackers were provided to merge.</source>
@@ -1293,7 +1293,7 @@ Remote torrents devam ediyor.</translation>
         </message>
         <message>
             <source>Tracker URLs from the new torrent will be added to the existing torrent on this server. The torrent will not be added again.</source>
-            <translation>Yeni torrent'ten URL'ler bu sunucu üzerinde mevcut torrent'e eklenecektir. torrent tekrar eklenmeyecektir.</translation>
+            <translation>Yeni torrentin izleyici URL'leri bu sunucudaki mevcut torrente eklenecek. Torrent yeniden eklenmeyecek.</translation>
         </message>
         <message>
             <source>Download from URLs — %1</source>
@@ -1301,7 +1301,7 @@ Remote torrents devam ediyor.</translation>
         </message>
         <message>
             <source>The selected server disconnected before the torrent could be submitted. Nothing was added.</source>
-            <translation>Seçilen sunucu torrent gönderilebilmeden önce devre dışı bırakıldı.</translation>
+            <translation>Torrent gönderilemeden önce seçili sunucunun bağlantısı kesildi. Hiçbir şey eklenmedi.</translation>
         </message>
         <message>
             <source>Change file priorities in the existing torrent's Content tab. Nothing was added.</source>
@@ -1333,7 +1333,7 @@ Remote torrents devam ediyor.</translation>
         </message>
         <message>
             <source>The selected server disconnected before the torrents could be submitted. Nothing was added.</source>
-            <translation>Seçilen sunucu, torrents gönderilmeden önce devre dışı bırakıldı.</translation>
+            <translation>Torrentler gönderilemeden önce seçili sunucunun bağlantısı kesildi. Hiçbir şey eklenmedi.</translation>
         </message>
         <message>
             <source>%1 could not be decoded: %2. No files were uploaded.</source>
@@ -1341,7 +1341,7 @@ Remote torrents devam ediyor.</translation>
         </message>
         <message>
             <source>%1 torrent(s) already exist on %2 or are duplicates in this batch. They will not be uploaded or have trackers modified.</source>
-            <translation>%1 torrent(s) zaten %2 üzerinde mevcuttur veya bu paketde çoğaltılmıştır.</translation>
+            <translation>%1 torrent zaten %2 üzerinde var veya bu toplu işlemde yineleniyor. Bunlar karşıya yüklenmeyecek ve izleyicileri değiştirilmeyecek.</translation>
         </message>
         <message>
             <source>
@@ -1361,7 +1361,7 @@ Kalan %1 torrent(s) yükleme.</translation>
         </message>
         <message>
             <source>The new connection was verified, but the local profile could not be updated. Use Reconnect to enter the new settings.</source>
-            <translation>Yeni bağlantı doğrulanmıştır, ancak yerel profil güncellenemez. Yeni ayarları girmek için Reconnect kullanın.</translation>
+            <translation>Yeni bağlantı doğrulandı, ancak yerel profil güncellenemedi. Yeni ayarları girmek için Yeniden bağlan seçeneğini kullanın.</translation>
         </message>
         <message>
             <source>Cannot save certificate trust</source>
@@ -1369,7 +1369,7 @@ Kalan %1 torrent(s) yükleme.</translation>
         </message>
         <message>
             <source>The new profile was saved, but certificate trust could not be saved. Use Reconnect and verify the certificate again.</source>
-            <translation>Yeni profil kaydedildi, ancak sertifika güvenilirliği kaydedilemez. kullanın Yeniden bağlayın ve sertifika tekrar doğrulayın.</translation>
+            <translation>Yeni profil kaydedildi, ancak sertifika güveni kaydedilemedi. Yeniden bağlanın ve sertifikayı tekrar doğrulayın.</translation>
         </message>
         <message>
             <source>Set Location</source>
@@ -1385,7 +1385,7 @@ Kalan %1 torrent(s) yükleme.</translation>
         </message>
         <message>
             <source>qBittorrent will move the selected torrents' data on the remote server. The destination must be writable on that server.</source>
-            <translation>qBittorrent seçilen torrent verilerini uzaktan sunucuda aktarır.</translation>
+            <translation>qBittorrent, seçili torrentlerin verilerini uzak sunucuda taşıyacaktır. Hedef, o sunucuda yazılabilir olmalıdır.</translation>
         </message>
         <message>
             <source>Enter a non-root absolute server path on %1, or browse a mapped local NAS folder.</source>
@@ -1427,7 +1427,7 @@ Toplanan NAS payını ve haritalama alanını Değerlendirmeler → Sunucu altı
         </message>
         <message>
             <source>The queued torrent's server disconnected before the Add Torrent dialog could open. Nothing was added.</source>
-            <translation>Torrent ekleme diyaloğu açılmadan önce torrent'in sunucusu bağlanmadı.</translation>
+            <translation>Torrent ekleme penceresi açılmadan önce kuyruktaki torrentin sunucu bağlantısı kesildi. Hiçbir şey eklenmedi.</translation>
         </message>
         <message>
             <source>Torrent opening is waiting for a server connection.</source>
@@ -1571,7 +1571,7 @@ Yeni dosyayı tamamen indirdikten sonra değiştirir misiniz?</translation>
         </message>
         <message>
             <source>The remote server controls where files are stored, including category-based paths and its Saving Management settings. Enabling this option may relocate existing data.</source>
-            <translation>Uzaktan sunucu, dosyaların kaydedildiği yerleri, kategoriye dayalı yolları ve Tasarruf Yönetimi ayarlarını içerir.</translation>
+            <translation>Uzak sunucu, kategoriye bağlı yollar ve kaydetme yönetimi ayarları dahil olmak üzere dosyaların nerede saklanacağını belirler. Bu seçeneği etkinleştirmek mevcut verileri taşıyabilir.</translation>
         </message>
         <message>
             <source>Server Certificate Changed</source>
@@ -3612,7 +3612,7 @@ sunucusu tarafından kullanılan etki alanı adlarına eklemelisiniz.
         </message>
         <message>
             <source>Partially checked: preserve the server's start preference, which could not be read. Check or uncheck to override it.</source>
-            <translation>Paralel olarak kontrol edilmiş: Sunucu başlangıç tercihini koruyun, bu da okunamaz.</translation>
+            <translation>Kısmen işaretli: Sunucunun okunamayan başlatma tercihini korur. Bu tercihi değiştirmek için kutuyu işaretleyin veya işaretini kaldırın.</translation>
         </message>
         <message>
             <source>Partially checked: preserve the server's queue-position preference. Check or uncheck to override it.</source>
@@ -3780,7 +3780,7 @@ sunucusu tarafından kullanılan etki alanı adlarına eklemelisiniz.
         </message>
         <message>
             <source>Connection lost. Reopen the dialog to select files again; nothing was added.</source>
-            <translation>Bağlantı kayboldu. dosyaları yeniden seçmek için diyaloğu yeniden açın; hiçbir şey eklenmemiştir.</translation>
+            <translation>Bağlantı kesildi. Dosyaları yeniden seçmek için pencereyi yeniden açın; hiçbir şey eklenmedi.</translation>
         </message>
         <message>
             <source>Connection lost. File selection is unavailable.</source>
@@ -4295,7 +4295,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Applies to the selected remote daemon, not this desktop. Use Apply to save.</source>
-            <translation>Seçilen uzaktan daemon için geçerlidir, bu masaüstü değil.</translation>
+            <translation>Bu bilgisayara değil, seçili uzak arka plan hizmetine uygulanır. Kaydetmek için Uygula düğmesini kullanın.</translation>
         </message>
         <message>
             <source>Network binding on the selected server. Changes may interrupt torrent connectivity.</source>
@@ -4519,7 +4519,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Show the last external IPv4/IPv6 addresses reported by the selected server. No external lookup is performed.</source>
-            <translation>Seçilen sunucu tarafından bildirilen son dış IPv4/IPv6 adreslerini gösterin.</translation>
+            <translation>Seçili sunucunun bildirdiği son dış IPv4/IPv6 adreslerini gösterir. Dışarıdan sorgulama yapılmaz.</translation>
         </message>
         <message>
             <source>The system tray is unavailable in this desktop session. Your saved preference is retained.</source>
@@ -4531,7 +4531,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Start when you sign in to your desktop session (Linux), or when you sign in to Windows. This does not start a system daemon.</source>
-            <translation>Bir masaüstü oturumuna (Linux) giriş yaptığınızda veya Windows'a giriş yaptığınızda başlatın.</translation>
+            <translation>Masaüstü oturumunuzda (Linux) veya Windows'ta oturum açtığınızda başlatır. Bir sistem hizmeti başlatmaz.</translation>
         </message>
         <message>
             <source>Show available space on the connected server's default save drive, as reported by its Web API. This is not your desktop's free space.</source>
@@ -4539,7 +4539,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Local setting for all servers. Images are fetched directly by this desktop, which may reveal your IP address to their hosts. Disabled by default.</source>
-            <translation>Tüm sunucular için yerel ayarlar. resimler doğrudan bu masaüstü tarafından yakalanır, bu da IP adresinizi ev sahiplerine gösterebilir. varsayılan olarak devre dışı bırakılır.</translation>
+            <translation>Tüm sunucular için yerel ayar. Resimler doğrudan bu bilgisayar tarafından alınır; bu, IP adresinizi resimleri barındıran sunuculara açıklayabilir. Varsayılan olarak devre dışıdır.</translation>
         </message>
         <message>
             <source>Fetch RSS feeds on the connected server, even when this application is closed.</source>
@@ -4615,7 +4615,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Clients from these IP addresses or subnets may access the WebUI without authentication. Enter one per line.</source>
-            <translation>Bu IP adreslerinden veya alt ağlardan gelen müşteriler kimlik doğrulama olmadan WebUI'ye erişebilir.</translation>
+            <translation>Bu IP adreslerinden veya alt ağlardan gelen istemciler, kimlik doğrulaması olmadan WebUI'ye erişebilir. Her satıra bir girdi yazın.</translation>
         </message>
         <message>
             <source>Invalid subnet</source>
@@ -4815,7 +4815,7 @@ Bu eylem hemen yürürlüğe girer; Önceliklerde iptal edilemez.</translation>
         </message>
         <message>
             <source>Append trackers to new downloads on the connected server. Known private torrents are excluded by the server, but trackers may be contacted during magnet metadata retrieval before privacy is known.</source>
-            <translation>Bilinen özel torrentler sunucu tarafından hariç tutulur, ancak gizlilik bilinmeden önce magnet metadata geri çekilme sırasında takipçiler ile iletişime geçilebilir.</translation>
+            <translation>Bağlı sunucudaki yeni indirmelere izleyiciler ekler. Sunucu özel olduğu bilinen torrentleri hariç tutar; ancak magnet üst verisi alınırken torrentin özel olup olmadığı bilinmeden önce izleyicilerle iletişime geçilebilir.</translation>
         </message>
         <message>
             <source>One tracker URL per line. Preserve blank lines separating tiers.</source>
@@ -4879,7 +4879,7 @@ Bu eylem hemen yürürlüğe girer; Önceliklerde iptal edilemez.</translation>
         </message>
         <message>
             <source>Mixed mode allows I2P torrents to discover and connect to regular IP peers. This does not provide anonymization.</source>
-            <translation>Karışık mod, I2P torrentleri keşfetmenizi ve düzenli IP karşılaştırmalarına bağlanmanızı sağlar.</translation>
+            <translation>Karma kip, I2P torrentlerinin normal IP eşlerini keşfetmesine ve bunlara bağlanmasına izin verir. Bu, anonimlik sağlamaz.</translation>
         </message>
         <message>
             <source>Enable I2P peer exchange on the server. Requires libtorrent 2.1 or later and a server restart; changing this preference does not restart the server.</source>
@@ -6137,7 +6137,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>RSS request failed or could not be confirmed. Reload from the server.</source>
-            <translation>RSS isteği başarısız oldu ya da doğrulanamazdı.</translation>
+            <translation>RSS isteği başarısız oldu veya doğrulanamadı. Sunucudan yeniden yükleyin.</translation>
         </message>
         <message>
             <source>Reading server RSS data...</source>
@@ -6524,7 +6524,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Legacy certificate without Subject Alternative Names; the server IP matches its Common Name. Regenerating with an IP SAN is recommended.</source>
-            <translation>Subject Alternative Names olmadan miras sertifikası; sunucu IP ortak adı ile eşleşir.</translation>
+            <translation>Konu Alternatif Adları (SAN) bulunmayan eski bir sertifika; sunucunun IP adresi Ortak Ad (CN) ile eşleşiyor. IP SAN içeren bir sertifikanın yeniden oluşturulması önerilir.</translation>
         </message>
         <message>
             <source>Certificate identity mismatch: the certificate does not identify the requested server address.</source>
@@ -6564,7 +6564,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Server synchronization denied (HTTP 403). The session may have expired or access was revoked. Reconnect to continue.</source>
-            <translation>Sunucu senkronizasyonu reddedildi (HTTP 403). oturum sona ermiş olabilir veya erişim iptal edildi.</translation>
+            <translation>Sunucu eşitlemesi reddedildi (HTTP 403). Oturumun süresi dolmuş veya erişim iptal edilmiş olabilir. Devam etmek için yeniden bağlanın.</translation>
         </message>
         <message>
             <source>Access denied (HTTP 403). Permission or session validity could not be confirmed.</source>
@@ -6576,7 +6576,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Server synchronization rejected (HTTP 401). The session is no longer authorized. Reconnect to continue.</source>
-            <translation>Sunucu senkronizasyonu reddedildi (HTTP 401). oturum artık yetkilendirilmez.</translation>
+            <translation>Sunucu eşitlemesi reddedildi (HTTP 401). Oturum artık yetkili değil. Devam etmek için yeniden bağlanın.</translation>
         </message>
         <message>
             <source>Authentication was rejected (HTTP 401).</source>
@@ -6900,7 +6900,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Partially accepted: %1 accepted, %2 failed, %3 pending. Check the torrent list before retrying.</source>
-            <translation>%1 kabul edildi, %2 başarısız oldu, %3 bekliyor. geri çekilmeden önce torrent listesini kontrol edin.</translation>
+            <translation>Kısmen kabul edildi: %1 kabul edildi, %2 başarısız, %3 bekliyor. Yeniden denemeden önce torrent listesini denetleyin.</translation>
         </message>
         <message>
             <source>The server returned an invalid or oversized torrent file.</source>
@@ -7859,7 +7859,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Torrent saved locally. Seeding on %1 could not be confirmed: server disconnected.</source>
-            <translation>%1'de seeding doğrulanamazdı: sunucu bağlanmamıştı.</translation>
+            <translation>Torrent yerel olarak kaydedildi. %1 üzerinde gönderim doğrulanamadı: sunucu bağlantısı kesildi.</translation>
         </message>
         <message>
             <source>Torrent Creator — %1</source>
@@ -7919,11 +7919,11 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Torrent saved locally. Seeding on %1 could not start: server disconnected.</source>
-            <translation>%1 üzerinde oturma başlatılamadı: sunucu bağlanmadı.</translation>
+            <translation>Torrent yerel olarak kaydedildi. %1 üzerinde gönderim başlatılamadı: sunucu bağlantısı kesildi.</translation>
         </message>
         <message>
             <source>Torrent saved locally. Seeding on %1 was not started: the target file or folder name does not match the torrent.</source>
-            <translation>%1 üzerinde seeding başlamadı: hedef dosya veya klasör adı torrent ile uyumlu değildir.</translation>
+            <translation>Torrent yerel olarak kaydedildi. %1 üzerinde gönderim başlatılmadı: hedef dosya veya klasör adı torrent ile eşleşmiyor.</translation>
         </message>
         <message>
             <source>Torrent saved locally. Immediate seeding was requested on %1.</source>
@@ -9405,7 +9405,7 @@ Torrentler değişmemiştir.</translation>
         </message>
         <message>
             <source>Version %1 is available, but its Windows installer or SHA-256 digest is missing or invalid. No installer was downloaded.</source>
-            <translation>%1 versiyonu mevcuttur, ancak Windows yükleri veya SHA-256 digest eksik veya geçersizdir.</translation>
+            <translation>%1 sürümü kullanılabilir, ancak Windows kurulum programı veya SHA-256 özeti eksik ya da geçersiz. Hiçbir kurulum programı indirilmedi.</translation>
         </message>
         <message>
             <source>Update available</source>

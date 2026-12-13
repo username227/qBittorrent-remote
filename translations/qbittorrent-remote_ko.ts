@@ -150,7 +150,7 @@
         </message>
         <message>
             <source>When checked, the .torrent file will not be deleted regardless of the settings at the "Download" page of the Options dialog</source>
-            <translation>이 옵션을 선택하면 옵션 대화 상자의 "다운로드" 페이지 설정에 관계없이 .torrent 파일이 삭제되지 않습니다</translation>
+            <translation>이 옵션을 선택하면 옵션 대화상자의 다운로드 페이지 설정과 관계없이 .torrent 파일이 삭제되지 않습니다.</translation>
         </message>
     </context>
     <context>
@@ -247,7 +247,7 @@
         </message>
         <message>
             <source>Passwords are never stored in profile settings. When Remember password is selected, the operating system's protected credential store is used. A blank password is allowed for servers configured for passwordless access. HTTPS certificate trust remains separate.</source>
-            <translation>암호는 프로필 설정에 절대 저장되지 않습니다. 암호 기억이 선택되면 운영 체제의 보호 인증 스토어가 사용됩니다. 암호가없는 액세스를 위해 구성된 서버에 빈 암호가 허용됩니다. HTTPS 인증서 신뢰는 분리되어 있습니다.</translation>
+            <translation>암호는 프로필 설정에 저장되지 않습니다. 암호 기억을 선택하면 운영 체제의 보호된 자격 증명 저장소를 사용합니다. 암호 없이 접근하도록 설정된 서버에는 빈 암호를 사용할 수 있습니다. HTTPS 인증서 신뢰 설정은 별도로 관리됩니다.</translation>
         </message>
         <message>
             <source>Provide a name and a valid http:// or https:// server URL.</source>
@@ -353,7 +353,7 @@
         </message>
         <message>
             <source>Select All to show every torrent. Directory counts and filtering match only their exact save paths unless Include subfolders is enabled in the right-click menu.</source>
-            <translation>각 토렌트를 표시하기 위해 모두를 선택합니다. 디렉토리는 정확한 저장 경로만 계산하고 필터링을 맞추는 경우 오른쪽 클릭 메뉴에서 포함 하위 폴더가 활성화되지 않습니다.</translation>
+            <translation>전체를 선택하면 모든 토렌트가 표시됩니다. 마우스 오른쪽 버튼 메뉴에서 하위 폴더 포함을 활성화하지 않으면 디렉터리 집계와 필터링은 저장 경로가 정확히 일치하는 항목에만 적용됩니다.</translation>
         </message>
         <message>
             <source>All</source>
@@ -1281,7 +1281,7 @@ Remote torrents continue running.</source>
         </message>
         <message>
             <source>This torrent is already present on %1, but its private status is not available. Trackers were not merged.</source>
-            <translation>이 토렌트는 이미 %1에 존재하지만 개인 상태는 사용할 수 없습니다.</translation>
+            <translation>이 토렌트는 이미 %1에 있지만 비공개 여부를 확인할 수 없습니다. 트래커는 병합되지 않았습니다.</translation>
         </message>
         <message>
             <source>This torrent is already present on %1. No trackers were provided to merge.</source>
@@ -1293,7 +1293,7 @@ Remote torrents continue running.</source>
         </message>
         <message>
             <source>Tracker URLs from the new torrent will be added to the existing torrent on this server. The torrent will not be added again.</source>
-            <translation>새로운 토렌트에서 추적 URL은이 서버에 있는 기존 토렌트에 추가됩니다.</translation>
+            <translation>새 토렌트의 트래커 URL을 이 서버의 기존 토렌트에 추가합니다. 토렌트 자체는 다시 추가되지 않습니다.</translation>
         </message>
         <message>
             <source>Download from URLs — %1</source>
@@ -1301,7 +1301,7 @@ Remote torrents continue running.</source>
         </message>
         <message>
             <source>The selected server disconnected before the torrent could be submitted. Nothing was added.</source>
-            <translation>토렌트가 제출되기 전에 선택한 서버가 분리되었습니다.</translation>
+            <translation>토렌트를 전송하기 전에 선택한 서버의 연결이 끊겼습니다. 아무것도 추가되지 않았습니다.</translation>
         </message>
         <message>
             <source>Change file priorities in the existing torrent's Content tab. Nothing was added.</source>
@@ -1333,7 +1333,7 @@ Remote torrents continue running.</source>
         </message>
         <message>
             <source>The selected server disconnected before the torrents could be submitted. Nothing was added.</source>
-            <translation>선택한 서버는 토렌트가 제출되기 전에 분리되었습니다.</translation>
+            <translation>토렌트를 전송하기 전에 선택한 서버의 연결이 끊겼습니다. 아무것도 추가되지 않았습니다.</translation>
         </message>
         <message>
             <source>%1 could not be decoded: %2. No files were uploaded.</source>
@@ -1341,7 +1341,7 @@ Remote torrents continue running.</source>
         </message>
         <message>
             <source>%1 torrent(s) already exist on %2 or are duplicates in this batch. They will not be uploaded or have trackers modified.</source>
-            <translation>%1 토렌트(s)는 이미 %2에 존재하거나 이 패치에서 복제됩니다.</translation>
+            <translation>%1개의 토렌트가 이미 %2에 존재하거나 이번 일괄 처리에서 중복되었습니다. 업로드되지 않으며 트래커도 변경되지 않습니다.</translation>
         </message>
         <message>
             <source>
@@ -1361,7 +1361,7 @@ Uploading the remaining %1 torrent(s).</source>
         </message>
         <message>
             <source>The new connection was verified, but the local profile could not be updated. Use Reconnect to enter the new settings.</source>
-            <translation>새로운 연결이 확인되었지만 현지 프로필을 업데이트할 수 없었습니다.Reconect를 사용하여 새 설정을 입력합니다.</translation>
+            <translation>새 연결이 확인되었지만 로컬 프로필을 갱신할 수 없습니다. 다시 연결을 사용하여 새 설정을 입력하세요.</translation>
         </message>
         <message>
             <source>Cannot save certificate trust</source>
@@ -1369,7 +1369,7 @@ Uploading the remaining %1 torrent(s).</source>
         </message>
         <message>
             <source>The new profile was saved, but certificate trust could not be saved. Use Reconnect and verify the certificate again.</source>
-            <translation>새로운 프로필은 저장되었지만 인증서 신뢰는 저장되지 않았습니다.Reconect를 사용하고 인증서를 다시 확인합니다.</translation>
+            <translation>새 프로필이 저장되었지만 인증서 신뢰 설정을 저장할 수 없습니다. 다시 연결하여 인증서를 재확인하세요.</translation>
         </message>
         <message>
             <source>Set Location</source>
@@ -1385,7 +1385,7 @@ Uploading the remaining %1 torrent(s).</source>
         </message>
         <message>
             <source>qBittorrent will move the selected torrents' data on the remote server. The destination must be writable on that server.</source>
-            <translation>qBittorrent는 선택한 토렌트의 데이터를 원격 서버로 이동합니다.</translation>
+            <translation>qBittorrent는 선택한 토렌트의 데이터를 원격 서버에서 이동합니다. 대상 경로는 해당 서버에서 쓰기 가능해야 합니다.</translation>
         </message>
         <message>
             <source>Enter a non-root absolute server path on %1, or browse a mapped local NAS folder.</source>
@@ -1427,7 +1427,7 @@ Check the mounted NAS share and its mapping under Preferences → Servers. The r
         </message>
         <message>
             <source>The queued torrent's server disconnected before the Add Torrent dialog could open. Nothing was added.</source>
-            <translation>추가 토렌트 대화가 열릴 수 있기 전에 쿠웨이드 토렌트의 서버가 연결되지 않았습니다.</translation>
+            <translation>대기 중인 토렌트의 서버 연결이 토렌트 추가 대화상자를 열기 전에 끊겼습니다. 아무것도 추가되지 않았습니다.</translation>
         </message>
         <message>
             <source>Torrent opening is waiting for a server connection.</source>
@@ -1571,7 +1571,7 @@ Replace it after the new file has been fully downloaded?</source>
         </message>
         <message>
             <source>The remote server controls where files are stored, including category-based paths and its Saving Management settings. Enabling this option may relocate existing data.</source>
-            <translation>원격 서버는 카테고리 기반 경로와 저장 관리 설정을 포함하여 파일이 저장되는 곳을 제어합니다.이 옵션을 사용하면 기존 데이터를 이동할 수 있습니다.</translation>
+            <translation>원격 서버는 카테고리별 경로 및 저장 관리 설정을 포함하여 파일 저장 위치를 제어합니다. 이 옵션을 활성화하면 기존 데이터가 이동될 수 있습니다.</translation>
         </message>
         <message>
             <source>Server Certificate Changed</source>
@@ -3612,7 +3612,7 @@ DNS 재결합 공격을 방어하기 위해
         </message>
         <message>
             <source>Partially checked: preserve the server's start preference, which could not be read. Check or uncheck to override it.</source>
-            <translation>부분적으로 확인: 서버의 시작 선호도를 유지, 그것은 읽을 수 없었다.</translation>
+            <translation>부분 선택됨: 읽을 수 없었던 서버의 시작 설정을 유지합니다. 확인란을 선택하거나 해제하여 해당 설정을 덮어쓰세요.</translation>
         </message>
         <message>
             <source>Partially checked: preserve the server's queue-position preference. Check or uncheck to override it.</source>
@@ -3780,7 +3780,7 @@ DNS 재결합 공격을 방어하기 위해
         </message>
         <message>
             <source>Connection lost. Reopen the dialog to select files again; nothing was added.</source>
-            <translation>연결이 손실되었습니다. 다시 대화를 열어 다시 파일을 선택합니다; 아무것도 추가되지 않았습니다.</translation>
+            <translation>연결이 끊겼습니다. 대화상자를 다시 열어 파일을 선택하세요. 아무것도 추가되지 않았습니다.</translation>
         </message>
         <message>
             <source>Connection lost. File selection is unavailable.</source>
@@ -4295,7 +4295,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Applies to the selected remote daemon, not this desktop. Use Apply to save.</source>
-            <translation>이 데스크톱이 아닌 선택한 원격 daemon에 적용됩니다.</translation>
+            <translation>이 컴퓨터가 아닌 선택한 원격 데몬에 적용됩니다. 적용 버튼으로 저장하세요.</translation>
         </message>
         <message>
             <source>Network binding on the selected server. Changes may interrupt torrent connectivity.</source>
@@ -4519,7 +4519,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Show the last external IPv4/IPv6 addresses reported by the selected server. No external lookup is performed.</source>
-            <translation>선택한 서버에 의해 보고된 최신 외부 IPv4/IPv6 주소를 표시합니다.</translation>
+            <translation>선택한 서버에서 마지막으로 보고한 외부 IPv4/IPv6 주소를 표시합니다. 외부 조회는 수행하지 않습니다.</translation>
         </message>
         <message>
             <source>The system tray is unavailable in this desktop session. Your saved preference is retained.</source>
@@ -4531,7 +4531,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Start when you sign in to your desktop session (Linux), or when you sign in to Windows. This does not start a system daemon.</source>
-            <translation>데스크톱 세션 (Linux)에 로그인하거나 Windows에 로그인할 때 시작합니다.이것은 시스템 데이몬을 시작하지 않습니다.</translation>
+            <translation>데스크톱 세션(Linux) 또는 Windows에 로그인할 때 시작합니다. 시스템 데몬을 시작하지는 않습니다.</translation>
         </message>
         <message>
             <source>Show available space on the connected server's default save drive, as reported by its Web API. This is not your desktop's free space.</source>
@@ -4539,7 +4539,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Local setting for all servers. Images are fetched directly by this desktop, which may reveal your IP address to their hosts. Disabled by default.</source>
-            <translation>모든 서버에 대한 로컬 설정.이 데스크톱에 의해 이미지가 직접 캡처되며, 이는 호스트에게 IP 주소를 공개할 수 있습니다.</translation>
+            <translation>모든 서버에 적용되는 로컬 설정입니다. 이 컴퓨터가 이미지를 직접 가져오므로 이미지 호스트에 사용자의 IP 주소가 노출될 수 있습니다. 기본적으로 비활성화되어 있습니다.</translation>
         </message>
         <message>
             <source>Fetch RSS feeds on the connected server, even when this application is closed.</source>
@@ -4615,7 +4615,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Clients from these IP addresses or subnets may access the WebUI without authentication. Enter one per line.</source>
-            <translation>이러한 IP 주소 또는 하위 네트워크의 고객은 인증 없이 WebUI에 액세스할 수 있습니다.</translation>
+            <translation>이 IP 주소 또는 서브넷의 클라이언트는 인증 없이 WebUI에 접근할 수 있습니다. 한 줄에 하나씩 입력하세요.</translation>
         </message>
         <message>
             <source>Invalid subnet</source>
@@ -4815,7 +4815,7 @@ This action takes effect immediately; Cancel in Preferences cannot undo it.</sou
         </message>
         <message>
             <source>Append trackers to new downloads on the connected server. Known private torrents are excluded by the server, but trackers may be contacted during magnet metadata retrieval before privacy is known.</source>
-            <translation>알려진 개인 토렌트는 서버에 의해 제외되지만, 트래커는 개인 정보가 알려지기 전에 마그네틱 메타데이터 수신 중에 연락 할 수 있습니다.</translation>
+            <translation>연결된 서버의 새 다운로드에 트래커를 추가합니다. 서버는 비공개로 알려진 토렌트를 제외하지만, 비공개 여부가 확인되기 전 마그넷 메타데이터를 가져오는 과정에서 트래커에 연결할 수 있습니다.</translation>
         </message>
         <message>
             <source>One tracker URL per line. Preserve blank lines separating tiers.</source>
@@ -4879,7 +4879,7 @@ This action takes effect immediately; Cancel in Preferences cannot undo it.</sou
         </message>
         <message>
             <source>Mixed mode allows I2P torrents to discover and connect to regular IP peers. This does not provide anonymization.</source>
-            <translation>혼합 모드는 I2P 토렌트가 정기적인 IP 커버를 발견하고 연결할 수 있습니다.이것은 익명화가 제공되지 않습니다.</translation>
+            <translation>혼합 모드를 사용하면 I2P 토렌트가 일반 IP 피어를 검색하고 연결할 수 있습니다. 익명성을 제공하지는 않습니다.</translation>
         </message>
         <message>
             <source>Enable I2P peer exchange on the server. Requires libtorrent 2.1 or later and a server restart; changing this preference does not restart the server.</source>
@@ -6137,7 +6137,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>RSS request failed or could not be confirmed. Reload from the server.</source>
-            <translation>RSS 요청이 실패하거나 확인할 수 없었습니다.</translation>
+            <translation>RSS 요청이 실패했거나 확인되지 않았습니다. 서버에서 다시 불러오세요.</translation>
         </message>
         <message>
             <source>Reading server RSS data...</source>
@@ -6516,7 +6516,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Legacy certificate without Subject Alternative Names; the server IP matches its Common Name. Regenerating with an IP SAN is recommended.</source>
-            <translation>Subject Alternative Names 없이 유산 인증; 서버 IP는 그것의 일반 이름과 일치합니다.</translation>
+            <translation>주체 대체 이름(SAN)이 없는 이전 인증서입니다. 서버 IP가 일반 이름(CN)과 일치합니다. IP SAN을 포함한 인증서를 다시 생성하는 것이 좋습니다.</translation>
         </message>
         <message>
             <source>Certificate identity mismatch: the certificate does not identify the requested server address.</source>
@@ -6556,7 +6556,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Server synchronization denied (HTTP 403). The session may have expired or access was revoked. Reconnect to continue.</source>
-            <translation>서버 동기화 거부 (HTTP 403) 세션이 만료되었거나 액세스가 취소되었을 수 있습니다.</translation>
+            <translation>서버 동기화가 거부되었습니다 (HTTP 403). 세션이 만료되었거나 접근 권한이 취소되었을 수 있습니다. 계속하려면 다시 연결하세요.</translation>
         </message>
         <message>
             <source>Access denied (HTTP 403). Permission or session validity could not be confirmed.</source>
@@ -6568,7 +6568,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Server synchronization rejected (HTTP 401). The session is no longer authorized. Reconnect to continue.</source>
-            <translation>서버 동기화 거부 (HTTP 401). 세션은 더 이상 허가되지 않습니다.</translation>
+            <translation>서버 동기화가 거부되었습니다 (HTTP 401). 세션에 더 이상 권한이 없습니다. 계속하려면 다시 연결하세요.</translation>
         </message>
         <message>
             <source>Authentication was rejected (HTTP 401).</source>
@@ -6892,7 +6892,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Partially accepted: %1 accepted, %2 failed, %3 pending. Check the torrent list before retrying.</source>
-            <translation>부분적으로 수락: %1 수락, %2 실패, %3 갱신.</translation>
+            <translation>일부 수락됨: 수락 %1개, 실패 %2개, 대기 %3개. 다시 시도하기 전에 토렌트 목록을 확인하세요.</translation>
         </message>
         <message>
             <source>The server returned an invalid or oversized torrent file.</source>
@@ -7859,7 +7859,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Torrent saved locally. Seeding on %1 could not be confirmed: server disconnected.</source>
-            <translation>%1에 대한 추출은 확인할 수 없었습니다 : 서버가 연결되지 않았습니다.</translation>
+            <translation>토렌트를 로컬에 저장했습니다. %1에서 시딩을 확인할 수 없습니다. 서버 연결이 끊겼습니다.</translation>
         </message>
         <message>
             <source>Torrent Creator — %1</source>
@@ -7919,11 +7919,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Torrent saved locally. Seeding on %1 could not start: server disconnected.</source>
-            <translation>%1에 앉아서 시작할 수 없었습니다 : 서버가 연결되지 않았습니다.</translation>
+            <translation>토렌트를 로컬에 저장했습니다. %1에서 시딩을 시작할 수 없습니다. 서버 연결이 끊겼습니다.</translation>
         </message>
         <message>
             <source>Torrent saved locally. Seeding on %1 was not started: the target file or folder name does not match the torrent.</source>
-            <translation>%1에서 탐색이 시작되지 않았습니다 : 대상 파일 또는 폴더 이름은 토렌트와 일치하지 않습니다.</translation>
+            <translation>토렌트를 로컬에 저장했습니다. %1에서 시딩을 시작하지 않았습니다. 대상 파일 또는 폴더 이름이 토렌트와 일치하지 않습니다.</translation>
         </message>
         <message>
             <source>Torrent saved locally. Immediate seeding was requested on %1.</source>
@@ -9405,7 +9405,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Version %1 is available, but its Windows installer or SHA-256 digest is missing or invalid. No installer was downloaded.</source>
-            <translation>버전 %1는 사용할 수 있지만 Windows 설치기 또는 SHA-256 digest가 실종되거나 무효합니다.</translation>
+            <translation>버전 %1을 사용할 수 있지만 Windows 설치 프로그램 또는 SHA-256 다이제스트가 없거나 유효하지 않습니다. 설치 프로그램은 다운로드되지 않았습니다.</translation>
         </message>
         <message>
             <source>Update available</source>

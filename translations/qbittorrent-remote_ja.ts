@@ -150,7 +150,7 @@
         </message>
         <message>
             <source>When checked, the .torrent file will not be deleted regardless of the settings at the "Download" page of the Options dialog</source>
-            <translation>チェックを入れると、オプションダイアログの「ダウンロード」ページの設定にかかわらず、".torrent"ファイルは削除されません</translation>
+            <translation>チェックすると、オプションダイアログのダウンロードページの設定に関係なく .torrent ファイルは削除されません。</translation>
         </message>
     </context>
     <context>
@@ -247,7 +247,7 @@
         </message>
         <message>
             <source>Passwords are never stored in profile settings. When Remember password is selected, the operating system's protected credential store is used. A blank password is allowed for servers configured for passwordless access. HTTPS certificate trust remains separate.</source>
-            <translation>パスワードは決してプロフィール設定に保存されません. パスワードの記憶が選択されると、オペレーティングシステムの保護された認証ストアが使用されます. パスワードなしのアクセスのために設定されたサーバーに白いパスワードが許可されます. HTTPS 証明書の信頼は別々に残ります。</translation>
+            <translation>パスワードはプロファイル設定には保存されません。「パスワードを記憶する」を選択すると、OS の保護された資格情報ストアが使用されます。パスワードなしでのアクセスが設定されているサーバーでは空のパスワードも使用できます。HTTPS 証明書の信頼設定は別途管理されます。</translation>
         </message>
         <message>
             <source>Provide a name and a valid http:// or https:// server URL.</source>
@@ -333,7 +333,7 @@
         </message>
         <message>
             <source>Select All to show every torrent. Directory counts and filtering match only their exact save paths unless Include subfolders is enabled in the right-click menu.</source>
-            <translation>各トレントを表示するためにすべてを選択します. ディレクトリは、右クリックメニューで「サブフォーダーを含む」が有効でない限り、正確な保存ルートのみを数え、フィルタリングに合致します。</translation>
+            <translation>「すべて」を選択すると全トレントが表示されます。右クリックメニューの「サブフォルダーを含める」が有効でない限り、ディレクトリの集計と絞り込みは保存先パスが完全に一致するものだけを対象とします。</translation>
         </message>
         <message>
             <source>%1 (%2)</source>
@@ -1277,7 +1277,7 @@ Remote torrents continue running.</source>
         </message>
         <message>
             <source>This torrent is already present on %1, but its private status is not available. Trackers were not merged.</source>
-            <translation>このトレントはすでに%1に存在していますが、プライベートな状態は利用できません。</translation>
+            <translation>このトレントは既に %1 に存在しますが、プライベートかどうかを確認できません。トラッカーは統合されていません。</translation>
         </message>
         <message>
             <source>This torrent is already present on %1. No trackers were provided to merge.</source>
@@ -1289,7 +1289,7 @@ Remote torrents continue running.</source>
         </message>
         <message>
             <source>Tracker URLs from the new torrent will be added to the existing torrent on this server. The torrent will not be added again.</source>
-            <translation>新しいトレントからのトラッカーURLは、このサーバー上の既存のトレントに追加されます。</translation>
+            <translation>新規トレントのトラッカー URL が、このサーバー上の既存トレントに追加されます。トレント自体は再追加されません。</translation>
         </message>
         <message>
             <source>Download from URLs — %1</source>
@@ -1297,7 +1297,7 @@ Remote torrents continue running.</source>
         </message>
         <message>
             <source>The selected server disconnected before the torrent could be submitted. Nothing was added.</source>
-            <translation>選択したサーバーは、トーレントが提出される前に切り離され、何も追加されませんでした。</translation>
+            <translation>トレントを送信する前に、選択したサーバーとの接続が切断されました。何も追加されていません。</translation>
         </message>
         <message>
             <source>Change file priorities in the existing torrent's Content tab. Nothing was added.</source>
@@ -1329,7 +1329,7 @@ Remote torrents continue running.</source>
         </message>
         <message>
             <source>The selected server disconnected before the torrents could be submitted. Nothing was added.</source>
-            <translation>選択したサーバーは、トーレンが送信される前に切り離され、何も追加されなかった。</translation>
+            <translation>トレントを送信する前に、選択したサーバーとの接続が切断されました。何も追加されていません。</translation>
         </message>
         <message>
             <source>%1 could not be decoded: %2. No files were uploaded.</source>
@@ -1337,7 +1337,7 @@ Remote torrents continue running.</source>
         </message>
         <message>
             <source>%1 torrent(s) already exist on %2 or are duplicates in this batch. They will not be uploaded or have trackers modified.</source>
-            <translation>%1 トレント(s)はすでに %2 に存在するか、またはこのバッチで複製されています。</translation>
+            <translation>%1 件のトレントは既に %2 に存在するか、今回の一括処理内で重複しています。アップロードもトラッカーの変更も行いません。</translation>
         </message>
         <message>
             <source>
@@ -1357,7 +1357,7 @@ Uploading the remaining %1 torrent(s).</source>
         </message>
         <message>
             <source>The new connection was verified, but the local profile could not be updated. Use Reconnect to enter the new settings.</source>
-            <translation>新しい接続が確認されたが、地元のプロフィールは更新されなかった。</translation>
+            <translation>新しい接続は確認できましたが、ローカルプロファイルを更新できませんでした。「再接続」で新しい設定を入力してください。</translation>
         </message>
         <message>
             <source>Cannot save certificate trust</source>
@@ -1365,7 +1365,7 @@ Uploading the remaining %1 torrent(s).</source>
         </message>
         <message>
             <source>The new profile was saved, but certificate trust could not be saved. Use Reconnect and verify the certificate again.</source>
-            <translation>新しいプロフィールが保存されたが、証明書の信頼は保存できなかった。</translation>
+            <translation>新しいプロファイルは保存されましたが、証明書の信頼設定を保存できませんでした。再接続し、証明書を再度確認してください。</translation>
         </message>
         <message>
             <source>Set Location</source>
@@ -1381,7 +1381,7 @@ Uploading the remaining %1 torrent(s).</source>
         </message>
         <message>
             <source>qBittorrent will move the selected torrents' data on the remote server. The destination must be writable on that server.</source>
-            <translation>qBittorrent は、リモートサーバーに選択されたトレントのデータを移動します。</translation>
+            <translation>qBittorrent は選択したトレントのデータをリモートサーバー上で移動します。移動先はそのサーバーから書き込み可能でなければなりません。</translation>
         </message>
         <message>
             <source>Enter a non-root absolute server path on %1, or browse a mapped local NAS folder.</source>
@@ -1423,7 +1423,7 @@ Check the mounted NAS share and its mapping under Preferences → Servers. The r
         </message>
         <message>
             <source>The queued torrent's server disconnected before the Add Torrent dialog could open. Nothing was added.</source>
-            <translation>追加トレントの対話が開く前に、クウェートトレントのサーバーが切り離され、何も追加されなかった。</translation>
+            <translation>トレントの追加ダイアログを開く前に、待機中のトレントのサーバーとの接続が切断されました。何も追加されていません。</translation>
         </message>
         <message>
             <source>Torrent opening is waiting for a server connection.</source>
@@ -1571,7 +1571,7 @@ Replace it after the new file has been fully downloaded?</source>
         </message>
         <message>
             <source>The remote server controls where files are stored, including category-based paths and its Saving Management settings. Enabling this option may relocate existing data.</source>
-            <translation>リモートサーバーは、ファイルが保存されている場所をコントロールし、カテゴリベースのパスとその節約管理の設定を含みます。</translation>
+            <translation>リモートサーバーが、カテゴリー別のパスや保存管理設定を含むファイルの保存場所を制御します。このオプションを有効にすると、既存データが移動される場合があります。</translation>
         </message>
         <message>
             <source>Server Certificate Changed</source>
@@ -3612,7 +3612,7 @@ DNSリバインディング攻撃を防ぐために、Web UIサーバーが使�
         </message>
         <message>
             <source>Partially checked: preserve the server's start preference, which could not be read. Check or uncheck to override it.</source>
-            <translation>部分的にチェックされた:サーバーのスタートオプションを保存し、読み取れない。</translation>
+            <translation>部分的にチェックされている場合は、読み取れなかったサーバーの開始設定を維持します。チェックを付けるか外すと、その設定を上書きできます。</translation>
         </message>
         <message>
             <source>Partially checked: preserve the server's queue-position preference. Check or uncheck to override it.</source>
@@ -3780,7 +3780,7 @@ DNSリバインディング攻撃を防ぐために、Web UIサーバーが使�
         </message>
         <message>
             <source>Connection lost. Reopen the dialog to select files again; nothing was added.</source>
-            <translation>接続が失われた 対話を再開して再度ファイルを選択します; 追加されていません。</translation>
+            <translation>接続が切断されました。ダイアログを開き直してファイルを選択してください。何も追加されていません。</translation>
         </message>
         <message>
             <source>Connection lost. File selection is unavailable.</source>
@@ -4299,7 +4299,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Applies to the selected remote daemon, not this desktop. Use Apply to save.</source>
-            <translation>このデスクトップではなく、選択したリモートデモンに適用されます。</translation>
+            <translation>このコンピューターではなく、選択したリモートデーモンに適用されます。「適用」で保存してください。</translation>
         </message>
         <message>
             <source>Network binding on the selected server. Changes may interrupt torrent connectivity.</source>
@@ -4507,7 +4507,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Show the last external IPv4/IPv6 addresses reported by the selected server. No external lookup is performed.</source>
-            <translation>最後の外部 IPv4/IPv6 アドレスが選択されたサーバーによって報告されます。</translation>
+            <translation>選択したサーバーが最後に報告した外部 IPv4/IPv6 アドレスを表示します。外部への問い合わせは行いません。</translation>
         </message>
         <message>
             <source>The system tray is unavailable in this desktop session. Your saved preference is retained.</source>
@@ -4519,7 +4519,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Start when you sign in to your desktop session (Linux), or when you sign in to Windows. This does not start a system daemon.</source>
-            <translation>デスクトップセッション(Linux)にサインインすると、またはWindowsにサインインすると始まります。</translation>
+            <translation>デスクトップセッション (Linux) または Windows へのサインイン時に起動します。システムデーモンは起動しません。</translation>
         </message>
         <message>
             <source>Show available space on the connected server's default save drive, as reported by its Web API. This is not your desktop's free space.</source>
@@ -4527,7 +4527,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Local setting for all servers. Images are fetched directly by this desktop, which may reveal your IP address to their hosts. Disabled by default.</source>
-            <translation>すべてのサーバーのローカル設定. 画像はこのデスクトップによって直接撮影され、そのホストにあなたのIPアドレスを明らかにすることができます. デフォルトで無効です。</translation>
+            <translation>全サーバーに共通するローカル設定です。画像はこのコンピューターが直接取得するため、画像の配信元に IP アドレスが知られる場合があります。既定では無効です。</translation>
         </message>
         <message>
             <source>Fetch RSS feeds on the connected server, even when this application is closed.</source>
@@ -4603,7 +4603,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Clients from these IP addresses or subnets may access the WebUI without authentication. Enter one per line.</source>
-            <translation>これらの IP アドレスまたはサブネットワークからのクライアントは、認証なしに WebUI にアクセスできます。</translation>
+            <translation>これらの IP アドレスまたはサブネットからのクライアントは、認証なしで WebUI にアクセスできます。1行に1項目ずつ入力してください。</translation>
         </message>
         <message>
             <source>Invalid subnet</source>
@@ -4815,7 +4815,7 @@ This action takes effect immediately; Cancel in Preferences cannot undo it.</sou
         </message>
         <message>
             <source>Append trackers to new downloads on the connected server. Known private torrents are excluded by the server, but trackers may be contacted during magnet metadata retrieval before privacy is known.</source>
-            <translation>有名なプライベートトレントはサーバーによって排除されますが、プライバシーが知られる前に磁気メタデータの収集中にトラッカーに連絡することができます。</translation>
+            <translation>接続中のサーバーで新規ダウンロードにトラッカーを追加します。プライベートと判明しているトレントはサーバーによって除外されますが、プライベートかどうかが判明する前のマグネットメタデータ取得時にトラッカーへ接続する場合があります。</translation>
         </message>
         <message>
             <source>One tracker URL per line. Preserve blank lines separating tiers.</source>
@@ -4879,7 +4879,7 @@ This action takes effect immediately; Cancel in Preferences cannot undo it.</sou
         </message>
         <message>
             <source>Mixed mode allows I2P torrents to discover and connect to regular IP peers. This does not provide anonymization.</source>
-            <translation>混合モードでは、I2P トレントが通常の IP パイヤーに発見し、接続することを可能にします。</translation>
+            <translation>混合モードでは、I2P トレントが通常の IP ピアを検出し、接続できるようになります。匿名性は提供されません。</translation>
         </message>
         <message>
             <source>Enable I2P peer exchange on the server. Requires libtorrent 2.1 or later and a server restart; changing this preference does not restart the server.</source>
@@ -6137,7 +6137,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>RSS request failed or could not be confirmed. Reload from the server.</source>
-            <translation>RSS リクエストが失敗したか、確認されなかったか。</translation>
+            <translation>RSS リクエストが失敗したか、確認できませんでした。サーバーから再読み込みしてください。</translation>
         </message>
         <message>
             <source>Reading server RSS data...</source>
@@ -6524,7 +6524,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Legacy certificate without Subject Alternative Names; the server IP matches its Common Name. Regenerating with an IP SAN is recommended.</source>
-            <translation>遺産証明書 対象代替名称なし; サーバー IP はその共通名と一致します。</translation>
+            <translation>Subject Alternative Name (SAN) のない旧式の証明書です。サーバーの IP アドレスは Common Name と一致しています。IP SAN を含む証明書の再生成を推奨します。</translation>
         </message>
         <message>
             <source>Certificate identity mismatch: the certificate does not identify the requested server address.</source>
@@ -6564,7 +6564,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Server synchronization denied (HTTP 403). The session may have expired or access was revoked. Reconnect to continue.</source>
-            <translation>サーバー同期が拒否されました(HTTP 403) セッションが終了したか、アクセスがキャンセルされました。</translation>
+            <translation>サーバーとの同期が拒否されました (HTTP 403)。セッションの有効期限が切れたか、アクセス権が取り消された可能性があります。続行するには再接続してください。</translation>
         </message>
         <message>
             <source>Access denied (HTTP 403). Permission or session validity could not be confirmed.</source>
@@ -6576,7 +6576,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Server synchronization rejected (HTTP 401). The session is no longer authorized. Reconnect to continue.</source>
-            <translation>サーバー同期が拒否されました(HTTP 401) セッションはもはや許可されていません。</translation>
+            <translation>サーバーとの同期が拒否されました (HTTP 401)。セッションは認証されていません。続行するには再接続してください。</translation>
         </message>
         <message>
             <source>Authentication was rejected (HTTP 401).</source>
@@ -6900,7 +6900,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Partially accepted: %1 accepted, %2 failed, %3 pending. Check the torrent list before retrying.</source>
-            <translation>部分的に承認: %1 承認、 %2 失敗、 %3 延期。</translation>
+            <translation>一部受理: 受理 %1 件、失敗 %2 件、保留 %3 件。再試行前にトレント一覧を確認してください。</translation>
         </message>
         <message>
             <source>The server returned an invalid or oversized torrent file.</source>
@@ -7859,7 +7859,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Torrent saved locally. Seeding on %1 could not be confirmed: server disconnected.</source>
-            <translation>%1 でサーバーを確認することはできませんでした:サーバーが切り離されました。</translation>
+            <translation>トレントをローカルに保存しました。%1 でのシードを確認できませんでした: サーバーとの接続が切断されました。</translation>
         </message>
         <message>
             <source>Torrent Creator — %1</source>
@@ -7919,11 +7919,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Torrent saved locally. Seeding on %1 could not start: server disconnected.</source>
-            <translation>%1 でサーバーを起動することはできませんでした:サーバーが切り離されました。</translation>
+            <translation>トレントをローカルに保存しました。%1 でのシードを開始できませんでした: サーバーとの接続が切断されました。</translation>
         </message>
         <message>
             <source>Torrent saved locally. Seeding on %1 was not started: the target file or folder name does not match the torrent.</source>
-            <translation>%1でのサーディングは開始されていません:ターゲットファイルまたはフォルダー名はトレントと一致しません。</translation>
+            <translation>トレントをローカルに保存しました。%1 でのシードは開始されませんでした: 対象のファイル名またはフォルダー名がトレントと一致しません。</translation>
         </message>
         <message>
             <source>Torrent saved locally. Immediate seeding was requested on %1.</source>
@@ -9405,7 +9405,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Version %1 is available, but its Windows installer or SHA-256 digest is missing or invalid. No installer was downloaded.</source>
-            <translation>バージョン %1 は利用可能ですが、その Windows インストラクターまたは SHA-256 digest は欠けているか無効です。</translation>
+            <translation>バージョン %1 が公開されていますが、Windows インストーラーまたは SHA-256 ダイジェストが見つからないか無効です。インストーラーはダウンロードされていません。</translation>
         </message>
         <message>
             <source>Update available</source>
