@@ -951,11 +951,11 @@
         </message>
         <message>
             <source>Free: —</source>
-            <translation>免费: -</translation>
+            <translation>可用空间：—</translation>
         </message>
         <message>
             <source>Free space on the selected server's default save drive, not this computer.</source>
-            <translation>选择的服务器的默认存储驱动器上的免费空间,而不是这个计算机。</translation>
+            <translation>所选服务器默认保存磁盘的可用空间，而非本计算机的可用空间。</translation>
         </message>
         <message>
             <source>%1 Preferences...</source>
@@ -1149,7 +1149,7 @@ Check the mounted NAS share and its mapping under Preferences → Servers. The r
         </message>
         <message>
             <source>Free: %1</source>
-            <translation>免费: %1</translation>
+            <translation>可用空间：%1</translation>
         </message>
         <message>
             <source>Current transfer speed: %1
@@ -1181,7 +1181,7 @@ Session transferred: %3</source>
         </message>
         <message>
             <source>%1 selected file(s) are incomplete and cannot be retrieved. Save the %2 completed file(s)?</source>
-            <translation>%1 所选择的文件(文件)是不完整的,无法获取。 %2 已完成的文件(s)</translation>
+            <translation>选中的 %1 个文件尚未下载完成，无法获取。是否保存已完成的 %2 个文件？</translation>
         </message>
         <message>
             <source>%1: unsafe or duplicate destination</source>
@@ -1229,7 +1229,7 @@ Replace it after the new file has been fully downloaded?</source>
         </message>
         <message>
             <source>Automatically managed torrents may be relocated or switched to Manual Mode on the server. Continue?</source>
-            <translation>自动管理的托伦特可以在服务器上转移或转换为手动模式。</translation>
+            <translation>自动管理的种子可能在服务器上被移动或切换至手动模式。是否继续？</translation>
         </message>
         <message>
             <source>Category changed</source>
@@ -1273,7 +1273,7 @@ Replace it after the new file has been fully downloaded?</source>
         </message>
         <message>
             <source>Enable Automatic Torrent Management?</source>
-            <translation>自动托伦特管理吗?</translation>
+            <translation>是否启用自动种子管理？</translation>
         </message>
         <message>
             <source>qBittorrent may move downloaded files for %1 selected torrent(s) on server %2.</source>
@@ -3377,7 +3377,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>The local directory is a mount on THIS computer. The server directory must be an absolute path visible to qBittorrent on the selected server. Browse each filesystem independently or enter the paths manually.</source>
-            <translation>當地目錄是這個電腦上的登山,伺服器目錄必須在所選擇的伺服器上顯示到 qBittorrent 的絕對路徑,請獨立瀏覽每個檔案系統或手動登入路徑。</translation>
+            <translation>本地目录挂载在本计算机上。服务器目录必须是所选服务器上的 qBittorrent 可以访问的绝对路径。请分别浏览两个文件系统，或手动输入路径。</translation>
         </message>
         <message>
             <source>Invalid mapping</source>
@@ -3485,11 +3485,11 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Both paths must be absolute directories. The remote path must be a POSIX path starting with /, and neither mapping root can be /.</source>
-            <translation>远程路径必须是一个 POSIX 路径,从 / 开始,甚至地图根不能是 /。</translation>
+            <translation>两个路径都必须是绝对目录路径。远程路径必须是以 / 开头的 POSIX 路径，两个映射的根目录均不能为 /。</translation>
         </message>
         <message>
             <source>Each remote directory may appear only once in a server's mappings. Local directories may be shared.</source>
-            <translation>每个远程目录只能在服务器的地图中出现一次,可共享本地目录。</translation>
+            <translation>每个远程目录在一台服务器的映射中只能出现一次。本地目录可以共用。</translation>
         </message>
         <message>
             <source>Select a saved server before editing mappings.</source>
@@ -3652,7 +3652,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Retrieve metadata without adding the torrent.</source>
-            <translation>恢复代数据,而不添加 torrent。</translation>
+            <translation>获取元数据而不添加种子。</translation>
         </message>
         <message>
             <source>Pre-add link metadata requires qBittorrent 5.2.0 or later with a supported Web API.</source>
@@ -3672,11 +3672,11 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Paste a magnet, HTTP or HTTPS link, one per line</source>
-            <translation>插入磁铁, HTTP 或 HTTPS 链接,一行</translation>
+            <translation>粘贴磁力、HTTP 或 HTTPS 链接，每行一个</translation>
         </message>
         <message>
             <source>Retrieve metadata</source>
-            <translation>获取Metadata</translation>
+            <translation>获取元数据</translation>
         </message>
         <message>
             <source>Preview canceled locally; the server may continue retrieving metadata.</source>
@@ -3816,7 +3816,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>The chosen directory is not covered by a mapping for %1. No save path has been changed.</source>
-            <translation>选择的目录不受 %1 的地图覆盖,没有保存路径已更改。</translation>
+            <translation>所选目录不在 %1 的路径映射范围内。保存路径未更改。</translation>
         </message>
         <message>
             <source>Enter an absolute server path on %1, or use Browse.</source>
@@ -3942,7 +3942,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>The server may automatically delete downloaded files when these share limits are reached. Continue?</source>
-            <translation>服务器可以自动删除下载的文件,当这些共享限制达到时。</translation>
+            <translation>达到这些分享限制时，服务器可能自动删除已下载的文件。是否继续？</translation>
         </message>
         <message>
             <source>The server has not provided the category's configured share limits.</source>
@@ -4323,7 +4323,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>These settings modify the selected server's torrent engine and may affect performance, security or tracker connectivity. Ensure you have independent server access. Settings marked as requiring restart must be activated by restarting the daemon separately; this application will not restart it. Apply the changes?</source>
-            <translation>这些设置改变了所选择的服务器的 torrent 引擎,并可能影响性能、安全或跟踪器连接性. 确保您有独立的服务器访问。 设置标记为需要重新启动必须通过单独重新启动 DAEMON 激活; 该应用程序不会重新启动。</translation>
+            <translation>这些设置会修改所选服务器的 BitTorrent 引擎，并可能影响性能、安全性或与 Tracker 的连接。请确保您能够通过其他方式访问服务器。需要重启的设置必须通过单独重启守护进程来启用；本应用程序不会重启该进程。是否应用更改？</translation>
         </message>
         <message>
             <source>Server and Remote Paths</source>
@@ -4331,19 +4331,19 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Saved server:</source>
-            <translation>保存服务器:</translation>
+            <translation>已保存的服务器：</translation>
         </message>
         <message>
             <source>Map local NAS mounts to directories on the selected server. Each server has its own mappings.</source>
-            <translation>地图本地NAS将集成到所选择的服务器上的目录,每个服务器都有自己的地图。</translation>
+            <translation>将本地挂载的 NAS 目录映射到所选服务器上的目录。每台服务器都有各自的路径映射。</translation>
         </message>
         <message>
             <source>Local mounted directory</source>
-            <translation>地点编辑 地点编辑</translation>
+            <translation>本地挂载目录</translation>
         </message>
         <message>
             <source>Remote server directory</source>
-            <translation>远程服务器目录</translation>
+            <translation>服务器目录</translation>
         </message>
         <message>
             <source>Add…</source>
@@ -4371,19 +4371,19 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Move this mapping to the top. If multiple mappings match the same local directory, the first equally specific mapping is used for remote destinations.</source>
-            <translation>如果多个地图匹配相同的本地目录,则第一个平等具体地图用于远程目的地。</translation>
+            <translation>将此映射移至列表顶部。如果多个映射匹配同一个本地目录，远程目标将使用匹配精度相同的第一个映射。</translation>
         </message>
         <message>
             <source>Check Local Mount</source>
-            <translation>查看地方山</translation>
+            <translation>检查本地挂载</translation>
         </message>
         <message>
             <source>Multiple remote directories may share a local mount. The most specific mapping wins; for equal local roots, the first listed mapping is preferred. Mount check is local only.</source>
-            <translation>多个远程目录可以共享一个地方山脉. 最具体的地图获胜; 对于平等的地方根,第一个列出的地图是优先的。</translation>
+            <translation>多个远程目录可以共用同一个本地挂载点。优先使用最具体的映射；本地根目录相同时，优先使用列表中的第一个映射。挂载检查仅在本地进行。</translation>
         </message>
         <message>
             <source>A local mount check cannot verify the server filesystem. Filesystem mapping never alters or deletes any files.</source>
-            <translation>當地登山檢查無法檢查伺服器檔案系統. 檔案系統地圖永遠不會改變或刪除任何檔案。</translation>
+            <translation>本地挂载检查无法验证服务器的文件系统。路径映射绝不会修改或删除任何文件。</translation>
         </message>
         <message>
             <source>Servers</source>
@@ -4431,7 +4431,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Remote settings apply only to this server. Desktop settings apply to the application. The local path-mapping selector does not change the remote target.</source>
-            <translation>远程设置仅适用于此服务器. 桌面设置适用于应用程序. 地点路径地图选择器不会改变远程目标。</translation>
+            <translation>远程设置仅适用于此服务器。桌面设置适用于本应用程序。本地路径映射的服务器选择器不会更改远程设置的目标服务器。</translation>
         </message>
         <message>
             <source>Server settings: %1</source>
@@ -4535,7 +4535,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Show available space on the connected server's default save drive, as reported by its Web API. This is not your desktop's free space.</source>
-            <translation>在连接服务器的默认存储驱动器上显示可用的空间,正如其 Web API 所报道的那样,这不是您的桌面免费空间。</translation>
+            <translation>显示已连接服务器通过 Web API 报告的默认保存磁盘的可用空间，而不是本计算机的可用空间。</translation>
         </message>
         <message>
             <source>Local setting for all servers. Images are fetched directly by this desktop, which may reveal your IP address to their hosts. Disabled by default.</source>
@@ -4579,7 +4579,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>The connected server may immediately evaluate existing RSS auto-download rules and add matching torrents. This can continue when qBittorrent Remote is closed. Apply these settings?</source>
-            <translation>连接服务器可以立即评估现有服务器。 RSS 自动下载规则,并添加匹配 torrents. 这可以继续当 qBittorrent Remote 关闭了,这些设置是否适用?</translation>
+            <translation>已连接的服务器可能立即评估现有 RSS 自动下载规则并添加匹配的种子。即使 qBittorrent Remote 已关闭，此行为仍可能继续。是否应用这些设置？</translation>
         </message>
         <message>
             <source>Changing this server setting requires a fresh connection and verification before updating the saved profile.</source>
@@ -4659,7 +4659,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Trusted reverse-proxy IP addresses or CIDR subnets, separated by semicolons. Only trust proxies you control.</source>
-            <translation>可靠的逆端 IP 地址或 CIDR 子网,由半分区分。</translation>
+            <translation>可信反向代理的 IP 地址或 CIDR 子网，以分号分隔。只信任您自己控制的代理。</translation>
         </message>
         <message>
             <source>The selected server updates its public DNS record, not the desktop client.</source>
@@ -4711,7 +4711,7 @@ This action takes effect immediately; Cancel in Preferences cannot undo it.</sou
         </message>
         <message>
             <source>The selected server will manage these DNS settings. Updating its DNS record may affect access by hostname. The client does not change its saved server address or contact the DNS provider. Apply these changes?</source>
-            <translation>选择的服务器将管理这些 DNS 设置. 更新其 DNS 记录可能会影响主机名称访问. 客户端不会更改其保存的服务器地址或联系 DNS 提供商。</translation>
+            <translation>所选服务器将管理这些 DNS 设置。更新其 DNS 记录可能影响通过主机名访问服务器。客户端不会更改已保存的服务器地址，也不会联系 DNS 提供商。是否应用这些更改？</translation>
         </message>
         <message>
             <source>Alternative WebUI</source>
@@ -4727,7 +4727,7 @@ This action takes effect immediately; Cancel in Preferences cannot undo it.</sou
         </message>
         <message>
             <source>These settings affect access to the selected server. Authentication bypass and router forwarding may expose the WebUI; changes to session and security policy may interrupt existing clients. Ensure you have independent access to the server before applying. Continue?</source>
-            <translation>这些设置影响访问所选择的服务器. 验证过渡和路由器传输可能暴露 WebUI; 会话和安全政策的变化可能会中断现有客户端. 确保您在申请之前独立访问服务器。</translation>
+            <translation>这些设置会影响对所选服务器的访问。绕过身份验证及路由器端口转发可能使 WebUI 暴露；更改会话和安全策略可能中断现有客户端的连接。应用前，请确保能够通过其他方式访问服务器。是否继续？</translation>
         </message>
         <message>
             <source>Rate limit on the selected server in KiB/s; 0 means unlimited.</source>
@@ -4807,7 +4807,7 @@ This action takes effect immediately; Cancel in Preferences cannot undo it.</sou
         </message>
         <message>
             <source>The connected server may automatically remove torrents%1 when these limits are met, including existing torrents using global limits. These actions can occur even when qBittorrent Remote is closed. Apply changes?</source>
-            <translation>连接的服务器可以自动删除 torrents%1 当这些限制被满足时,包括使用全球限制的现有通道,这些行动甚至可以发生 qBittorrent Remote 已关闭 请求更改?</translation>
+            <translation>达到这些限制时，已连接的服务器可能自动移除种子%1，包括使用全局限制的现有种子。即使 qBittorrent Remote 已关闭，这些操作也可能发生。是否应用更改？</translation>
         </message>
         <message>
             <source> and delete their downloaded files</source>
@@ -5127,7 +5127,7 @@ Examples: *.exe, readme.txt, ?.txt, readme[0-9].txt.</source>
         </message>
         <message>
             <source>Custom save path</source>
-            <translation>自定义保存路线</translation>
+            <translation>自定义保存路径</translation>
         </message>
         <message>
             <source>The server's legacy Web API cannot reset an existing explicit destination to the default save path.</source>
@@ -5143,7 +5143,7 @@ Examples: *.exe, readme.txt, ?.txt, readme[0-9].txt.</source>
         </message>
         <message>
             <source>Custom save path:</source>
-            <translation>定制保存路径:</translation>
+            <translation>自定义保存路径：</translation>
         </message>
         <message>
             <source>Invalid server directory</source>
@@ -5203,7 +5203,7 @@ Examples: *.exe, readme.txt, ?.txt, readme[0-9].txt.</source>
         </message>
         <message>
             <source>These commands will run on the connected server when the configured torrent events occur, even when this application is closed. Verify the commands and server paths. Apply these changes?</source>
-            <translation>这些命令在设置的 torrent 事件发生时将在连接的服务器上运行,即使该应用程序关闭时。</translation>
+            <translation>配置的种子事件发生时，这些命令将在已连接的服务器上执行，即使本应用程序已关闭也是如此。请核实命令及服务器路径。是否应用这些更改？</translation>
         </message>
         <message>
             <source>Enter an absolute directory on the connected server, or choose a mapped local NAS directory.</source>
@@ -5223,7 +5223,7 @@ Examples: *.exe, readme.txt, ?.txt, readme[0-9].txt.</source>
         </message>
         <message>
             <source>The selected server will start monitoring new folders and stop monitoring removed folders. Existing .torrent files in monitored folders may be added automatically. Only folder paths and save destinations are exposed by the Web API. Apply these changes?</source>
-            <translation>选择的服务器将开始监控新的文件夹并停止监控删除的文件夹. 在监控文件夹中可以自动添加现有 .torrent 文件。</translation>
+            <translation>所选服务器将开始监视新文件夹，并停止监视从列表移除的文件夹。受监视文件夹中已有的 .torrent 文件可能被自动添加。Web API 仅提供文件夹路径及保存目标。是否应用这些更改？</translation>
         </message>
         <message>
             <source>Change server download locations</source>
@@ -5231,7 +5231,7 @@ Examples: *.exe, readme.txt, ?.txt, readme[0-9].txt.</source>
         </message>
         <message>
             <source>These settings affect the connected server. Depending on its torrent management policies, existing torrents may be relocated or switched to Manual Mode. The server performs those changes, even if this application is closed. Apply these settings?</source>
-            <translation>这些设置影响连接的服务器. 根据其 torrent 管理政策,现有 torrents 可以转移或转换到手动模式. 服务器执行这些更改,即使该应用程序被关闭。</translation>
+            <translation>这些设置会影响已连接的服务器。根据种子管理策略，现有种子可能被移动或切换至手动模式。即使本应用程序已关闭，服务器也会执行这些更改。是否应用这些设置？</translation>
         </message>
         <message>
             <source>Not supported or not verified for the connected server's build.</source>
@@ -5295,19 +5295,19 @@ Examples: *.exe, readme.txt, ?.txt, readme[0-9].txt.</source>
         </message>
         <message>
             <source>Local mount check</source>
-            <translation>山区检查</translation>
+            <translation>本地挂载检查</translation>
         </message>
         <message>
             <source>The local directory is currently accessible: %1
 This does not verify that the remote server can access its mapping.</source>
-            <translation>當地目錄目前可用: %1
-这并没有确认远程服务器可以访问其地图。</translation>
+            <translation>当前可以访问本地目录：%1
+这不能确认远程服务器能够访问对应目录。</translation>
         </message>
         <message>
             <source>The local directory is not accessible: %1
 You can keep the mapping for a share that is mounted later.</source>
-            <translation>地点目录不可访问: %1
-您可以保留地图,以便在以后安装的股票。</translation>
+            <translation>无法访问本地目录：%1
+您可以保留此映射，供以后挂载的共享目录使用。</translation>
         </message>
         <message>
             <source>The server is no longer available. Reopen Preferences after reconnecting.</source>
@@ -6337,7 +6337,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>This rule may automatically add matching torrents on the server. Save it?</source>
-            <translation>这个规则可以自动在服务器上添加相匹配的托伦特。</translation>
+            <translation>此规则可能在服务器上自动添加匹配的种子。是否保存？</translation>
         </message>
         <message>
             <source>RSS rule torrent options</source>
@@ -8356,7 +8356,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Free: %1</source>
-            <translation>免费: %1</translation>
+            <translation>可用空间：%1</translation>
         </message>
         <message>
             <source>Start</source>

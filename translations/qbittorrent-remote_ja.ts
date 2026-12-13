@@ -1241,11 +1241,11 @@ Remote torrents continue running.</source>
         </message>
         <message>
             <source>Free: —</source>
-            <translation>無料: -</translation>
+            <translation>空き容量: —</translation>
         </message>
         <message>
             <source>Free space on the selected server's default save drive, not this computer.</source>
-            <translation>選択したサーバーのデフォルト保存ドライブで無料のスペース、このコンピュータではありません。</translation>
+            <translation>選択したサーバーの既定の保存先ドライブの空き容量です。このコンピューターの空き容量ではありません。</translation>
         </message>
         <message>
             <source>%1 Preferences...</source>
@@ -1439,7 +1439,7 @@ Check the mounted NAS share and its mapping under Preferences → Servers. The r
         </message>
         <message>
             <source>Free: %1</source>
-            <translation>無料: %1</translation>
+            <translation>空き容量: %1</translation>
         </message>
         <message>
             <source>Current transfer speed: %1
@@ -1471,7 +1471,7 @@ Session transferred: %3</source>
         </message>
         <message>
             <source>%1 selected file(s) are incomplete and cannot be retrieved. Save the %2 completed file(s)?</source>
-            <translation>%1 選択したファイル(ファイル)は不完全であり、取り戻すことはできません。 %2 完成したファイル(s)</translation>
+            <translation>選択した %1 個のファイルは未完了のため取得できません。完了した %2 個のファイルを保存しますか？</translation>
         </message>
         <message>
             <source>%1: unsafe or duplicate destination</source>
@@ -1519,7 +1519,7 @@ Replace it after the new file has been fully downloaded?</source>
         </message>
         <message>
             <source>Automatically managed torrents may be relocated or switched to Manual Mode on the server. Continue?</source>
-            <translation>自動的に管理されるトーレンは、サーバー上のマニュアルモードに移行または切り替えることができます。</translation>
+            <translation>自動管理されているトレントは、サーバー上で移動されたり手動モードに切り替わったりする場合があります。続行しますか？</translation>
         </message>
         <message>
             <source>Category changed</source>
@@ -1563,7 +1563,7 @@ Replace it after the new file has been fully downloaded?</source>
         </message>
         <message>
             <source>Enable Automatic Torrent Management?</source>
-            <translation>自動トレントマネジメントはできますか?</translation>
+            <translation>トレントの自動管理を有効にしますか？</translation>
         </message>
         <message>
             <source>qBittorrent may move downloaded files for %1 selected torrent(s) on server %2.</source>
@@ -3377,7 +3377,7 @@ DNSリバインディング攻撃を防ぐために、Web UIサーバーが使�
         </message>
         <message>
             <source>The local directory is a mount on THIS computer. The server directory must be an absolute path visible to qBittorrent on the selected server. Browse each filesystem independently or enter the paths manually.</source>
-            <translation>サーバーディレクトリは、選択されたサーバーで qBittorrent に表示される絶対的なルートでなければなりません。</translation>
+            <translation>ローカルディレクトリはこのコンピューターにマウントされています。サーバーディレクトリは、選択したサーバー上の qBittorrent がアクセスできる絶対パスでなければなりません。各ファイルシステムを個別に参照するか、パスを手動で入力してください。</translation>
         </message>
         <message>
             <source>Invalid mapping</source>
@@ -3485,11 +3485,11 @@ DNSリバインディング攻撃を防ぐために、Web UIサーバーが使�
         </message>
         <message>
             <source>Both paths must be absolute directories. The remote path must be a POSIX path starting with /, and neither mapping root can be /.</source>
-            <translation>両方のルートは絶対的なディレクトリでなければなりません 遠隔ルートは / から始まる POSIX ルートでなければなりません 地図化のルートは / でなければなりません。</translation>
+            <translation>両方のパスは絶対ディレクトリパスでなければなりません。リモートパスは / で始まる POSIX パスとし、どちらのルートも / にすることはできません。</translation>
         </message>
         <message>
             <source>Each remote directory may appear only once in a server's mappings. Local directories may be shared.</source>
-            <translation>各リモートディレクトリはサーバーのマッピングに一度のみ表示されます。</translation>
+            <translation>各リモートディレクトリは、サーバーのマッピングに1回だけ登録できます。ローカルディレクトリは共有できます。</translation>
         </message>
         <message>
             <source>Select a saved server before editing mappings.</source>
@@ -3652,7 +3652,7 @@ DNSリバインディング攻撃を防ぐために、Web UIサーバーが使�
         </message>
         <message>
             <source>Retrieve metadata without adding the torrent.</source>
-            <translation>トレントを追加せずにメタデータを回収します。</translation>
+            <translation>トレントを追加せずにメタデータを取得します。</translation>
         </message>
         <message>
             <source>Pre-add link metadata requires qBittorrent 5.2.0 or later with a supported Web API.</source>
@@ -3672,11 +3672,11 @@ DNSリバインディング攻撃を防ぐために、Web UIサーバーが使�
         </message>
         <message>
             <source>Paste a magnet, HTTP or HTTPS link, one per line</source>
-            <translation>磁石、HTTPまたはHTTPSリンクを貼り付け、ラインごとに1つ。</translation>
+            <translation>マグネット、HTTP、HTTPS リンクを1行に1つずつ貼り付けてください</translation>
         </message>
         <message>
             <source>Retrieve metadata</source>
-            <translation>メタデータの復元</translation>
+            <translation>メタデータを取得</translation>
         </message>
         <message>
             <source>Preview canceled locally; the server may continue retrieving metadata.</source>
@@ -3816,7 +3816,7 @@ DNSリバインディング攻撃を防ぐために、Web UIサーバーが使�
         </message>
         <message>
             <source>The chosen directory is not covered by a mapping for %1. No save path has been changed.</source>
-            <translation>選択したディレクトリは %1 のマッピングでカバーされていません 保存パスは変更されていません。</translation>
+            <translation>選択したディレクトリは %1 のマッピング対象外です。保存先は変更されていません。</translation>
         </message>
         <message>
             <source>Enter an absolute server path on %1, or use Browse.</source>
@@ -3942,7 +3942,7 @@ DNSリバインディング攻撃を防ぐために、Web UIサーバーが使�
         </message>
         <message>
             <source>The server may automatically delete downloaded files when these share limits are reached. Continue?</source>
-            <translation>サーバーは、これらの共有制限が達成されたときに自動的にダウンロードされたファイルを削除することができます。</translation>
+            <translation>共有制限に達すると、サーバーがダウンロード済みのファイルを自動削除する場合があります。続行しますか？</translation>
         </message>
         <message>
             <source>The server has not provided the category's configured share limits.</source>
@@ -4327,7 +4327,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>These settings modify the selected server's torrent engine and may affect performance, security or tracker connectivity. Ensure you have independent server access. Settings marked as requiring restart must be activated by restarting the daemon separately; this application will not restart it. Apply the changes?</source>
-            <translation>これらの設定は、選択したサーバーのトレントエンジンを変更し、パフォーマンス、セキュリティ、トラッカーの接続性に影響を及ぼす可能性があります. 独立したサーバーアクセスを保証します. 再起動を必要とするようにマークされた設定は、デモンを別々に再起動することによって有効化されなければなりません. このアプリケーションは再起動しない。</translation>
+            <translation>これらの設定は選択したサーバーの BitTorrent エンジンを変更し、性能、セキュリティ、トラッカーとの接続に影響する場合があります。サーバーに別の手段でアクセスできることを確認してください。再起動が必要な設定は、デーモンを別途再起動して有効にする必要があります。このアプリケーションはデーモンを再起動しません。変更を適用しますか？</translation>
         </message>
         <message>
             <source>Server and Remote Paths</source>
@@ -4335,19 +4335,19 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Saved server:</source>
-            <translation>保存サーバー:</translation>
+            <translation>保存済みサーバー:</translation>
         </message>
         <message>
             <source>Map local NAS mounts to directories on the selected server. Each server has its own mappings.</source>
-            <translation>地図地元のNASは選択されたサーバーのディレクトリに組み込まれ、それぞれのサーバーは独自のマッピングを持っています。</translation>
+            <translation>ローカルにマウントした NAS ディレクトリを、選択したサーバー上のディレクトリに対応付けます。サーバーごとに個別のパスマッピングがあります。</translation>
         </message>
         <message>
             <source>Local mounted directory</source>
-            <translation>地元のマウンテンディレクトリ</translation>
+            <translation>ローカルのマウント先</translation>
         </message>
         <message>
             <source>Remote server directory</source>
-            <translation>リモートサーバーディレクトリ</translation>
+            <translation>サーバー上のディレクトリ</translation>
         </message>
         <message>
             <source>Add…</source>
@@ -4371,19 +4371,19 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Move this mapping to the top. If multiple mappings match the same local directory, the first equally specific mapping is used for remote destinations.</source>
-            <translation>複数のマッピングが同じ地元のディレクトリと一致する場合、最初の同様に特定のマッピングは、遠隔の目的地に使用されます。</translation>
+            <translation>このマッピングを一覧の先頭に移動します。複数のマッピングが同じローカルディレクトリに一致する場合、リモートの保存先には同じ詳細度の最初のマッピングが使用されます。</translation>
         </message>
         <message>
             <source>Check Local Mount</source>
-            <translation>地元マウンテンチェック</translation>
+            <translation>ローカルマウントを確認</translation>
         </message>
         <message>
             <source>Multiple remote directories may share a local mount. The most specific mapping wins; for equal local roots, the first listed mapping is preferred. Mount check is local only.</source>
-            <translation>複数のリモートディレクトリが地元の山を共有することができます. 最も具体的なマッピングは勝ちます. 平等な地元の根のために、最初にリストされたマッピングが好ましい. 山チェックは地元のみです。</translation>
+            <translation>複数のリモートディレクトリで同じローカルマウントを共有できます。最も具体的なマッピングが優先され、ローカルのルートが同じ場合は一覧の先頭に近いマッピングが使用されます。マウントの確認はローカルのみで行われます。</translation>
         </message>
         <message>
             <source>A local mount check cannot verify the server filesystem. Filesystem mapping never alters or deletes any files.</source>
-            <translation>地元のマウンテンチェックはサーバーファイルシステムを確認することはできません. ファイルシステムマッピングは決してファイルを変更したり削除したりしません。</translation>
+            <translation>ローカルのマウント確認ではサーバーのファイルシステムを検証できません。パスマッピングによってファイルが変更または削除されることはありません。</translation>
         </message>
         <message>
             <source>Servers</source>
@@ -4419,7 +4419,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Remote settings apply only to this server. Desktop settings apply to the application. The local path-mapping selector does not change the remote target.</source>
-            <translation>リモート設定はこのサーバーにのみ適用されます. デスクトップ設定はアプリケーションに適用されます. ローカルパスマッピングセレクターはリモートターゲットを変更しません。</translation>
+            <translation>リモート設定はこのサーバーにのみ適用されます。デスクトップ設定はアプリケーションに適用されます。ローカルパスマッピングのサーバー選択は、リモート設定の対象サーバーを変更しません。</translation>
         </message>
         <message>
             <source>Server settings: %1</source>
@@ -4523,7 +4523,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Show available space on the connected server's default save drive, as reported by its Web API. This is not your desktop's free space.</source>
-            <translation>接続されたサーバーのデフォルト保存ドライブで利用可能なスペースを表示する Web API によって報告されているように、これはデスクトップの無料スペースではありません。</translation>
+            <translation>接続中のサーバーの Web API が報告する既定の保存先ドライブの空き容量を表示します。このコンピューターの空き容量ではありません。</translation>
         </message>
         <message>
             <source>Local setting for all servers. Images are fetched directly by this desktop, which may reveal your IP address to their hosts. Disabled by default.</source>
@@ -4567,7 +4567,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>The connected server may immediately evaluate existing RSS auto-download rules and add matching torrents. This can continue when qBittorrent Remote is closed. Apply these settings?</source>
-            <translation>接続されたサーバーは、既存のサーバーを即座に評価することができます。 RSS 自動ダウンロードルールを追加し、合致トーレンを追加します。 qBittorrent Remote 閉鎖!これらの設定を適用するか?</translation>
+            <translation>接続中のサーバーは既存の RSS 自動ダウンロードルールを直ちに評価し、一致したトレントを追加する場合があります。qBittorrent Remote を終了しても継続することがあります。設定を適用しますか？</translation>
         </message>
         <message>
             <source>Changing this server setting requires a fresh connection and verification before updating the saved profile.</source>
@@ -4647,7 +4647,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Trusted reverse-proxy IP addresses or CIDR subnets, separated by semicolons. Only trust proxies you control.</source>
-            <translation>信頼された逆プロキシIPアドレスまたはCIDRサブネットワーク、セミコロンによって分離されます。</translation>
+            <translation>信頼するリバースプロキシの IP アドレスまたは CIDR サブネットをセミコロンで区切って指定します。自分で管理するプロキシのみを信頼してください。</translation>
         </message>
         <message>
             <source>The selected server updates its public DNS record, not the desktop client.</source>
@@ -4711,7 +4711,7 @@ This action takes effect immediately; Cancel in Preferences cannot undo it.</sou
         </message>
         <message>
             <source>The selected server will manage these DNS settings. Updating its DNS record may affect access by hostname. The client does not change its saved server address or contact the DNS provider. Apply these changes?</source>
-            <translation>選択したサーバーはこれらの DNS 設定を管理します. DNS レコードの更新はホスト名によるアクセスに影響を及ぼす可能性があります. クライアントは保存されたサーバー アドレスを変更したり、DNS プロバイダーに連絡したりしません。</translation>
+            <translation>選択したサーバーがこれらの DNS 設定を管理します。DNS レコードを更新するとホスト名によるアクセスに影響する場合があります。クライアントは保存済みのサーバーアドレスを変更せず、DNS プロバイダーにも接続しません。変更を適用しますか？</translation>
         </message>
         <message>
             <source>Alternative WebUI</source>
@@ -4727,7 +4727,7 @@ This action takes effect immediately; Cancel in Preferences cannot undo it.</sou
         </message>
         <message>
             <source>These settings affect access to the selected server. Authentication bypass and router forwarding may expose the WebUI; changes to session and security policy may interrupt existing clients. Ensure you have independent access to the server before applying. Continue?</source>
-            <translation>これらの設定は、選択されたサーバーへのアクセスに影響を与えます. 認証バイパスおよびルーター送信は WebUI を暴露する可能性があります; セッションおよびセキュリティポリシーの変更は、既存のクライアントを中断する可能性があります。</translation>
+            <translation>これらの設定は選択したサーバーへのアクセスに影響します。認証の省略やルーターのポート転送により WebUI が公開される場合があり、セッションやセキュリティポリシーの変更により既存クライアントの接続が切断されることがあります。適用前にサーバーへ別の手段でアクセスできることを確認してください。続行しますか？</translation>
         </message>
         <message>
             <source>Rate limit on the selected server in KiB/s; 0 means unlimited.</source>
@@ -4807,7 +4807,7 @@ This action takes effect immediately; Cancel in Preferences cannot undo it.</sou
         </message>
         <message>
             <source>The connected server may automatically remove torrents%1 when these limits are met, including existing torrents using global limits. These actions can occur even when qBittorrent Remote is closed. Apply changes?</source>
-            <translation>接続されたサーバーは自動的にトーレンを削除することができます。%1 これらの制限が満たされるとき、既存のトレントがグローバル制限を使用する場合を含む。 qBittorrent Remote 閉鎖!変更は?</translation>
+            <translation>制限に達すると、接続中のサーバーがトレント%1を自動的に削除する場合があります。グローバル制限を使用する既存トレントも対象です。qBittorrent Remote を終了していても実行されることがあります。変更を適用しますか？</translation>
         </message>
         <message>
             <source> and delete their downloaded files</source>
@@ -5127,7 +5127,7 @@ Wildcards: * (ゼロまたは複数のキャラクター)、 ? (一文字)、 [.
         </message>
         <message>
             <source>Default save path</source>
-            <translation>デフォルト ルート保存</translation>
+            <translation>既定の保存先</translation>
         </message>
         <message>
             <source>Only server paths and download destinations are available through the Web API.</source>
@@ -5143,7 +5143,7 @@ Wildcards: * (ゼロまたは複数のキャラクター)、 ? (一文字)、 [.
         </message>
         <message>
             <source>Custom save path</source>
-            <translation>カスタマイズ保存コース</translation>
+            <translation>カスタム保存先</translation>
         </message>
         <message>
             <source>The server's legacy Web API cannot reset an existing explicit destination to the default save path.</source>
@@ -5159,7 +5159,7 @@ Wildcards: * (ゼロまたは複数のキャラクター)、 ? (一文字)、 [.
         </message>
         <message>
             <source>Custom save path:</source>
-            <translation>カスタム保存コース:</translation>
+            <translation>カスタム保存先:</translation>
         </message>
         <message>
             <source>Invalid server directory</source>
@@ -5219,7 +5219,7 @@ Wildcards: * (ゼロまたは複数のキャラクター)、 ? (一文字)、 [.
         </message>
         <message>
             <source>These commands will run on the connected server when the configured torrent events occur, even when this application is closed. Verify the commands and server paths. Apply these changes?</source>
-            <translation>これらのコマンドは、設定されたトレントイベントが発生したときに接続されたサーバーで実行されますが、このアプリケーションが閉鎖された場合でも実行されます。</translation>
+            <translation>設定されたトレントイベントが発生すると、アプリケーションを終了していても、接続中のサーバー上でこれらのコマンドが実行されます。コマンドとサーバーパスを確認してください。変更を適用しますか？</translation>
         </message>
         <message>
             <source>Enter an absolute directory on the connected server, or choose a mapped local NAS directory.</source>
@@ -5239,7 +5239,7 @@ Wildcards: * (ゼロまたは複数のキャラクター)、 ? (一文字)、 [.
         </message>
         <message>
             <source>The selected server will start monitoring new folders and stop monitoring removed folders. Existing .torrent files in monitored folders may be added automatically. Only folder paths and save destinations are exposed by the Web API. Apply these changes?</source>
-            <translation>選択したサーバーは、新しいフォルダーを監視し、削除されたフォルダーを監視するのを停止します. 監視されたフォルダーに既存の .torrent ファイルが自動的に追加される可能性があります. フォルダーパスと保存目的地のみが Web API によって暴露されます。</translation>
+            <translation>選択したサーバーは新しいフォルダーの監視を開始し、一覧から削除されたフォルダーの監視を停止します。監視対象フォルダーにある既存の .torrent ファイルが自動的に追加される場合があります。Web API が提供するのはフォルダーパスと保存先のみです。変更を適用しますか？</translation>
         </message>
         <message>
             <source>Change server download locations</source>
@@ -5247,7 +5247,7 @@ Wildcards: * (ゼロまたは複数のキャラクター)、 ? (一文字)、 [.
         </message>
         <message>
             <source>These settings affect the connected server. Depending on its torrent management policies, existing torrents may be relocated or switched to Manual Mode. The server performs those changes, even if this application is closed. Apply these settings?</source>
-            <translation>これらの設定は接続されたサーバーに影響を与えます. トレント管理ポリシーに応じて、既存のトレントは移動またはマニュアルモードに切り替えることができます. このアプリが閉鎖されている場合でも、サーバーはこれらの変更を実行します. これらの設定を適用しますか?</translation>
+            <translation>これらの設定は接続中のサーバーに影響します。トレント管理ポリシーによっては、既存のトレントが移動されたり手動モードに切り替わったりする場合があります。アプリケーションを終了していても、サーバーがこれらの変更を実行します。設定を適用しますか？</translation>
         </message>
         <message>
             <source>Not supported or not verified for the connected server's build.</source>
@@ -5311,19 +5311,19 @@ Wildcards: * (ゼロまたは複数のキャラクター)、 ? (一文字)、 [.
         </message>
         <message>
             <source>Local mount check</source>
-            <translation>マウンテンチェック</translation>
+            <translation>ローカルマウントの確認</translation>
         </message>
         <message>
             <source>The local directory is currently accessible: %1
 This does not verify that the remote server can access its mapping.</source>
-            <translation>地元のディレクトリは現在アクセス可能です: %1
-これは、リモートサーバーがそのマッピングにアクセスできるかどうかを確認するものではありません。</translation>
+            <translation>現在、ローカルディレクトリにアクセスできます: %1
+リモートサーバーが対応するディレクトリにアクセスできることを確認するものではありません。</translation>
         </message>
         <message>
             <source>The local directory is not accessible: %1
 You can keep the mapping for a share that is mounted later.</source>
-            <translation>地元のディレクトリはアクセスできません: %1
-あなたは後で組み立てられるシェアのためのマッピングを保存することができます。</translation>
+            <translation>ローカルディレクトリにアクセスできません: %1
+後でマウントする共有フォルダーのマッピングを保持できます。</translation>
         </message>
         <message>
             <source>The server is no longer available. Reopen Preferences after reconnecting.</source>
@@ -6337,7 +6337,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>This rule may automatically add matching torrents on the server. Save it?</source>
-            <translation>このルールは、サーバーに自動的に適合トーレンを追加することができます。</translation>
+            <translation>このルールに一致するトレントがサーバー上で自動的に追加される場合があります。保存しますか？</translation>
         </message>
         <message>
             <source>RSS rule torrent options</source>
@@ -8352,7 +8352,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Free: %1</source>
-            <translation>無料: %1</translation>
+            <translation>空き容量: %1</translation>
         </message>
         <message>
             <source>Start</source>
