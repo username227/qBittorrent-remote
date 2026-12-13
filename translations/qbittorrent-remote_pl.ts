@@ -7096,7 +7096,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Invalid category name or torrent selection.</source>
-            <translation>Nieprawidłowe nazwy kategorii lub wybór torrentów.</translation>
+            <translation>Nieprawidłowa nazwa kategorii lub nieprawidłowy wybór torrentów.</translation>
         </message>
         <message>
             <source>Edit torrent category</source>
@@ -7104,7 +7104,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>This server replaces category paths. Both current path settings must be supplied to preserve them.</source>
-            <translation>Ten serwer zastępuje ścieżki kategorii. obie bieżące ustawienia ścieżki muszą być dostarczone, aby je zachować.</translation>
+            <translation>Ten serwer zastępuje ścieżki kategorii. Aby je zachować, należy podać oba bieżące ustawienia ścieżek.</translation>
         </message>
         <message>
             <source>Remove categories</source>
@@ -7116,7 +7116,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Invalid tag names.</source>
-            <translation>Nieprawidłowe nazwy znaków.</translation>
+            <translation>Nieprawidłowe nazwy tagów.</translation>
         </message>
         <message>
             <source>Add tags</source>
@@ -7160,7 +7160,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Destination is unavailable or already reserved, or replacement was not authorized.</source>
-            <translation>Destinacja nie jest dostępna lub jest już zarezerwowana, lub zastąpienie nie zostało upoważnione.</translation>
+            <translation>Miejsce docelowe jest niedostępne lub już zarezerwowane albo nie zezwolono na zastąpienie pliku.</translation>
         </message>
         <message>
             <source>Cannot create a temporary destination file.</source>
@@ -7184,7 +7184,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>File retrieval cancelled.</source>
-            <translation>Odzyskiwanie plików zostało anulowane.</translation>
+            <translation>Anulowano pobieranie pliku z serwera.</translation>
         </message>
         <message>
             <source>Export .torrent</source>
@@ -7196,11 +7196,11 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Rename torrent folder</source>
-            <translation>Nazwa torrent folder</translation>
+            <translation>Zmień nazwę folderu torrenta</translation>
         </message>
         <message>
             <source>Rename torrent file</source>
-            <translation>Nazwa pliku torrent</translation>
+            <translation>Zmień nazwę pliku torrenta</translation>
         </message>
         <message>
             <source>Invalid torrent or content path.</source>
@@ -7216,7 +7216,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Set torrent save path</source>
-            <translation>Torrent uratuje ścieżkę</translation>
+            <translation>Ustaw ścieżkę zapisu torrenta</translation>
         </message>
         <message>
             <source>Invalid torrent or server path.</source>
@@ -7288,7 +7288,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Change web seeds</source>
-            <translation>Zmiana nasion internetowych</translation>
+            <translation>Zmień źródła HTTP</translation>
         </message>
         <message>
             <source>Invalid torrent selection or web seed URL.</source>
@@ -7360,7 +7360,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Merge torrent trackers</source>
-            <translation>Włączenie torrent trackerów</translation>
+            <translation>Scal trackery torrenta</translation>
         </message>
         <message>
             <source>Invalid torrent hash or tracker list.</source>
@@ -7408,7 +7408,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Change tracker tiers</source>
-            <translation>Zmiana trackerów</translation>
+            <translation>Zmień poziomy trackerów</translation>
         </message>
         <message>
             <source>Tracker tier editing is unavailable or the selection is invalid.</source>

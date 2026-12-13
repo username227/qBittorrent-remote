@@ -7084,7 +7084,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>Invalid category name or torrent selection.</source>
-            <translation>Nome di categoria invalid o selezione torrent.</translation>
+            <translation>Nome della categoria o selezione dei torrent non validi.</translation>
         </message>
         <message>
             <source>Edit torrent category</source>
@@ -7092,7 +7092,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>This server replaces category paths. Both current path settings must be supplied to preserve them.</source>
-            <translation>Questo server sostituisce i percorsi di categoria. entrambe le impostazioni di percorsi attuali devono essere fornite per conservarli.</translation>
+            <translation>Questo server sostituisce i percorsi della categoria. Per conservarli, è necessario fornire entrambe le impostazioni dei percorsi attuali.</translation>
         </message>
         <message>
             <source>Remove categories</source>
@@ -7104,7 +7104,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>Invalid tag names.</source>
-            <translation>Invalidità dei nomi.</translation>
+            <translation>Nomi dei tag non validi.</translation>
         </message>
         <message>
             <source>Add tags</source>
@@ -7152,7 +7152,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>Destination is unavailable or already reserved, or replacement was not authorized.</source>
-            <translation>La destinazione non è disponibile o già riservata, o la sostituzione non è stata autorizzata.</translation>
+            <translation>La destinazione non è disponibile o è già riservata, oppure la sostituzione non è stata autorizzata.</translation>
         </message>
         <message>
             <source>Cannot create a temporary destination file.</source>
@@ -7176,7 +7176,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>File retrieval cancelled.</source>
-            <translation>Il file retrieval è cancellato.</translation>
+            <translation>Recupero del file annullato.</translation>
         </message>
         <message>
             <source>Export .torrent</source>
@@ -7188,11 +7188,11 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>Rename torrent folder</source>
-            <translation>Il nome del torrent folder</translation>
+            <translation>Rinomina cartella del torrent</translation>
         </message>
         <message>
             <source>Rename torrent file</source>
-            <translation>Il nome del file torrent</translation>
+            <translation>Rinomina file del torrent</translation>
         </message>
         <message>
             <source>Invalid torrent or content path.</source>
@@ -7208,7 +7208,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>Set torrent save path</source>
-            <translation>Il torrente salva la strada</translation>
+            <translation>Imposta percorso di salvataggio del torrent</translation>
         </message>
         <message>
             <source>Invalid torrent or server path.</source>
@@ -7280,7 +7280,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>Change web seeds</source>
-            <translation>Cambiare le sementi web</translation>
+            <translation>Modifica web seed</translation>
         </message>
         <message>
             <source>Invalid torrent selection or web seed URL.</source>
@@ -7360,7 +7360,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>Merge torrent trackers</source>
-            <translation>Il torrent tracker</translation>
+            <translation>Unisci i tracker del torrent</translation>
         </message>
         <message>
             <source>Invalid torrent hash or tracker list.</source>
@@ -7408,7 +7408,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>Change tracker tiers</source>
-            <translation>Cambiare tracker terzi</translation>
+            <translation>Modifica i livelli dei tracker</translation>
         </message>
         <message>
             <source>Tracker tier editing is unavailable or the selection is invalid.</source>

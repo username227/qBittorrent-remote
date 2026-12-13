@@ -7080,7 +7080,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid category name or torrent selection.</source>
-            <translation>무효 범주 이름 또는 토렌트 선택.</translation>
+            <translation>카테고리 이름 또는 토렌트 선택이 올바르지 않습니다.</translation>
         </message>
         <message>
             <source>Edit torrent category</source>
@@ -7088,7 +7088,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>This server replaces category paths. Both current path settings must be supplied to preserve them.</source>
-            <translation>이 서버는 카테고리 경로를 대체합니다.이 두 현재 경로 설정은 그들을 보존하기 위해 제공되어야합니다.</translation>
+            <translation>이 서버는 카테고리 경로를 대체합니다. 기존 경로를 유지하려면 현재 경로 설정 두 가지를 모두 지정해야 합니다.</translation>
         </message>
         <message>
             <source>Remove categories</source>
@@ -7100,7 +7100,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid tag names.</source>
-            <translation>장애인 이름을 지정합니다.</translation>
+            <translation>태그 이름이 올바르지 않습니다.</translation>
         </message>
         <message>
             <source>Add tags</source>
@@ -7148,7 +7148,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Destination is unavailable or already reserved, or replacement was not authorized.</source>
-            <translation>목적지는 사용할 수 없거나 이미 예약되었거나 교체가 허용되지 않았습니다.</translation>
+            <translation>대상 경로를 사용할 수 없거나 이미 예약되어 있거나, 덮어쓰기가 승인되지 않았습니다.</translation>
         </message>
         <message>
             <source>Cannot create a temporary destination file.</source>
@@ -7172,7 +7172,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>File retrieval cancelled.</source>
-            <translation>파일 복구 취소</translation>
+            <translation>파일 가져오기가 취소되었습니다.</translation>
         </message>
         <message>
             <source>Export .torrent</source>
@@ -7184,11 +7184,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Rename torrent folder</source>
-            <translation>토렌트 폴더 이름</translation>
+            <translation>토렌트 폴더 이름 변경</translation>
         </message>
         <message>
             <source>Rename torrent file</source>
-            <translation>토렌트 파일 이름</translation>
+            <translation>토렌트 파일 이름 변경</translation>
         </message>
         <message>
             <source>Invalid torrent or content path.</source>
@@ -7204,7 +7204,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Set torrent save path</source>
-            <translation>도로를 구하기 위한 토렌트</translation>
+            <translation>토렌트 저장 경로 설정</translation>
         </message>
         <message>
             <source>Invalid torrent or server path.</source>
@@ -7276,7 +7276,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Change web seeds</source>
-            <translation>웹 씨앗 변경</translation>
+            <translation>웹 시드 변경</translation>
         </message>
         <message>
             <source>Invalid torrent selection or web seed URL.</source>
@@ -7352,7 +7352,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Merge torrent trackers</source>
-            <translation>토렌트 트래커를 합류</translation>
+            <translation>토렌트 트래커 병합</translation>
         </message>
         <message>
             <source>Invalid torrent hash or tracker list.</source>

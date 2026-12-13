@@ -7092,7 +7092,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Invalid category name or torrent selection.</source>
-            <translation>Invalid Category Name oder Torrent Selection.</translation>
+            <translation>Ungültiger Kategoriename oder ungültige Torrentauswahl.</translation>
         </message>
         <message>
             <source>Edit torrent category</source>
@@ -7100,7 +7100,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>This server replaces category paths. Both current path settings must be supplied to preserve them.</source>
-            <translation>Dieser Server ersetzt Kategorie-Paths. Beide aktuelle Path-Einstellungen müssen bereitgestellt werden, um sie zu bewahren.</translation>
+            <translation>Dieser Server ersetzt die Kategoriepfade. Um sie beizubehalten, müssen beide aktuellen Pfadeinstellungen angegeben werden.</translation>
         </message>
         <message>
             <source>Remove categories</source>
@@ -7112,7 +7112,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Invalid tag names.</source>
-            <translation>Invalid Tag Namen.</translation>
+            <translation>Ungültige Tag-Namen.</translation>
         </message>
         <message>
             <source>Add tags</source>
@@ -7156,7 +7156,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Destination is unavailable or already reserved, or replacement was not authorized.</source>
-            <translation>Der Reiseziel ist nicht verfügbar oder bereits reserviert, oder der Ersatz wurde nicht erlaubt.</translation>
+            <translation>Das Ziel ist nicht verfügbar oder bereits reserviert, oder das Ersetzen wurde nicht autorisiert.</translation>
         </message>
         <message>
             <source>Cannot create a temporary destination file.</source>
@@ -7180,7 +7180,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>File retrieval cancelled.</source>
-            <translation>File retrieval gelöscht.</translation>
+            <translation>Dateiabruf abgebrochen.</translation>
         </message>
         <message>
             <source>Export .torrent</source>
@@ -7192,11 +7192,11 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Rename torrent folder</source>
-            <translation>Erwähnung Torrent Folder</translation>
+            <translation>Torrent-Ordner umbenennen</translation>
         </message>
         <message>
             <source>Rename torrent file</source>
-            <translation>Erwähnung Torrent-Datei</translation>
+            <translation>Torrent-Datei umbenennen</translation>
         </message>
         <message>
             <source>Invalid torrent or content path.</source>
@@ -7212,7 +7212,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Set torrent save path</source>
-            <translation>Torrent Rescue Weg</translation>
+            <translation>Torrent-Speicherpfad festlegen</translation>
         </message>
         <message>
             <source>Invalid torrent or server path.</source>
@@ -7284,7 +7284,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Change web seeds</source>
-            <translation>Wechseln von Webseiten</translation>
+            <translation>Webseeds ändern</translation>
         </message>
         <message>
             <source>Invalid torrent selection or web seed URL.</source>
@@ -7356,7 +7356,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Merge torrent trackers</source>
-            <translation>Die Torrent Tracker</translation>
+            <translation>Torrent-Tracker zusammenführen</translation>
         </message>
         <message>
             <source>Invalid torrent hash or tracker list.</source>
@@ -7404,7 +7404,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Change tracker tiers</source>
-            <translation>Veränderung der Tracker</translation>
+            <translation>Tracker-Gruppen (Tiers) ändern</translation>
         </message>
         <message>
             <source>Tracker tier editing is unavailable or the selection is invalid.</source>

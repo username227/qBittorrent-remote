@@ -7084,7 +7084,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Invalid category name or torrent selection.</source>
-            <translation>Nome de categoria inválido ou seleção de torrent.</translation>
+            <translation>Nome de categoria ou seleção de torrents inválidos.</translation>
         </message>
         <message>
             <source>Edit torrent category</source>
@@ -7092,7 +7092,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>This server replaces category paths. Both current path settings must be supplied to preserve them.</source>
-            <translation>Este servidor substitui as vias de categoria. ambas as configurações de vias atuais devem ser fornecidas para preservá-las.</translation>
+            <translation>Este servidor substitui os caminhos da categoria. Para preservá-los, é necessário fornecer as duas configurações de caminho atuais.</translation>
         </message>
         <message>
             <source>Remove categories</source>
@@ -7104,7 +7104,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Invalid tag names.</source>
-            <translation>Invalidação de nomes.</translation>
+            <translation>Nomes de etiquetas inválidos.</translation>
         </message>
         <message>
             <source>Add tags</source>
@@ -7152,7 +7152,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Destination is unavailable or already reserved, or replacement was not authorized.</source>
-            <translation>O destino não está disponível ou já reservado, ou a substituição não foi autorizada.</translation>
+            <translation>O destino está indisponível ou já reservado, ou a substituição não foi autorizada.</translation>
         </message>
         <message>
             <source>Cannot create a temporary destination file.</source>
@@ -7176,7 +7176,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>File retrieval cancelled.</source>
-            <translation>Recuperação de arquivos cancelada.</translation>
+            <translation>Recuperação do arquivo cancelada.</translation>
         </message>
         <message>
             <source>Export .torrent</source>
@@ -7188,11 +7188,11 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Rename torrent folder</source>
-            <translation>Nome do torrent folder</translation>
+            <translation>Renomear pasta do torrent</translation>
         </message>
         <message>
             <source>Rename torrent file</source>
-            <translation>Nome do arquivo torrent</translation>
+            <translation>Renomear arquivo do torrent</translation>
         </message>
         <message>
             <source>Invalid torrent or content path.</source>
@@ -7208,7 +7208,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Set torrent save path</source>
-            <translation>Torrente salva caminho</translation>
+            <translation>Definir caminho de salvamento do torrent</translation>
         </message>
         <message>
             <source>Invalid torrent or server path.</source>
@@ -7280,7 +7280,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Change web seeds</source>
-            <translation>Mudar as sementes da web</translation>
+            <translation>Alterar sementes web</translation>
         </message>
         <message>
             <source>Invalid torrent selection or web seed URL.</source>
@@ -7356,7 +7356,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Merge torrent trackers</source>
-            <translation>Conheça os torrent tracker</translation>
+            <translation>Mesclar rastreadores do torrent</translation>
         </message>
         <message>
             <source>Invalid torrent hash or tracker list.</source>
@@ -7404,7 +7404,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Change tracker tiers</source>
-            <translation>Mudança de tracker</translation>
+            <translation>Alterar níveis dos rastreadores</translation>
         </message>
         <message>
             <source>Tracker tier editing is unavailable or the selection is invalid.</source>

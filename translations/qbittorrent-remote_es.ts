@@ -7084,7 +7084,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Invalid category name or torrent selection.</source>
-            <translation>Nombre de categoría invalido o selección de torrentes.</translation>
+            <translation>Nombre de categoría o selección de torrents no válidos.</translation>
         </message>
         <message>
             <source>Edit torrent category</source>
@@ -7092,7 +7092,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>This server replaces category paths. Both current path settings must be supplied to preserve them.</source>
-            <translation>Este servidor reemplaza los caminos de categoría. ambas configuraciones actuales de los caminos deben ser proporcionadas para preservarlos.</translation>
+            <translation>Este servidor reemplaza las rutas de la categoría. Para conservarlas, se deben proporcionar ambas configuraciones de ruta actuales.</translation>
         </message>
         <message>
             <source>Remove categories</source>
@@ -7104,7 +7104,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Invalid tag names.</source>
-            <translation>Invalidación de los nombres.</translation>
+            <translation>Nombres de etiquetas no válidos.</translation>
         </message>
         <message>
             <source>Add tags</source>
@@ -7152,7 +7152,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Destination is unavailable or already reserved, or replacement was not authorized.</source>
-            <translation>El destino es inaccesible o ya reservado, o la sustitución no fue autorizada.</translation>
+            <translation>El destino no está disponible o ya está reservado, o no se ha autorizado el reemplazo.</translation>
         </message>
         <message>
             <source>Cannot create a temporary destination file.</source>
@@ -7188,11 +7188,11 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Rename torrent folder</source>
-            <translation>Descripción de Torrent folder</translation>
+            <translation>Cambiar el nombre de la carpeta del torrent</translation>
         </message>
         <message>
             <source>Rename torrent file</source>
-            <translation>El archivo torrent</translation>
+            <translation>Cambiar el nombre del archivo del torrent</translation>
         </message>
         <message>
             <source>Invalid torrent or content path.</source>
@@ -7208,7 +7208,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Set torrent save path</source>
-            <translation>El torrente salva el camino</translation>
+            <translation>Establecer la ruta de guardado del torrent</translation>
         </message>
         <message>
             <source>Invalid torrent or server path.</source>
@@ -7356,7 +7356,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Merge torrent trackers</source>
-            <translation>Conjunto de torrent tracker</translation>
+            <translation>Combinar los trackers del torrent</translation>
         </message>
         <message>
             <source>Invalid torrent hash or tracker list.</source>
@@ -7404,7 +7404,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Change tracker tiers</source>
-            <translation>Cambios de tracker</translation>
+            <translation>Cambiar los niveles de los trackers</translation>
         </message>
         <message>
             <source>Tracker tier editing is unavailable or the selection is invalid.</source>

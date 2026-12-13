@@ -7088,7 +7088,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid category name or torrent selection.</source>
-            <translation>Невалидное название категории или торрентный выбор.</translation>
+            <translation>Недопустимое имя категории или неверный выбор торрентов.</translation>
         </message>
         <message>
             <source>Edit torrent category</source>
@@ -7096,7 +7096,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>This server replaces category paths. Both current path settings must be supplied to preserve them.</source>
-            <translation>Этот сервер заменяет маршруты категории. обе текущие маршрутные настройки должны быть обеспечены для их сохранения.</translation>
+            <translation>Этот сервер заменяет пути категории. Чтобы сохранить их, необходимо указать оба текущих параметра путей.</translation>
         </message>
         <message>
             <source>Remove categories</source>
@@ -7108,7 +7108,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid tag names.</source>
-            <translation>Инвалидные фамилии.</translation>
+            <translation>Недопустимые имена тегов.</translation>
         </message>
         <message>
             <source>Add tags</source>
@@ -7156,7 +7156,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Destination is unavailable or already reserved, or replacement was not authorized.</source>
-            <translation>Дестинация недоступна или уже зарезервирована, или замена не была разрешена.</translation>
+            <translation>Путь назначения недоступен или уже зарезервирован либо замена не разрешена.</translation>
         </message>
         <message>
             <source>Cannot create a temporary destination file.</source>
@@ -7180,7 +7180,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>File retrieval cancelled.</source>
-            <translation>File retrieval отменены.</translation>
+            <translation>Получение файла отменено.</translation>
         </message>
         <message>
             <source>Export .torrent</source>
@@ -7192,11 +7192,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Rename torrent folder</source>
-            <translation>Название Torrent folder</translation>
+            <translation>Переименовать папку торрента</translation>
         </message>
         <message>
             <source>Rename torrent file</source>
-            <translation>Название файла Torrent</translation>
+            <translation>Переименовать файл торрента</translation>
         </message>
         <message>
             <source>Invalid torrent or content path.</source>
@@ -7212,7 +7212,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Set torrent save path</source>
-            <translation>Торрент спасает путь</translation>
+            <translation>Задать путь сохранения торрента</translation>
         </message>
         <message>
             <source>Invalid torrent or server path.</source>
@@ -7284,7 +7284,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Change web seeds</source>
-            <translation>Изменение семян WEB</translation>
+            <translation>Изменить веб-сиды</translation>
         </message>
         <message>
             <source>Invalid torrent selection or web seed URL.</source>
@@ -7360,7 +7360,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Merge torrent trackers</source>
-            <translation>Включение торрент-тракеров</translation>
+            <translation>Объединить трекеры торрента</translation>
         </message>
         <message>
             <source>Invalid torrent hash or tracker list.</source>
@@ -7408,7 +7408,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Change tracker tiers</source>
-            <translation>Изменение тракера третий</translation>
+            <translation>Изменить уровни трекеров</translation>
         </message>
         <message>
             <source>Tracker tier editing is unavailable or the selection is invalid.</source>

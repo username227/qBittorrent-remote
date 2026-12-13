@@ -7092,7 +7092,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Invalid category name or torrent selection.</source>
-            <translation>Nom de catégorie invalide ou sélection de torrent.</translation>
+            <translation>Nom de catégorie ou sélection de torrents non valide.</translation>
         </message>
         <message>
             <source>Edit torrent category</source>
@@ -7100,7 +7100,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>This server replaces category paths. Both current path settings must be supplied to preserve them.</source>
-            <translation>Ce serveur remplace les voies de catégorie. les deux paramètres actuels de voies doivent être fournis pour les préserver.</translation>
+            <translation>Ce serveur remplace les chemins de la catégorie. Pour les conserver, les deux paramètres de chemin actuels doivent être fournis.</translation>
         </message>
         <message>
             <source>Remove categories</source>
@@ -7112,7 +7112,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Invalid tag names.</source>
-            <translation>Les noms d’invalidité.</translation>
+            <translation>Noms d’étiquettes non valides.</translation>
         </message>
         <message>
             <source>Add tags</source>
@@ -7156,7 +7156,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Destination is unavailable or already reserved, or replacement was not authorized.</source>
-            <translation>La destination n'est pas disponible ou déjà réservée, ou le remplacement n'a pas été autorisé.</translation>
+            <translation>La destination est indisponible ou déjà réservée, ou le remplacement n’a pas été autorisé.</translation>
         </message>
         <message>
             <source>Cannot create a temporary destination file.</source>
@@ -7180,7 +7180,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>File retrieval cancelled.</source>
-            <translation>Retrait des fichiers annulé.</translation>
+            <translation>Récupération du fichier annulée.</translation>
         </message>
         <message>
             <source>Export .torrent</source>
@@ -7192,11 +7192,11 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Rename torrent folder</source>
-            <translation>Résumé : Torrent Folder</translation>
+            <translation>Renommer le dossier du torrent</translation>
         </message>
         <message>
             <source>Rename torrent file</source>
-            <translation>Rénommation de fichiers torrent</translation>
+            <translation>Renommer le fichier du torrent</translation>
         </message>
         <message>
             <source>Invalid torrent or content path.</source>
@@ -7212,7 +7212,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Set torrent save path</source>
-            <translation>Réservez le torrent pour sauver la route</translation>
+            <translation>Définir le chemin d’enregistrement du torrent</translation>
         </message>
         <message>
             <source>Invalid torrent or server path.</source>
@@ -7284,7 +7284,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Change web seeds</source>
-            <translation>Changer les semences Web</translation>
+            <translation>Modifier les sources HTTP</translation>
         </message>
         <message>
             <source>Invalid torrent selection or web seed URL.</source>
@@ -7356,7 +7356,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Merge torrent trackers</source>
-            <translation>Tracker des torrents</translation>
+            <translation>Fusionner les trackers du torrent</translation>
         </message>
         <message>
             <source>Invalid torrent hash or tracker list.</source>
@@ -7404,7 +7404,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Change tracker tiers</source>
-            <translation>Changement de tracker</translation>
+            <translation>Modifier les niveaux des trackers</translation>
         </message>
         <message>
             <source>Tracker tier editing is unavailable or the selection is invalid.</source>

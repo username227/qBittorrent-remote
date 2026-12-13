@@ -7088,7 +7088,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid category name or torrent selection.</source>
-            <translation>無効なカテゴリ名またはトレントの選択</translation>
+            <translation>カテゴリ名またはトレントの選択が無効です。</translation>
         </message>
         <message>
             <source>Edit torrent category</source>
@@ -7096,7 +7096,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>This server replaces category paths. Both current path settings must be supplied to preserve them.</source>
-            <translation>このサーバーはカテゴリパスを置き換える。両方の現在のパス設定は保存するために提供されなければなりません。</translation>
+            <translation>このサーバーはカテゴリのパスを置き換えます。現在のパスを維持するには、両方のパス設定を指定する必要があります。</translation>
         </message>
         <message>
             <source>Remove categories</source>
@@ -7108,7 +7108,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid tag names.</source>
-            <translation>無効タグ名</translation>
+            <translation>タグ名が無効です。</translation>
         </message>
         <message>
             <source>Add tags</source>
@@ -7152,7 +7152,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Destination is unavailable or already reserved, or replacement was not authorized.</source>
-            <translation>目的地は利用できない、あるいはすでに予約されている、または代替は許可されていません。</translation>
+            <translation>保存先が利用できないか、すでに予約されているか、置き換えが許可されていません。</translation>
         </message>
         <message>
             <source>Cannot create a temporary destination file.</source>
@@ -7176,7 +7176,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>File retrieval cancelled.</source>
-            <translation>ファイルリリースキャンセル</translation>
+            <translation>ファイルの取得をキャンセルしました。</translation>
         </message>
         <message>
             <source>Export .torrent</source>
@@ -7188,11 +7188,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Rename torrent folder</source>
-            <translation>トレントフォルダー</translation>
+            <translation>トレントのフォルダー名を変更</translation>
         </message>
         <message>
             <source>Rename torrent file</source>
-            <translation>トレントファイルの名称</translation>
+            <translation>トレントのファイル名を変更</translation>
         </message>
         <message>
             <source>Invalid torrent or content path.</source>
@@ -7208,7 +7208,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Set torrent save path</source>
-            <translation>トレント コース保存</translation>
+            <translation>トレントの保存先パスを設定</translation>
         </message>
         <message>
             <source>Invalid torrent or server path.</source>
@@ -7280,7 +7280,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Change web seeds</source>
-            <translation>WEB 種子の変更</translation>
+            <translation>ウェブシードを変更</translation>
         </message>
         <message>
             <source>Invalid torrent selection or web seed URL.</source>
@@ -7356,7 +7356,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Merge torrent trackers</source>
-            <translation>トレントトラッカーを組み合わせる</translation>
+            <translation>トレントのトラッカーを統合</translation>
         </message>
         <message>
             <source>Invalid torrent hash or tracker list.</source>
@@ -7404,7 +7404,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Change tracker tiers</source>
-            <translation>トラッカーの変更</translation>
+            <translation>トラッカーの階層を変更</translation>
         </message>
         <message>
             <source>Tracker tier editing is unavailable or the selection is invalid.</source>

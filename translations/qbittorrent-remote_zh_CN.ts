@@ -7088,7 +7088,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid category name or torrent selection.</source>
-            <translation>不合格的类别名称或 torrent 选择。</translation>
+            <translation>类别名称或 Torrent 选择无效。</translation>
         </message>
         <message>
             <source>Edit torrent category</source>
@@ -7096,7 +7096,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>This server replaces category paths. Both current path settings must be supplied to preserve them.</source>
-            <translation>此服务器取代类别路径. 必须提供目前的路径设置,以保存它们。</translation>
+            <translation>此服务器会替换类别路径。若要保留现有路径，必须同时提供当前的两项路径设置。</translation>
         </message>
         <message>
             <source>Remove categories</source>
@@ -7108,7 +7108,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid tag names.</source>
-            <translation>无效标签名称</translation>
+            <translation>标签名称无效。</translation>
         </message>
         <message>
             <source>Add tags</source>
@@ -7152,7 +7152,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Destination is unavailable or already reserved, or replacement was not authorized.</source>
-            <translation>目的地不可用或已保留,或替换未被授权。</translation>
+            <translation>目标不可用或已被预留，或者未授权替换。</translation>
         </message>
         <message>
             <source>Cannot create a temporary destination file.</source>
@@ -7176,7 +7176,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>File retrieval cancelled.</source>
-            <translation>获取文件已被取消。</translation>
+            <translation>已取消获取文件。</translation>
         </message>
         <message>
             <source>Export .torrent</source>
@@ -7188,11 +7188,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Rename torrent folder</source>
-            <translation>改名 Torrent 文件夹</translation>
+            <translation>重命名 Torrent 文件夹</translation>
         </message>
         <message>
             <source>Rename torrent file</source>
-            <translation>名称:Torrent File</translation>
+            <translation>重命名 Torrent 文件</translation>
         </message>
         <message>
             <source>Invalid torrent or content path.</source>
@@ -7208,7 +7208,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Set torrent save path</source>
-            <translation>安装 Torrent 拯救路径</translation>
+            <translation>设置 Torrent 保存路径</translation>
         </message>
         <message>
             <source>Invalid torrent or server path.</source>
@@ -7280,7 +7280,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Change web seeds</source>
-            <translation>改变网页种子</translation>
+            <translation>更改 Web 种子</translation>
         </message>
         <message>
             <source>Invalid torrent selection or web seed URL.</source>
@@ -7352,7 +7352,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Merge torrent trackers</source>
-            <translation>加入Torrent Tracker</translation>
+            <translation>合并 Torrent Tracker</translation>
         </message>
         <message>
             <source>Invalid torrent hash or tracker list.</source>
@@ -7400,7 +7400,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Change tracker tiers</source>
-            <translation>更改拖拉机</translation>
+            <translation>更改 Tracker 层级</translation>
         </message>
         <message>
             <source>Tracker tier editing is unavailable or the selection is invalid.</source>

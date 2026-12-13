@@ -7088,7 +7088,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Invalid category name or torrent selection.</source>
-            <translation>Invalid kategorinin adı veya torrent seçimi.</translation>
+            <translation>Geçersiz kategori adı veya torrent seçimi.</translation>
         </message>
         <message>
             <source>Edit torrent category</source>
@@ -7096,7 +7096,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>This server replaces category paths. Both current path settings must be supplied to preserve them.</source>
-            <translation>Bu sunucu kategorik yolları değiştirir. her iki mevcut yol ayarları onları korumak için sağlanmalıdır.</translation>
+            <translation>Bu sunucu kategori yollarını değiştirir. Mevcut yolları korumak için her iki güncel yol ayarı da belirtilmelidir.</translation>
         </message>
         <message>
             <source>Remove categories</source>
@@ -7108,7 +7108,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Invalid tag names.</source>
-            <translation>Invalid isimleri.</translation>
+            <translation>Geçersiz etiket adları.</translation>
         </message>
         <message>
             <source>Add tags</source>
@@ -7152,7 +7152,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Destination is unavailable or already reserved, or replacement was not authorized.</source>
-            <translation>Hedef mevcut değildir veya zaten rezervasyon yapılmıştır veya değiştirme yetkisine sahip değildir.</translation>
+            <translation>Hedef kullanılamıyor veya zaten ayrılmış ya da değiştirmeye izin verilmemiş.</translation>
         </message>
         <message>
             <source>Cannot create a temporary destination file.</source>
@@ -7176,7 +7176,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>File retrieval cancelled.</source>
-            <translation>Dosya geri dönüşü iptal edildi.</translation>
+            <translation>Dosya alma işlemi iptal edildi.</translation>
         </message>
         <message>
             <source>Export .torrent</source>
@@ -7188,11 +7188,11 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Rename torrent folder</source>
-            <translation>Adı Soyadı Torrent</translation>
+            <translation>Torrent klasörünü yeniden adlandır</translation>
         </message>
         <message>
             <source>Rename torrent file</source>
-            <translation>Torrent Dosyası</translation>
+            <translation>Torrent dosyasını yeniden adlandır</translation>
         </message>
         <message>
             <source>Invalid torrent or content path.</source>
@@ -7208,7 +7208,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Set torrent save path</source>
-            <translation>Torrent kurtarma yolu</translation>
+            <translation>Torrent kaydetme yolunu ayarla</translation>
         </message>
         <message>
             <source>Invalid torrent or server path.</source>
@@ -7280,7 +7280,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Change web seeds</source>
-            <translation>Web Sitesi Değişimi</translation>
+            <translation>Web kaynaklarını değiştir</translation>
         </message>
         <message>
             <source>Invalid torrent selection or web seed URL.</source>
@@ -7352,7 +7352,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Merge torrent trackers</source>
-            <translation>Torrent Tracker'ı Birleştirin</translation>
+            <translation>Torrent izleyicilerini birleştir</translation>
         </message>
         <message>
             <source>Invalid torrent hash or tracker list.</source>
@@ -7400,7 +7400,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Change tracker tiers</source>
-            <translation>Tracker Üçlü Değişimi</translation>
+            <translation>İzleyici katmanlarını değiştir</translation>
         </message>
         <message>
             <source>Tracker tier editing is unavailable or the selection is invalid.</source>
