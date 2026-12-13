@@ -6688,23 +6688,23 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Enter one valid magnet, HTTP or HTTPS link.</source>
-            <translation>1つの有効磁石、HTTPまたはHTTPSリンクを入力します。</translation>
+            <translation>有効なマグネットリンク、HTTP または HTTPS リンクを1つ入力してください。</translation>
         </message>
         <message>
             <source>Retrieve torrent metadata</source>
-            <translation>トレントメタデータの復元</translation>
+            <translation>トレントのメタデータを取得</translation>
         </message>
         <message>
             <source>Server-side torrent metadata parsing is unavailable, or the file exceeds the size limit.</source>
-            <translation>サーバー側のトレントメタデータパッシングは利用できず、またはファイルはサイズ制限を超えています。</translation>
+            <translation>サーバー側でのトレントメタデータの解析が利用できないか、ファイルがサイズ制限を超えています。</translation>
         </message>
         <message>
             <source>Parse torrent metadata</source>
-            <translation>パルセ・トレント メタデータ</translation>
+            <translation>トレントのメタデータを解析</translation>
         </message>
         <message>
             <source>Rotate server API key</source>
-            <translation>サーバー API キー</translation>
+            <translation>サーバーの API キーを更新</translation>
         </message>
         <message>
             <source>Delete server API key</source>
@@ -6712,11 +6712,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Read server build information</source>
-            <translation>読書サーバー情報構築</translation>
+            <translation>サーバーのビルド情報を取得</translation>
         </message>
         <message>
             <source>Read server process information</source>
-            <translation>サーバー情報の読み方</translation>
+            <translation>サーバーのプロセス情報を取得</translation>
         </message>
         <message>
             <source>Read remote execution log</source>
@@ -6728,7 +6728,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Read tracker health</source>
-            <translation>健康トラッカーの読み方</translation>
+            <translation>トラッカーの稼働状態を取得</translation>
         </message>
         <message>
             <source>The selected server or directory is unavailable.</source>
@@ -6740,7 +6740,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Path-specific free space is unavailable.</source>
-            <translation>特定のフリースペースは利用できません。</translation>
+            <translation>このパスの空きディスク容量を取得できません。</translation>
         </message>
         <message>
             <source>Read available remote disk space</source>
@@ -6788,11 +6788,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Retrieve torrent metadata before saving.</source>
-            <translation>保存する前にトレントメタデータを復元します。</translation>
+            <translation>保存する前にトレントのメタデータを取得してください。</translation>
         </message>
         <message>
             <source>Save retrieved torrent metadata</source>
-            <translation>取り戻されたトレントメタデータを保存</translation>
+            <translation>取得したトレントのメタデータを保存</translation>
         </message>
         <message>
             <source>The returned torrent metadata is invalid or does not match the preview.</source>
@@ -6804,7 +6804,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Retrieve created torrent</source>
-            <translation>リトリウム 作成トレント</translation>
+            <translation>作成したトレントを取得</translation>
         </message>
         <message>
             <source>No torrent creation task was selected.</source>
@@ -6832,7 +6832,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>RSS rule export is unavailable.</source>
-            <translation>RSS 輸出ルールは利用できません。</translation>
+            <translation>RSS ルールのエクスポートは利用できません。</translation>
         </message>
         <message>
             <source>Export RSS rules</source>
@@ -6848,11 +6848,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>RSS rule import is unavailable, or the file exceeds the size limit.</source>
-            <translation>RSS ルール インポートは利用できません、またはファイルはサイズ制限を超えています。</translation>
+            <translation>RSS ルールのインポートが利用できないか、ファイルがサイズ制限を超えています。</translation>
         </message>
         <message>
             <source>Select a nonempty qBittorrent JSON rules file.</source>
-            <translation>qBittorrent JSON ルール ファイルを選択します。</translation>
+            <translation>空でない qBittorrent の JSON ルールファイルを選択してください。</translation>
         </message>
         <message>
             <source>Invalid RSS rule definition.</source>
@@ -6864,7 +6864,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>This server supports only pause and remove for global share limits.</source>
-            <translation>このサーバーは休憩のみをサポートし、グローバルな株式制限を削除します。</translation>
+            <translation>このサーバーでは、全体の共有制限に達した際の動作として一時停止と削除のみがサポートされています。</translation>
         </message>
         <message>
             <source>Update server preferences</source>
@@ -6892,7 +6892,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>No new torrents were accepted. An existing torrent may still have received metadata or trackers.</source>
-            <translation>既存のトレントはまだメタデータやトラッカーを受け取っている可能性があります。</translation>
+            <translation>新しいトレントは受け付けられませんでした。ただし、既存のトレントにメタデータやトラッカーが追加された可能性があります。</translation>
         </message>
         <message>
             <source>Unexpected torrent addition response. Check the synchronized torrent list before retrying.</source>

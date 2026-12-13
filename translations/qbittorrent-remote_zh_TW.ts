@@ -6680,23 +6680,23 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Enter one valid magnet, HTTP or HTTPS link.</source>
-            <translation>輸入一個有效磁鐵, HTTP 或 HTTPS 連結。</translation>
+            <translation>請輸入一個有效的磁力連結、HTTP 或 HTTPS 連結。</translation>
         </message>
         <message>
             <source>Retrieve torrent metadata</source>
-            <translation>獲取Torrent Metadata</translation>
+            <translation>取得種子中繼資料</translation>
         </message>
         <message>
             <source>Server-side torrent metadata parsing is unavailable, or the file exceeds the size limit.</source>
-            <translation>伺服器側的託倫特甲資料分配不適用,或者檔案超過大小限制。</translation>
+            <translation>伺服器端種子中繼資料解析無法使用，或檔案超過大小限制。</translation>
         </message>
         <message>
             <source>Parse torrent metadata</source>
-            <translation>Parse 多倫多資料</translation>
+            <translation>解析種子中繼資料</translation>
         </message>
         <message>
             <source>Rotate server API key</source>
-            <translation>旋轉伺服器 API 金鑰</translation>
+            <translation>更新伺服器 API 金鑰</translation>
         </message>
         <message>
             <source>Delete server API key</source>
@@ -6704,11 +6704,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Read server build information</source>
-            <translation>閱讀伺服器構建資訊</translation>
+            <translation>讀取伺服器建置資訊</translation>
         </message>
         <message>
             <source>Read server process information</source>
-            <translation>閱讀伺服器資訊</translation>
+            <translation>讀取伺服器程序資訊</translation>
         </message>
         <message>
             <source>Read remote execution log</source>
@@ -6720,7 +6720,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Read tracker health</source>
-            <translation>閱讀健康跟蹤器</translation>
+            <translation>讀取 Tracker 運作狀態</translation>
         </message>
         <message>
             <source>The selected server or directory is unavailable.</source>
@@ -6732,7 +6732,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Path-specific free space is unavailable.</source>
-            <translation>路線特定的自由空間不適用。</translation>
+            <translation>無法取得此路徑的可用磁碟空間。</translation>
         </message>
         <message>
             <source>Read available remote disk space</source>
@@ -6780,11 +6780,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Retrieve torrent metadata before saving.</source>
-            <translation>在儲存之前恢復 torrent 資料。</translation>
+            <translation>請先取得種子中繼資料，再儲存。</translation>
         </message>
         <message>
             <source>Save retrieved torrent metadata</source>
-            <translation>儲存獲取的Torrent資料</translation>
+            <translation>儲存已取得的種子中繼資料</translation>
         </message>
         <message>
             <source>The returned torrent metadata is invalid or does not match the preview.</source>
@@ -6796,7 +6796,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Retrieve created torrent</source>
-            <translation>建立的Torrent</translation>
+            <translation>取得已建立的種子</translation>
         </message>
         <message>
             <source>No torrent creation task was selected.</source>
@@ -6824,7 +6824,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>RSS rule export is unavailable.</source>
-            <translation>RSS 出口規則不適用。</translation>
+            <translation>無法匯出 RSS 規則。</translation>
         </message>
         <message>
             <source>Export RSS rules</source>
@@ -6840,11 +6840,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>RSS rule import is unavailable, or the file exceeds the size limit.</source>
-            <translation>RSS 規則進口不適用,或檔案超過大小限制。</translation>
+            <translation>無法匯入 RSS 規則，或檔案超過大小限制。</translation>
         </message>
         <message>
             <source>Select a nonempty qBittorrent JSON rules file.</source>
-            <translation>選擇一個不空的 qBittorrent JSON 規則檔案。</translation>
+            <translation>請選取一個非空的 qBittorrent JSON 規則檔案。</translation>
         </message>
         <message>
             <source>Invalid RSS rule definition.</source>
@@ -6856,7 +6856,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>This server supports only pause and remove for global share limits.</source>
-            <translation>此伺服器僅支援休息和刪除全球股票限制。</translation>
+            <translation>此伺服器僅支援在達到全域分享限制時暫停或移除種子。</translation>
         </message>
         <message>
             <source>Update server preferences</source>
@@ -6884,7 +6884,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>No new torrents were accepted. An existing torrent may still have received metadata or trackers.</source>
-            <translation>沒有新的 torrents 被接受. 現有 torrent 可能仍然收到 meta 資料或跟蹤器。</translation>
+            <translation>未接受任何新種子，但現有種子仍可能已收到中繼資料或 Tracker。</translation>
         </message>
         <message>
             <source>Unexpected torrent addition response. Check the synchronized torrent list before retrying.</source>

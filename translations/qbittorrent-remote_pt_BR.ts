@@ -6684,23 +6684,23 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Enter one valid magnet, HTTP or HTTPS link.</source>
-            <translation>Introduza um magnético válido, HTTP ou HTTPS link.</translation>
+            <translation>Insira um único link magnet, HTTP ou HTTPS válido.</translation>
         </message>
         <message>
             <source>Retrieve torrent metadata</source>
-            <translation>Recuperar metadados de torrent</translation>
+            <translation>Obter metadados do torrent</translation>
         </message>
         <message>
             <source>Server-side torrent metadata parsing is unavailable, or the file exceeds the size limit.</source>
-            <translation>O parcelamento de metadados torrent do lado do servidor não está disponível, ou o arquivo excede o limite de tamanho.</translation>
+            <translation>A análise dos metadados do torrent no servidor não está disponível ou o arquivo excede o limite de tamanho.</translation>
         </message>
         <message>
             <source>Parse torrent metadata</source>
-            <translation>Metadados de torrente</translation>
+            <translation>Analisar metadados do torrent</translation>
         </message>
         <message>
             <source>Rotate server API key</source>
-            <translation>Cláusulas do servidor API</translation>
+            <translation>Renovar a chave de API do servidor</translation>
         </message>
         <message>
             <source>Delete server API key</source>
@@ -6708,11 +6708,11 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Read server build information</source>
-            <translation>Leia o servidor construindo informações</translation>
+            <translation>Ler informações de compilação do servidor</translation>
         </message>
         <message>
             <source>Read server process information</source>
-            <translation>Leia a informação do processamento do servidor</translation>
+            <translation>Ler informações do processo do servidor</translation>
         </message>
         <message>
             <source>Read remote execution log</source>
@@ -6724,7 +6724,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Read tracker health</source>
-            <translation>Leia mais Tracker Saúde</translation>
+            <translation>Consultar o estado do tracker</translation>
         </message>
         <message>
             <source>The selected server or directory is unavailable.</source>
@@ -6736,7 +6736,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Path-specific free space is unavailable.</source>
-            <translation>Espaço livre específico de caminho não está disponível.</translation>
+            <translation>O espaço livre para esse caminho não está disponível.</translation>
         </message>
         <message>
             <source>Read available remote disk space</source>
@@ -6784,11 +6784,11 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Retrieve torrent metadata before saving.</source>
-            <translation>Retirar metadados de torrent antes de economizar.</translation>
+            <translation>Obtenha os metadados do torrent antes de salvá-los.</translation>
         </message>
         <message>
             <source>Save retrieved torrent metadata</source>
-            <translation>Salve metadados torrent recuperados</translation>
+            <translation>Salvar os metadados do torrent obtidos</translation>
         </message>
         <message>
             <source>The returned torrent metadata is invalid or does not match the preview.</source>
@@ -6800,7 +6800,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Retrieve created torrent</source>
-            <translation>Retrieve criado torrent</translation>
+            <translation>Obter o torrent criado</translation>
         </message>
         <message>
             <source>No torrent creation task was selected.</source>
@@ -6828,7 +6828,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>RSS rule export is unavailable.</source>
-            <translation>RSS regra de exportação não está disponível.</translation>
+            <translation>A exportação de regras RSS não está disponível.</translation>
         </message>
         <message>
             <source>Export RSS rules</source>
@@ -6844,11 +6844,11 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>RSS rule import is unavailable, or the file exceeds the size limit.</source>
-            <translation>RSS regra importação não está disponível, ou o arquivo excede o limite de tamanho.</translation>
+            <translation>A importação de regras RSS não está disponível ou o arquivo excede o limite de tamanho.</translation>
         </message>
         <message>
             <source>Select a nonempty qBittorrent JSON rules file.</source>
-            <translation>Selecione um arquivo de regras qBittorrent JSON não embalado.</translation>
+            <translation>Selecione um arquivo JSON de regras do qBittorrent que não esteja vazio.</translation>
         </message>
         <message>
             <source>Invalid RSS rule definition.</source>
@@ -6860,7 +6860,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>This server supports only pause and remove for global share limits.</source>
-            <translation>Este servidor só suporta pausa e remoção para limites de ações globais.</translation>
+            <translation>Este servidor oferece apenas as ações de pausar e remover para os limites globais de compartilhamento.</translation>
         </message>
         <message>
             <source>Update server preferences</source>
@@ -6888,7 +6888,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>No new torrents were accepted. An existing torrent may still have received metadata or trackers.</source>
-            <translation>Um torrente existente ainda pode ter recebido metadados ou rastreadores.</translation>
+            <translation>Nenhum novo torrent foi aceito. Um torrent existente ainda pode ter recebido metadados ou trackers.</translation>
         </message>
         <message>
             <source>Unexpected torrent addition response. Check the synchronized torrent list before retrying.</source>

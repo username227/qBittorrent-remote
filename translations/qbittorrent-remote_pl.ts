@@ -6696,23 +6696,23 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Enter one valid magnet, HTTP or HTTPS link.</source>
-            <translation>Wprowadź jeden ważny magnet, HTTP lub HTTPS link.</translation>
+            <translation>Wprowadź jeden prawidłowy link magnet, HTTP lub HTTPS.</translation>
         </message>
         <message>
             <source>Retrieve torrent metadata</source>
-            <translation>Odzyskanie metadatu torrentowego</translation>
+            <translation>Pobierz metadane torrenta</translation>
         </message>
         <message>
             <source>Server-side torrent metadata parsing is unavailable, or the file exceeds the size limit.</source>
-            <translation>Parking metadanych torrentów po stronie serwera nie jest dostępny, lub plik przekracza granicę wielkości.</translation>
+            <translation>Analiza metadanych torrenta po stronie serwera jest niedostępna lub plik przekracza limit rozmiaru.</translation>
         </message>
         <message>
             <source>Parse torrent metadata</source>
-            <translation>Metadaty torrentowe</translation>
+            <translation>Analizuj metadane torrenta</translation>
         </message>
         <message>
             <source>Rotate server API key</source>
-            <translation>Klucz do serwera API</translation>
+            <translation>Wygeneruj nowy klucz API serwera</translation>
         </message>
         <message>
             <source>Delete server API key</source>
@@ -6720,11 +6720,11 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Read server build information</source>
-            <translation>Przeczytaj serwer buduje informacje</translation>
+            <translation>Odczytaj informacje o kompilacji serwera</translation>
         </message>
         <message>
             <source>Read server process information</source>
-            <translation>Przeczytaj informacje o procesie serwera</translation>
+            <translation>Odczytaj informacje o procesie serwera</translation>
         </message>
         <message>
             <source>Read remote execution log</source>
@@ -6736,7 +6736,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Read tracker health</source>
-            <translation>Przeczytaj śledzenie zdrowia</translation>
+            <translation>Odczytaj stan trackera</translation>
         </message>
         <message>
             <source>The selected server or directory is unavailable.</source>
@@ -6748,7 +6748,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Path-specific free space is unavailable.</source>
-            <translation>Przestrzeń wolna nie jest dostępna.</translation>
+            <translation>Informacja o wolnym miejscu dla tej ścieżki jest niedostępna.</translation>
         </message>
         <message>
             <source>Read available remote disk space</source>
@@ -6796,11 +6796,11 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Retrieve torrent metadata before saving.</source>
-            <translation>Odzyskanie metadatu torrentowego przed oszczędzaniem.</translation>
+            <translation>Pobierz metadane torrenta przed zapisaniem.</translation>
         </message>
         <message>
             <source>Save retrieved torrent metadata</source>
-            <translation>Odzyskane metadane torrenty</translation>
+            <translation>Zapisz pobrane metadane torrenta</translation>
         </message>
         <message>
             <source>The returned torrent metadata is invalid or does not match the preview.</source>
@@ -6812,7 +6812,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Retrieve created torrent</source>
-            <translation>Tworzenie torrentów</translation>
+            <translation>Pobierz utworzony torrent</translation>
         </message>
         <message>
             <source>No torrent creation task was selected.</source>
@@ -6840,7 +6840,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>RSS rule export is unavailable.</source>
-            <translation>Zasada eksportu RSS nie jest dostępna.</translation>
+            <translation>Eksport reguł RSS jest niedostępny.</translation>
         </message>
         <message>
             <source>Export RSS rules</source>
@@ -6856,11 +6856,11 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>RSS rule import is unavailable, or the file exceeds the size limit.</source>
-            <translation>RSS zasada importu nie jest dostępna, lub plik przekracza limit rozmiaru.</translation>
+            <translation>Import reguł RSS jest niedostępny lub plik przekracza limit rozmiaru.</translation>
         </message>
         <message>
             <source>Select a nonempty qBittorrent JSON rules file.</source>
-            <translation>Wybierz plik zasady qBittorrent JSON.</translation>
+            <translation>Wybierz niepusty plik JSON z regułami qBittorrent.</translation>
         </message>
         <message>
             <source>Invalid RSS rule definition.</source>
@@ -6872,7 +6872,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>This server supports only pause and remove for global share limits.</source>
-            <translation>Ten serwer obsługuje tylko przerwę i usuwanie globalnych limitów akcji.</translation>
+            <translation>Ten serwer obsługuje wyłącznie wstrzymywanie i usuwanie w ramach globalnych limitów udostępniania.</translation>
         </message>
         <message>
             <source>Update server preferences</source>
@@ -6900,7 +6900,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>No new torrents were accepted. An existing torrent may still have received metadata or trackers.</source>
-            <translation>Nie przyjęto nowych torrentów. istniejący torrent może nadal otrzymać metadane lub śledzące.</translation>
+            <translation>Nie zaakceptowano żadnych nowych torrentów. Istniejący torrent mógł jednak otrzymać metadane lub trackery.</translation>
         </message>
         <message>
             <source>Unexpected torrent addition response. Check the synchronized torrent list before retrying.</source>

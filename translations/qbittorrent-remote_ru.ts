@@ -6688,23 +6688,23 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Enter one valid magnet, HTTP or HTTPS link.</source>
-            <translation>Введите один валидный магнит, HTTP или HTTPS связь.</translation>
+            <translation>Введите одну действительную ссылку magnet, HTTP или HTTPS.</translation>
         </message>
         <message>
             <source>Retrieve torrent metadata</source>
-            <translation>Открытие метаданных торрента</translation>
+            <translation>Получить метаданные торрента</translation>
         </message>
         <message>
             <source>Server-side torrent metadata parsing is unavailable, or the file exceeds the size limit.</source>
-            <translation>Парсинг метаданных торрента со стороны сервера недоступен, или файл превышает границу размеров.</translation>
+            <translation>Разбор метаданных торрента на сервере недоступен либо файл превышает допустимый размер.</translation>
         </message>
         <message>
             <source>Parse torrent metadata</source>
-            <translation>Метаданты торрента</translation>
+            <translation>Разобрать метаданные торрента</translation>
         </message>
         <message>
             <source>Rotate server API key</source>
-            <translation>Ротационный сервер API</translation>
+            <translation>Обновить ключ API сервера</translation>
         </message>
         <message>
             <source>Delete server API key</source>
@@ -6712,11 +6712,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Read server build information</source>
-            <translation>Читать сервер строить информацию</translation>
+            <translation>Получить сведения о сборке сервера</translation>
         </message>
         <message>
             <source>Read server process information</source>
-            <translation>Прочитайте информацию о сервере</translation>
+            <translation>Получить сведения о процессе сервера</translation>
         </message>
         <message>
             <source>Read remote execution log</source>
@@ -6728,7 +6728,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Read tracker health</source>
-            <translation>Читать Tracker Health</translation>
+            <translation>Получить сведения о состоянии трекера</translation>
         </message>
         <message>
             <source>The selected server or directory is unavailable.</source>
@@ -6740,7 +6740,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Path-specific free space is unavailable.</source>
-            <translation>Свободное пространство по маршруту недоступно.</translation>
+            <translation>Сведения о свободном месте для этого пути недоступны.</translation>
         </message>
         <message>
             <source>Read available remote disk space</source>
@@ -6788,11 +6788,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Retrieve torrent metadata before saving.</source>
-            <translation>Отстраивайте метаданные торрента, прежде чем сэкономить.</translation>
+            <translation>Получите метаданные торрента перед сохранением.</translation>
         </message>
         <message>
             <source>Save retrieved torrent metadata</source>
-            <translation>Сохранение полученных метаданных торрента</translation>
+            <translation>Сохранить полученные метаданные торрента</translation>
         </message>
         <message>
             <source>The returned torrent metadata is invalid or does not match the preview.</source>
@@ -6804,7 +6804,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Retrieve created torrent</source>
-            <translation>Повторное создание торрента</translation>
+            <translation>Получить созданный торрент</translation>
         </message>
         <message>
             <source>No torrent creation task was selected.</source>
@@ -6832,7 +6832,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>RSS rule export is unavailable.</source>
-            <translation>Правило экспорта RSS недоступно.</translation>
+            <translation>Экспорт правил RSS недоступен.</translation>
         </message>
         <message>
             <source>Export RSS rules</source>
@@ -6848,11 +6848,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>RSS rule import is unavailable, or the file exceeds the size limit.</source>
-            <translation>Правило импорт RSS недоступно, или файл превышает границу размеров.</translation>
+            <translation>Импорт правил RSS недоступен либо файл превышает допустимый размер.</translation>
         </message>
         <message>
             <source>Select a nonempty qBittorrent JSON rules file.</source>
-            <translation>Выберите неполный файл правил qBittorrent JSON.</translation>
+            <translation>Выберите непустой JSON-файл правил qBittorrent.</translation>
         </message>
         <message>
             <source>Invalid RSS rule definition.</source>
@@ -6864,7 +6864,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>This server supports only pause and remove for global share limits.</source>
-            <translation>Этот сервер поддерживает только паузу и удаление для глобальных ограничений акций.</translation>
+            <translation>Этот сервер поддерживает только действия приостановки и удаления при достижении глобальных ограничений раздачи.</translation>
         </message>
         <message>
             <source>Update server preferences</source>
@@ -6892,7 +6892,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>No new torrents were accepted. An existing torrent may still have received metadata or trackers.</source>
-            <translation>Существующий торрент может по-прежнему получать метаданные или отслеживатели.</translation>
+            <translation>Новые торренты не были приняты. Существующий торрент всё же мог получить метаданные или трекеры.</translation>
         </message>
         <message>
             <source>Unexpected torrent addition response. Check the synchronized torrent list before retrying.</source>

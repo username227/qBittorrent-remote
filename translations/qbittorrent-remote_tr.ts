@@ -6692,19 +6692,19 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Retrieve torrent metadata</source>
-            <translation>torrent metadata kurtarma</translation>
+            <translation>Torrent üst verilerini al</translation>
         </message>
         <message>
             <source>Server-side torrent metadata parsing is unavailable, or the file exceeds the size limit.</source>
-            <translation>Server-side torrent metadata parsing mevcut değildir veya dosya boyut sınırını aşmaktadır.</translation>
+            <translation>Sunucu tarafında torrent üst verilerini ayrıştırma kullanılamıyor veya dosya boyut sınırını aşıyor.</translation>
         </message>
         <message>
             <source>Parse torrent metadata</source>
-            <translation>TORRENT METADATları</translation>
+            <translation>Torrent üst verilerini ayrıştır</translation>
         </message>
         <message>
             <source>Rotate server API key</source>
-            <translation>Rota Server API Anahtarı</translation>
+            <translation>Sunucu API anahtarını yenile</translation>
         </message>
         <message>
             <source>Delete server API key</source>
@@ -6712,11 +6712,11 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Read server build information</source>
-            <translation>Sunucu Bilgileri İnşaat</translation>
+            <translation>Sunucu derleme bilgilerini oku</translation>
         </message>
         <message>
             <source>Read server process information</source>
-            <translation>Server İşlem Bilgileri</translation>
+            <translation>Sunucu süreç bilgilerini oku</translation>
         </message>
         <message>
             <source>Read remote execution log</source>
@@ -6728,7 +6728,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Read tracker health</source>
-            <translation>Read Tracker Sağlık</translation>
+            <translation>İzleyici durumunu oku</translation>
         </message>
         <message>
             <source>The selected server or directory is unavailable.</source>
@@ -6740,7 +6740,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Path-specific free space is unavailable.</source>
-            <translation>Path-specific ücretsiz alan mevcut değildir.</translation>
+            <translation>Bu yola ait boş disk alanı bilgisi kullanılamıyor.</translation>
         </message>
         <message>
             <source>Read available remote disk space</source>
@@ -6788,11 +6788,11 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Retrieve torrent metadata before saving.</source>
-            <translation>Kurtarmadan önce torrent metadata çıkarın.</translation>
+            <translation>Kaydetmeden önce torrent üst verilerini alın.</translation>
         </message>
         <message>
             <source>Save retrieved torrent metadata</source>
-            <translation>Torrent metadata kurtarma</translation>
+            <translation>Alınan torrent üst verilerini kaydet</translation>
         </message>
         <message>
             <source>The returned torrent metadata is invalid or does not match the preview.</source>
@@ -6804,7 +6804,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Retrieve created torrent</source>
-            <translation>Retrieve oluşturulan torrent</translation>
+            <translation>Oluşturulan torrenti al</translation>
         </message>
         <message>
             <source>No torrent creation task was selected.</source>
@@ -6832,7 +6832,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>RSS rule export is unavailable.</source>
-            <translation>RSS ihracat kuralı mevcut değildir.</translation>
+            <translation>RSS kurallarını dışa aktarma kullanılamıyor.</translation>
         </message>
         <message>
             <source>Export RSS rules</source>
@@ -6848,11 +6848,11 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>RSS rule import is unavailable, or the file exceeds the size limit.</source>
-            <translation>RSS ithalat kuralı mevcut değildir veya dosya boyut sınırını aşmaktadır.</translation>
+            <translation>RSS kurallarını içe aktarma kullanılamıyor veya dosya boyut sınırını aşıyor.</translation>
         </message>
         <message>
             <source>Select a nonempty qBittorrent JSON rules file.</source>
-            <translation>qBittorrent JSON kural dosyasını seçin.</translation>
+            <translation>Boş olmayan bir qBittorrent JSON kural dosyası seçin.</translation>
         </message>
         <message>
             <source>Invalid RSS rule definition.</source>
@@ -6864,7 +6864,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>This server supports only pause and remove for global share limits.</source>
-            <translation>Bu sunucu yalnızca duraklama ve küresel hisse senedi sınırları için kaldırma destekler.</translation>
+            <translation>Bu sunucu genel paylaşım sınırları için yalnızca duraklatma ve kaldırma eylemlerini destekler.</translation>
         </message>
         <message>
             <source>Update server preferences</source>
@@ -6892,7 +6892,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>No new torrents were accepted. An existing torrent may still have received metadata or trackers.</source>
-            <translation>Mevcut bir torrent hala metadata veya izleyicileri alabilir.</translation>
+            <translation>Yeni torrent kabul edilmedi. Mevcut bir torrent yine de üst veri veya izleyici almış olabilir.</translation>
         </message>
         <message>
             <source>Unexpected torrent addition response. Check the synchronized torrent list before retrying.</source>

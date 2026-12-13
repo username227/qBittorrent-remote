@@ -6680,23 +6680,23 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Enter one valid magnet, HTTP or HTTPS link.</source>
-            <translation>유효한 마그네트, HTTP 또는 HTTPS 링크를 입력합니다.</translation>
+            <translation>유효한 마그넷, HTTP 또는 HTTPS 링크를 하나 입력하세요.</translation>
         </message>
         <message>
             <source>Retrieve torrent metadata</source>
-            <translation>토렌트 메타 데이터 복구</translation>
+            <translation>토렌트 메타데이터 가져오기</translation>
         </message>
         <message>
             <source>Server-side torrent metadata parsing is unavailable, or the file exceeds the size limit.</source>
-            <translation>서버 측 토렌트 메타 데이터 파싱은 사용할 수 없거나 파일이 크기 제한을 초과합니다.</translation>
+            <translation>서버 측 토렌트 메타데이터 구문 분석을 사용할 수 없거나 파일이 크기 제한을 초과했습니다.</translation>
         </message>
         <message>
             <source>Parse torrent metadata</source>
-            <translation>파르세 토렌트 메타데이터</translation>
+            <translation>토렌트 메타데이터 구문 분석</translation>
         </message>
         <message>
             <source>Rotate server API key</source>
-            <translation>회전 서버 API 키</translation>
+            <translation>서버 API 키 갱신</translation>
         </message>
         <message>
             <source>Delete server API key</source>
@@ -6704,7 +6704,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Read server build information</source>
-            <translation>읽기 서버 정보 구축</translation>
+            <translation>서버 빌드 정보 읽기</translation>
         </message>
         <message>
             <source>Read server process information</source>
@@ -6720,7 +6720,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Read tracker health</source>
-            <translation>건강 트랙터 읽기</translation>
+            <translation>트래커 상태 읽기</translation>
         </message>
         <message>
             <source>The selected server or directory is unavailable.</source>
@@ -6732,7 +6732,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Path-specific free space is unavailable.</source>
-            <translation>도로 특정 무료 공간은 사용할 수 없습니다.</translation>
+            <translation>이 경로의 사용 가능한 디스크 공간을 확인할 수 없습니다.</translation>
         </message>
         <message>
             <source>Read available remote disk space</source>
@@ -6780,11 +6780,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Retrieve torrent metadata before saving.</source>
-            <translation>저장하기 전에 토렌트 메타 데이터를 복구합니다.</translation>
+            <translation>저장하기 전에 토렌트 메타데이터를 가져오세요.</translation>
         </message>
         <message>
             <source>Save retrieved torrent metadata</source>
-            <translation>추출 된 토렌트 메타 데이터를 저장</translation>
+            <translation>가져온 토렌트 메타데이터 저장</translation>
         </message>
         <message>
             <source>The returned torrent metadata is invalid or does not match the preview.</source>
@@ -6796,7 +6796,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Retrieve created torrent</source>
-            <translation>리트리브 만들어진 토렌트</translation>
+            <translation>생성한 토렌트 가져오기</translation>
         </message>
         <message>
             <source>No torrent creation task was selected.</source>
@@ -6824,7 +6824,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>RSS rule export is unavailable.</source>
-            <translation>RSS 규칙 수출은 사용할 수 없습니다.</translation>
+            <translation>RSS 규칙 내보내기를 사용할 수 없습니다.</translation>
         </message>
         <message>
             <source>Export RSS rules</source>
@@ -6840,11 +6840,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>RSS rule import is unavailable, or the file exceeds the size limit.</source>
-            <translation>RSS 규칙 수입은 사용할 수 없거나 파일이 크기 제한을 초과합니다.</translation>
+            <translation>RSS 규칙 가져오기를 사용할 수 없거나 파일이 크기 제한을 초과했습니다.</translation>
         </message>
         <message>
             <source>Select a nonempty qBittorrent JSON rules file.</source>
-            <translation>qBittorrent JSON 규칙 파일을 선택합니다.</translation>
+            <translation>비어 있지 않은 qBittorrent JSON 규칙 파일을 선택하세요.</translation>
         </message>
         <message>
             <source>Invalid RSS rule definition.</source>
@@ -6856,7 +6856,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>This server supports only pause and remove for global share limits.</source>
-            <translation>이 서버는 단지 휴식을 지원하고 글로벌 주식 제한을 제거합니다.</translation>
+            <translation>이 서버는 전역 공유 제한에 도달했을 때 일시 중지 및 제거 작업만 지원합니다.</translation>
         </message>
         <message>
             <source>Update server preferences</source>
@@ -6884,7 +6884,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>No new torrents were accepted. An existing torrent may still have received metadata or trackers.</source>
-            <translation>기존 토렌트는 여전히 메타 데이터 또는 트래커를 받았을 수도 있습니다.</translation>
+            <translation>새 토렌트가 수락되지 않았습니다. 그러나 기존 토렌트에 메타데이터나 트래커가 추가되었을 수 있습니다.</translation>
         </message>
         <message>
             <source>Unexpected torrent addition response. Check the synchronized torrent list before retrying.</source>
