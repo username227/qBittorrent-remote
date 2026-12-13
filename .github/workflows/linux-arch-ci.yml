@@ -54,6 +54,19 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
         run: ctest --preset dev --output-on-failure
+      # Localization development: extract the actual Qt message keys after the build.
+      # The generated files are an artifact only, never committed by CI.
+      - name: Extract current Qt translation catalogs
+        id: translation_extract
+        if: ${{ !cancelled() && github.head_ref == 'feature/localization' }}
+        run: cmake --build --preset dev --target update_remote_translations
+      - name: Upload extracted translation catalogs
+        if: ${{ !cancelled() && steps.translation_extract.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: qt-extracted-translations
+          path: translations/*.ts
+          if-no-files-found: error
 
   arch-release-package:
     if: inputs.release_version != ''

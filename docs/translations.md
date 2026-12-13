@@ -39,3 +39,5 @@ qBittorrent, with attribution per catalog. Application-specific initial
 translations are AI-assisted and not yet human-reviewed. Qt Linguist
 tools are build-time dependencies; bundled catalogs are embedded in
 the executable, not a new runtime package dependency.
+
+All twelve experimental catalogs have entries for all 2,269 nonempty Qt-extracted source/context keys. The original extraction contained one empty, non-text key, which is excluded. Upstream and previous translations are retained when structurally valid; remaining entries use AI-assisted translation, including the MIT-licensed Meta M2M-100 model (facebook/m2m100_418M, revision 55c2e61bbf05dfb8d7abccdc3fae6fc8512fd636). Catalog coverage, placeholders, rich-text tags, line breaks, mnemonic counts and plural forms are checked automatically. This is not human linguistic validation; regional terminology, same-as-source model outputs, mnemonic conflicts and safety-critical text still require review. The English fallback remains available for future strings.
