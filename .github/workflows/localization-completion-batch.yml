@@ -1,0 +1,236 @@
+name: Complete experimental localization (PR 208)
+
+on:
+  push:
+    branches: [localization-batch/pr-208]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: localization-batch-pr-208
+  cancel-in-progress: false
+
+env:
+  EXPECTED_HEAD: 63b5e7009ef861872669f955459d8932014a58f8
+  SHARED_COMMIT: c1d29fe92d1b6bf073af85229aa7f1c824c09257
+  BASE_COMMIT: f90a4b8eb966b5409ad3d9af8ab29d0e5f88bdb6
+  CANDIDATE_REF: refs/heads/localization-batch/pr-208-candidate
+
+jobs:
+  translate:
+    if: github.repository == 'username227/qBittorrent-remote' && github.ref == 'refs/heads/localization-batch/pr-208'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - group: western
+            locales: de fr es
+          - group: european
+            locales: pt_BR it ru
+          - group: central-asian
+            locales: pl zh_CN zh_TW
+          - group: east-asian
+            locales: ja ko tr
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Read exact Qt extraction artifact from passing Arch run
+        uses: actions/download-artifact@v4
+        with:
+          name: qt-extracted-translations
+          run-id: 49045293224
+          github-token: ${{ github.token }}
+          path: input
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install development-only neural translation dependencies
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+          python -m pip install 'transformers==4.51.3' 'ctranslate2==4.6.0' 'sentencepiece==0.2.0' 'opencc-python-reimplemented==0.1.7'
+      - name: Fill and validate every missing message in this language group
+        env:
+          LOCALES: ${{ matrix.locales }}
+          HF_HUB_DISABLE_XET: '1'
+          HF_HUB_DISABLE_TELEMETRY: '1'
+        run: |
+          python -m py_compile tools/complete_localization_batch.py
+          python tools/complete_localization_batch.py --input input --output output --locales $LOCALES
+      - name: Preserve translation catalogs and audit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: completed-locales-${{ matrix.group }}
+          path: output/
+          if-no-files-found: warn
+          retention-days: 14
+
+  assemble:
+    needs: translate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      sha: ${{ steps.assemble.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: qt-extracted-translations
+          run-id: 49045293224
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/qbt-input
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: completed-locales-*
+          path: ${{ runner.temp }}/qbt-output
+          merge-multiple: true
+      - name: Validate every locale against the same Qt-extracted keys
+        run: |
+          python3 tools/complete_localization_batch.py --input "$RUNNER_TEMP/qbt-input" --output "$RUNNER_TEMP/qbt-output" --verify
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends qt6-l10n-tools
+          for catalog in "$RUNNER_TEMP"/qbt-output/qbittorrent-remote_*.ts; do
+            /usr/lib/qt6/bin/lrelease -nounfinished "$catalog" -qm "$RUNNER_TEMP/catalog.qm"
+          done
+      - name: Construct exactly seventeen commits without touching master or PR branch
+        id: assemble
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          test "$(git ls-remote origin refs/heads/feature/localization | cut -f1)" = "$EXPECTED_HEAD"
+          git checkout --detach "$SHARED_COMMIT"
+          cp "$RUNNER_TEMP/qbt-output/qbittorrent-remote_en.ts" translations/
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("docs/translations.md")
+          s = p.read_text()
+          marker = "The initial catalogs cover part of the interface"
+          if marker not in s:
+              raise RuntimeError("Unexpected translation documentation")
+          s = s.split(marker)[0] + (
+              "All twelve experimental catalogs have entries for all 2,269 nonempty "
+              "Qt-extracted source/context keys. The original extraction contained "
+              "one empty, non-text key, which is excluded. Upstream and previous "
+              "translations are retained when structurally valid; remaining entries "
+              "use AI-assisted translation, including the MIT-licensed Meta M2M-100 "
+              "model (facebook/m2m100_418M, revision "
+              "55c2e61bbf05dfb8d7abccdc3fae6fc8512fd636). "
+              "Catalog coverage, placeholders, rich-text tags, line breaks, mnemonic "
+              "counts and plural forms are checked automatically. This is not human "
+              "linguistic validation; regional terminology, same-as-source model "
+              "outputs, mnemonic conflicts and safety-critical text still require "
+              "review. The English fallback remains available for future strings.\n"
+          )
+          p.write_text(s)
+          PY
+          git add docs/translations.md translations/qbittorrent-remote_en.ts
+          git commit --amend --no-edit
+          for locale in de fr es pt_BR it ru pl zh_CN zh_TW ja ko tr; do
+            file="translations/qbittorrent-remote_$locale.ts"
+            cp "$RUNNER_TEMP/qbt-output/qbittorrent-remote_$locale.ts" "$file"
+            git add "$file"
+            git commit -m "Add experimental $locale translation catalog"
+          done
+          test "$(git rev-list --count "$BASE_COMMIT"..HEAD)" = 17
+          git diff --name-only "$EXPECTED_HEAD" HEAD > "$RUNNER_TEMP/changed"
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          changed = set((Path(os.environ["RUNNER_TEMP"])/"changed").read_text().splitlines())
+          allowed = {"docs/translations.md"} | {
+              "translations/qbittorrent-remote_" + l + ".ts"
+              for l in "en de fr es pt_BR it ru pl zh_CN zh_TW ja ko tr".split()
+          }
+          if changed != allowed:
+              raise RuntimeError(f"Unexpected change set: {changed ^ allowed}")
+          PY
+          current="$(git ls-remote origin "$CANDIDATE_REF" | cut -f1)"
+          git push --force-with-lease="$CANDIDATE_REF:$current" origin "HEAD:$CANDIDATE_REF"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: translation-audit
+          path: ${{ runner.temp }}/qbt-output/*.json
+          if-no-files-found: error
+          retention-days: 30
+
+  arch:
+    needs: assemble
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    timeout-minutes: 40
+    steps:
+      - run: pacman -Syu --noconfirm --needed git cmake ninja python gcc pkgconf qt6-base qt6-tools qt6-svg qt6-multimedia openssl desktop-file-utils glib2
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.assemble.outputs.sha }}
+          persist-credentials: false
+      - run: |
+          cmake --preset audit
+          ctest --preset audit --no-tests=error
+          cmake --preset dev
+          cmake --build --preset dev
+          ctest --preset dev --output-on-failure
+        env:
+          QT_QPA_PLATFORM: offscreen
+
+  windows:
+    needs: assemble
+    uses: ./.github/workflows/windows-installer.yml
+    with:
+      source_sha: ${{ needs.assemble.outputs.sha }}
+
+  debian-ubuntu:
+    needs: assemble
+    uses: ./.github/workflows/linux-debian-ubuntu.yml
+    with:
+      source_sha: ${{ needs.assemble.outputs.sha }}
+
+  publish:
+    needs: [assemble, arch, windows, debian-ubuntu]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      CANDIDATE_SHA: ${{ needs.assemble.outputs.sha }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.assemble.outputs.sha }}
+          fetch-depth: 0
+      - name: Publish only validated candidate with exact ref lease; never merge
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          test "$GITHUB_REPOSITORY" = username227/qBittorrent-remote
+          test "$GITHUB_REF" = refs/heads/localization-batch/pr-208
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test "$(git rev-list --count "$BASE_COMMIT"..HEAD)" = 17
+          test "$(git ls-remote origin "$CANDIDATE_REF" | cut -f1)" = "$CANDIDATE_SHA"
+          gh api repos/"$GITHUB_REPOSITORY"/pulls/208 --jq '.state + " " + (.draft|tostring) + " " + .head.sha' | grep -Fx "open true $EXPECTED_HEAD"
+          git push --force-with-lease="refs/heads/feature/localization:$EXPECTED_HEAD" origin "$CANDIDATE_SHA:refs/heads/feature/localization"
+          cat > "$RUNNER_TEMP/pr-body.md" <<'EOF'
+          Draft localization checkpoint: five shared infrastructure commits plus twelve individual language commits. English remains default; translations are opt-in experimental catalogs, with external QM support and English fallback for future strings.
+
+          All twelve catalogs contain all 2,269 nonempty Qt-extracted message keys (one empty non-text key excluded). Existing and upstream translations were reused when structurally valid; missing entries were filled using AI assistance and the MIT-licensed M2M-100 translation model. The batch verified source/context keys, placeholders, markup, line breaks, mnemonic counts and plural forms, and compiled catalogs with Qt lrelease. Same-as-source neural outputs are flagged in the translation-audit artifact for linguistic review.
+
+          The exact candidate passed Arch CMake/CTest, Windows native installer/CTest and Debian/Ubuntu package workflows before publication. See the localization batch Actions run for results. Human translation review, mnemonic conflicts, regional terminology and real GUI validation remain outstanding. This PR stays draft; no merge was performed.
+          EOF
+          printf '\nBatch verification: https://github.com/%s/actions/runs/%s\n' "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> "$RUNNER_TEMP/pr-body.md"
+          gh api repos/"$GITHUB_REPOSITORY"/pulls/208 --method PATCH -F body=@"$RUNNER_TEMP/pr-body.md" --jq '{number, draft, head: .head.sha}'
