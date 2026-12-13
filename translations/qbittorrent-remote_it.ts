@@ -6720,7 +6720,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>Tracker status is not available.</source>
-            <translation>Il tracker status non è disponibile.</translation>
+            <translation>Lo stato del tracker non è disponibile.</translation>
         </message>
         <message>
             <source>Read tracker health</source>
@@ -6884,7 +6884,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>This qBittorrent version may still download and add a torrent despite returning Fails. Check the synchronized torrent list and allow time for the download before retrying.</source>
-            <translation>Questa versione di qBittorrent può ancora scaricare e aggiungere un torrent nonostante il ritorno Fails. Verificare la lista di torrent sincronizzata e permettere il tempo per il download prima di ritirarsi.</translation>
+            <translation>Questa versione di qBittorrent potrebbe scaricare e aggiungere un torrent anche se restituisce «Fails». Controllare l’elenco sincronizzato dei torrent e attendere il completamento del download prima di riprovare.</translation>
         </message>
         <message>
             <source>No new torrents were accepted. An existing torrent may still have received metadata or trackers.</source>
@@ -6992,7 +6992,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>The server's file-priority contract is unknown.</source>
-            <translation>Il contratto di priorità del file del server è sconosciuto.</translation>
+            <translation>Le regole del server per le priorità dei file sono sconosciute.</translation>
         </message>
         <message>
             <source>Torrent action</source>
@@ -7144,7 +7144,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>Remote file retrieval is not available on this connection.</source>
-            <translation>Remote file retrieval non è disponibile su questa connessione.</translation>
+            <translation>Il recupero dei file remoti non è disponibile su questa connessione.</translation>
         </message>
         <message>
             <source>Invalid remote file identity or size.</source>
@@ -7232,7 +7232,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>The server's share limit contract is unknown, or required configured settings are missing or invalid.</source>
-            <translation>Il contratto limite di azione del server è sconosciuto, o le impostazioni configurate richieste mancano o sono invalide.</translation>
+            <translation>Le regole del server per i limiti di condivisione sono sconosciute oppure mancano impostazioni necessarie o non sono valide.</translation>
         </message>
         <message>
             <source>Super seeding mode</source>
@@ -7388,7 +7388,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>Adding additional trackers to private or unknown torrents is blocked.</source>
-            <translation>L'aggiunta di ulteriori tracciatori ai torrenti privati o sconosciuti è bloccata.</translation>
+            <translation>L’aggiunta di tracker a torrent privati o il cui stato di riservatezza è sconosciuto è bloccata.</translation>
         </message>
         <message>
             <source>This tracker is already in the list.</source>

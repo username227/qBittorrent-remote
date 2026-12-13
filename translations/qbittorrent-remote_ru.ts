@@ -6888,7 +6888,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>This qBittorrent version may still download and add a torrent despite returning Fails. Check the synchronized torrent list and allow time for the download before retrying.</source>
-            <translation>Эта версия qBittorrent может по-прежнему загружать и добавлять торрент, несмотря на возвращение Fails. Проверьте синхронизированный список торрентов и разрешите время для загрузки до выхода на пенсию.</translation>
+            <translation>Эта версия qBittorrent может загрузить и добавить торрент, несмотря на ответ «Fails». Проверьте синхронизированный список торрентов и дайте загрузке время завершиться перед повторной попыткой.</translation>
         </message>
         <message>
             <source>No new torrents were accepted. An existing torrent may still have received metadata or trackers.</source>
@@ -6996,7 +6996,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>The server's file-priority contract is unknown.</source>
-            <translation>Контракт приоритетного файла сервера неизвестен.</translation>
+            <translation>Правила сервера для приоритетов файлов неизвестны.</translation>
         </message>
         <message>
             <source>Torrent action</source>
@@ -7148,7 +7148,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Remote file retrieval is not available on this connection.</source>
-            <translation>Удаленное воспроизведение файлов не доступно на этом соединении.</translation>
+            <translation>Получение удалённых файлов недоступно через это подключение.</translation>
         </message>
         <message>
             <source>Invalid remote file identity or size.</source>
@@ -7236,7 +7236,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>The server's share limit contract is unknown, or required configured settings are missing or invalid.</source>
-            <translation>Договор о ограничении доли сервера неизвестен, или требуемые конфигурированные настройки отсутствуют или недействительны.</translation>
+            <translation>Правила сервера для ограничений раздачи неизвестны либо необходимые настройки отсутствуют или недействительны.</translation>
         </message>
         <message>
             <source>Super seeding mode</source>
@@ -7388,7 +7388,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Adding additional trackers to private or unknown torrents is blocked.</source>
-            <translation>Добавление дополнительных трекеров к частным или неизвестным торрентам блокируется.</translation>
+            <translation>Добавление трекеров к приватным торрентам или торрентам с неизвестным признаком приватности заблокировано.</translation>
         </message>
         <message>
             <source>This tracker is already in the list.</source>

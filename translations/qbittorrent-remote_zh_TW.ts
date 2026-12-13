@@ -6716,7 +6716,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Tracker status is not available.</source>
-            <translation>跟蹤器狀態不適用。</translation>
+            <translation>無法取得 Tracker 狀態。</translation>
         </message>
         <message>
             <source>Read tracker health</source>
@@ -6880,7 +6880,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>This qBittorrent version may still download and add a torrent despite returning Fails. Check the synchronized torrent list and allow time for the download before retrying.</source>
-            <translation>這個 qBittorrent 版本仍然可以下載並新增一個 torrent 儘管返回錯誤. 檢視同步的 torrent 列表,並允許時間下載之前退休。</translation>
+            <translation>此版本的 qBittorrent 即使傳回「Fails」，仍可能下載並新增種子。請檢查已同步的種子清單，等待下載完成後再重試。</translation>
         </message>
         <message>
             <source>No new torrents were accepted. An existing torrent may still have received metadata or trackers.</source>
@@ -6988,7 +6988,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>The server's file-priority contract is unknown.</source>
-            <translation>伺服器的檔案優先合同尚不清楚。</translation>
+            <translation>伺服器的檔案優先順序規則未知。</translation>
         </message>
         <message>
             <source>Torrent action</source>
@@ -7140,7 +7140,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Remote file retrieval is not available on this connection.</source>
-            <translation>Remote file retrieval 在此連線中不可用。</translation>
+            <translation>此連線不支援遠端檔案擷取。</translation>
         </message>
         <message>
             <source>Invalid remote file identity or size.</source>
@@ -7228,7 +7228,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>The server's share limit contract is unknown, or required configured settings are missing or invalid.</source>
-            <translation>伺服器的股份限制合同是未知的,或者所需的配置設定是缺乏或無效的。</translation>
+            <translation>伺服器的分享限制規則未知，或缺少必要的設定，或設定無效。</translation>
         </message>
         <message>
             <source>Super seeding mode</source>
@@ -7380,7 +7380,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Adding additional trackers to private or unknown torrents is blocked.</source>
-            <translation>將額外的跟蹤器新增到私人或未知的旋轉器被阻止。</translation>
+            <translation>禁止向私有種子或私有狀態未知的種子新增額外的 Tracker。</translation>
         </message>
         <message>
             <source>This tracker is already in the list.</source>

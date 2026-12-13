@@ -6732,7 +6732,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Tracker status is not available.</source>
-            <translation>Status śledzącego nie jest dostępny.</translation>
+            <translation>Stan trackera jest niedostępny.</translation>
         </message>
         <message>
             <source>Read tracker health</source>
@@ -6896,7 +6896,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>This qBittorrent version may still download and add a torrent despite returning Fails. Check the synchronized torrent list and allow time for the download before retrying.</source>
-            <translation>Ta wersja qBittorrent może nadal pobierać i dodać torrent pomimo zwrotu Fails. Sprawdź synchronizowaną listę torrentów i pozwól czas na pobieranie przed wycofaniem.</translation>
+            <translation>Ta wersja qBittorrent może pobrać i dodać torrent mimo odpowiedzi „Fails”. Sprawdź zsynchronizowaną listę torrentów i daj czas na pobranie przed ponowną próbą.</translation>
         </message>
         <message>
             <source>No new torrents were accepted. An existing torrent may still have received metadata or trackers.</source>
@@ -7004,7 +7004,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>The server's file-priority contract is unknown.</source>
-            <translation>Kontrakt priorytetowy serwera jest nieznany.</translation>
+            <translation>Zasady obsługi priorytetów plików przez serwer są nieznane.</translation>
         </message>
         <message>
             <source>Torrent action</source>
@@ -7152,7 +7152,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Remote file retrieval is not available on this connection.</source>
-            <translation>Remote file retrieval nie jest dostępny w tym połączeniu.</translation>
+            <translation>Pobieranie zdalnych plików jest niedostępne w tym połączeniu.</translation>
         </message>
         <message>
             <source>Invalid remote file identity or size.</source>
@@ -7240,7 +7240,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>The server's share limit contract is unknown, or required configured settings are missing or invalid.</source>
-            <translation>Umowa limitu akcji serwera jest nieznana, lub wymagane ustawienia konfigurowane są nieobecne lub nieważne.</translation>
+            <translation>Zasady obsługi limitów udostępniania przez serwer są nieznane lub wymagane ustawienia są nieobecne albo nieprawidłowe.</translation>
         </message>
         <message>
             <source>Super seeding mode</source>
@@ -7388,7 +7388,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Adding additional trackers to private or unknown torrents is blocked.</source>
-            <translation>Dodanie dodatkowych śledzących do prywatnych lub nieznanych torrentów jest zablokowane.</translation>
+            <translation>Dodawanie trackerów do prywatnych torrentów lub torrentów o nieznanym statusie prywatności jest zablokowane.</translation>
         </message>
         <message>
             <source>This tracker is already in the list.</source>

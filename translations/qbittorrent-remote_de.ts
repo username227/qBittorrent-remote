@@ -6892,7 +6892,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>This qBittorrent version may still download and add a torrent despite returning Fails. Check the synchronized torrent list and allow time for the download before retrying.</source>
-            <translation>Diese Version von qBittorrent kann immer noch herunterladen und ein Torrent hinzufügen, trotz der Rückgabe von Fehlern. Überprüfen Sie die synchronisierte Torrent-Liste und geben Sie Zeit für die Download vor der Rückkehr.</translation>
+            <translation>Diese qBittorrent-Version kann trotz der Antwort „Fails“ einen Torrent herunterladen und hinzufügen. Prüfen Sie die synchronisierte Torrentliste und warten Sie den Download ab, bevor Sie es erneut versuchen.</translation>
         </message>
         <message>
             <source>No new torrents were accepted. An existing torrent may still have received metadata or trackers.</source>
@@ -7000,7 +7000,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>The server's file-priority contract is unknown.</source>
-            <translation>Der Datei-Prioritätvertrag des Server ist unbekannt.</translation>
+            <translation>Die Regeln des Servers für Dateiprioritäten sind unbekannt.</translation>
         </message>
         <message>
             <source>Torrent action</source>
@@ -7148,7 +7148,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Remote file retrieval is not available on this connection.</source>
-            <translation>Remote file retrieval ist auf dieser Verbindung nicht verfügbar.</translation>
+            <translation>Das Abrufen von Dateien vom Server ist über diese Verbindung nicht verfügbar.</translation>
         </message>
         <message>
             <source>Invalid remote file identity or size.</source>
@@ -7236,7 +7236,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>The server's share limit contract is unknown, or required configured settings are missing or invalid.</source>
-            <translation>Der Share Limit-Vertrag des Server ist unbekannt, oder die erforderlichen konfigurierten Einstellungen fehlen oder ungültig sind.</translation>
+            <translation>Die Regeln des Servers für Freigabelimits sind unbekannt oder erforderliche Einstellungen fehlen oder sind ungültig.</translation>
         </message>
         <message>
             <source>Super seeding mode</source>
@@ -7384,7 +7384,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Adding additional trackers to private or unknown torrents is blocked.</source>
-            <translation>Die Zusatz von zusätzlichen Tracker zu privaten oder unbekannten Torrents wird blockiert.</translation>
+            <translation>Das Hinzufügen weiterer Tracker zu privaten Torrents oder Torrents mit unbekanntem Privatstatus ist gesperrt.</translation>
         </message>
         <message>
             <source>This tracker is already in the list.</source>

@@ -6884,7 +6884,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>This qBittorrent version may still download and add a torrent despite returning Fails. Check the synchronized torrent list and allow time for the download before retrying.</source>
-            <translation>Esta versão qBittorrent ainda pode baixar e adicionar um torrent apesar de retornar falhas. verificar a lista de torrent sincronizada e permitir tempo para o download antes de se retirar.</translation>
+            <translation>Esta versão do qBittorrent pode baixar e adicionar um torrent apesar de retornar “Fails”. Verifique a lista sincronizada de torrents e aguarde o download antes de tentar novamente.</translation>
         </message>
         <message>
             <source>No new torrents were accepted. An existing torrent may still have received metadata or trackers.</source>
@@ -6992,7 +6992,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>The server's file-priority contract is unknown.</source>
-            <translation>O contrato de arquivo-prioridade do servidor é desconhecido.</translation>
+            <translation>As regras do servidor para prioridades de arquivos são desconhecidas.</translation>
         </message>
         <message>
             <source>Torrent action</source>
@@ -7144,7 +7144,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Remote file retrieval is not available on this connection.</source>
-            <translation>Remote file retrieval não está disponível nesta conexão.</translation>
+            <translation>A obtenção de arquivos remotos não está disponível nesta conexão.</translation>
         </message>
         <message>
             <source>Invalid remote file identity or size.</source>
@@ -7232,7 +7232,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>The server's share limit contract is unknown, or required configured settings are missing or invalid.</source>
-            <translation>O contrato de limite de participação do servidor é desconhecido, ou as configurações configuradas necessárias estão ausentes ou invalidas.</translation>
+            <translation>As regras do servidor para limites de compartilhamento são desconhecidas, ou as configurações necessárias estão ausentes ou são inválidas.</translation>
         </message>
         <message>
             <source>Super seeding mode</source>
@@ -7384,7 +7384,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Adding additional trackers to private or unknown torrents is blocked.</source>
-            <translation>A adição de rastreadores adicionais a torrentes privados ou desconhecidos é bloqueada.</translation>
+            <translation>A adição de trackers a torrents privados ou cujo estado de privacidade é desconhecido está bloqueada.</translation>
         </message>
         <message>
             <source>This tracker is already in the list.</source>

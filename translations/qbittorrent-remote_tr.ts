@@ -6888,7 +6888,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>This qBittorrent version may still download and add a torrent despite returning Fails. Check the synchronized torrent list and allow time for the download before retrying.</source>
-            <translation>Bu qBittorrent versiyonu hala indirilebilir ve geri dönen Fails'e rağmen bir torrent ekleyebilir. senkronize torrent listesini kontrol edin ve geri çekilmeden önce indirme için zaman verin.</translation>
+            <translation>Bu qBittorrent sürümü «Fails» yanıtına rağmen torrent indirip ekleyebilir. Yeniden denemeden önce eşitlenmiş torrent listesini kontrol edin ve indirme için zaman tanıyın.</translation>
         </message>
         <message>
             <source>No new torrents were accepted. An existing torrent may still have received metadata or trackers.</source>
@@ -6996,7 +6996,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>The server's file-priority contract is unknown.</source>
-            <translation>Sunucu dosya öncelik sözleşmesi bilinmemektedir.</translation>
+            <translation>Sunucunun dosya önceliği kuralları bilinmiyor.</translation>
         </message>
         <message>
             <source>Torrent action</source>
@@ -7144,7 +7144,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Remote file retrieval is not available on this connection.</source>
-            <translation>Remote file retrieval bu bağlantıda mevcut değildir.</translation>
+            <translation>Bu bağlantıda uzak dosyaları alma özelliği kullanılamıyor.</translation>
         </message>
         <message>
             <source>Invalid remote file identity or size.</source>
@@ -7232,7 +7232,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>The server's share limit contract is unknown, or required configured settings are missing or invalid.</source>
-            <translation>Sunucu hisseleri sınırlama sözleşmesi bilinmemektedir veya gerekli yapılandırılmış ayarlar eksik veya geçersizdir.</translation>
+            <translation>Sunucunun paylaşım sınırı kuralları bilinmiyor veya gerekli ayarlar eksik ya da geçersiz.</translation>
         </message>
         <message>
             <source>Super seeding mode</source>
@@ -7380,7 +7380,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Adding additional trackers to private or unknown torrents is blocked.</source>
-            <translation>Özel veya bilinmeyen torrentlere ek izleyiciler eklemek engellenir.</translation>
+            <translation>Özel torrentlere veya gizlilik durumu bilinmeyen torrentlere ek izleyici eklenmesi engellenir.</translation>
         </message>
         <message>
             <source>This tracker is already in the list.</source>

@@ -6888,7 +6888,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>This qBittorrent version may still download and add a torrent despite returning Fails. Check the synchronized torrent list and allow time for the download before retrying.</source>
-            <translation>この qBittorrent バージョンはまだダウンロードし、返却のエラーにもかかわらずトレントを追加することができます。</translation>
+            <translation>このバージョンの qBittorrent は「Fails」を返してもトレントをダウンロードして追加する場合があります。再試行する前に同期されたトレント一覧を確認し、ダウンロードに十分な時間を与えてください。</translation>
         </message>
         <message>
             <source>No new torrents were accepted. An existing torrent may still have received metadata or trackers.</source>
@@ -6996,7 +6996,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>The server's file-priority contract is unknown.</source>
-            <translation>サーバーのファイル優先契約は不明です。</translation>
+            <translation>サーバーのファイル優先度の仕様が不明です。</translation>
         </message>
         <message>
             <source>Torrent action</source>
@@ -7144,7 +7144,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Remote file retrieval is not available on this connection.</source>
-            <translation>Remote file retrieval はこのリンクでは利用できません。</translation>
+            <translation>この接続ではリモートファイルの取得は利用できません。</translation>
         </message>
         <message>
             <source>Invalid remote file identity or size.</source>
@@ -7232,7 +7232,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>The server's share limit contract is unknown, or required configured settings are missing or invalid.</source>
-            <translation>サーバーの株式制限契約は不明であるか、必要な設定が欠けているか、無効であるか。</translation>
+            <translation>サーバーの共有制限の仕様が不明であるか、必要な設定が不足しているか無効です。</translation>
         </message>
         <message>
             <source>Super seeding mode</source>
@@ -7384,7 +7384,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Adding additional trackers to private or unknown torrents is blocked.</source>
-            <translation>プライベートまたは未知のトーレントに追加のトラッカーを追加することはブロックされます。</translation>
+            <translation>プライベートトレント、またはプライベートかどうか不明なトレントへのトラッカーの追加は禁止されています。</translation>
         </message>
         <message>
             <source>This tracker is already in the list.</source>

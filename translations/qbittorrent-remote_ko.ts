@@ -6716,7 +6716,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Tracker status is not available.</source>
-            <translation>트레이커 상태는 사용할 수 없습니다.</translation>
+            <translation>트래커 상태를 확인할 수 없습니다.</translation>
         </message>
         <message>
             <source>Read tracker health</source>
@@ -6880,7 +6880,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>This qBittorrent version may still download and add a torrent despite returning Fails. Check the synchronized torrent list and allow time for the download before retrying.</source>
-            <translation>이 qBittorrent 버전은 여전히 다운로드하고 실패 반환에도 불구하고 토렌트를 추가 할 수 있습니다.</translation>
+            <translation>이 qBittorrent 버전은 ‘Fails’를 반환하더라도 토렌트를 다운로드하여 추가할 수 있습니다. 다시 시도하기 전에 동기화된 토렌트 목록을 확인하고 다운로드할 시간을 충분히 주세요.</translation>
         </message>
         <message>
             <source>No new torrents were accepted. An existing torrent may still have received metadata or trackers.</source>
@@ -6988,7 +6988,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>The server's file-priority contract is unknown.</source>
-            <translation>서버의 파일 우선 순위 계약은 알려지지 않습니다.</translation>
+            <translation>서버의 파일 우선순위 규칙을 알 수 없습니다.</translation>
         </message>
         <message>
             <source>Torrent action</source>
@@ -7140,7 +7140,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Remote file retrieval is not available on this connection.</source>
-            <translation>원격 파일 복구는 이 연결에서 사용할 수 없습니다.</translation>
+            <translation>이 연결에서는 원격 파일 가져오기를 사용할 수 없습니다.</translation>
         </message>
         <message>
             <source>Invalid remote file identity or size.</source>
@@ -7228,7 +7228,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>The server's share limit contract is unknown, or required configured settings are missing or invalid.</source>
-            <translation>서버의 주식 제한 계약은 알려지지 않거나 필요한 구성 설정이 부족하거나 무효합니다.</translation>
+            <translation>서버의 공유 제한 규칙을 알 수 없거나 필요한 설정이 누락되었거나 유효하지 않습니다.</translation>
         </message>
         <message>
             <source>Super seeding mode</source>
@@ -7380,7 +7380,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Adding additional trackers to private or unknown torrents is blocked.</source>
-            <translation>개인 또는 알려지지 않은 토렌트에 추가 트랙터를 추가하는 것은 차단됩니다.</translation>
+            <translation>비공개 토렌트 또는 공개 여부를 알 수 없는 토렌트에 트래커를 추가할 수 없습니다.</translation>
         </message>
         <message>
             <source>This tracker is already in the list.</source>
