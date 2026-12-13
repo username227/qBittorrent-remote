@@ -72,7 +72,12 @@ private slots:
         }
 
         const QString externalName = QStringLiteral("qbittorrent-remote_custom.qm");
-        QVERIFY(QFile::copy(german->file, dir.filePath(externalName)));
+        const QString externalPath = dir.filePath(externalName);
+        QVERIFY(QFile::copy(german->file, externalPath));
+        // QFile::copy preserves source permissions. The embedded QM is read-only,
+        // and Windows refuses to delete a read-only file even in a writable directory.
+        QVERIFY(QFile::setPermissions(externalPath,
+            QFile::permissions(externalPath) | QFileDevice::WriteOwner | QFileDevice::WriteUser));
         settings.setValue("Appearance/Language", QStringLiteral("external:") + externalName);
         {
             auto translation = Localization::install(*qApp, settings, dir.path());

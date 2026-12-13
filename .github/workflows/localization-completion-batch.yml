@@ -14,8 +14,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  EXPECTED_HEAD: 63b5e7009ef861872669f955459d8932014a58f8
-  SHARED_COMMIT: c1d29fe92d1b6bf073af85229aa7f1c824c09257
+  EXPECTED_HEAD: 3e7c5fabbf45bf62e03d3f16f5dda4d14bbc1374
+  SHARED_COMMIT: 069fc16a851b88fc2f43219024d21f8a6721837a
   BASE_COMMIT: f90a4b8eb966b5409ad3d9af8ab29d0e5f88bdb6
   CANDIDATE_REF: refs/heads/localization-batch/pr-208-candidate
 
@@ -29,14 +29,8 @@ jobs:
       max-parallel: 4
       matrix:
         include:
-          - group: western
-            locales: de fr es
-          - group: european
-            locales: pt_BR it ru
-          - group: central-asian
-            locales: pl zh_CN zh_TW
-          - group: east-asian
-            locales: ja ko tr
+          - group: remaining
+            locales: ko tr
     steps:
       - uses: actions/checkout@v4
         with:
@@ -91,6 +85,14 @@ jobs:
           run-id: 49045293224
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/qbt-input
+      - name: Reuse ten completed catalogs from first batch
+        uses: actions/download-artifact@v4
+        with:
+          pattern: completed-locales-*
+          run-id: 49046205703
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/qbt-output
+          merge-multiple: true
       - uses: actions/download-artifact@v4
         with:
           pattern: completed-locales-*

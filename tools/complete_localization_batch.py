@@ -202,6 +202,9 @@ class Engine:
         return text
 
     def predict(self, strings):
+        # Explicit reviewed-for-meaning AI seed for the ambiguous Korean queue phrase.
+        if self.lang == "ko":
+            self.cache.setdefault("Add to top of queue", "대기열 맨 위에 추가")
         work = sorted(set(strings) - self.cache.keys(), key=len)
         prefix = self.tokenizer.lang_code_to_token[self.code]
         for offset in range(0, len(work), 16):
@@ -216,7 +219,19 @@ class Engine:
                 out = self.tokenizer.decode(self.tokenizer.convert_tokens_to_ids(hyp), skip_special_tokens=True)
                 out = self.localize(out.strip())
                 if not out or "<unk>" in hyp:
-                    raise RuntimeError(f"{self.lang}: empty or unknown model output for {s!r}")
+                    # Retry a failed segment on its own with a wider beam and
+                    # an explicit minimum length. Never silently mark it finished.
+                    retry = self.model.translate_batch(
+                        [self.tokenizer.convert_ids_to_tokens(self.tokenizer.encode(s))],
+                        target_prefix=[[prefix]], beam_size=8, min_decoding_length=2,
+                        max_decoding_length=512, suppress_sequences=[["<unk>"]])[0]
+                    hyp = retry.hypotheses[0]
+                    if hyp and hyp[0] == prefix:
+                        hyp = hyp[1:]
+                    out = self.localize(self.tokenizer.decode(
+                        self.tokenizer.convert_tokens_to_ids(hyp), skip_special_tokens=True).strip())
+                    if not out or "<unk>" in hyp:
+                        raise RuntimeError(f"{self.lang}: empty or unknown model output for {s!r}")
                 self.cache[s] = out
             if offset % 160 == 0:
                 print(f"{self.lang}: {offset + len(batch)}/{len(work)} neural segments", flush=True)

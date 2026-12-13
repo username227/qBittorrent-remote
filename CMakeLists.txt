@@ -296,7 +296,9 @@ if(BUILD_TESTING)
     include(cmake/CompatibilityTests.cmake)
     add_executable(qbittorrent_remote_localization_test tests/test_localization_workflow.cpp)
     target_link_libraries(qbittorrent_remote_localization_test PRIVATE qbittorrent_remote_gui Qt6::Test)
-    add_test(NAME interface_language_workflow COMMAND qbittorrent_remote_localization_test)
+    file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/Testing/qt-workflows")
+    add_test(NAME interface_language_workflow COMMAND qbittorrent_remote_localization_test
+        -o "-,txt" -o "${CMAKE_CURRENT_BINARY_DIR}/Testing/qt-workflows/interface_language_workflow.txt,txt")
     set_tests_properties(interface_language_workflow PROPERTIES
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 45 LABELS "functional")
 
