@@ -150,7 +150,7 @@
         </message>
         <message>
             <source>When checked, the .torrent file will not be deleted regardless of the settings at the "Download" page of the Options dialog</source>
-            <translation>勾选后，无论选项对话框的“下载”页面如何设置，.torrent 文件都不不会被删除</translation>
+            <translation>勾选后，无论选项对话框的“下载”页面如何设置，均不会删除 .torrent 文件。</translation>
         </message>
     </context>
     <context>
@@ -247,7 +247,7 @@
         </message>
         <message>
             <source>Passwords are never stored in profile settings. When Remember password is selected, the operating system's protected credential store is used. A blank password is allowed for servers configured for passwordless access. HTTPS certificate trust remains separate.</source>
-            <translation>密码从未存储在个人资料设置中. 当记住密码被选择时,操作系统的保护信用库被使用. 空密码允许为无密码访问配置的服务器。 HTTPS 证书信任仍然分开。</translation>
+            <translation>密码绝不会保存在配置设置中。选择“记住密码”后，将使用操作系统受保护的凭据存储。配置为无密码访问的服务器允许使用空密码。HTTPS 证书信任独立管理。</translation>
         </message>
         <message>
             <source>Provide a name and a valid http:// or https:// server URL.</source>
@@ -413,7 +413,7 @@
         </message>
         <message>
             <source>Select All to show every torrent. Directory counts and filtering match only their exact save paths unless Include subfolders is enabled in the right-click menu.</source>
-            <translation>目录计算和过滤只匹配他们的准确的储存路径,除非在右键单击菜单中启用包含字段。</translation>
+            <translation>选择“全部”以显示所有种子。目录计数及筛选仅匹配确切的保存路径，除非在右键菜单中启用“包含子文件夹”。</translation>
         </message>
         <message>
             <source>Uncategorized</source>
@@ -983,7 +983,7 @@
         </message>
         <message>
             <source>This torrent is already present on %1, but its private status is not available. Trackers were not merged.</source>
-            <translation>此 torrent 已在 %1 上存在,但其私人状态尚未可用。</translation>
+            <translation>此种子已存在于 %1，但无法确定它是否为私有种子。未合并 Tracker。</translation>
         </message>
         <message>
             <source>This torrent is already present on %1. No trackers were provided to merge.</source>
@@ -995,7 +995,7 @@
         </message>
         <message>
             <source>Tracker URLs from the new torrent will be added to the existing torrent on this server. The torrent will not be added again.</source>
-            <translation>新的 torrent 的跟踪 URL 将添加到此服务器上的现有 torrent. torrent 将不会再添加。</translation>
+            <translation>新种子的 Tracker URL 将添加到此服务器上的现有种子中。不会重复添加种子。</translation>
         </message>
         <message>
             <source>Download from URLs — %1</source>
@@ -1003,7 +1003,7 @@
         </message>
         <message>
             <source>The selected server disconnected before the torrent could be submitted. Nothing was added.</source>
-            <translation>选择的服务器在托伦特可以提交之前被关闭,没有添加任何内容。</translation>
+            <translation>所选服务器在提交种子前断开连接。未添加任何种子。</translation>
         </message>
         <message>
             <source>Change file priorities in the existing torrent's Content tab. Nothing was added.</source>
@@ -1043,7 +1043,7 @@
         </message>
         <message>
             <source>The selected server disconnected before the torrents could be submitted. Nothing was added.</source>
-            <translation>选择的服务器在 torrents 可以提交之前被关闭,没有添加。</translation>
+            <translation>所选服务器在提交这些种子前断开连接。未添加任何种子。</translation>
         </message>
         <message>
             <source>%1 could not be decoded: %2. No files were uploaded.</source>
@@ -1051,7 +1051,7 @@
         </message>
         <message>
             <source>%1 torrent(s) already exist on %2 or are duplicates in this batch. They will not be uploaded or have trackers modified.</source>
-            <translation>%1 torrent(s)已经存在于 %2 或在本包中复制。</translation>
+            <translation>%1 个种子已存在于 %2 或在本批次中重复。不会上传这些种子，也不会修改其 Tracker。</translation>
         </message>
         <message>
             <source>
@@ -1067,7 +1067,7 @@ Uploading the remaining %1 torrent(s).</source>
         </message>
         <message>
             <source>The new connection was verified, but the local profile could not be updated. Use Reconnect to enter the new settings.</source>
-            <translation>新连接已被验证,但本地个人资料无法更新 使用重新连接输入新设置。</translation>
+            <translation>新连接已通过验证，但无法更新本地配置。请使用“重新连接”输入新设置。</translation>
         </message>
         <message>
             <source>Cannot save certificate trust</source>
@@ -1075,7 +1075,7 @@ Uploading the remaining %1 torrent(s).</source>
         </message>
         <message>
             <source>The new profile was saved, but certificate trust could not be saved. Use Reconnect and verify the certificate again.</source>
-            <translation>新档案已被保存,但证书信任无法保存,使用重新连接并重新验证证书。</translation>
+            <translation>新配置已保存，但无法保存证书信任设置。请重新连接并再次验证证书。</translation>
         </message>
         <message>
             <source>Set Location</source>
@@ -1091,7 +1091,7 @@ Uploading the remaining %1 torrent(s).</source>
         </message>
         <message>
             <source>qBittorrent will move the selected torrents' data on the remote server. The destination must be writable on that server.</source>
-            <translation>qBittorrent 将选择的 torrents 的数据移动到远程服务器上,目的地必须可以写在该服务器上。</translation>
+            <translation>qBittorrent 将在远程服务器上移动所选种子的数据。该服务器必须具有目标位置的写入权限。</translation>
         </message>
         <message>
             <source>Enter a non-root absolute server path on %1, or browse a mapped local NAS folder.</source>
@@ -1133,7 +1133,7 @@ Check the mounted NAS share and its mapping under Preferences → Servers. The r
         </message>
         <message>
             <source>The queued torrent's server disconnected before the Add Torrent dialog could open. Nothing was added.</source>
-            <translation>在添加 Torrent 对话可以打开之前,Queued 托伦特的服务器已关闭,没有添加任何内容。</translation>
+            <translation>排队种子所在的服务器在添加种子对话框打开前断开连接。未添加任何种子。</translation>
         </message>
         <message>
             <source>Torrent opening is waiting for a server connection.</source>
@@ -1281,7 +1281,7 @@ Replace it after the new file has been fully downloaded?</source>
         </message>
         <message>
             <source>The remote server controls where files are stored, including category-based paths and its Saving Management settings. Enabling this option may relocate existing data.</source>
-            <translation>远程服务器控制存储文件的位置,包括基于类别的路径和其存储管理设置。</translation>
+            <translation>远程服务器控制文件的保存位置，包括分类路径和保存管理设置。启用此选项可能会移动现有数据。</translation>
         </message>
         <message>
             <source>Server Certificate Changed</source>
@@ -3612,7 +3612,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Partially checked: preserve the server's start preference, which could not be read. Check or uncheck to override it.</source>
-            <translation>部分检查:保留服务器的启动偏好,无法阅读。</translation>
+            <translation>半选中：保留无法读取的服务器启动首选项。勾选或取消勾选以覆盖该设置。</translation>
         </message>
         <message>
             <source>Partially checked: preserve the server's queue-position preference. Check or uncheck to override it.</source>
@@ -3780,7 +3780,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Connection lost. Reopen the dialog to select files again; nothing was added.</source>
-            <translation>连接丢失 重新打开对话以重新选择文件;没有添加任何内容。</translation>
+            <translation>连接已断开。请重新打开对话框并选择文件；未添加任何种子。</translation>
         </message>
         <message>
             <source>Connection lost. File selection is unavailable.</source>
@@ -4295,7 +4295,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Applies to the selected remote daemon, not this desktop. Use Apply to save.</source>
-            <translation>适用于所选择的远程Daemon,而不是这个桌面。</translation>
+            <translation>适用于所选远程守护进程，而非本计算机。使用“应用”保存设置。</translation>
         </message>
         <message>
             <source>Network binding on the selected server. Changes may interrupt torrent connectivity.</source>
@@ -4519,7 +4519,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Show the last external IPv4/IPv6 addresses reported by the selected server. No external lookup is performed.</source>
-            <translation>显示由选择的服务器报告的最新外部 IPv4/IPv6 地址. 未进行外部搜索。</translation>
+            <translation>显示所选服务器最近报告的外部 IPv4/IPv6 地址。不会执行外部查询。</translation>
         </message>
         <message>
             <source>The system tray is unavailable in this desktop session. Your saved preference is retained.</source>
@@ -4531,7 +4531,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Start when you sign in to your desktop session (Linux), or when you sign in to Windows. This does not start a system daemon.</source>
-            <translation>当您登录到您的桌面会议(Linux),或当您登录到Windows时开始。</translation>
+            <translation>登录桌面会话 (Linux) 或 Windows 时启动。此设置不会启动系统守护进程。</translation>
         </message>
         <message>
             <source>Show available space on the connected server's default save drive, as reported by its Web API. This is not your desktop's free space.</source>
@@ -4539,7 +4539,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Local setting for all servers. Images are fetched directly by this desktop, which may reveal your IP address to their hosts. Disabled by default.</source>
-            <translation>所有服务器的本地设置. 图像由此桌面直接捕获,这可能会向其主机披露您的 IP 地址。</translation>
+            <translation>适用于所有服务器的本地设置。图片由本计算机直接获取，这可能向图片托管方透露您的 IP 地址。默认禁用。</translation>
         </message>
         <message>
             <source>Fetch RSS feeds on the connected server, even when this application is closed.</source>
@@ -4615,7 +4615,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Clients from these IP addresses or subnets may access the WebUI without authentication. Enter one per line.</source>
-            <translation>这些 IP 地址或子网的客户可以在没有身份验证的情况下访问 WebUI。</translation>
+            <translation>来自这些 IP 地址或子网的客户端无需身份验证即可访问 WebUI。每行输入一项。</translation>
         </message>
         <message>
             <source>Invalid subnet</source>
@@ -4815,7 +4815,7 @@ This action takes effect immediately; Cancel in Preferences cannot undo it.</sou
         </message>
         <message>
             <source>Append trackers to new downloads on the connected server. Known private torrents are excluded by the server, but trackers may be contacted during magnet metadata retrieval before privacy is known.</source>
-            <translation>在连接服务器上添加跟踪器到新的下载. 已知的私人旋转器被服务器排除,但在隐私已知之前,跟踪器可能会在磁铁数据获取时与您联系。</translation>
+            <translation>向已连接服务器上的新下载添加 Tracker。服务器会排除已知的私有种子，但在获取磁力链接元数据、尚未确定私有状态时，仍可能联系 Tracker。</translation>
         </message>
         <message>
             <source>One tracker URL per line. Preserve blank lines separating tiers.</source>
@@ -4879,7 +4879,7 @@ This action takes effect immediately; Cancel in Preferences cannot undo it.</sou
         </message>
         <message>
             <source>Mixed mode allows I2P torrents to discover and connect to regular IP peers. This does not provide anonymization.</source>
-            <translation>混合模式允许 I2P 探测和连接到常规 IP 对手,这不提供匿名化。</translation>
+            <translation>混合模式允许 I2P 种子发现普通 IP 对等节点并与其连接。此模式不提供匿名保护。</translation>
         </message>
         <message>
             <source>Enable I2P peer exchange on the server. Requires libtorrent 2.1 or later and a server restart; changing this preference does not restart the server.</source>
@@ -6137,7 +6137,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>RSS request failed or could not be confirmed. Reload from the server.</source>
-            <translation>RSS请求失败或无法确认。</translation>
+            <translation>RSS 请求失败或无法确认。请从服务器重新加载。</translation>
         </message>
         <message>
             <source>Reading server RSS data...</source>
@@ -6524,7 +6524,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Legacy certificate without Subject Alternative Names; the server IP matches its Common Name. Regenerating with an IP SAN is recommended.</source>
-            <translation>继承证书没有主体替代名称;服务器的IP符合其共同名称。</translation>
+            <translation>旧版证书没有主题备用名称 (SAN)，服务器 IP 与其通用名称 (CN) 一致。建议重新生成包含 IP SAN 的证书。</translation>
         </message>
         <message>
             <source>Certificate identity mismatch: the certificate does not identify the requested server address.</source>
@@ -6564,7 +6564,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Server synchronization denied (HTTP 403). The session may have expired or access was revoked. Reconnect to continue.</source>
-            <translation>服务器同步被拒绝(HTTP 403) 会话可能已结束或访问已被取消。</translation>
+            <translation>服务器同步被拒绝 (HTTP 403)。会话可能已过期，或访问权限已被撤销。请重新连接以继续。</translation>
         </message>
         <message>
             <source>Access denied (HTTP 403). Permission or session validity could not be confirmed.</source>
@@ -6576,7 +6576,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Server synchronization rejected (HTTP 401). The session is no longer authorized. Reconnect to continue.</source>
-            <translation>服务器同步被拒绝(HTTP 401) 会议不再授权。</translation>
+            <translation>服务器同步被拒绝 (HTTP 401)。会话不再获得授权。请重新连接以继续。</translation>
         </message>
         <message>
             <source>Authentication was rejected (HTTP 401).</source>
@@ -6900,7 +6900,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Partially accepted: %1 accepted, %2 failed, %3 pending. Check the torrent list before retrying.</source>
-            <translation>部分接受: %1 接受, %2 失败, %3 等待。</translation>
+            <translation>部分接受：已接受 %1 个，失败 %2 个，待处理 %3 个。重试前请检查种子列表。</translation>
         </message>
         <message>
             <source>The server returned an invalid or oversized torrent file.</source>
@@ -7859,7 +7859,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Torrent saved locally. Seeding on %1 could not be confirmed: server disconnected.</source>
-            <translation>%1 无法确认:服务器无法连接。</translation>
+            <translation>种子已保存到本地。无法确认在 %1 上做种：服务器已断开连接。</translation>
         </message>
         <message>
             <source>Torrent Creator — %1</source>
@@ -7919,11 +7919,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Torrent saved locally. Seeding on %1 could not start: server disconnected.</source>
-            <translation>%1 无法启动:服务器无法连接。</translation>
+            <translation>种子已保存到本地。无法在 %1 上开始做种：服务器已断开连接。</translation>
         </message>
         <message>
             <source>Torrent saved locally. Seeding on %1 was not started: the target file or folder name does not match the torrent.</source>
-            <translation>在 %1 上没有开始:目标文件或文件夹名称不符合 torrent。</translation>
+            <translation>种子已保存到本地。未在 %1 上开始做种：目标文件或文件夹名称与种子不匹配。</translation>
         </message>
         <message>
             <source>Torrent saved locally. Immediate seeding was requested on %1.</source>
@@ -9405,7 +9405,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Version %1 is available, but its Windows installer or SHA-256 digest is missing or invalid. No installer was downloaded.</source>
-            <translation>版本 %1 可用,但它的 Windows 安装器或 SHA-256 消化器是缺乏或无效。</translation>
+            <translation>版本 %1 已发布，但其 Windows 安装程序或 SHA-256 摘要缺失或无效。未下载安装程序。</translation>
         </message>
         <message>
             <source>Update available</source>

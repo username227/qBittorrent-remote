@@ -150,7 +150,7 @@
         </message>
         <message>
             <source>When checked, the .torrent file will not be deleted regardless of the settings at the "Download" page of the Options dialog</source>
-            <translation>Gdy zaznaczone, plik .torrent nie zostanie usunięty niezależnie od ustawień na stronie "Pobieranie" okna dialogowego Opcje</translation>
+            <translation>Zaznaczenie tej opcji zapobiega usunięciu pliku .torrent niezależnie od ustawień na stronie pobierania w oknie Opcje.</translation>
         </message>
     </context>
     <context>
@@ -255,7 +255,7 @@
         </message>
         <message>
             <source>Passwords are never stored in profile settings. When Remember password is selected, the operating system's protected credential store is used. A blank password is allowed for servers configured for passwordless access. HTTPS certificate trust remains separate.</source>
-            <translation>Słowa hasła nigdy nie są przechowywane w ustawieniach profilu. Kiedy wybierane jest Pamięć hasła, używany jest chroniony magazyn uwierzytelniania systemu operacyjnego. Umożliwia się wolne hasło dla serwerów skonfigurowanych w celu uzyskania dostępu bez hasła. HTTPS zaufanie certyfikatu pozostaje oddzielne.</translation>
+            <translation>Hasła nigdy nie są przechowywane w ustawieniach profilu. Wybranie opcji zapamiętywania hasła powoduje użycie chronionego magazynu poświadczeń systemu operacyjnego. Puste hasło jest dozwolone dla serwerów skonfigurowanych do dostępu bez hasła. Zaufanie do certyfikatów HTTPS jest zarządzane oddzielnie.</translation>
         </message>
         <message>
             <source>Provide a name and a valid http:// or https:// server URL.</source>
@@ -361,7 +361,7 @@
         </message>
         <message>
             <source>Select All to show every torrent. Directory counts and filtering match only their exact save paths unless Include subfolders is enabled in the right-click menu.</source>
-            <translation>Dyskusja liczy i filtruje tylko ich dokładne ścieżki oszczędności, chyba że w menu prawego kliknięcia jest włączone podłogi.</translation>
+            <translation>Wybierz Wszystkie, aby wyświetlić wszystkie torrenty. Zliczanie i filtrowanie według katalogów uwzględnia tylko dokładne ścieżki zapisu, chyba że w menu kontekstowym włączono uwzględnianie podfolderów.</translation>
         </message>
         <message>
             <source>%1 (%2)</source>
@@ -1289,7 +1289,7 @@ Odległe torrenty nadal działają.</translation>
         </message>
         <message>
             <source>This torrent is already present on %1, but its private status is not available. Trackers were not merged.</source>
-            <translation>Ten torrent jest już obecny na %1, ale jego status prywatny nie jest dostępny.</translation>
+            <translation>Ten torrent już istnieje na %1, ale nie można ustalić, czy jest prywatny. Trackery nie zostały połączone.</translation>
         </message>
         <message>
             <source>This torrent is already present on %1. No trackers were provided to merge.</source>
@@ -1301,7 +1301,7 @@ Odległe torrenty nadal działają.</translation>
         </message>
         <message>
             <source>Tracker URLs from the new torrent will be added to the existing torrent on this server. The torrent will not be added again.</source>
-            <translation>URL śledzenia z nowego torrentu zostaną dodane do istniejącego torrentu na tym serwerze. torrent nie zostanie dodany ponownie.</translation>
+            <translation>Adresy URL trackerów nowego torrenta zostaną dodane do istniejącego torrenta na tym serwerze. Torrent nie zostanie ponownie dodany.</translation>
         </message>
         <message>
             <source>Download from URLs — %1</source>
@@ -1309,7 +1309,7 @@ Odległe torrenty nadal działają.</translation>
         </message>
         <message>
             <source>The selected server disconnected before the torrent could be submitted. Nothing was added.</source>
-            <translation>Wybrane serwery są wyłączone, zanim torrent mógł zostać wysłany.</translation>
+            <translation>Wybrany serwer rozłączył się przed wysłaniem torrenta. Nic nie dodano.</translation>
         </message>
         <message>
             <source>Change file priorities in the existing torrent's Content tab. Nothing was added.</source>
@@ -1341,7 +1341,7 @@ Odległe torrenty nadal działają.</translation>
         </message>
         <message>
             <source>The selected server disconnected before the torrents could be submitted. Nothing was added.</source>
-            <translation>Wybrane serwery zostały wyłączone, zanim torrenty mogły zostać wysłane.</translation>
+            <translation>Wybrany serwer rozłączył się przed wysłaniem torrentów. Nic nie dodano.</translation>
         </message>
         <message>
             <source>%1 could not be decoded: %2. No files were uploaded.</source>
@@ -1349,7 +1349,7 @@ Odległe torrenty nadal działają.</translation>
         </message>
         <message>
             <source>%1 torrent(s) already exist on %2 or are duplicates in this batch. They will not be uploaded or have trackers modified.</source>
-            <translation>%1 torrent(s) już istnieje na %2 lub są duplikowane w tym zestawie.</translation>
+            <translation>%1 torrentów już istnieje na %2 lub jest duplikatami w tej grupie. Nie zostaną wysłane, a ich trackery nie zostaną zmienione.</translation>
         </message>
         <message>
             <source>
@@ -1369,7 +1369,7 @@ Pobierz pozostały %1 torrent(s).</translation>
         </message>
         <message>
             <source>The new connection was verified, but the local profile could not be updated. Use Reconnect to enter the new settings.</source>
-            <translation>Nowe połączenie zostało potwierdzone, ale lokalny profil nie może być aktualizowany. użyj ponownego połączenia, aby wprowadzić nowe ustawienia.</translation>
+            <translation>Nowe połączenie zostało zweryfikowane, ale nie udało się zaktualizować lokalnego profilu. Użyj opcji ponownego połączenia, aby wprowadzić nowe ustawienia.</translation>
         </message>
         <message>
             <source>Cannot save certificate trust</source>
@@ -1377,7 +1377,7 @@ Pobierz pozostały %1 torrent(s).</translation>
         </message>
         <message>
             <source>The new profile was saved, but certificate trust could not be saved. Use Reconnect and verify the certificate again.</source>
-            <translation>Nowy profil został zapisany, ale zaufanie do certyfikatu nie mogło zostać zapisane. użyj ponownego połączenia i ponownie sprawdzić certyfikat.</translation>
+            <translation>Nowy profil zapisano, ale nie udało się zapisać zaufania do certyfikatu. Połącz się ponownie i zweryfikuj certyfikat jeszcze raz.</translation>
         </message>
         <message>
             <source>Set Location</source>
@@ -1393,7 +1393,7 @@ Pobierz pozostały %1 torrent(s).</translation>
         </message>
         <message>
             <source>qBittorrent will move the selected torrents' data on the remote server. The destination must be writable on that server.</source>
-            <translation>qBittorrent przeniesie wybrane dane torrentów na serwer zdalny.</translation>
+            <translation>qBittorrent przeniesie dane wybranych torrentów na zdalnym serwerze. Miejsce docelowe musi umożliwiać zapis na tym serwerze.</translation>
         </message>
         <message>
             <source>Enter a non-root absolute server path on %1, or browse a mapped local NAS folder.</source>
@@ -1435,7 +1435,7 @@ Sprawdź zainstalowany udział NAS i jego mapowanie pod Preferencje → Serwery.
         </message>
         <message>
             <source>The queued torrent's server disconnected before the Add Torrent dialog could open. Nothing was added.</source>
-            <translation>Serwer torrent został odłączony, zanim dialog Add Torrent mógł się otworzyć.</translation>
+            <translation>Serwer oczekującego torrenta rozłączył się przed otwarciem okna dodawania torrenta. Nic nie dodano.</translation>
         </message>
         <message>
             <source>Torrent opening is waiting for a server connection.</source>
@@ -1579,7 +1579,7 @@ Zastąpić go po tym, jak nowy plik został w pełni pobrany?</translation>
         </message>
         <message>
             <source>The remote server controls where files are stored, including category-based paths and its Saving Management settings. Enabling this option may relocate existing data.</source>
-            <translation>Remote server kontroluje miejsce, w którym są przechowywane pliki, w tym podróże oparte na kategoriach i ustawieniach zarządzania oszczędzaniem.</translation>
+            <translation>Zdalny serwer określa miejsce zapisu plików, w tym ścieżki kategorii i ustawienia zarządzania zapisem. Włączenie tej opcji może spowodować przeniesienie istniejących danych.</translation>
         </message>
         <message>
             <source>Server Certificate Changed</source>
@@ -3620,7 +3620,7 @@ Użyj ';' do rozdzielania wielu wpisów. Można użyć wieloznacznika '*'.</tran
         </message>
         <message>
             <source>Partially checked: preserve the server's start preference, which could not be read. Check or uncheck to override it.</source>
-            <translation>Częściowo sprawdzone: przechowuj preferencję startu serwera, która nie mogła być odczytana.</translation>
+            <translation>Częściowo zaznaczone: zachowuje ustawienie uruchamiania na serwerze, którego nie udało się odczytać. Zaznacz lub odznacz pole, aby je zastąpić.</translation>
         </message>
         <message>
             <source>Partially checked: preserve the server's queue-position preference. Check or uncheck to override it.</source>
@@ -3788,7 +3788,7 @@ Użyj ';' do rozdzielania wielu wpisów. Można użyć wieloznacznika '*'.</tran
         </message>
         <message>
             <source>Connection lost. Reopen the dialog to select files again; nothing was added.</source>
-            <translation>Ponownie otworzyć dialog, aby ponownie wybrać pliki; nic nie zostało dodane.</translation>
+            <translation>Utracono połączenie. Otwórz okno ponownie, aby wybrać pliki; nic nie dodano.</translation>
         </message>
         <message>
             <source>Connection lost. File selection is unavailable.</source>
@@ -4303,7 +4303,7 @@ Wyłącz szyfrowanie: łącz się tylko z partnerami bez szyfrowania protokołu<
         </message>
         <message>
             <source>Applies to the selected remote daemon, not this desktop. Use Apply to save.</source>
-            <translation>Dotyczy wybranego odległego daemon, a nie tego pulpitu.</translation>
+            <translation>Dotyczy wybranej usługi zdalnej, a nie tego komputera. Użyj przycisku Zastosuj, aby zapisać.</translation>
         </message>
         <message>
             <source>Network binding on the selected server. Changes may interrupt torrent connectivity.</source>
@@ -4527,7 +4527,7 @@ Wyłącz szyfrowanie: łącz się tylko z partnerami bez szyfrowania protokołu<
         </message>
         <message>
             <source>Show the last external IPv4/IPv6 addresses reported by the selected server. No external lookup is performed.</source>
-            <translation>Pokaż ostatnie zewnętrzne adresy IPv4/IPv6 zgłoszone przez wybrany serwer.</translation>
+            <translation>Wyświetla ostatnie zewnętrzne adresy IPv4/IPv6 zgłoszone przez wybrany serwer. Nie są wykonywane żadne zewnętrzne zapytania.</translation>
         </message>
         <message>
             <source>The system tray is unavailable in this desktop session. Your saved preference is retained.</source>
@@ -4539,7 +4539,7 @@ Wyłącz szyfrowanie: łącz się tylko z partnerami bez szyfrowania protokołu<
         </message>
         <message>
             <source>Start when you sign in to your desktop session (Linux), or when you sign in to Windows. This does not start a system daemon.</source>
-            <translation>Zacznij, gdy zalogujesz się do sesji na pulpicie (Linux), lub gdy zalogujesz się do systemu Windows.</translation>
+            <translation>Uruchamianie przy logowaniu do sesji pulpitu (Linux) lub systemu Windows. Nie uruchamia usługi systemowej.</translation>
         </message>
         <message>
             <source>Show available space on the connected server's default save drive, as reported by its Web API. This is not your desktop's free space.</source>
@@ -4547,7 +4547,7 @@ Wyłącz szyfrowanie: łącz się tylko z partnerami bez szyfrowania protokołu<
         </message>
         <message>
             <source>Local setting for all servers. Images are fetched directly by this desktop, which may reveal your IP address to their hosts. Disabled by default.</source>
-            <translation>Lokalne ustawienia dla wszystkich serwerów. Zdjęcia są pobierane bezpośrednio przez ten pulpit, który może ujawnić swój adres IP do swoich hostów.</translation>
+            <translation>Ustawienie lokalne dla wszystkich serwerów. Obrazy są pobierane bezpośrednio przez ten komputer, co może ujawnić jego adres IP serwerom udostępniającym obrazy. Domyślnie wyłączone.</translation>
         </message>
         <message>
             <source>Fetch RSS feeds on the connected server, even when this application is closed.</source>
@@ -4623,7 +4623,7 @@ Wyłącz szyfrowanie: łącz się tylko z partnerami bez szyfrowania protokołu<
         </message>
         <message>
             <source>Clients from these IP addresses or subnets may access the WebUI without authentication. Enter one per line.</source>
-            <translation>Klienci z tych adresów IP lub podnetów mogą uzyskać dostęp do WebUI bez autentyczności.</translation>
+            <translation>Klienci z tych adresów IP lub podsieci mogą uzyskać dostęp do interfejsu WWW bez uwierzytelniania. Wprowadź po jednym wpisie w wierszu.</translation>
         </message>
         <message>
             <source>Invalid subnet</source>
@@ -4823,7 +4823,7 @@ Działanie to ma natychmiastowy wpływ; Anulacja w Preferencjach nie może zosta
         </message>
         <message>
             <source>Append trackers to new downloads on the connected server. Known private torrents are excluded by the server, but trackers may be contacted during magnet metadata retrieval before privacy is known.</source>
-            <translation>Znane prywatne torrenty są wykluczone przez serwer, ale śledzący mogą być skontaktowani podczas odzyskania metadanych magnetycznych, zanim prywatność zostanie poznana.</translation>
+            <translation>Dodaje trackery do nowych pobrań na połączonym serwerze. Serwer wyklucza torrenty znane jako prywatne, ale może kontaktować się z trackerami podczas pobierania metadanych magnet, zanim ustali ich prywatność.</translation>
         </message>
         <message>
             <source>One tracker URL per line. Preserve blank lines separating tiers.</source>
@@ -4887,7 +4887,7 @@ Działanie to ma natychmiastowy wpływ; Anulacja w Preferencjach nie może zosta
         </message>
         <message>
             <source>Mixed mode allows I2P torrents to discover and connect to regular IP peers. This does not provide anonymization.</source>
-            <translation>Moduł mieszany umożliwia odkrywanie i połączenie torrentów I2P z regularnymi rówieśnikami IP, co nie zapewnia anonimowości.</translation>
+            <translation>Tryb mieszany pozwala torrentom I2P wykrywać zwykłych peerów IP i łączyć się z nimi. Nie zapewnia to anonimowości.</translation>
         </message>
         <message>
             <source>Enable I2P peer exchange on the server. Requires libtorrent 2.1 or later and a server restart; changing this preference does not restart the server.</source>
@@ -6145,7 +6145,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>RSS request failed or could not be confirmed. Reload from the server.</source>
-            <translation>RSS żądanie nie powiodło się lub nie mogło zostać potwierdzone.</translation>
+            <translation>Żądanie RSS nie powiodło się lub nie zostało potwierdzone. Wczytaj dane ponownie z serwera.</translation>
         </message>
         <message>
             <source>Reading server RSS data...</source>
@@ -6532,7 +6532,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Legacy certificate without Subject Alternative Names; the server IP matches its Common Name. Regenerating with an IP SAN is recommended.</source>
-            <translation>Certyfikat dziedzictwa bez Subject Alternative Names; serwer IP odpowiada jego wspólnemu imieniu.</translation>
+            <translation>Starszy certyfikat bez alternatywnych nazw podmiotu (SAN); adres IP serwera odpowiada jego nazwie pospolitej (CN). Zaleca się ponowne wygenerowanie certyfikatu z SAN typu IP.</translation>
         </message>
         <message>
             <source>Certificate identity mismatch: the certificate does not identify the requested server address.</source>
@@ -6572,7 +6572,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Server synchronization denied (HTTP 403). The session may have expired or access was revoked. Reconnect to continue.</source>
-            <translation>Synchronizacja serwera została odrzucona (HTTP 403). sesja może wygasnąć lub dostęp został odwołany.</translation>
+            <translation>Odmowa synchronizacji z serwerem (HTTP 403). Sesja mogła wygasnąć lub dostęp został cofnięty. Połącz się ponownie, aby kontynuować.</translation>
         </message>
         <message>
             <source>Access denied (HTTP 403). Permission or session validity could not be confirmed.</source>
@@ -6584,7 +6584,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Server synchronization rejected (HTTP 401). The session is no longer authorized. Reconnect to continue.</source>
-            <translation>Synchronizacja serwera została odrzucona (HTTP 401). sesja nie jest już upoważniona.</translation>
+            <translation>Synchronizacja z serwerem odrzucona (HTTP 401). Sesja nie jest już autoryzowana. Połącz się ponownie, aby kontynuować.</translation>
         </message>
         <message>
             <source>Authentication was rejected (HTTP 401).</source>
@@ -6908,7 +6908,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Partially accepted: %1 accepted, %2 failed, %3 pending. Check the torrent list before retrying.</source>
-            <translation>Częściowo akceptowane: %1 akceptowane, %2 nie udało się, %3 wciąż.</translation>
+            <translation>Częściowo przyjęto: %1 przyjętych, %2 nieudanych, %3 oczekujących. Przed ponowną próbą sprawdź listę torrentów.</translation>
         </message>
         <message>
             <source>The server returned an invalid or oversized torrent file.</source>
@@ -7867,7 +7867,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Torrent saved locally. Seeding on %1 could not be confirmed: server disconnected.</source>
-            <translation>Seeding na %1 nie mógł być potwierdzony: serwer został odłączony.</translation>
+            <translation>Torrent zapisany lokalnie. Nie udało się potwierdzić udostępniania na %1: serwer został rozłączony.</translation>
         </message>
         <message>
             <source>Torrent Creator — %1</source>
@@ -7927,11 +7927,11 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Torrent saved locally. Seeding on %1 could not start: server disconnected.</source>
-            <translation>Sprawdzanie na %1 nie mogło się rozpocząć: serwer został odłączony.</translation>
+            <translation>Torrent zapisany lokalnie. Nie udało się rozpocząć udostępniania na %1: serwer został rozłączony.</translation>
         </message>
         <message>
             <source>Torrent saved locally. Seeding on %1 was not started: the target file or folder name does not match the torrent.</source>
-            <translation>Seeding na %1 nie został uruchomiony: nazwa pliku docelowego lub folderu nie pasuje do torrentu.</translation>
+            <translation>Torrent zapisany lokalnie. Nie rozpoczęto udostępniania na %1: nazwa docelowego pliku lub folderu nie odpowiada torrentowi.</translation>
         </message>
         <message>
             <source>Torrent saved locally. Immediate seeding was requested on %1.</source>
@@ -9413,7 +9413,7 @@ Nie zmieniły się torrenty.</translation>
         </message>
         <message>
             <source>Version %1 is available, but its Windows installer or SHA-256 digest is missing or invalid. No installer was downloaded.</source>
-            <translation>Wersja %1 jest dostępna, ale jej instalator Windows lub SHA-256 digest jest zagubiony lub nieprawidłowy.</translation>
+            <translation>Wersja %1 jest dostępna, ale brakuje instalatora Windows lub sumy SHA-256 albo są one nieprawidłowe. Nie pobrano żadnego instalatora.</translation>
         </message>
         <message>
             <source>Update available</source>
