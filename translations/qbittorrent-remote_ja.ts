@@ -6516,11 +6516,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>TLS certificate is missing, expired or not yet valid.</source>
-            <translation>TLS証明書は無効、有効または有効でない。</translation>
+            <translation>TLS 証明書がないか、有効期限が切れているか、まだ有効になっていません。</translation>
         </message>
         <message>
             <source>TLS certificate rejected: a verification error cannot be overridden.</source>
-            <translation>TLS証明書は拒否されました:確認エラーは過剰にすることができません。</translation>
+            <translation>TLS 証明書が拒否されました。検証エラーを無視することはできません。</translation>
         </message>
         <message>
             <source>Legacy certificate without Subject Alternative Names; the server IP matches its Common Name. Regenerating with an IP SAN is recommended.</source>
@@ -6536,7 +6536,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>TLS certificate is invalid or expired.</source>
-            <translation>TLS証明書は有効または有効です。</translation>
+            <translation>TLS 証明書が無効か、有効期限が切れています。</translation>
         </message>
         <message>
             <source>Certificate identity mismatch: the certificate does not identify the requested server IP address.</source>
@@ -6556,7 +6556,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Login failed. Check your username and password.</source>
-            <translation>ログインが失敗 ユーザー名とパスワードをチェック</translation>
+            <translation>ログインに失敗しました。ユーザー名とパスワードを確認してください。</translation>
         </message>
         <message>
             <source>The server redirected the API request. Redirects are blocked.</source>
@@ -6572,7 +6572,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Access denied (HTTP 403). Check server access restrictions or an authentication IP ban.</source>
-            <translation>アクセス拒否(HTTP 403) サーバーアクセス制限または認証IPの禁止をチェックします。</translation>
+            <translation>アクセスが拒否されました (HTTP 403)。サーバーのアクセス制限や、認証に関連する IP アドレスのブロックを確認してください。</translation>
         </message>
         <message>
             <source>Server synchronization rejected (HTTP 401). The session is no longer authorized. Reconnect to continue.</source>
@@ -6600,7 +6600,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>TLS certificate validation failed. The certificate was not trusted.</source>
-            <translation>TLS証明書の認証が失敗しました 証明書は信頼されていませんでした。</translation>
+            <translation>TLS 証明書の検証に失敗しました。証明書は信頼されませんでした。</translation>
         </message>
         <message>
             <source>Cannot reach the server: %1</source>
@@ -6784,7 +6784,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid preview infohash.</source>
-            <translation>Invalid Preview インフォハッシュ</translation>
+            <translation>プレビューの infohash が無効です。</translation>
         </message>
         <message>
             <source>Retrieve torrent metadata before saving.</source>
@@ -6796,7 +6796,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>The returned torrent metadata is invalid or does not match the preview.</source>
-            <translation>返還されたトレントメタデータは無効または予測に合わない。</translation>
+            <translation>返されたトレントのメタデータが無効か、プレビューと一致しません。</translation>
         </message>
         <message>
             <source>The torrent creation task is unavailable.</source>
@@ -6896,7 +6896,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Unexpected torrent addition response. Check the synchronized torrent list before retrying.</source>
-            <translation>予期せぬトレント追加の反応 退職前に同期トレントリストをチェックします。</translation>
+            <translation>トレントの追加時に予期しない応答が返されました。再試行する前に同期されたトレント一覧を確認してください。</translation>
         </message>
         <message>
             <source>Partially accepted: %1 accepted, %2 failed, %3 pending. Check the torrent list before retrying.</source>
@@ -6904,15 +6904,15 @@ Feeds: %5</source>
         </message>
         <message>
             <source>The server returned an invalid or oversized torrent file.</source>
-            <translation>サーバーは無効または過剰なトレントファイルを返します。</translation>
+            <translation>サーバーから無効な、またはサイズが大きすぎるトレントファイルが返されました。</translation>
         </message>
         <message>
             <source>Invalid or oversized torrent file returned by the server.</source>
-            <translation>サーバーによって返還された無効または過剰なトレントファイル。</translation>
+            <translation>サーバーから無効な、またはサイズが大きすぎるトレントファイルが返されました。</translation>
         </message>
         <message>
             <source>Invalid list returned by the server.</source>
-            <translation>サーバーによって返却された無効リスト。</translation>
+            <translation>サーバーから無効な一覧が返されました。</translation>
         </message>
         <message>
             <source>Invalid torrent metadata response.</source>
@@ -6920,11 +6920,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid build information returned by the server.</source>
-            <translation>Invalid build サーバーによって返却された情報を構築します。</translation>
+            <translation>サーバーから無効なビルド情報が返されました。</translation>
         </message>
         <message>
             <source>Invalid process information returned by the server.</source>
-            <translation>サーバーによって返却された無効なプロセス情報</translation>
+            <translation>サーバーから無効なプロセス情報が返されました。</translation>
         </message>
         <message>
             <source>Invalid RSS data returned by the server.</source>
@@ -6952,7 +6952,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid or missing file indexes.</source>
-            <translation>無効または欠けているファイルインデックス</translation>
+            <translation>ファイルインデックスが無効か、不足しています。</translation>
         </message>
         <message>
             <source>Unexpected peer synchronization response.</source>

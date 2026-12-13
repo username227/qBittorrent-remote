@@ -6520,11 +6520,11 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>TLS certificate is missing, expired or not yet valid.</source>
-            <translation>Le certificat TLS est absent, expiré ou n'est pas encore valide.</translation>
+            <translation>Le certificat TLS est absent, expiré ou pas encore valide.</translation>
         </message>
         <message>
             <source>TLS certificate rejected: a verification error cannot be overridden.</source>
-            <translation>Le certificat TLS rejeté : un erreur de vérification ne peut pas être exagéré.</translation>
+            <translation>Certificat TLS rejeté : une erreur de vérification ne peut pas être ignorée.</translation>
         </message>
         <message>
             <source>Legacy certificate without Subject Alternative Names; the server IP matches its Common Name. Regenerating with an IP SAN is recommended.</source>
@@ -6560,7 +6560,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Login failed. Check your username and password.</source>
-            <translation>Login failli. vérifier votre nom d'utilisateur et votre mot de passe.</translation>
+            <translation>Échec de la connexion. Vérifiez votre nom d’utilisateur et votre mot de passe.</translation>
         </message>
         <message>
             <source>The server redirected the API request. Redirects are blocked.</source>
@@ -6576,7 +6576,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Access denied (HTTP 403). Check server access restrictions or an authentication IP ban.</source>
-            <translation>Accès refusé (HTTP 403). vérifier les restrictions d'accès au serveur ou une interdiction d'authentification IP.</translation>
+            <translation>Accès refusé (HTTP 403). Vérifiez les restrictions d’accès au serveur ou un éventuel blocage de l’adresse IP lié à l’authentification.</translation>
         </message>
         <message>
             <source>Server synchronization rejected (HTTP 401). The session is no longer authorized. Reconnect to continue.</source>
@@ -6604,7 +6604,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>TLS certificate validation failed. The certificate was not trusted.</source>
-            <translation>La validation du certificat TLS a échoué. le certificat n'a pas été confié.</translation>
+            <translation>La validation du certificat TLS a échoué. Le certificat n’a pas été considéré comme fiable.</translation>
         </message>
         <message>
             <source>Cannot reach the server: %1</source>
@@ -6788,7 +6788,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Invalid preview infohash.</source>
-            <translation>Invalid prévision infohash.</translation>
+            <translation>Infohash de l’aperçu non valide.</translation>
         </message>
         <message>
             <source>Retrieve torrent metadata before saving.</source>
@@ -6800,7 +6800,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>The returned torrent metadata is invalid or does not match the preview.</source>
-            <translation>Les métadonnées de torrent retournées sont invalides ou ne correspondent pas à la prévision.</translation>
+            <translation>Les métadonnées du torrent renvoyées sont non valides ou ne correspondent pas à l’aperçu.</translation>
         </message>
         <message>
             <source>The torrent creation task is unavailable.</source>
@@ -6900,7 +6900,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Unexpected torrent addition response. Check the synchronized torrent list before retrying.</source>
-            <translation>Réponse inattendue de l'ajout de torrent. Vérifiez la liste de torrent synchronisée avant de retraire.</translation>
+            <translation>Réponse inattendue lors de l’ajout du torrent. Vérifiez la liste synchronisée des torrents avant de réessayer.</translation>
         </message>
         <message>
             <source>Partially accepted: %1 accepted, %2 failed, %3 pending. Check the torrent list before retrying.</source>
@@ -6908,15 +6908,15 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>The server returned an invalid or oversized torrent file.</source>
-            <translation>Le serveur a restitué un fichier torrent invalide ou oversized.</translation>
+            <translation>Le serveur a renvoyé un fichier torrent non valide ou trop volumineux.</translation>
         </message>
         <message>
             <source>Invalid or oversized torrent file returned by the server.</source>
-            <translation>Fichiers torrent invalides ou oversized retournés par le serveur.</translation>
+            <translation>Le serveur a renvoyé un fichier torrent non valide ou trop volumineux.</translation>
         </message>
         <message>
             <source>Invalid list returned by the server.</source>
-            <translation>Liste d'invalidité retournée par le serveur.</translation>
+            <translation>Le serveur a renvoyé une liste non valide.</translation>
         </message>
         <message>
             <source>Invalid torrent metadata response.</source>
@@ -6924,11 +6924,11 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Invalid build information returned by the server.</source>
-            <translation>Invalid construit les informations retournées par le serveur.</translation>
+            <translation>Le serveur a renvoyé des informations de compilation non valides.</translation>
         </message>
         <message>
             <source>Invalid process information returned by the server.</source>
-            <translation>Informations de processus invalides retournées par le serveur.</translation>
+            <translation>Le serveur a renvoyé des informations de processus non valides.</translation>
         </message>
         <message>
             <source>Invalid RSS data returned by the server.</source>
@@ -6956,7 +6956,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Invalid or missing file indexes.</source>
-            <translation>Indices de fichiers invalides ou manquants.</translation>
+            <translation>Indices de fichiers non valides ou manquants.</translation>
         </message>
         <message>
             <source>Unexpected peer synchronization response.</source>

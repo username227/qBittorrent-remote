@@ -6524,11 +6524,11 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>TLS certificate is missing, expired or not yet valid.</source>
-            <translation>Certyfikat TLS brakuje, wygasł lub nie jest jeszcze ważny.</translation>
+            <translation>Brak certyfikatu TLS, upłynął jego termin ważności lub nie jest on jeszcze ważny.</translation>
         </message>
         <message>
             <source>TLS certificate rejected: a verification error cannot be overridden.</source>
-            <translation>Certyfikat TLS odrzucony: błąd weryfikacji nie może być przesadzony.</translation>
+            <translation>Certyfikat TLS odrzucony: nie można zignorować błędu weryfikacji.</translation>
         </message>
         <message>
             <source>Legacy certificate without Subject Alternative Names; the server IP matches its Common Name. Regenerating with an IP SAN is recommended.</source>
@@ -6544,7 +6544,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>TLS certificate is invalid or expired.</source>
-            <translation>Certyfikat TLS jest nieważny lub wygaśnięty.</translation>
+            <translation>Certyfikat TLS jest nieprawidłowy lub wygasł.</translation>
         </message>
         <message>
             <source>Certificate identity mismatch: the certificate does not identify the requested server IP address.</source>
@@ -6564,7 +6564,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Login failed. Check your username and password.</source>
-            <translation>Logowanie się nie powiodło. sprawdź nazwę użytkownika i hasło.</translation>
+            <translation>Logowanie nie powiodło się. Sprawdź nazwę użytkownika i hasło.</translation>
         </message>
         <message>
             <source>The server redirected the API request. Redirects are blocked.</source>
@@ -6580,7 +6580,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Access denied (HTTP 403). Check server access restrictions or an authentication IP ban.</source>
-            <translation>Odmowa dostępu (HTTP 403). sprawdź ograniczenia dostępu do serwera lub zakaz autentyfikacji IP.</translation>
+            <translation>Odmowa dostępu (HTTP 403). Sprawdź ograniczenia dostępu do serwera lub ewentualną blokadę adresu IP związaną z uwierzytelnianiem.</translation>
         </message>
         <message>
             <source>Server synchronization rejected (HTTP 401). The session is no longer authorized. Reconnect to continue.</source>
@@ -6608,7 +6608,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>TLS certificate validation failed. The certificate was not trusted.</source>
-            <translation>Certyfikat TLS zawiódł. certyfikat nie został zaufany.</translation>
+            <translation>Weryfikacja certyfikatu TLS nie powiodła się. Certyfikat nie został uznany za zaufany.</translation>
         </message>
         <message>
             <source>Cannot reach the server: %1</source>
@@ -6792,7 +6792,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Invalid preview infohash.</source>
-            <translation>Invalid Preview Informacje.</translation>
+            <translation>Nieprawidłowy infohash podglądu.</translation>
         </message>
         <message>
             <source>Retrieve torrent metadata before saving.</source>
@@ -6804,7 +6804,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>The returned torrent metadata is invalid or does not match the preview.</source>
-            <translation>Zwrócone metadane torrentów są nieważne lub nie pasują do przeglądu.</translation>
+            <translation>Zwrócone metadane torrenta są nieprawidłowe lub niezgodne z podglądem.</translation>
         </message>
         <message>
             <source>The torrent creation task is unavailable.</source>
@@ -6904,7 +6904,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Unexpected torrent addition response. Check the synchronized torrent list before retrying.</source>
-            <translation>Nieoczekiwana reakcja na dodanie torrentów. sprawdź synchronizowaną listę torrentów przed wycofaniem się.</translation>
+            <translation>Nieoczekiwana odpowiedź podczas dodawania torrenta. Przed ponowną próbą sprawdź zsynchronizowaną listę torrentów.</translation>
         </message>
         <message>
             <source>Partially accepted: %1 accepted, %2 failed, %3 pending. Check the torrent list before retrying.</source>
@@ -6912,15 +6912,15 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>The server returned an invalid or oversized torrent file.</source>
-            <translation>Serwer zwrócił nieprawidłowy lub nadmierny plik torrentowy.</translation>
+            <translation>Serwer zwrócił nieprawidłowy lub zbyt duży plik torrent.</translation>
         </message>
         <message>
             <source>Invalid or oversized torrent file returned by the server.</source>
-            <translation>Nieprawidłowy lub nadmierny plik torrent zwrócony przez serwer.</translation>
+            <translation>Serwer zwrócił nieprawidłowy lub zbyt duży plik torrent.</translation>
         </message>
         <message>
             <source>Invalid list returned by the server.</source>
-            <translation>Lista nieprawidłowości zwrócona przez serwer.</translation>
+            <translation>Serwer zwrócił nieprawidłową listę.</translation>
         </message>
         <message>
             <source>Invalid torrent metadata response.</source>
@@ -6928,11 +6928,11 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Invalid build information returned by the server.</source>
-            <translation>Invalid gromadzi informacje zwrócone przez serwer.</translation>
+            <translation>Serwer zwrócił nieprawidłowe informacje o kompilacji.</translation>
         </message>
         <message>
             <source>Invalid process information returned by the server.</source>
-            <translation>Nieprawidłowe informacje o procesie zwrócone przez serwer.</translation>
+            <translation>Serwer zwrócił nieprawidłowe informacje o procesie.</translation>
         </message>
         <message>
             <source>Invalid RSS data returned by the server.</source>

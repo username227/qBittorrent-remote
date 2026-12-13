@@ -6516,11 +6516,11 @@ Feeds: %5</source>
         <name>RemoteSession</name>
         <message>
             <source>TLS certificate is missing, expired or not yet valid.</source>
-            <translation>Сертификат TLS отсутствует, истекает или еще не действует.</translation>
+            <translation>Сертификат TLS отсутствует, просрочен или ещё не вступил в силу.</translation>
         </message>
         <message>
             <source>TLS certificate rejected: a verification error cannot be overridden.</source>
-            <translation>Сертификат TLS отклонен: ошибка проверки не может быть преувеличена.</translation>
+            <translation>Сертификат TLS отклонён: ошибку проверки нельзя проигнорировать.</translation>
         </message>
         <message>
             <source>Legacy certificate without Subject Alternative Names; the server IP matches its Common Name. Regenerating with an IP SAN is recommended.</source>
@@ -6536,7 +6536,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>TLS certificate is invalid or expired.</source>
-            <translation>Сертификат TLS является недействительным или истекает.</translation>
+            <translation>Сертификат TLS недействителен или просрочен.</translation>
         </message>
         <message>
             <source>Certificate identity mismatch: the certificate does not identify the requested server IP address.</source>
@@ -6556,7 +6556,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Login failed. Check your username and password.</source>
-            <translation>Загрузка провалилась. проверите свое имя пользователя и пароль.</translation>
+            <translation>Не удалось войти. Проверьте имя пользователя и пароль.</translation>
         </message>
         <message>
             <source>The server redirected the API request. Redirects are blocked.</source>
@@ -6572,7 +6572,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Access denied (HTTP 403). Check server access restrictions or an authentication IP ban.</source>
-            <translation>Доступ отказано (HTTP 403). проверьте ограничения доступа к серверу или запрет на аутентификацию IP.</translation>
+            <translation>Доступ запрещён (HTTP 403). Проверьте ограничения доступа к серверу или блокировку IP-адреса, связанную с аутентификацией.</translation>
         </message>
         <message>
             <source>Server synchronization rejected (HTTP 401). The session is no longer authorized. Reconnect to continue.</source>
@@ -6600,7 +6600,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>TLS certificate validation failed. The certificate was not trusted.</source>
-            <translation>Сертификат TLS провалился, сертификат не доверялся.</translation>
+            <translation>Не удалось проверить сертификат TLS. Сертификат не был признан доверенным.</translation>
         </message>
         <message>
             <source>Cannot reach the server: %1</source>
@@ -6784,7 +6784,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid preview infohash.</source>
-            <translation>Предыдущая запись Инфохаш.</translation>
+            <translation>Недействительный инфохеш предварительного просмотра.</translation>
         </message>
         <message>
             <source>Retrieve torrent metadata before saving.</source>
@@ -6796,7 +6796,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>The returned torrent metadata is invalid or does not match the preview.</source>
-            <translation>Возвращенные метаданные торрента являются недействительными или не соответствуют прогнозу.</translation>
+            <translation>Возвращённые метаданные торрента недействительны или не соответствуют предварительному просмотру.</translation>
         </message>
         <message>
             <source>The torrent creation task is unavailable.</source>
@@ -6896,7 +6896,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Unexpected torrent addition response. Check the synchronized torrent list before retrying.</source>
-            <translation>Неожиданная реакция на добавление торрентов. Проверьте синхронизированный список торрентов перед выходом на пенсию.</translation>
+            <translation>Неожиданный ответ при добавлении торрента. Проверьте синхронизированный список торрентов перед повторной попыткой.</translation>
         </message>
         <message>
             <source>Partially accepted: %1 accepted, %2 failed, %3 pending. Check the torrent list before retrying.</source>
@@ -6904,15 +6904,15 @@ Feeds: %5</source>
         </message>
         <message>
             <source>The server returned an invalid or oversized torrent file.</source>
-            <translation>Сервер возвращал недействительный или избыточный торрент-файл.</translation>
+            <translation>Сервер вернул недействительный или слишком большой торрент-файл.</translation>
         </message>
         <message>
             <source>Invalid or oversized torrent file returned by the server.</source>
-            <translation>Невалидный или избыточный торрент-файл, возвращенный сервером.</translation>
+            <translation>Сервер вернул недействительный или слишком большой торрент-файл.</translation>
         </message>
         <message>
             <source>Invalid list returned by the server.</source>
-            <translation>Список инвалидов, возвращенный сервером.</translation>
+            <translation>Сервер вернул недействительный список.</translation>
         </message>
         <message>
             <source>Invalid torrent metadata response.</source>
@@ -6920,11 +6920,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid build information returned by the server.</source>
-            <translation>Инвалид восстанавливает информацию, возвращенную сервером.</translation>
+            <translation>Сервер вернул недействительные сведения о сборке.</translation>
         </message>
         <message>
             <source>Invalid process information returned by the server.</source>
-            <translation>Инвалидная обработка информации возвращена сервером.</translation>
+            <translation>Сервер вернул недействительные сведения о процессе.</translation>
         </message>
         <message>
             <source>Invalid RSS data returned by the server.</source>
@@ -6952,7 +6952,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid or missing file indexes.</source>
-            <translation>Инвалидные или отсутствующие индексы файлов.</translation>
+            <translation>Недопустимые или отсутствующие индексы файлов.</translation>
         </message>
         <message>
             <source>Unexpected peer synchronization response.</source>

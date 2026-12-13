@@ -6508,11 +6508,11 @@ Feeds: %5</source>
         <name>RemoteSession</name>
         <message>
             <source>TLS certificate is missing, expired or not yet valid.</source>
-            <translation>TLS 證書已丟失、已終止或尚未有效。</translation>
+            <translation>TLS 憑證遺失、已過期或尚未生效。</translation>
         </message>
         <message>
             <source>TLS certificate rejected: a verification error cannot be overridden.</source>
-            <translation>TLS 證書被拒絕:驗證錯誤不能被誇張。</translation>
+            <translation>TLS 憑證遭拒絕：無法略過驗證錯誤。</translation>
         </message>
         <message>
             <source>Legacy certificate without Subject Alternative Names; the server IP matches its Common Name. Regenerating with an IP SAN is recommended.</source>
@@ -6528,7 +6528,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>TLS certificate is invalid or expired.</source>
-            <translation>TLS證書是無效的或終止。</translation>
+            <translation>TLS 憑證無效或已過期。</translation>
         </message>
         <message>
             <source>Certificate identity mismatch: the certificate does not identify the requested server IP address.</source>
@@ -6548,7 +6548,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Login failed. Check your username and password.</source>
-            <translation>login failed. 檢視您的使用者名稱和密碼。</translation>
+            <translation>登入失敗。請檢查使用者名稱和密碼。</translation>
         </message>
         <message>
             <source>The server redirected the API request. Redirects are blocked.</source>
@@ -6564,7 +6564,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Access denied (HTTP 403). Check server access restrictions or an authentication IP ban.</source>
-            <translation>拒絕訪問(HTTP 403) 檢查伺服器訪問限制或驗證IP禁令。</translation>
+            <translation>存取遭拒（HTTP 403）。請檢查伺服器存取限制，或是否因身分驗證而封鎖了 IP 位址。</translation>
         </message>
         <message>
             <source>Server synchronization rejected (HTTP 401). The session is no longer authorized. Reconnect to continue.</source>
@@ -6592,7 +6592,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>TLS certificate validation failed. The certificate was not trusted.</source>
-            <translation>TLS證書驗證失敗,證書不信任。</translation>
+            <translation>TLS 憑證驗證失敗。該憑證未獲信任。</translation>
         </message>
         <message>
             <source>Cannot reach the server: %1</source>
@@ -6788,7 +6788,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>The returned torrent metadata is invalid or does not match the preview.</source>
-            <translation>返回的 torrent 資料是無效的,或者不符合預覽。</translation>
+            <translation>傳回的種子中繼資料無效或與預覽不符。</translation>
         </message>
         <message>
             <source>The torrent creation task is unavailable.</source>
@@ -6888,7 +6888,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Unexpected torrent addition response. Check the synchronized torrent list before retrying.</source>
-            <translation>意外的託倫特補充反應. 退休前檢查同步的託倫特列表。</translation>
+            <translation>新增種子時收到非預期的回應。請先檢查已同步的種子清單，再重試。</translation>
         </message>
         <message>
             <source>Partially accepted: %1 accepted, %2 failed, %3 pending. Check the torrent list before retrying.</source>
@@ -6896,15 +6896,15 @@ Feeds: %5</source>
         </message>
         <message>
             <source>The server returned an invalid or oversized torrent file.</source>
-            <translation>伺服器返回了無效或過度的託倫特檔案。</translation>
+            <translation>伺服器傳回的種子檔案無效或過大。</translation>
         </message>
         <message>
             <source>Invalid or oversized torrent file returned by the server.</source>
-            <translation>由伺服器返回的無效或過度的 torrent 檔案。</translation>
+            <translation>伺服器傳回的種子檔案無效或過大。</translation>
         </message>
         <message>
             <source>Invalid list returned by the server.</source>
-            <translation>由伺服器返回的殘疾列表。</translation>
+            <translation>伺服器傳回無效的清單。</translation>
         </message>
         <message>
             <source>Invalid torrent metadata response.</source>
@@ -6912,11 +6912,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid build information returned by the server.</source>
-            <translation>Invalid 構建由伺服器返回的資訊。</translation>
+            <translation>伺服器傳回無效的建置資訊。</translation>
         </message>
         <message>
             <source>Invalid process information returned by the server.</source>
-            <translation>不有效的處理資訊由伺服器返回。</translation>
+            <translation>伺服器傳回無效的程序資訊。</translation>
         </message>
         <message>
             <source>Invalid RSS data returned by the server.</source>
@@ -6944,7 +6944,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid or missing file indexes.</source>
-            <translation>不有效或缺少的檔案指數。</translation>
+            <translation>檔案索引無效或遺失。</translation>
         </message>
         <message>
             <source>Unexpected peer synchronization response.</source>

@@ -6508,11 +6508,11 @@ Feeds: %5</source>
         <name>RemoteSession</name>
         <message>
             <source>TLS certificate is missing, expired or not yet valid.</source>
-            <translation>TLS 인증서는 실종되거나 만료되거나 아직 유효하지 않습니다.</translation>
+            <translation>TLS 인증서가 없거나 만료되었거나 아직 유효하지 않습니다.</translation>
         </message>
         <message>
             <source>TLS certificate rejected: a verification error cannot be overridden.</source>
-            <translation>TLS 인증서 거부: 확인 오류가 과장되지 않습니다.</translation>
+            <translation>TLS 인증서가 거부되었습니다. 검증 오류를 무시할 수 없습니다.</translation>
         </message>
         <message>
             <source>Legacy certificate without Subject Alternative Names; the server IP matches its Common Name. Regenerating with an IP SAN is recommended.</source>
@@ -6528,7 +6528,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>TLS certificate is invalid or expired.</source>
-            <translation>TLS 인증서는 무효 또는 만료됩니다.</translation>
+            <translation>TLS 인증서가 유효하지 않거나 만료되었습니다.</translation>
         </message>
         <message>
             <source>Certificate identity mismatch: the certificate does not identify the requested server IP address.</source>
@@ -6548,7 +6548,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Login failed. Check your username and password.</source>
-            <translation>로그인 실패. 사용자 이름과 암호를 확인합니다.</translation>
+            <translation>로그인에 실패했습니다. 사용자 이름과 비밀번호를 확인하세요.</translation>
         </message>
         <message>
             <source>The server redirected the API request. Redirects are blocked.</source>
@@ -6564,7 +6564,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Access denied (HTTP 403). Check server access restrictions or an authentication IP ban.</source>
-            <translation>액세스 거부 (HTTP 403). 서버 액세스 제한 또는 인증 IP 금지 확인.</translation>
+            <translation>접근이 거부되었습니다(HTTP 403). 서버 접근 제한 또는 인증 관련 IP 주소 차단 여부를 확인하세요.</translation>
         </message>
         <message>
             <source>Server synchronization rejected (HTTP 401). The session is no longer authorized. Reconnect to continue.</source>
@@ -6592,7 +6592,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>TLS certificate validation failed. The certificate was not trusted.</source>
-            <translation>TLS 인증서 인증이 실패했습니다.이 인증서는 신뢰되지 않았습니다.</translation>
+            <translation>TLS 인증서 검증에 실패했습니다. 인증서를 신뢰하지 않았습니다.</translation>
         </message>
         <message>
             <source>Cannot reach the server: %1</source>
@@ -6776,7 +6776,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid preview infohash.</source>
-            <translation>무효 사전 보기 infohash.</translation>
+            <translation>미리 보기의 infohash가 유효하지 않습니다.</translation>
         </message>
         <message>
             <source>Retrieve torrent metadata before saving.</source>
@@ -6788,7 +6788,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>The returned torrent metadata is invalid or does not match the preview.</source>
-            <translation>반환된 토렌트 메타 데이터는 무효 또는 예보와 일치하지 않습니다.</translation>
+            <translation>반환된 토렌트 메타데이터가 유효하지 않거나 미리 보기와 일치하지 않습니다.</translation>
         </message>
         <message>
             <source>The torrent creation task is unavailable.</source>
@@ -6888,7 +6888,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Unexpected torrent addition response. Check the synchronized torrent list before retrying.</source>
-            <translation>예상치 못한 토렌트 추가 응답. 탈퇴하기 전에 동기화 된 토렌트 목록을 확인합니다.</translation>
+            <translation>토렌트 추가 중 예상치 못한 응답을 받았습니다. 다시 시도하기 전에 동기화된 토렌트 목록을 확인하세요.</translation>
         </message>
         <message>
             <source>Partially accepted: %1 accepted, %2 failed, %3 pending. Check the torrent list before retrying.</source>
@@ -6896,15 +6896,15 @@ Feeds: %5</source>
         </message>
         <message>
             <source>The server returned an invalid or oversized torrent file.</source>
-            <translation>서버는 무효 또는 과도한 토렌트 파일을 반환했습니다.</translation>
+            <translation>서버가 유효하지 않거나 크기가 너무 큰 토렌트 파일을 반환했습니다.</translation>
         </message>
         <message>
             <source>Invalid or oversized torrent file returned by the server.</source>
-            <translation>서버에 의해 반환되는 무효 또는 과도한 토렌트 파일.</translation>
+            <translation>서버가 유효하지 않거나 크기가 너무 큰 토렌트 파일을 반환했습니다.</translation>
         </message>
         <message>
             <source>Invalid list returned by the server.</source>
-            <translation>장애 목록은 서버에 의해 반환됩니다.</translation>
+            <translation>서버가 유효하지 않은 목록을 반환했습니다.</translation>
         </message>
         <message>
             <source>Invalid torrent metadata response.</source>
@@ -6912,11 +6912,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid build information returned by the server.</source>
-            <translation>Invalid는 서버에 의해 반환된 정보를 구축합니다.</translation>
+            <translation>서버가 유효하지 않은 빌드 정보를 반환했습니다.</translation>
         </message>
         <message>
             <source>Invalid process information returned by the server.</source>
-            <translation>서버에 의해 반환되는 무효 프로세스 정보.</translation>
+            <translation>서버가 유효하지 않은 프로세스 정보를 반환했습니다.</translation>
         </message>
         <message>
             <source>Invalid RSS data returned by the server.</source>
@@ -6944,7 +6944,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid or missing file indexes.</source>
-            <translation>무효 또는 실종된 파일 인덱스.</translation>
+            <translation>파일 인덱스가 유효하지 않거나 누락되었습니다.</translation>
         </message>
         <message>
             <source>Unexpected peer synchronization response.</source>

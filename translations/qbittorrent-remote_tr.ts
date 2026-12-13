@@ -6516,11 +6516,11 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>TLS certificate is missing, expired or not yet valid.</source>
-            <translation>TLS sertifikası eksik, geçerli veya henüz geçerli değil.</translation>
+            <translation>TLS sertifikası eksik, süresi dolmuş veya henüz geçerli değil.</translation>
         </message>
         <message>
             <source>TLS certificate rejected: a verification error cannot be overridden.</source>
-            <translation>TLS sertifikası reddedildi: Bir doğrulama hatası aşılamaz.</translation>
+            <translation>TLS sertifikası reddedildi: doğrulama hatası yok sayılamaz.</translation>
         </message>
         <message>
             <source>Legacy certificate without Subject Alternative Names; the server IP matches its Common Name. Regenerating with an IP SAN is recommended.</source>
@@ -6536,7 +6536,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>TLS certificate is invalid or expired.</source>
-            <translation>TLS sertifikası geçersiz veya geçerlidir.</translation>
+            <translation>TLS sertifikası geçersiz veya süresi dolmuş.</translation>
         </message>
         <message>
             <source>Certificate identity mismatch: the certificate does not identify the requested server IP address.</source>
@@ -6556,7 +6556,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Login failed. Check your username and password.</source>
-            <translation>Login başarısız oldu. kullanıcı adınızı ve şifrenizi kontrol edin.</translation>
+            <translation>Oturum açılamadı. Kullanıcı adınızı ve parolanızı kontrol edin.</translation>
         </message>
         <message>
             <source>The server redirected the API request. Redirects are blocked.</source>
@@ -6572,7 +6572,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Access denied (HTTP 403). Check server access restrictions or an authentication IP ban.</source>
-            <translation>Erişim reddedildi (HTTP 403). Sunucu erişim kısıtlamalarını veya bir doğrulama IP yasaklarını kontrol edin.</translation>
+            <translation>Erişim reddedildi (HTTP 403). Sunucu erişim kısıtlamalarını veya kimlik doğrulamayla ilgili bir IP adresi engelini kontrol edin.</translation>
         </message>
         <message>
             <source>Server synchronization rejected (HTTP 401). The session is no longer authorized. Reconnect to continue.</source>
@@ -6600,7 +6600,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>TLS certificate validation failed. The certificate was not trusted.</source>
-            <translation>TLS sertifikası doğrulama başarısız oldu. sertifikaya güvenilmedi.</translation>
+            <translation>TLS sertifikası doğrulanamadı. Sertifikaya güvenilmedi.</translation>
         </message>
         <message>
             <source>Cannot reach the server: %1</source>
@@ -6784,7 +6784,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Invalid preview infohash.</source>
-            <translation>Önceki Önceki yazı: Infohash.</translation>
+            <translation>Geçersiz önizleme infohash değeri.</translation>
         </message>
         <message>
             <source>Retrieve torrent metadata before saving.</source>
@@ -6796,7 +6796,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>The returned torrent metadata is invalid or does not match the preview.</source>
-            <translation>Geri dönüştürülen torrent metadata geçersizdir veya önizleme ile uyumlu değildir.</translation>
+            <translation>Döndürülen torrent üst verileri geçersiz veya önizlemeyle eşleşmiyor.</translation>
         </message>
         <message>
             <source>The torrent creation task is unavailable.</source>
@@ -6896,7 +6896,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Unexpected torrent addition response. Check the synchronized torrent list before retrying.</source>
-            <translation>Tahmin edilmeyen torrent ekleme tepkisi. geri çekilmeden önce senkronize torrent listesini kontrol edin.</translation>
+            <translation>Torrent ekleme işlemine beklenmeyen yanıt alındı. Yeniden denemeden önce eşitlenmiş torrent listesini kontrol edin.</translation>
         </message>
         <message>
             <source>Partially accepted: %1 accepted, %2 failed, %3 pending. Check the torrent list before retrying.</source>
@@ -6904,15 +6904,15 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>The server returned an invalid or oversized torrent file.</source>
-            <translation>Sunucu, geçersiz veya aşırı bir torrent dosyasını iade etti.</translation>
+            <translation>Sunucu geçersiz veya çok büyük bir torrent dosyası döndürdü.</translation>
         </message>
         <message>
             <source>Invalid or oversized torrent file returned by the server.</source>
-            <translation>Sunucu tarafından iade edilen geçersiz veya aşırı torrent dosyası.</translation>
+            <translation>Sunucu geçersiz veya çok büyük bir torrent dosyası döndürdü.</translation>
         </message>
         <message>
             <source>Invalid list returned by the server.</source>
-            <translation>Sunucu tarafından iade edilen iptal listesi.</translation>
+            <translation>Sunucu geçersiz bir liste döndürdü.</translation>
         </message>
         <message>
             <source>Invalid torrent metadata response.</source>
@@ -6920,11 +6920,11 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Invalid build information returned by the server.</source>
-            <translation>Sunucu tarafından iade edilen bilgileri invalid oluşturur.</translation>
+            <translation>Sunucu geçersiz derleme bilgileri döndürdü.</translation>
         </message>
         <message>
             <source>Invalid process information returned by the server.</source>
-            <translation>Sunucu tarafından iade edilen geçersiz işlem bilgileri.</translation>
+            <translation>Sunucu geçersiz süreç bilgileri döndürdü.</translation>
         </message>
         <message>
             <source>Invalid RSS data returned by the server.</source>
@@ -6952,7 +6952,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Invalid or missing file indexes.</source>
-            <translation>Geçersiz veya eksik dosya indeksleri.</translation>
+            <translation>Geçersiz veya eksik dosya dizinleri.</translation>
         </message>
         <message>
             <source>Unexpected peer synchronization response.</source>

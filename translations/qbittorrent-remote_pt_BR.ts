@@ -6512,11 +6512,11 @@ Arquivo da tag: %5</translation>
         <name>RemoteSession</name>
         <message>
             <source>TLS certificate is missing, expired or not yet valid.</source>
-            <translation>O certificado TLS está ausente, expirado ou ainda não válido.</translation>
+            <translation>O certificado TLS está ausente, expirado ou ainda não é válido.</translation>
         </message>
         <message>
             <source>TLS certificate rejected: a verification error cannot be overridden.</source>
-            <translation>Certificado TLS rejeitado: um erro de verificação não pode ser superado.</translation>
+            <translation>Certificado TLS rejeitado: um erro de verificação não pode ser ignorado.</translation>
         </message>
         <message>
             <source>Legacy certificate without Subject Alternative Names; the server IP matches its Common Name. Regenerating with an IP SAN is recommended.</source>
@@ -6532,7 +6532,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>TLS certificate is invalid or expired.</source>
-            <translation>O certificado TLS é válido ou expirado.</translation>
+            <translation>O certificado TLS é inválido ou expirou.</translation>
         </message>
         <message>
             <source>Certificate identity mismatch: the certificate does not identify the requested server IP address.</source>
@@ -6552,7 +6552,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Login failed. Check your username and password.</source>
-            <translation>Login falhou. verificar o seu nome de usuário e senha.</translation>
+            <translation>Falha no login. Verifique seu nome de usuário e sua senha.</translation>
         </message>
         <message>
             <source>The server redirected the API request. Redirects are blocked.</source>
@@ -6568,7 +6568,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Access denied (HTTP 403). Check server access restrictions or an authentication IP ban.</source>
-            <translation>Acesso recusado (HTTP 403). verificar as restrições de acesso ao servidor ou uma proibição de autenticação IP.</translation>
+            <translation>Acesso negado (HTTP 403). Verifique as restrições de acesso ao servidor ou um possível bloqueio de IP relacionado à autenticação.</translation>
         </message>
         <message>
             <source>Server synchronization rejected (HTTP 401). The session is no longer authorized. Reconnect to continue.</source>
@@ -6596,7 +6596,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>TLS certificate validation failed. The certificate was not trusted.</source>
-            <translation>A validação do certificado TLS falhou. o certificado não foi confiado.</translation>
+            <translation>Falha na validação do certificado TLS. O certificado não foi considerado confiável.</translation>
         </message>
         <message>
             <source>Cannot reach the server: %1</source>
@@ -6780,7 +6780,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Invalid preview infohash.</source>
-            <translation>Invalida Previsão Infohash.</translation>
+            <translation>Infohash da prévia inválido.</translation>
         </message>
         <message>
             <source>Retrieve torrent metadata before saving.</source>
@@ -6792,7 +6792,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>The returned torrent metadata is invalid or does not match the preview.</source>
-            <translation>Os metadados de torrent devolvidos são inexistentes ou não correspondem à previsão.</translation>
+            <translation>Os metadados do torrent retornados são inválidos ou não correspondem à prévia.</translation>
         </message>
         <message>
             <source>The torrent creation task is unavailable.</source>
@@ -6892,7 +6892,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Unexpected torrent addition response. Check the synchronized torrent list before retrying.</source>
-            <translation>Resposta de adição de torrent inesperada. Verifique a lista de torrent sincronizada antes de se retirar.</translation>
+            <translation>Resposta inesperada ao adicionar o torrent. Verifique a lista sincronizada de torrents antes de tentar novamente.</translation>
         </message>
         <message>
             <source>Partially accepted: %1 accepted, %2 failed, %3 pending. Check the torrent list before retrying.</source>
@@ -6900,15 +6900,15 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>The server returned an invalid or oversized torrent file.</source>
-            <translation>O servidor devolveu um arquivo de torrent inválido ou oversized.</translation>
+            <translation>O servidor retornou um arquivo torrent inválido ou grande demais.</translation>
         </message>
         <message>
             <source>Invalid or oversized torrent file returned by the server.</source>
-            <translation>Invalido ou excessivo arquivo torrent devolvido pelo servidor.</translation>
+            <translation>O servidor retornou um arquivo torrent inválido ou grande demais.</translation>
         </message>
         <message>
             <source>Invalid list returned by the server.</source>
-            <translation>Lista de Invalid devolvida pelo servidor.</translation>
+            <translation>O servidor retornou uma lista inválida.</translation>
         </message>
         <message>
             <source>Invalid torrent metadata response.</source>
@@ -6916,11 +6916,11 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Invalid build information returned by the server.</source>
-            <translation>Invalid cria informações devolvidas pelo servidor.</translation>
+            <translation>O servidor retornou informações de compilação inválidas.</translation>
         </message>
         <message>
             <source>Invalid process information returned by the server.</source>
-            <translation>Informações de processamento inválidas devolvidas pelo servidor.</translation>
+            <translation>O servidor retornou informações de processo inválidas.</translation>
         </message>
         <message>
             <source>Invalid RSS data returned by the server.</source>
@@ -6948,7 +6948,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Invalid or missing file indexes.</source>
-            <translation>Indicadores de arquivos inexistentes ou faltantes.</translation>
+            <translation>Índices de arquivos inválidos ou ausentes.</translation>
         </message>
         <message>
             <source>Unexpected peer synchronization response.</source>
