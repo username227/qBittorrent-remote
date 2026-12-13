@@ -2552,9 +2552,9 @@ readme[0-9].txt: 'readme1.txt', 'readme2.txt'をフィルタリングします�
             <source>IP address that the Web UI will bind to.
 Specify an IPv4 or IPv6 address. You can specify "0.0.0.0" for any IPv4 address,
 "::" for any IPv6 address, or "*" for both IPv4 and IPv6.</source>
-            <translation>Web UI が接続する IP アドレス
-IPv4 または IPv6 アドレスを指定します. どの IPv4 アドレスにも「0.0.0.0」を指定することができます。
-「::」 IPv6 アドレス、または「*」 IPv4 と IPv6 の両方。</translation>
+            <translation>Web UI がバインドする IP アドレスです。
+IPv4 または IPv6 アドレスを指定します。すべての IPv4 アドレスには「0.0.0.0」、
+すべての IPv6 アドレスには「::」、IPv4 と IPv6 の両方には「*」を指定できます。</translation>
         </message>
         <message>
             <source>IP Fi&amp;ltering</source>
@@ -3349,7 +3349,7 @@ DNSリバインディング攻撃を防ぐために、Web UIサーバーが使�
         </message>
         <message>
             <source>Local / Remote Directory Mapping</source>
-            <translation>地元 / リモート ディレクトリ マップ</translation>
+            <translation>ローカル／リモートディレクトリのマッピング</translation>
         </message>
         <message>
             <source>Browse…</source>
@@ -3357,11 +3357,11 @@ DNSリバインディング攻撃を防ぐために、Web UIサーバーが使�
         </message>
         <message>
             <source>Choose locally mounted NAS directory</source>
-            <translation>地元に設置されたNASディレクトリを選択する</translation>
+            <translation>ローカルにマウントされた NAS ディレクトリを選択</translation>
         </message>
         <message>
             <source>Local directory:</source>
-            <translation>地元ディレクトリ:</translation>
+            <translation>ローカルディレクトリ:</translation>
         </message>
         <message>
             <source>Browse the selected server's filesystem</source>
@@ -3381,7 +3381,7 @@ DNSリバインディング攻撃を防ぐために、Web UIサーバーが使�
         </message>
         <message>
             <source>Invalid mapping</source>
-            <translation>マッピング障害</translation>
+            <translation>無効なパスマッピング</translation>
         </message>
         <message>
             <source>Not implemented in qBittorrent Remote. Displayed defaults are not live values from the selected server.</source>
@@ -3493,15 +3493,15 @@ DNSリバインディング攻撃を防ぐために、Web UIサーバーが使�
         </message>
         <message>
             <source>Select a saved server before editing mappings.</source>
-            <translation>マッピングを編集する前に保存されたサーバーを選択します。</translation>
+            <translation>マッピングを編集する前に保存済みサーバーを選択してください。</translation>
         </message>
         <message>
             <source>Could not save filesystem mappings.</source>
-            <translation>ファイルシステムマッピングを保存することはできません。</translation>
+            <translation>パスマッピングを保存できませんでした。</translation>
         </message>
         <message>
             <source>Could not parse the selected .torrent metadata.</source>
-            <translation>選択した .torrent メタデータを割り当てることができません。</translation>
+            <translation>選択した .torrent ファイルのメタデータを解析できませんでした。</translation>
         </message>
         <message>
             <source>Secure password storage is unavailable. Install QtKeychain and a supported system credential service.</source>
@@ -3568,15 +3568,15 @@ DNSリバインディング攻撃を防ぐために、Web UIサーバーが使�
         </message>
         <message>
             <source>Server default download folder</source>
-            <translation>サーバーデフォルトダウンロードフォルダー</translation>
+            <translation>サーバーの既定のダウンロードフォルダー</translation>
         </message>
         <message>
             <source>Server default incomplete-download folder</source>
-            <translation>サーバーデフォルト不完全ダウンロードフォルダー</translation>
+            <translation>サーバーの既定の未完了ダウンロードフォルダー</translation>
         </message>
         <message>
             <source>Comma-separated server tags (optional)</source>
-            <translation>Comma分離サーバータグ(オプション)</translation>
+            <translation>コンマ区切りのサーバータグ（任意）</translation>
         </message>
         <message>
             <source>Not implemented in qBittorrent Remote.</source>
@@ -3648,7 +3648,7 @@ DNSリバインディング攻撃を防ぐために、Web UIサーバーが使�
         </message>
         <message>
             <source>Retrieve supported torrent metadata first.</source>
-            <translation>最初にサポートされたトレントメタデータを復元します。</translation>
+            <translation>先に対応するトレントのメタデータを取得してください。</translation>
         </message>
         <message>
             <source>Retrieve metadata without adding the torrent.</source>
@@ -3660,11 +3660,11 @@ DNSリバインディング攻撃を防ぐために、Web UIサーバーが使�
         </message>
         <message>
             <source>Stop-condition support is not available from this server.</source>
-            <translation>停止条件サポートは、このサーバーから利用できません。</translation>
+            <translation>このサーバーは停止条件に対応していません。</translation>
         </message>
         <message>
             <source>Reading the selected server's torrent defaults…</source>
-            <translation>選ばれたサーバーのトーレントデフォルトを読む...</translation>
+            <translation>選択したサーバーのトレント既定値を読み込んでいます…</translation>
         </message>
         <message>
             <source>Torrent link(s)</source>
@@ -3688,7 +3688,7 @@ DNSリバインディング攻撃を防ぐために、Web UIサーバーが使�
         </message>
         <message>
             <source>Magnet metadata is retrieved by the remote server after adding.</source>
-            <translation>磁気メタデータは、追加後にリモートサーバーによって取得されます。</translation>
+            <translation>マグネットリンクのメタデータは追加後にリモートサーバーが取得します。</translation>
         </message>
         <message>
             <source>File selection is available after adding, in the Content tab.</source>
@@ -3712,7 +3712,7 @@ DNSリバインディング攻撃を防ぐために、Web UIサーバーが使�
         </message>
         <message>
             <source>Save .torrent metadata</source>
-            <translation>.torrent メタデータの保存</translation>
+            <translation>.torrent メタデータを保存</translation>
         </message>
         <message>
             <source>Torrent files (*.torrent);;All files (*)</source>
@@ -3724,27 +3724,27 @@ DNSリバインディング攻撃を防ぐために、Web UIサーバーが使�
         </message>
         <message>
             <source>Could not write the .torrent metadata.</source>
-            <translation>.torrentのメタデータを書くことはできませんでした。</translation>
+            <translation>.torrent メタデータを書き込めませんでした。</translation>
         </message>
         <message>
             <source>Metadata has not been retrieved.</source>
-            <translation>メタデータは収集されていません。</translation>
+            <translation>メタデータはまだ取得されていません。</translation>
         </message>
         <message>
             <source>Could not write the .torrent metadata locally.</source>
-            <translation>.torrentのメタデータを現地で書くことはできませんでした。</translation>
+            <translation>.torrent メタデータをローカルに書き込めませんでした。</translation>
         </message>
         <message>
             <source>Torrent metadata saved locally. No torrent was added.</source>
-            <translation>トレントメタデータはローカルに保存され、トレントは追加されていません。</translation>
+            <translation>トレントのメタデータをローカルに保存しました。トレントは追加されていません。</translation>
         </message>
         <message>
             <source>Could not save torrent metadata: %1</source>
-            <translation>トレントメタデータを保存できない: %1</translation>
+            <translation>トレントのメタデータを保存できませんでした: %1</translation>
         </message>
         <message>
             <source>Saving metadata timed out. Try retrieving metadata again.</source>
-            <translation>メタデータを保存し、再度メタデータを収集してみてください。</translation>
+            <translation>メタデータの保存がタイムアウトしました。メタデータを再取得してください。</translation>
         </message>
         <message>
             <source>Server disconnected. Retrieve metadata again, or edit the link to continue without preview.</source>
@@ -3756,11 +3756,11 @@ DNSリバインディング攻撃を防ぐために、Web UIサーバーが使�
         </message>
         <message>
             <source>Retrieving metadata on the selected server…</source>
-            <translation>選択したサーバーにメタデータをリダイレクトする...</translation>
+            <translation>選択したサーバーでメタデータを取得しています…</translation>
         </message>
         <message>
             <source>Metadata preview timed out. The server may continue retrieval.</source>
-            <translation>メタデータプレビューは終了しました. サーバーはリサイクルを継続することができます。</translation>
+            <translation>メタデータのプレビューがタイムアウトしました。サーバーは取得を続ける場合があります。</translation>
         </message>
         <message>
             <source>The originating server is no longer connected.</source>
@@ -3788,7 +3788,7 @@ DNSリバインディング攻撃を防ぐために、Web UIサーバーが使�
         </message>
         <message>
             <source>Could not preview metadata; the server will validate the file.</source>
-            <translation>メタデータを予測することはできませんが、サーバーはファイルを有効にします。</translation>
+            <translation>メタデータをプレビューできませんでした。サーバーがファイルを検証します。</translation>
         </message>
         <message>
             <source>Not applicable</source>
@@ -3800,19 +3800,19 @@ DNSリバインディング攻撃を防ぐために、Web UIサーバーが使�
         </message>
         <message>
             <source>Cannot open directory</source>
-            <translation>ディレクトリを開くことはできません。</translation>
+            <translation>ディレクトリを開けません</translation>
         </message>
         <message>
             <source>The desktop could not open the mapped directory.</source>
-            <translation>デスクトップは、地図化されたディレクトリを開くことはできませんでした。</translation>
+            <translation>このコンピューターでマッピング先のディレクトリを開けませんでした。</translation>
         </message>
         <message>
             <source>Choose mapped local NAS directory</source>
-            <translation>地元のNASディレクトリを選択</translation>
+            <translation>マッピング済みのローカル NAS ディレクトリを選択</translation>
         </message>
         <message>
             <source>Unmapped local directory</source>
-            <translation>無地図地図地図</translation>
+            <translation>マッピングされていないローカルディレクトリ</translation>
         </message>
         <message>
             <source>The chosen directory is not covered by a mapping for %1. No save path has been changed.</source>
@@ -3864,7 +3864,7 @@ DNSリバインディング攻撃を防ぐために、Web UIサーバーが使�
         </message>
         <message>
             <source>Invalid remote incomplete path</source>
-            <translation>無効な遠隔不完全な道</translation>
+            <translation>未完了ダウンロード用のリモートパスが無効です</translation>
         </message>
         <message>
             <source>Unavailable</source>
@@ -4133,7 +4133,7 @@ DNSリバインディング攻撃を防ぐために、Web UIサーバーが使�
         </message>
         <message>
             <source>Browse locally mounted filesystem…</source>
-            <translation>地元のファイルシステムを参照...</translation>
+            <translation>ローカルにマウントされたファイルシステムを参照…</translation>
         </message>
         <message>
             <source>Open in file manager</source>
@@ -4141,11 +4141,11 @@ DNSリバインディング攻撃を防ぐために、Web UIサーバーが使�
         </message>
         <message>
             <source>Browse locally mounted filesystem</source>
-            <translation>地元に組み込まれたファイルシステム</translation>
+            <translation>ローカルにマウントされたファイルシステムを参照</translation>
         </message>
         <message>
             <source>Browse remote filesystem</source>
-            <translation>リモートファイルシステム</translation>
+            <translation>リモートファイルシステムを参照</translation>
         </message>
         <message>
             <source>No filesystem browser currently available</source>
@@ -4153,15 +4153,15 @@ DNSリバインディング攻撃を防ぐために、Web UIサーバーが使�
         </message>
         <message>
             <source>Cannot open directory</source>
-            <translation>ディレクトリを開くことはできません。</translation>
+            <translation>ディレクトリを開けません</translation>
         </message>
         <message>
             <source>The desktop could not open the mapped directory.</source>
-            <translation>デスクトップは、地図化されたディレクトリを開くことはできませんでした。</translation>
+            <translation>このコンピューターでマッピング先のディレクトリを開けませんでした。</translation>
         </message>
         <message>
             <source>Choose mapped local NAS directory</source>
-            <translation>地元のNASディレクトリを選択</translation>
+            <translation>マッピング済みのローカル NAS ディレクトリを選択</translation>
         </message>
         <message>
             <source>Choose mapped local NAS file</source>
@@ -4169,7 +4169,7 @@ DNSリバインディング攻撃を防ぐために、Web UIサーバーが使�
         </message>
         <message>
             <source>Unmapped local directory</source>
-            <translation>無地図地図地図</translation>
+            <translation>マッピングされていないローカルディレクトリ</translation>
         </message>
         <message>
             <source>Unmapped local file</source>
@@ -4307,7 +4307,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Invalid server network binding</source>
-            <translation>無効サーバーネットワーク接続</translation>
+            <translation>サーバーのネットワークバインドが無効です</translation>
         </message>
         <message>
             <source>Choose a verified server interface and address before applying.</source>
@@ -8140,7 +8140,7 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>Choose mapped local NAS directory</source>
-            <translation>地元のNASディレクトリを選択</translation>
+            <translation>マッピング済みのローカル NAS ディレクトリを選択</translation>
         </message>
         <message>
             <source>Unmapped directory</source>

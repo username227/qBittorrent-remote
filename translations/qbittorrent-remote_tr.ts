@@ -2260,7 +2260,7 @@ benioku[0-9].txt: 'benioku1.txt', 'benioku2.txt' dosyasını süzün, ancak 'ben
         </message>
         <message>
             <source>Play sound upon torrent completion</source>
-            <translation>Sonraki Sonraki Sonraki Sonraki Sonraki Sonraki Torrent</translation>
+            <translation>Torrent tamamlandığında ses çal</translation>
         </message>
         <message>
             <source>Set qBittorrent Remote as default for .torrent files</source>
@@ -3349,7 +3349,7 @@ sunucusu tarafından kullanılan etki alanı adlarına eklemelisiniz.
         </message>
         <message>
             <source>Local / Remote Directory Mapping</source>
-            <translation>Local / Remote Directory Haritalama</translation>
+            <translation>Yerel ve uzak dizin eşlemesi</translation>
         </message>
         <message>
             <source>Browse…</source>
@@ -3357,11 +3357,11 @@ sunucusu tarafından kullanılan etki alanı adlarına eklemelisiniz.
         </message>
         <message>
             <source>Choose locally mounted NAS directory</source>
-            <translation>Yerel olarak montajlı NAS dizinini seçin</translation>
+            <translation>Yerel olarak bağlanmış NAS dizinini seç</translation>
         </message>
         <message>
             <source>Local directory:</source>
-            <translation>Yerel Yönetici :</translation>
+            <translation>Yerel dizin:</translation>
         </message>
         <message>
             <source>Browse the selected server's filesystem</source>
@@ -3373,7 +3373,7 @@ sunucusu tarafından kullanılan etki alanı adlarına eklemelisiniz.
         </message>
         <message>
             <source>Server directory:</source>
-            <translation>Sunucu dizinleri :</translation>
+            <translation>Sunucu dizini:</translation>
         </message>
         <message>
             <source>The local directory is a mount on THIS computer. The server directory must be an absolute path visible to qBittorrent on the selected server. Browse each filesystem independently or enter the paths manually.</source>
@@ -3381,7 +3381,7 @@ sunucusu tarafından kullanılan etki alanı adlarına eklemelisiniz.
         </message>
         <message>
             <source>Invalid mapping</source>
-            <translation>Engelli Haritalama</translation>
+            <translation>Geçersiz yol eşlemesi</translation>
         </message>
         <message>
             <source>Not implemented in qBittorrent Remote. Displayed defaults are not live values from the selected server.</source>
@@ -3493,15 +3493,15 @@ sunucusu tarafından kullanılan etki alanı adlarına eklemelisiniz.
         </message>
         <message>
             <source>Select a saved server before editing mappings.</source>
-            <translation>Kartları düzenlemeden önce kaydedilen bir sunucuyu seçin.</translation>
+            <translation>Eşlemeleri düzenlemeden önce kayıtlı bir sunucu seçin.</translation>
         </message>
         <message>
             <source>Could not save filesystem mappings.</source>
-            <translation>Dosya sistemini kaydetmek mümkün değil.</translation>
+            <translation>Yol eşlemeleri kaydedilemedi.</translation>
         </message>
         <message>
             <source>Could not parse the selected .torrent metadata.</source>
-            <translation>.torrent metadata seçilmez.</translation>
+            <translation>Seçili .torrent dosyasının üst verisi ayrıştırılamadı.</translation>
         </message>
         <message>
             <source>Secure password storage is unavailable. Install QtKeychain and a supported system credential service.</source>
@@ -3568,15 +3568,15 @@ sunucusu tarafından kullanılan etki alanı adlarına eklemelisiniz.
         </message>
         <message>
             <source>Server default download folder</source>
-            <translation>Server default download dosyası</translation>
+            <translation>Sunucunun varsayılan indirme klasörü</translation>
         </message>
         <message>
             <source>Server default incomplete-download folder</source>
-            <translation>Server default incomplete-download dosyası</translation>
+            <translation>Sunucunun varsayılan tamamlanmamış indirme klasörü</translation>
         </message>
         <message>
             <source>Comma-separated server tags (optional)</source>
-            <translation>Comma ayrı server etiketleri (seçmeli)</translation>
+            <translation>Virgülle ayrılmış sunucu etiketleri (isteğe bağlı)</translation>
         </message>
         <message>
             <source>Not implemented in qBittorrent Remote.</source>
@@ -3648,7 +3648,7 @@ sunucusu tarafından kullanılan etki alanı adlarına eklemelisiniz.
         </message>
         <message>
             <source>Retrieve supported torrent metadata first.</source>
-            <translation>Önce desteklenen torrent metadata geri getirin.</translation>
+            <translation>Önce desteklenen torrentin üst verisini alın.</translation>
         </message>
         <message>
             <source>Retrieve metadata without adding the torrent.</source>
@@ -3660,11 +3660,11 @@ sunucusu tarafından kullanılan etki alanı adlarına eklemelisiniz.
         </message>
         <message>
             <source>Stop-condition support is not available from this server.</source>
-            <translation>Durdurma koşulları desteği bu sunucudan mevcut değildir.</translation>
+            <translation>Bu sunucu durdurma koşullarını desteklemiyor.</translation>
         </message>
         <message>
             <source>Reading the selected server's torrent defaults…</source>
-            <translation>Seçilen sunucunun torrent varsayımlarını okuyun...</translation>
+            <translation>Seçili sunucunun varsayılan torrent ayarları okunuyor…</translation>
         </message>
         <message>
             <source>Torrent link(s)</source>
@@ -3688,7 +3688,7 @@ sunucusu tarafından kullanılan etki alanı adlarına eklemelisiniz.
         </message>
         <message>
             <source>Magnet metadata is retrieved by the remote server after adding.</source>
-            <translation>Magnet metadata ekledikten sonra uzaktan sunucu tarafından alınır.</translation>
+            <translation>Magnet bağlantısının üst verisi eklendikten sonra uzak sunucu tarafından alınır.</translation>
         </message>
         <message>
             <source>File selection is available after adding, in the Content tab.</source>
@@ -3712,7 +3712,7 @@ sunucusu tarafından kullanılan etki alanı adlarına eklemelisiniz.
         </message>
         <message>
             <source>Save .torrent metadata</source>
-            <translation>.torrent metadata kaydetmek</translation>
+            <translation>.torrent üst verisini kaydet</translation>
         </message>
         <message>
             <source>Torrent files (*.torrent);;All files (*)</source>
@@ -3724,27 +3724,27 @@ sunucusu tarafından kullanılan etki alanı adlarına eklemelisiniz.
         </message>
         <message>
             <source>Could not write the .torrent metadata.</source>
-            <translation>.torrent metadata yazamazdım.</translation>
+            <translation>.torrent üst verisi yazılamadı.</translation>
         </message>
         <message>
             <source>Metadata has not been retrieved.</source>
-            <translation>Metadata alınmamıştır.</translation>
+            <translation>Üst veri henüz alınmadı.</translation>
         </message>
         <message>
             <source>Could not write the .torrent metadata locally.</source>
-            <translation>.torrent metadata yerel olarak yazamazdım.</translation>
+            <translation>.torrent üst verisi yerel olarak yazılamadı.</translation>
         </message>
         <message>
             <source>Torrent metadata saved locally. No torrent was added.</source>
-            <translation>Torrent metadata yerel olarak kaydedildi. hiçbir torrent eklendi.</translation>
+            <translation>Torrent üst verisi yerel olarak kaydedildi. Hiçbir torrent eklenmedi.</translation>
         </message>
         <message>
             <source>Could not save torrent metadata: %1</source>
-            <translation>Torrent metadata kaydedilemez: %1</translation>
+            <translation>Torrent üst verisi kaydedilemedi: %1</translation>
         </message>
         <message>
             <source>Saving metadata timed out. Try retrieving metadata again.</source>
-            <translation>Metadata'yı zamanında kaydetmek. metadata'yı yeniden almayı deneyin.</translation>
+            <translation>Üst veri kaydedilirken zaman aşımı oluştu. Üst veriyi yeniden almayı deneyin.</translation>
         </message>
         <message>
             <source>Server disconnected. Retrieve metadata again, or edit the link to continue without preview.</source>
@@ -3756,11 +3756,11 @@ sunucusu tarafından kullanılan etki alanı adlarına eklemelisiniz.
         </message>
         <message>
             <source>Retrieving metadata on the selected server…</source>
-            <translation>Seçilen sunucuda metadata geri dönüştürme...</translation>
+            <translation>Seçili sunucuda üst veri alınıyor…</translation>
         </message>
         <message>
             <source>Metadata preview timed out. The server may continue retrieval.</source>
-            <translation>Metadata önizlemesi zamanlanmıştır. sunucu geri çekilmeye devam edebilir.</translation>
+            <translation>Üst veri önizlemesinde zaman aşımı oluştu. Sunucu üst veriyi almaya devam edebilir.</translation>
         </message>
         <message>
             <source>The originating server is no longer connected.</source>
@@ -3788,7 +3788,7 @@ sunucusu tarafından kullanılan etki alanı adlarına eklemelisiniz.
         </message>
         <message>
             <source>Could not preview metadata; the server will validate the file.</source>
-            <translation>Metadata tahmin edilemez; sunucu dosyayı doğrulayacaktır.</translation>
+            <translation>Üst veri önizlenemedi; sunucu dosyayı doğrulayacaktır.</translation>
         </message>
         <message>
             <source>Not applicable</source>
@@ -3800,19 +3800,19 @@ sunucusu tarafından kullanılan etki alanı adlarına eklemelisiniz.
         </message>
         <message>
             <source>Cannot open directory</source>
-            <translation>Katalog açılamıyor</translation>
+            <translation>Dizin açılamıyor</translation>
         </message>
         <message>
             <source>The desktop could not open the mapped directory.</source>
-            <translation>Masaüstü, haritalan dizinleri açamazdı.</translation>
+            <translation>Eşlenen dizin bu bilgisayarda açılamadı.</translation>
         </message>
         <message>
             <source>Choose mapped local NAS directory</source>
-            <translation>Yerel NAS dizinlerini seçin</translation>
+            <translation>Eşlenen yerel NAS dizinini seç</translation>
         </message>
         <message>
             <source>Unmapped local directory</source>
-            <translation>Mükemmel bir yerel dizin</translation>
+            <translation>Eşlenmemiş yerel dizin</translation>
         </message>
         <message>
             <source>The chosen directory is not covered by a mapping for %1. No save path has been changed.</source>
@@ -3864,7 +3864,7 @@ sunucusu tarafından kullanılan etki alanı adlarına eklemelisiniz.
         </message>
         <message>
             <source>Invalid remote incomplete path</source>
-            <translation>Engelli Uzaktan Tamamlanmamış Yol</translation>
+            <translation>Geçersiz uzak tamamlanmamış indirme yolu</translation>
         </message>
         <message>
             <source>Unavailable</source>
@@ -4133,7 +4133,7 @@ sunucusu tarafından kullanılan etki alanı adlarına eklemelisiniz.
         </message>
         <message>
             <source>Browse locally mounted filesystem…</source>
-            <translation>Yerel olarak monte edilen dosya sistemini görüntüle...</translation>
+            <translation>Yerel olarak bağlanan dosya sistemine göz at…</translation>
         </message>
         <message>
             <source>Open in file manager</source>
@@ -4141,11 +4141,11 @@ sunucusu tarafından kullanılan etki alanı adlarına eklemelisiniz.
         </message>
         <message>
             <source>Browse locally mounted filesystem</source>
-            <translation>Yerel olarak monte edilen dosya sistemini görüntüle</translation>
+            <translation>Yerel olarak bağlanan dosya sistemine göz at</translation>
         </message>
         <message>
             <source>Browse remote filesystem</source>
-            <translation>uzaktan dosya sistemi</translation>
+            <translation>Uzak dosya sistemine göz at</translation>
         </message>
         <message>
             <source>No filesystem browser currently available</source>
@@ -4153,15 +4153,15 @@ sunucusu tarafından kullanılan etki alanı adlarına eklemelisiniz.
         </message>
         <message>
             <source>Cannot open directory</source>
-            <translation>Katalog açılamıyor</translation>
+            <translation>Dizin açılamıyor</translation>
         </message>
         <message>
             <source>The desktop could not open the mapped directory.</source>
-            <translation>Masaüstü, haritalan dizinleri açamazdı.</translation>
+            <translation>Eşlenen dizin bu bilgisayarda açılamadı.</translation>
         </message>
         <message>
             <source>Choose mapped local NAS directory</source>
-            <translation>Yerel NAS dizinlerini seçin</translation>
+            <translation>Eşlenen yerel NAS dizinini seç</translation>
         </message>
         <message>
             <source>Choose mapped local NAS file</source>
@@ -4169,7 +4169,7 @@ sunucusu tarafından kullanılan etki alanı adlarına eklemelisiniz.
         </message>
         <message>
             <source>Unmapped local directory</source>
-            <translation>Mükemmel bir yerel dizin</translation>
+            <translation>Eşlenmemiş yerel dizin</translation>
         </message>
         <message>
             <source>Unmapped local file</source>
@@ -4303,7 +4303,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Invalid server network binding</source>
-            <translation>Sürücüsüz server ağ bağlantısı</translation>
+            <translation>Geçersiz sunucu ağ bağlaması</translation>
         </message>
         <message>
             <source>Choose a verified server interface and address before applying.</source>
@@ -8140,7 +8140,7 @@ Sadece torrent metadata gönderilecektir. bu aynı veri olduğunu ve o sunucuya 
         </message>
         <message>
             <source>Choose mapped local NAS directory</source>
-            <translation>Yerel NAS dizinlerini seçin</translation>
+            <translation>Eşlenen yerel NAS dizinini seç</translation>
         </message>
         <message>
             <source>Unmapped directory</source>

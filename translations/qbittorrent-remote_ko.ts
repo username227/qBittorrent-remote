@@ -3349,7 +3349,7 @@ DNS 재결합 공격을 방어하기 위해
         </message>
         <message>
             <source>Local / Remote Directory Mapping</source>
-            <translation>지역 / 원격 디렉토리 지도</translation>
+            <translation>로컬 및 원격 디렉터리 매핑</translation>
         </message>
         <message>
             <source>Browse…</source>
@@ -3357,11 +3357,11 @@ DNS 재결합 공격을 방어하기 위해
         </message>
         <message>
             <source>Choose locally mounted NAS directory</source>
-            <translation>현지적으로 설치된 NAS 디렉토리를 선택합니다.</translation>
+            <translation>로컬에 마운트된 NAS 디렉터리 선택</translation>
         </message>
         <message>
             <source>Local directory:</source>
-            <translation>지역 디렉토리 :</translation>
+            <translation>로컬 디렉터리:</translation>
         </message>
         <message>
             <source>Browse the selected server's filesystem</source>
@@ -3373,7 +3373,7 @@ DNS 재결합 공격을 방어하기 위해
         </message>
         <message>
             <source>Server directory:</source>
-            <translation>서버 디렉토리 :</translation>
+            <translation>서버 디렉터리:</translation>
         </message>
         <message>
             <source>The local directory is a mount on THIS computer. The server directory must be an absolute path visible to qBittorrent on the selected server. Browse each filesystem independently or enter the paths manually.</source>
@@ -3381,7 +3381,7 @@ DNS 재결합 공격을 방어하기 위해
         </message>
         <message>
             <source>Invalid mapping</source>
-            <translation>장애가 있는 카드</translation>
+            <translation>잘못된 경로 매핑</translation>
         </message>
         <message>
             <source>Not implemented in qBittorrent Remote. Displayed defaults are not live values from the selected server.</source>
@@ -3493,15 +3493,15 @@ DNS 재결합 공격을 방어하기 위해
         </message>
         <message>
             <source>Select a saved server before editing mappings.</source>
-            <translation>지도를 편집하기 전에 저장된 서버를 선택합니다.</translation>
+            <translation>매핑을 편집하기 전에 저장된 서버를 선택하세요.</translation>
         </message>
         <message>
             <source>Could not save filesystem mappings.</source>
-            <translation>파일 시스템 지도를 저장할 수 없습니다.</translation>
+            <translation>경로 매핑을 저장할 수 없습니다.</translation>
         </message>
         <message>
             <source>Could not parse the selected .torrent metadata.</source>
-            <translation>선택한 .torrent 메타 데이터를 분해 할 수 없습니다.</translation>
+            <translation>선택한 .torrent 파일의 메타데이터를 분석할 수 없습니다.</translation>
         </message>
         <message>
             <source>Secure password storage is unavailable. Install QtKeychain and a supported system credential service.</source>
@@ -3568,15 +3568,15 @@ DNS 재결합 공격을 방어하기 위해
         </message>
         <message>
             <source>Server default download folder</source>
-            <translation>서버 기본 다운로드 파일</translation>
+            <translation>서버 기본 다운로드 폴더</translation>
         </message>
         <message>
             <source>Server default incomplete-download folder</source>
-            <translation>서버 기본 불완전 다운로드 폴더</translation>
+            <translation>서버 기본 미완료 다운로드 폴더</translation>
         </message>
         <message>
             <source>Comma-separated server tags (optional)</source>
-            <translation>Comma 분리 서버 태그 (선택)</translation>
+            <translation>쉼표로 구분된 서버 태그(선택 사항)</translation>
         </message>
         <message>
             <source>Not implemented in qBittorrent Remote.</source>
@@ -3648,7 +3648,7 @@ DNS 재결합 공격을 방어하기 위해
         </message>
         <message>
             <source>Retrieve supported torrent metadata first.</source>
-            <translation>먼저 지원되는 토렌트 메타 데이터를 복구합니다.</translation>
+            <translation>지원되는 토렌트의 메타데이터를 먼저 가져오세요.</translation>
         </message>
         <message>
             <source>Retrieve metadata without adding the torrent.</source>
@@ -3660,11 +3660,11 @@ DNS 재결합 공격을 방어하기 위해
         </message>
         <message>
             <source>Stop-condition support is not available from this server.</source>
-            <translation>Stop-condition 지원은 이 서버에서 사용할 수 없습니다.</translation>
+            <translation>이 서버는 중지 조건을 지원하지 않습니다.</translation>
         </message>
         <message>
             <source>Reading the selected server's torrent defaults…</source>
-            <translation>선택한 서버의 토렌트 결함을 읽으십시오 ...</translation>
+            <translation>선택한 서버의 토렌트 기본 설정을 읽는 중…</translation>
         </message>
         <message>
             <source>Torrent link(s)</source>
@@ -3688,7 +3688,7 @@ DNS 재결합 공격을 방어하기 위해
         </message>
         <message>
             <source>Magnet metadata is retrieved by the remote server after adding.</source>
-            <translation>마그네트 메타 데이터는 추가 후 원격 서버에 의해 복구됩니다.</translation>
+            <translation>마그넷 링크의 메타데이터는 추가 후 원격 서버에서 가져옵니다.</translation>
         </message>
         <message>
             <source>File selection is available after adding, in the Content tab.</source>
@@ -3712,7 +3712,7 @@ DNS 재결합 공격을 방어하기 위해
         </message>
         <message>
             <source>Save .torrent metadata</source>
-            <translation>.torrent 메타 데이터 저장</translation>
+            <translation>.torrent 메타데이터 저장</translation>
         </message>
         <message>
             <source>Torrent files (*.torrent);;All files (*)</source>
@@ -3724,27 +3724,27 @@ DNS 재결합 공격을 방어하기 위해
         </message>
         <message>
             <source>Could not write the .torrent metadata.</source>
-            <translation>.torrent 메타 데이터를 작성할 수 없습니다.</translation>
+            <translation>.torrent 메타데이터를 쓸 수 없습니다.</translation>
         </message>
         <message>
             <source>Metadata has not been retrieved.</source>
-            <translation>메타데이터는 수집되지 않았습니다.</translation>
+            <translation>아직 메타데이터를 가져오지 않았습니다.</translation>
         </message>
         <message>
             <source>Could not write the .torrent metadata locally.</source>
-            <translation>.torrent 메타 데이터를 현지적으로 작성할 수 없었습니다.</translation>
+            <translation>.torrent 메타데이터를 로컬에 쓸 수 없습니다.</translation>
         </message>
         <message>
             <source>Torrent metadata saved locally. No torrent was added.</source>
-            <translation>토렌트 메타 데이터는 현지적으로 저장되었습니다. 토렌트가 추가되지 않았습니다.</translation>
+            <translation>토렌트 메타데이터를 로컬에 저장했습니다. 토렌트는 추가되지 않았습니다.</translation>
         </message>
         <message>
             <source>Could not save torrent metadata: %1</source>
-            <translation>토렌트 메타 데이터를 저장할 수 없습니다 : %1</translation>
+            <translation>토렌트 메타데이터를 저장할 수 없습니다: %1</translation>
         </message>
         <message>
             <source>Saving metadata timed out. Try retrieving metadata again.</source>
-            <translation>메타데이터를 저장하십시오.메타데이터를 다시 얻으십시오.</translation>
+            <translation>메타데이터 저장 시간이 초과되었습니다. 메타데이터를 다시 가져오세요.</translation>
         </message>
         <message>
             <source>Server disconnected. Retrieve metadata again, or edit the link to continue without preview.</source>
@@ -3756,11 +3756,11 @@ DNS 재결합 공격을 방어하기 위해
         </message>
         <message>
             <source>Retrieving metadata on the selected server…</source>
-            <translation>선택한 서버에서 메타 데이터를 복구하는 ...</translation>
+            <translation>선택한 서버에서 메타데이터를 가져오는 중…</translation>
         </message>
         <message>
             <source>Metadata preview timed out. The server may continue retrieval.</source>
-            <translation>메타데이터 프리비전이 정기화되었습니다. 서버는 계속 복구 할 수 있습니다.</translation>
+            <translation>메타데이터 미리 보기 시간이 초과되었습니다. 서버에서 계속 가져올 수 있습니다.</translation>
         </message>
         <message>
             <source>The originating server is no longer connected.</source>
@@ -3788,7 +3788,7 @@ DNS 재결합 공격을 방어하기 위해
         </message>
         <message>
             <source>Could not preview metadata; the server will validate the file.</source>
-            <translation>메타 데이터를 미리 볼 수 없습니다; 서버는 파일을 인증합니다.</translation>
+            <translation>메타데이터를 미리 볼 수 없습니다. 서버에서 파일을 검증합니다.</translation>
         </message>
         <message>
             <source>Not applicable</source>
@@ -3800,19 +3800,19 @@ DNS 재결합 공격을 방어하기 위해
         </message>
         <message>
             <source>Cannot open directory</source>
-            <translation>디렉토리를 열 수 없습니다.</translation>
+            <translation>디렉터리를 열 수 없음</translation>
         </message>
         <message>
             <source>The desktop could not open the mapped directory.</source>
-            <translation>데스크톱은 지도된 디렉토리를 열 수 없었습니다.</translation>
+            <translation>이 컴퓨터에서 매핑된 디렉터리를 열 수 없습니다.</translation>
         </message>
         <message>
             <source>Choose mapped local NAS directory</source>
-            <translation>지도된 NAS 디렉토리를 선택합니다.</translation>
+            <translation>매핑된 로컬 NAS 디렉터리 선택</translation>
         </message>
         <message>
             <source>Unmapped local directory</source>
-            <translation>지정되지 않은 지역 디렉토리</translation>
+            <translation>매핑되지 않은 로컬 디렉터리</translation>
         </message>
         <message>
             <source>The chosen directory is not covered by a mapping for %1. No save path has been changed.</source>
@@ -3864,7 +3864,7 @@ DNS 재결합 공격을 방어하기 위해
         </message>
         <message>
             <source>Invalid remote incomplete path</source>
-            <translation>장애 원격 불완전한 경로</translation>
+            <translation>잘못된 원격 미완료 다운로드 경로</translation>
         </message>
         <message>
             <source>Unavailable</source>
@@ -4133,7 +4133,7 @@ DNS 재결합 공격을 방어하기 위해
         </message>
         <message>
             <source>Browse locally mounted filesystem…</source>
-            <translation>현지적으로 설치된 파일 시스템을 탐색하십시오.</translation>
+            <translation>로컬에 마운트된 파일 시스템 찾아보기…</translation>
         </message>
         <message>
             <source>Open in file manager</source>
@@ -4141,11 +4141,11 @@ DNS 재결합 공격을 방어하기 위해
         </message>
         <message>
             <source>Browse locally mounted filesystem</source>
-            <translation>현지적으로 설치된 파일 시스템</translation>
+            <translation>로컬에 마운트된 파일 시스템 찾아보기</translation>
         </message>
         <message>
             <source>Browse remote filesystem</source>
-            <translation>원격 파일 시스템 탐색</translation>
+            <translation>원격 파일 시스템 찾아보기</translation>
         </message>
         <message>
             <source>No filesystem browser currently available</source>
@@ -4153,15 +4153,15 @@ DNS 재결합 공격을 방어하기 위해
         </message>
         <message>
             <source>Cannot open directory</source>
-            <translation>디렉토리를 열 수 없습니다.</translation>
+            <translation>디렉터리를 열 수 없음</translation>
         </message>
         <message>
             <source>The desktop could not open the mapped directory.</source>
-            <translation>데스크톱은 지도된 디렉토리를 열 수 없었습니다.</translation>
+            <translation>이 컴퓨터에서 매핑된 디렉터리를 열 수 없습니다.</translation>
         </message>
         <message>
             <source>Choose mapped local NAS directory</source>
-            <translation>지도된 NAS 디렉토리를 선택합니다.</translation>
+            <translation>매핑된 로컬 NAS 디렉터리 선택</translation>
         </message>
         <message>
             <source>Choose mapped local NAS file</source>
@@ -4169,7 +4169,7 @@ DNS 재결합 공격을 방어하기 위해
         </message>
         <message>
             <source>Unmapped local directory</source>
-            <translation>지정되지 않은 지역 디렉토리</translation>
+            <translation>매핑되지 않은 로컬 디렉터리</translation>
         </message>
         <message>
             <source>Unmapped local file</source>
@@ -4303,7 +4303,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Invalid server network binding</source>
-            <translation>무효 서버 네트워크 연결</translation>
+            <translation>잘못된 서버 네트워크 바인딩</translation>
         </message>
         <message>
             <source>Choose a verified server interface and address before applying.</source>
@@ -7400,7 +7400,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Change tracker tiers</source>
-            <translation>트레이커 트레이커 트레이커 트레이커 트레이커 트레이커</translation>
+            <translation>트래커 티어 변경</translation>
         </message>
         <message>
             <source>Tracker tier editing is unavailable or the selection is invalid.</source>
@@ -8140,7 +8140,7 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>Choose mapped local NAS directory</source>
-            <translation>지도된 NAS 디렉토리를 선택합니다.</translation>
+            <translation>매핑된 로컬 NAS 디렉터리 선택</translation>
         </message>
         <message>
             <source>Unmapped directory</source>

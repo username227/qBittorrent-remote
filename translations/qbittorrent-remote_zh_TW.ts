@@ -34,7 +34,7 @@
         </message>
         <message>
             <source>&lt;p&gt;If set, qBittorrent will assume that all files are present for this torrent and that they all match the hashes in the torrent file. The use case for this mode is if a torrent is created and seeded, or if the user already knows that all the files are complete, this is a way to perform only basic file checks and skip initial hash checks.&lt;/p&gt;&lt;p&gt;The piece hash will be checked when it is requested for the first time by a peer. If a hash check fails, all files in this torrent will be rechecked.&lt;/p&gt;</source>
-            <translation>&lt;p&gt;如果設定, qBittorrent 將假設所有檔案都存在於這個 torrent 並且它們都符合 torrent 檔案中的 hashes. 該模式的使用案例是,如果一個 torrent 建立和種植,或者如果使用者已經知道所有檔案是完整的,這是一個方法,只進行基本的檔案檢查,並錯過初始的 hash 檢查。&lt;/p&gt;&lt;p&gt;物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件物件&lt;/p&gt;</translation>
+            <translation>&lt;p&gt;啟用此設定後，qBittorrent 會假定此種子的所有檔案均已存在，且符合種子檔案中的雜湊值。此模式適用於已建立且準備做種的種子，或使用者已確認所有檔案完整的情況。此模式只執行基本檔案檢查，並略過初始雜湊檢查。&lt;/p&gt;&lt;p&gt;當對等節點首次要求某個分片時，系統會檢查該分片的雜湊值。若雜湊檢查失敗，將重新檢查此種子的所有檔案。&lt;/p&gt;</translation>
         </message>
         <message>
             <source>Comment:</source>
@@ -3349,7 +3349,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Local / Remote Directory Mapping</source>
-            <translation>地點 / 遠端地圖</translation>
+            <translation>本機與遠端目錄對應</translation>
         </message>
         <message>
             <source>Browse…</source>
@@ -3357,11 +3357,11 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Choose locally mounted NAS directory</source>
-            <translation>選擇本地安裝的 NAS 目錄</translation>
+            <translation>選擇本機掛載的 NAS 目錄</translation>
         </message>
         <message>
             <source>Local directory:</source>
-            <translation>地點目錄:</translation>
+            <translation>本機目錄：</translation>
         </message>
         <message>
             <source>Browse the selected server's filesystem</source>
@@ -3373,7 +3373,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Server directory:</source>
-            <translation>伺服器目錄:</translation>
+            <translation>伺服器目錄：</translation>
         </message>
         <message>
             <source>The local directory is a mount on THIS computer. The server directory must be an absolute path visible to qBittorrent on the selected server. Browse each filesystem independently or enter the paths manually.</source>
@@ -3381,7 +3381,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Invalid mapping</source>
-            <translation>殘疾地圖</translation>
+            <translation>路徑對應無效</translation>
         </message>
         <message>
             <source>Not implemented in qBittorrent Remote. Displayed defaults are not live values from the selected server.</source>
@@ -3493,15 +3493,15 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Select a saved server before editing mappings.</source>
-            <translation>在編輯地圖之前選擇儲存的伺服器。</translation>
+            <translation>編輯對應前，請選擇已儲存的伺服器。</translation>
         </message>
         <message>
             <source>Could not save filesystem mappings.</source>
-            <translation>無法儲存檔案系統地圖。</translation>
+            <translation>無法儲存路徑對應。</translation>
         </message>
         <message>
             <source>Could not parse the selected .torrent metadata.</source>
-            <translation>不能破壞所選擇的 .torrent 資料。</translation>
+            <translation>無法解析所選 .torrent 檔案的中繼資料。</translation>
         </message>
         <message>
             <source>Secure password storage is unavailable. Install QtKeychain and a supported system credential service.</source>
@@ -3568,15 +3568,15 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Server default download folder</source>
-            <translation>Server 預設下載資料夾</translation>
+            <translation>伺服器預設下載資料夾</translation>
         </message>
         <message>
             <source>Server default incomplete-download folder</source>
-            <translation>伺服器預設不完整下載資料夾</translation>
+            <translation>伺服器預設未完成下載資料夾</translation>
         </message>
         <message>
             <source>Comma-separated server tags (optional)</source>
-            <translation>Comma 分離伺服器標籤(可選)</translation>
+            <translation>以逗號分隔的伺服器標籤（選填）</translation>
         </message>
         <message>
             <source>Not implemented in qBittorrent Remote.</source>
@@ -3648,7 +3648,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Retrieve supported torrent metadata first.</source>
-            <translation>首先獲取支援的託倫特程式碼。</translation>
+            <translation>請先取得支援種子的中繼資料。</translation>
         </message>
         <message>
             <source>Retrieve metadata without adding the torrent.</source>
@@ -3660,11 +3660,11 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Stop-condition support is not available from this server.</source>
-            <translation>停止條件支援從此伺服器無法提供。</translation>
+            <translation>此伺服器不支援停止條件。</translation>
         </message>
         <message>
             <source>Reading the selected server's torrent defaults…</source>
-            <translation>閱讀所選擇的伺服器的 torrent 故障...</translation>
+            <translation>正在讀取所選伺服器的種子預設設定…</translation>
         </message>
         <message>
             <source>Torrent link(s)</source>
@@ -3688,7 +3688,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Magnet metadata is retrieved by the remote server after adding.</source>
-            <translation>磁鐵資料在新增後由遠端伺服器獲取。</translation>
+            <translation>新增磁力連結後，遠端伺服器將取得其中繼資料。</translation>
         </message>
         <message>
             <source>File selection is available after adding, in the Content tab.</source>
@@ -3712,7 +3712,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Save .torrent metadata</source>
-            <translation>儲存 .torrent 資料</translation>
+            <translation>儲存 .torrent 中繼資料</translation>
         </message>
         <message>
             <source>Torrent files (*.torrent);;All files (*)</source>
@@ -3724,27 +3724,27 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Could not write the .torrent metadata.</source>
-            <translation>不能寫 .torrent 資料。</translation>
+            <translation>無法寫入 .torrent 中繼資料。</translation>
         </message>
         <message>
             <source>Metadata has not been retrieved.</source>
-            <translation>甲狀腺資料未獲取。</translation>
+            <translation>尚未取得中繼資料。</translation>
         </message>
         <message>
             <source>Could not write the .torrent metadata locally.</source>
-            <translation>無法本地編寫 .torrent 資料。</translation>
+            <translation>無法在本機寫入 .torrent 中繼資料。</translation>
         </message>
         <message>
             <source>Torrent metadata saved locally. No torrent was added.</source>
-            <translation>託倫特程式碼儲存在本地,沒有託倫特新增。</translation>
+            <translation>種子中繼資料已儲存至本機。未新增任何種子。</translation>
         </message>
         <message>
             <source>Could not save torrent metadata: %1</source>
-            <translation>無法儲存 torrent 資料: %1</translation>
+            <translation>無法儲存種子中繼資料：%1</translation>
         </message>
         <message>
             <source>Saving metadata timed out. Try retrieving metadata again.</source>
-            <translation>儲存截止時間的程式碼 試試重新獲取程式碼</translation>
+            <translation>儲存中繼資料逾時。請嘗試重新取得中繼資料。</translation>
         </message>
         <message>
             <source>Server disconnected. Retrieve metadata again, or edit the link to continue without preview.</source>
@@ -3756,11 +3756,11 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Retrieving metadata on the selected server…</source>
-            <translation>在所選擇的伺服器上恢復資料...</translation>
+            <translation>正在所選伺服器上取得中繼資料…</translation>
         </message>
         <message>
             <source>Metadata preview timed out. The server may continue retrieval.</source>
-            <translation>Metadata preview 已截止,伺服器可能會繼續接收。</translation>
+            <translation>中繼資料預覽逾時。伺服器可能仍在取得中繼資料。</translation>
         </message>
         <message>
             <source>The originating server is no longer connected.</source>
@@ -3788,7 +3788,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Could not preview metadata; the server will validate the file.</source>
-            <translation>無法預覽甲資料;伺服器將驗證檔案。</translation>
+            <translation>無法預覽中繼資料；伺服器將驗證檔案。</translation>
         </message>
         <message>
             <source>Not applicable</source>
@@ -3804,15 +3804,15 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>The desktop could not open the mapped directory.</source>
-            <translation>桌面無法開啟地圖的目錄。</translation>
+            <translation>此電腦無法開啟對應的目錄。</translation>
         </message>
         <message>
             <source>Choose mapped local NAS directory</source>
-            <translation>選擇地圖的NAS目錄</translation>
+            <translation>選擇已對應的本機 NAS 目錄</translation>
         </message>
         <message>
             <source>Unmapped local directory</source>
-            <translation>無地圖的地點目錄</translation>
+            <translation>未對應的本機目錄</translation>
         </message>
         <message>
             <source>The chosen directory is not covered by a mapping for %1. No save path has been changed.</source>
@@ -3864,7 +3864,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Invalid remote incomplete path</source>
-            <translation>不合格的遙遠不完整的路徑</translation>
+            <translation>遠端未完成下載路徑無效</translation>
         </message>
         <message>
             <source>Unavailable</source>
@@ -4133,7 +4133,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Browse locally mounted filesystem…</source>
-            <translation>瀏覽本地安裝的檔案系統...</translation>
+            <translation>瀏覽本機掛載的檔案系統…</translation>
         </message>
         <message>
             <source>Open in file manager</source>
@@ -4141,7 +4141,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Browse locally mounted filesystem</source>
-            <translation>瀏覽本地安裝的檔案系統</translation>
+            <translation>瀏覽本機掛載的檔案系統</translation>
         </message>
         <message>
             <source>Browse remote filesystem</source>
@@ -4157,11 +4157,11 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>The desktop could not open the mapped directory.</source>
-            <translation>桌面無法開啟地圖的目錄。</translation>
+            <translation>此電腦無法開啟對應的目錄。</translation>
         </message>
         <message>
             <source>Choose mapped local NAS directory</source>
-            <translation>選擇地圖的NAS目錄</translation>
+            <translation>選擇已對應的本機 NAS 目錄</translation>
         </message>
         <message>
             <source>Choose mapped local NAS file</source>
@@ -4169,7 +4169,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Unmapped local directory</source>
-            <translation>無地圖的地點目錄</translation>
+            <translation>未對應的本機目錄</translation>
         </message>
         <message>
             <source>Unmapped local file</source>
@@ -4303,7 +4303,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Invalid server network binding</source>
-            <translation>無效伺服器網路連線</translation>
+            <translation>伺服器網路繫結無效</translation>
         </message>
         <message>
             <source>Choose a verified server interface and address before applying.</source>
@@ -8140,7 +8140,7 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>Choose mapped local NAS directory</source>
-            <translation>選擇地圖的NAS目錄</translation>
+            <translation>選擇已對應的本機 NAS 目錄</translation>
         </message>
         <message>
             <source>Unmapped directory</source>

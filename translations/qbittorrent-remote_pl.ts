@@ -3357,7 +3357,7 @@ Użyj ';' do rozdzielania wielu wpisów. Można użyć wieloznacznika '*'.</tran
         </message>
         <message>
             <source>Local / Remote Directory Mapping</source>
-            <translation>Lokalne / Remote Directory Maping</translation>
+            <translation>Mapowanie katalogów lokalnych i zdalnych</translation>
         </message>
         <message>
             <source>Browse…</source>
@@ -3365,11 +3365,11 @@ Użyj ';' do rozdzielania wielu wpisów. Można użyć wieloznacznika '*'.</tran
         </message>
         <message>
             <source>Choose locally mounted NAS directory</source>
-            <translation>Wybierz lokalizowany katalog NAS</translation>
+            <translation>Wybierz lokalnie zamontowany katalog NAS</translation>
         </message>
         <message>
             <source>Local directory:</source>
-            <translation>Lokalne dyrektywy :</translation>
+            <translation>Katalog lokalny:</translation>
         </message>
         <message>
             <source>Browse the selected server's filesystem</source>
@@ -3381,7 +3381,7 @@ Użyj ';' do rozdzielania wielu wpisów. Można użyć wieloznacznika '*'.</tran
         </message>
         <message>
             <source>Server directory:</source>
-            <translation>Dyrekcja serwera:</translation>
+            <translation>Katalog serwera:</translation>
         </message>
         <message>
             <source>The local directory is a mount on THIS computer. The server directory must be an absolute path visible to qBittorrent on the selected server. Browse each filesystem independently or enter the paths manually.</source>
@@ -3389,7 +3389,7 @@ Użyj ';' do rozdzielania wielu wpisów. Można użyć wieloznacznika '*'.</tran
         </message>
         <message>
             <source>Invalid mapping</source>
-            <translation>Niepełnosprawne mapowanie</translation>
+            <translation>Nieprawidłowe mapowanie ścieżek</translation>
         </message>
         <message>
             <source>Not implemented in qBittorrent Remote. Displayed defaults are not live values from the selected server.</source>
@@ -3501,15 +3501,15 @@ Użyj ';' do rozdzielania wielu wpisów. Można użyć wieloznacznika '*'.</tran
         </message>
         <message>
             <source>Select a saved server before editing mappings.</source>
-            <translation>Wybierz zapisany serwer przed edycją mapowania.</translation>
+            <translation>Wybierz zapisany serwer przed edycją mapowań.</translation>
         </message>
         <message>
             <source>Could not save filesystem mappings.</source>
-            <translation>Nie można przechowywać mapowania systemu plików.</translation>
+            <translation>Nie udało się zapisać mapowań ścieżek.</translation>
         </message>
         <message>
             <source>Could not parse the selected .torrent metadata.</source>
-            <translation>Nie mogłoby się zgłosić wybranych metadanych .torrent.</translation>
+            <translation>Nie udało się odczytać metadanych wybranego pliku .torrent.</translation>
         </message>
         <message>
             <source>Secure password storage is unavailable. Install QtKeychain and a supported system credential service.</source>
@@ -3576,15 +3576,15 @@ Użyj ';' do rozdzielania wielu wpisów. Można użyć wieloznacznika '*'.</tran
         </message>
         <message>
             <source>Server default download folder</source>
-            <translation>Podstawowe foldery do pobrania</translation>
+            <translation>Domyślny folder pobierania serwera</translation>
         </message>
         <message>
             <source>Server default incomplete-download folder</source>
-            <translation>Domyślny folder niekompletnego pobierania</translation>
+            <translation>Domyślny folder nieukończonych pobrań serwera</translation>
         </message>
         <message>
             <source>Comma-separated server tags (optional)</source>
-            <translation>Tagi serwerowe oddzielone od Comma (opcjonalne)</translation>
+            <translation>Etykiety serwera oddzielone przecinkami (opcjonalnie)</translation>
         </message>
         <message>
             <source>Not implemented in qBittorrent Remote.</source>
@@ -3656,7 +3656,7 @@ Użyj ';' do rozdzielania wielu wpisów. Można użyć wieloznacznika '*'.</tran
         </message>
         <message>
             <source>Retrieve supported torrent metadata first.</source>
-            <translation>Najpierw odzyskać wspierane metadane torrentowe.</translation>
+            <translation>Najpierw pobierz obsługiwane metadane torrenta.</translation>
         </message>
         <message>
             <source>Retrieve metadata without adding the torrent.</source>
@@ -3668,11 +3668,11 @@ Użyj ';' do rozdzielania wielu wpisów. Można użyć wieloznacznika '*'.</tran
         </message>
         <message>
             <source>Stop-condition support is not available from this server.</source>
-            <translation>Obsługa stop-condition nie jest dostępna z tego serwera.</translation>
+            <translation>Ten serwer nie obsługuje warunków zatrzymania.</translation>
         </message>
         <message>
             <source>Reading the selected server's torrent defaults…</source>
-            <translation>Przeczytanie wybranego serwera torrent defaults ...</translation>
+            <translation>Odczytywanie domyślnych ustawień torrentów wybranego serwera…</translation>
         </message>
         <message>
             <source>Torrent link(s)</source>
@@ -3696,7 +3696,7 @@ Użyj ';' do rozdzielania wielu wpisów. Można użyć wieloznacznika '*'.</tran
         </message>
         <message>
             <source>Magnet metadata is retrieved by the remote server after adding.</source>
-            <translation>Metadane magnetyczne są pobierane przez serwer zdalny po dodaniu.</translation>
+            <translation>Metadane łącza magnet są pobierane przez serwer zdalny po dodaniu.</translation>
         </message>
         <message>
             <source>File selection is available after adding, in the Content tab.</source>
@@ -3720,7 +3720,7 @@ Użyj ';' do rozdzielania wielu wpisów. Można użyć wieloznacznika '*'.</tran
         </message>
         <message>
             <source>Save .torrent metadata</source>
-            <translation>Zapisywanie metadatu .torrent</translation>
+            <translation>Zapisz metadane .torrent</translation>
         </message>
         <message>
             <source>Torrent files (*.torrent);;All files (*)</source>
@@ -3732,27 +3732,27 @@ Użyj ';' do rozdzielania wielu wpisów. Można użyć wieloznacznika '*'.</tran
         </message>
         <message>
             <source>Could not write the .torrent metadata.</source>
-            <translation>Nie mogę napisać metadatu .torrent.</translation>
+            <translation>Nie udało się zapisać metadanych .torrent.</translation>
         </message>
         <message>
             <source>Metadata has not been retrieved.</source>
-            <translation>Metadata nie zostały odzyskane.</translation>
+            <translation>Nie pobrano jeszcze metadanych.</translation>
         </message>
         <message>
             <source>Could not write the .torrent metadata locally.</source>
-            <translation>Nie mogłem napisać metadanych .torrent lokalnie.</translation>
+            <translation>Nie udało się zapisać lokalnie metadanych .torrent.</translation>
         </message>
         <message>
             <source>Torrent metadata saved locally. No torrent was added.</source>
-            <translation>Metadane torrentów zostały uruchomione lokalnie. nie dodano torrentów.</translation>
+            <translation>Metadane torrenta zapisano lokalnie. Nie dodano żadnego torrenta.</translation>
         </message>
         <message>
             <source>Could not save torrent metadata: %1</source>
-            <translation>Nie można przechowywać metadanych torrent: %1</translation>
+            <translation>Nie udało się zapisać metadanych torrenta: %1</translation>
         </message>
         <message>
             <source>Saving metadata timed out. Try retrieving metadata again.</source>
-            <translation>Zapisywanie metadanych w terminie. spróbuj odzyskać metadane ponownie.</translation>
+            <translation>Przekroczono limit czasu zapisywania metadanych. Spróbuj pobrać je ponownie.</translation>
         </message>
         <message>
             <source>Server disconnected. Retrieve metadata again, or edit the link to continue without preview.</source>
@@ -3764,11 +3764,11 @@ Użyj ';' do rozdzielania wielu wpisów. Można użyć wieloznacznika '*'.</tran
         </message>
         <message>
             <source>Retrieving metadata on the selected server…</source>
-            <translation>Odzyskiwanie metadanych na wybranym serwerze...</translation>
+            <translation>Pobieranie metadanych na wybranym serwerze…</translation>
         </message>
         <message>
             <source>Metadata preview timed out. The server may continue retrieval.</source>
-            <translation>Przegląd metadatu jest terminowany. serwer może kontynuować odzyskiwanie.</translation>
+            <translation>Przekroczono limit czasu podglądu metadanych. Serwer może nadal je pobierać.</translation>
         </message>
         <message>
             <source>The originating server is no longer connected.</source>
@@ -3796,7 +3796,7 @@ Użyj ';' do rozdzielania wielu wpisów. Można użyć wieloznacznika '*'.</tran
         </message>
         <message>
             <source>Could not preview metadata; the server will validate the file.</source>
-            <translation>Nie można przewidzieć metadanych; serwer weryfikuje plik.</translation>
+            <translation>Nie udało się wyświetlić podglądu metadanych; serwer zweryfikuje plik.</translation>
         </message>
         <message>
             <source>Not applicable</source>
@@ -3808,19 +3808,19 @@ Użyj ';' do rozdzielania wielu wpisów. Można użyć wieloznacznika '*'.</tran
         </message>
         <message>
             <source>Cannot open directory</source>
-            <translation>Nie można otworzyć dyrektora</translation>
+            <translation>Nie można otworzyć katalogu</translation>
         </message>
         <message>
             <source>The desktop could not open the mapped directory.</source>
-            <translation>Dyskusja nie mogła otwierać mapowanego katalogu.</translation>
+            <translation>Nie udało się otworzyć zmapowanego katalogu na tym komputerze.</translation>
         </message>
         <message>
             <source>Choose mapped local NAS directory</source>
-            <translation>Wybierz mapowany lokalny adres NAS</translation>
+            <translation>Wybierz zmapowany lokalny katalog NAS</translation>
         </message>
         <message>
             <source>Unmapped local directory</source>
-            <translation>Nieznane lokalne adresy</translation>
+            <translation>Lokalny katalog bez mapowania</translation>
         </message>
         <message>
             <source>The chosen directory is not covered by a mapping for %1. No save path has been changed.</source>
@@ -3872,7 +3872,7 @@ Użyj ';' do rozdzielania wielu wpisów. Można użyć wieloznacznika '*'.</tran
         </message>
         <message>
             <source>Invalid remote incomplete path</source>
-            <translation>Niepełnosprawna droga zdalna niekompletna</translation>
+            <translation>Nieprawidłowa zdalna ścieżka nieukończonych pobrań</translation>
         </message>
         <message>
             <source>Unavailable</source>
@@ -4141,7 +4141,7 @@ Użyj ';' do rozdzielania wielu wpisów. Można użyć wieloznacznika '*'.</tran
         </message>
         <message>
             <source>Browse locally mounted filesystem…</source>
-            <translation>Przeglądaj lokalnie montażowy system plików...</translation>
+            <translation>Przeglądaj lokalnie zamontowany system plików…</translation>
         </message>
         <message>
             <source>Open in file manager</source>
@@ -4149,11 +4149,11 @@ Użyj ';' do rozdzielania wielu wpisów. Można użyć wieloznacznika '*'.</tran
         </message>
         <message>
             <source>Browse locally mounted filesystem</source>
-            <translation>Przeglądanie lokalnie montażowego systemu plików</translation>
+            <translation>Przeglądaj lokalnie zamontowany system plików</translation>
         </message>
         <message>
             <source>Browse remote filesystem</source>
-            <translation>Przeglądanie zdalnego systemu plików</translation>
+            <translation>Przeglądaj zdalny system plików</translation>
         </message>
         <message>
             <source>No filesystem browser currently available</source>
@@ -4161,15 +4161,15 @@ Użyj ';' do rozdzielania wielu wpisów. Można użyć wieloznacznika '*'.</tran
         </message>
         <message>
             <source>Cannot open directory</source>
-            <translation>Nie można otworzyć dyrektora</translation>
+            <translation>Nie można otworzyć katalogu</translation>
         </message>
         <message>
             <source>The desktop could not open the mapped directory.</source>
-            <translation>Dyskusja nie mogła otwierać mapowanego katalogu.</translation>
+            <translation>Nie udało się otworzyć zmapowanego katalogu na tym komputerze.</translation>
         </message>
         <message>
             <source>Choose mapped local NAS directory</source>
-            <translation>Wybierz mapowany lokalny adres NAS</translation>
+            <translation>Wybierz zmapowany lokalny katalog NAS</translation>
         </message>
         <message>
             <source>Choose mapped local NAS file</source>
@@ -4177,7 +4177,7 @@ Użyj ';' do rozdzielania wielu wpisów. Można użyć wieloznacznika '*'.</tran
         </message>
         <message>
             <source>Unmapped local directory</source>
-            <translation>Nieznane lokalne adresy</translation>
+            <translation>Lokalny katalog bez mapowania</translation>
         </message>
         <message>
             <source>Unmapped local file</source>
@@ -4311,7 +4311,7 @@ Wyłącz szyfrowanie: łącz się tylko z partnerami bez szyfrowania protokołu<
         </message>
         <message>
             <source>Invalid server network binding</source>
-            <translation>Nieprawidłowe powiązanie sieci serwera</translation>
+            <translation>Nieprawidłowe powiązanie sieciowe serwera</translation>
         </message>
         <message>
             <source>Choose a verified server interface and address before applying.</source>
@@ -8148,7 +8148,7 @@ Potwierdź, że są to te same dane i są dostępne do tego serwera.</translatio
         </message>
         <message>
             <source>Choose mapped local NAS directory</source>
-            <translation>Wybierz mapowany lokalny adres NAS</translation>
+            <translation>Wybierz zmapowany lokalny katalog NAS</translation>
         </message>
         <message>
             <source>Unmapped directory</source>
