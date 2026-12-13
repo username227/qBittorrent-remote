@@ -3146,11 +3146,11 @@ In order to defend against DNS rebinding attack,
 you should put in domain names used by WebUI server.
 
 Use ';' to split multiple entries. Can use wildcard '*'.</source>
-            <translation>Whitelist für die Filterung der HTTP Host Header Werte.
-Um gegen die DNS-Refindung angreifen zu können,
-Sie sollten Domainnamen, die von WebUI Server verwendet werden, einfügen.
+            <translation>Zulassungsliste zur Filterung der Werte des HTTP-Host-Headers.
+Zum Schutz vor DNS-Rebinding-Angriffen
+tragen Sie die vom WebUI-Server verwendeten Domainnamen ein.
 
-Verwenden Sie ';' um mehrere Einträge zu teilen. Kann Wildcard '*' verwenden.</translation>
+Trennen Sie mehrere Einträge mit ';'. Der Platzhalter '*' ist zulässig.</translation>
         </message>
         <message>
             <source>Window state on start up:</source>
@@ -3377,7 +3377,7 @@ Verwenden Sie ';' um mehrere Einträge zu teilen. Kann Wildcard '*' verwenden.</
         </message>
         <message>
             <source>Server directory:</source>
-            <translation>Der Server-Direktor:</translation>
+            <translation>Serververzeichnis:</translation>
         </message>
         <message>
             <source>The local directory is a mount on THIS computer. The server directory must be an absolute path visible to qBittorrent on the selected server. Browse each filesystem independently or enter the paths manually.</source>
@@ -3385,7 +3385,7 @@ Verwenden Sie ';' um mehrere Einträge zu teilen. Kann Wildcard '*' verwenden.</
         </message>
         <message>
             <source>Invalid mapping</source>
-            <translation>Ungültige Zuordnung</translation>
+            <translation>Ungültige Pfadzuordnung</translation>
         </message>
         <message>
             <source>Not implemented in qBittorrent Remote. Displayed defaults are not live values from the selected server.</source>
@@ -3505,7 +3505,7 @@ Verwenden Sie ';' um mehrere Einträge zu teilen. Kann Wildcard '*' verwenden.</
         </message>
         <message>
             <source>Could not parse the selected .torrent metadata.</source>
-            <translation>Sie könnten die ausgewählten .torrent Metadaten nicht verpassen.</translation>
+            <translation>Die Metadaten der ausgewählten .torrent-Datei konnten nicht gelesen werden.</translation>
         </message>
         <message>
             <source>Secure password storage is unavailable. Install QtKeychain and a supported system credential service.</source>
@@ -3572,7 +3572,7 @@ Verwenden Sie ';' um mehrere Einträge zu teilen. Kann Wildcard '*' verwenden.</
         </message>
         <message>
             <source>Server default incomplete-download folder</source>
-            <translation>Server default unvollständige Download-Folder</translation>
+            <translation>Standardordner des Servers für unvollständige Downloads</translation>
         </message>
         <message>
             <source>Comma-separated server tags (optional)</source>
@@ -3664,11 +3664,11 @@ Verwenden Sie ';' um mehrere Einträge zu teilen. Kann Wildcard '*' verwenden.</
         </message>
         <message>
             <source>Stop-condition support is not available from this server.</source>
-            <translation>Stop-condition-Support ist nicht von diesem Server verfügbar.</translation>
+            <translation>Dieser Server unterstützt keine Stoppbedingungen.</translation>
         </message>
         <message>
             <source>Reading the selected server's torrent defaults…</source>
-            <translation>Lesen Sie die Torrent-Default der ausgewählten Server ...</translation>
+            <translation>Torrent-Standardeinstellungen des ausgewählten Servers werden gelesen…</translation>
         </message>
         <message>
             <source>Torrent link(s)</source>
@@ -3716,7 +3716,7 @@ Verwenden Sie ';' um mehrere Einträge zu teilen. Kann Wildcard '*' verwenden.</
         </message>
         <message>
             <source>Save .torrent metadata</source>
-            <translation>.torrent Metadaten speichern</translation>
+            <translation>.torrent-Metadaten speichern</translation>
         </message>
         <message>
             <source>Torrent files (*.torrent);;All files (*)</source>
@@ -3728,7 +3728,7 @@ Verwenden Sie ';' um mehrere Einträge zu teilen. Kann Wildcard '*' verwenden.</
         </message>
         <message>
             <source>Could not write the .torrent metadata.</source>
-            <translation>Ich konnte die .torrent Metadaten nicht schreiben.</translation>
+            <translation>Die .torrent-Metadaten konnten nicht geschrieben werden.</translation>
         </message>
         <message>
             <source>Metadata has not been retrieved.</source>
@@ -3736,19 +3736,19 @@ Verwenden Sie ';' um mehrere Einträge zu teilen. Kann Wildcard '*' verwenden.</
         </message>
         <message>
             <source>Could not write the .torrent metadata locally.</source>
-            <translation>Ich konnte die .torrent Metadaten nicht lokal schreiben.</translation>
+            <translation>Die .torrent-Metadaten konnten nicht lokal geschrieben werden.</translation>
         </message>
         <message>
             <source>Torrent metadata saved locally. No torrent was added.</source>
-            <translation>Torrent-Metadaten wurden lokal gespeichert. kein Torrent wurde hinzugefügt.</translation>
+            <translation>Torrent-Metadaten wurden lokal gespeichert. Es wurde kein Torrent hinzugefügt.</translation>
         </message>
         <message>
             <source>Could not save torrent metadata: %1</source>
-            <translation>Torrent-Metadaten können nicht gespeichert werden: %1</translation>
+            <translation>Torrent-Metadaten konnten nicht gespeichert werden: %1</translation>
         </message>
         <message>
             <source>Saving metadata timed out. Try retrieving metadata again.</source>
-            <translation>Speichern Sie die Metadaten ausgeschlossen. versuchen Sie, die Metadaten wieder zu erhalten.</translation>
+            <translation>Zeitüberschreitung beim Speichern der Metadaten. Versuchen Sie, die Metadaten erneut abzurufen.</translation>
         </message>
         <message>
             <source>Server disconnected. Retrieve metadata again, or edit the link to continue without preview.</source>
@@ -3760,11 +3760,11 @@ Verwenden Sie ';' um mehrere Einträge zu teilen. Kann Wildcard '*' verwenden.</
         </message>
         <message>
             <source>Retrieving metadata on the selected server…</source>
-            <translation>Wiederherstellung von Metadaten auf dem ausgewählten Server ...</translation>
+            <translation>Metadaten werden auf dem ausgewählten Server abgerufen…</translation>
         </message>
         <message>
             <source>Metadata preview timed out. The server may continue retrieval.</source>
-            <translation>Metadata preview ausgeschlossen. Der Server kann weiterhin zurückgegeben werden.</translation>
+            <translation>Zeitüberschreitung bei der Metadatenvorschau. Der Server kann den Abruf fortsetzen.</translation>
         </message>
         <message>
             <source>The originating server is no longer connected.</source>
@@ -3792,7 +3792,7 @@ Verwenden Sie ';' um mehrere Einträge zu teilen. Kann Wildcard '*' verwenden.</
         </message>
         <message>
             <source>Could not preview metadata; the server will validate the file.</source>
-            <translation>Metadaten können nicht vorausgesehen werden; der Server wird die Datei validieren.</translation>
+            <translation>Metadatenvorschau nicht möglich; der Server wird die Datei überprüfen.</translation>
         </message>
         <message>
             <source>Not applicable</source>
@@ -3804,19 +3804,19 @@ Verwenden Sie ';' um mehrere Einträge zu teilen. Kann Wildcard '*' verwenden.</
         </message>
         <message>
             <source>Cannot open directory</source>
-            <translation>nicht öffnen Sie das Direktorat</translation>
+            <translation>Verzeichnis kann nicht geöffnet werden</translation>
         </message>
         <message>
             <source>The desktop could not open the mapped directory.</source>
-            <translation>Das Desktop konnte das mapped-Doktor nicht öffnen.</translation>
+            <translation>Das zugeordnete Verzeichnis konnte auf diesem Computer nicht geöffnet werden.</translation>
         </message>
         <message>
             <source>Choose mapped local NAS directory</source>
-            <translation>Wählen Sie mappende lokale NAS-Doktorien</translation>
+            <translation>Zugeordnetes lokales NAS-Verzeichnis auswählen</translation>
         </message>
         <message>
             <source>Unmapped local directory</source>
-            <translation>Unmapped lokaler Direktorat</translation>
+            <translation>Lokales Verzeichnis ohne Zuordnung</translation>
         </message>
         <message>
             <source>The chosen directory is not covered by a mapping for %1. No save path has been changed.</source>
@@ -3868,7 +3868,7 @@ Verwenden Sie ';' um mehrere Einträge zu teilen. Kann Wildcard '*' verwenden.</
         </message>
         <message>
             <source>Invalid remote incomplete path</source>
-            <translation>Unvollständige Remote Invalid Route</translation>
+            <translation>Ungültiger Serverpfad für unvollständige Downloads</translation>
         </message>
         <message>
             <source>Unavailable</source>
@@ -4137,7 +4137,7 @@ Verwenden Sie ';' um mehrere Einträge zu teilen. Kann Wildcard '*' verwenden.</
         </message>
         <message>
             <source>Browse locally mounted filesystem…</source>
-            <translation>Browse lokalerweise montierter Dateisystem...</translation>
+            <translation>Lokal eingehängtes Dateisystem durchsuchen…</translation>
         </message>
         <message>
             <source>Open in file manager</source>
@@ -4145,11 +4145,11 @@ Verwenden Sie ';' um mehrere Einträge zu teilen. Kann Wildcard '*' verwenden.</
         </message>
         <message>
             <source>Browse locally mounted filesystem</source>
-            <translation>Browse lokalerweise montierter Dateisystem</translation>
+            <translation>Lokal eingehängtes Dateisystem durchsuchen</translation>
         </message>
         <message>
             <source>Browse remote filesystem</source>
-            <translation>Browse Remote Dateisystem</translation>
+            <translation>Dateisystem des Servers durchsuchen</translation>
         </message>
         <message>
             <source>No filesystem browser currently available</source>
@@ -4157,15 +4157,15 @@ Verwenden Sie ';' um mehrere Einträge zu teilen. Kann Wildcard '*' verwenden.</
         </message>
         <message>
             <source>Cannot open directory</source>
-            <translation>nicht öffnen Sie das Direktorat</translation>
+            <translation>Verzeichnis kann nicht geöffnet werden</translation>
         </message>
         <message>
             <source>The desktop could not open the mapped directory.</source>
-            <translation>Das Desktop konnte das mapped-Doktor nicht öffnen.</translation>
+            <translation>Das zugeordnete Verzeichnis konnte auf diesem Computer nicht geöffnet werden.</translation>
         </message>
         <message>
             <source>Choose mapped local NAS directory</source>
-            <translation>Wählen Sie mappende lokale NAS-Doktorien</translation>
+            <translation>Zugeordnetes lokales NAS-Verzeichnis auswählen</translation>
         </message>
         <message>
             <source>Choose mapped local NAS file</source>
@@ -4173,7 +4173,7 @@ Verwenden Sie ';' um mehrere Einträge zu teilen. Kann Wildcard '*' verwenden.</
         </message>
         <message>
             <source>Unmapped local directory</source>
-            <translation>Unmapped lokaler Direktorat</translation>
+            <translation>Lokales Verzeichnis ohne Zuordnung</translation>
         </message>
         <message>
             <source>Unmapped local file</source>
@@ -4307,7 +4307,7 @@ Verschlüsselung deaktivieren: Nur zu Peers ohne Prokokollverschlüsselung verbi
         </message>
         <message>
             <source>Invalid server network binding</source>
-            <translation>Invalid Server-Netzverbindung</translation>
+            <translation>Ungültige Netzwerkbindung des Servers</translation>
         </message>
         <message>
             <source>Choose a verified server interface and address before applying.</source>
@@ -8144,7 +8144,7 @@ Es werden nur Torrent-Metadaten übertragen. Bestätigen Sie, dass es sich um di
         </message>
         <message>
             <source>Choose mapped local NAS directory</source>
-            <translation>Wählen Sie mappende lokale NAS-Doktorien</translation>
+            <translation>Zugeordnetes lokales NAS-Verzeichnis auswählen</translation>
         </message>
         <message>
             <source>Unmapped directory</source>

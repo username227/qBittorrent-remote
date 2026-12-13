@@ -3357,7 +3357,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Local / Remote Directory Mapping</source>
-            <translation>Местный / дистанционный каталог</translation>
+            <translation>Сопоставление локальных и удалённых каталогов</translation>
         </message>
         <message>
             <source>Browse…</source>
@@ -3365,11 +3365,11 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Choose locally mounted NAS directory</source>
-            <translation>Выберите локальный каталог NAS</translation>
+            <translation>Выбрать локально подключённый каталог NAS</translation>
         </message>
         <message>
             <source>Local directory:</source>
-            <translation>Местный каталог :</translation>
+            <translation>Локальный каталог:</translation>
         </message>
         <message>
             <source>Browse the selected server's filesystem</source>
@@ -3381,7 +3381,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Server directory:</source>
-            <translation>Серверный каталог :</translation>
+            <translation>Каталог сервера:</translation>
         </message>
         <message>
             <source>The local directory is a mount on THIS computer. The server directory must be an absolute path visible to qBittorrent on the selected server. Browse each filesystem independently or enter the paths manually.</source>
@@ -3389,7 +3389,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Invalid mapping</source>
-            <translation>Инвалидный мапинг</translation>
+            <translation>Недопустимое сопоставление путей</translation>
         </message>
         <message>
             <source>Not implemented in qBittorrent Remote. Displayed defaults are not live values from the selected server.</source>
@@ -3501,15 +3501,15 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Select a saved server before editing mappings.</source>
-            <translation>Выберите сохранившийся сервер перед редактированием карточек.</translation>
+            <translation>Выберите сохранённый сервер перед изменением сопоставлений.</translation>
         </message>
         <message>
             <source>Could not save filesystem mappings.</source>
-            <translation>Нельзя сохранить файловые карты системы.</translation>
+            <translation>Не удалось сохранить сопоставления путей.</translation>
         </message>
         <message>
             <source>Could not parse the selected .torrent metadata.</source>
-            <translation>Нельзя пропускать выбранные метаданные .torrent.</translation>
+            <translation>Не удалось разобрать метаданные выбранного файла .torrent.</translation>
         </message>
         <message>
             <source>Secure password storage is unavailable. Install QtKeychain and a supported system credential service.</source>
@@ -3576,15 +3576,15 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Server default download folder</source>
-            <translation>Сервер по умолчанию download folder</translation>
+            <translation>Папка загрузки сервера по умолчанию</translation>
         </message>
         <message>
             <source>Server default incomplete-download folder</source>
-            <translation>Сервер по умолчанию неполный папку загрузки</translation>
+            <translation>Папка незавершённых загрузок сервера по умолчанию</translation>
         </message>
         <message>
             <source>Comma-separated server tags (optional)</source>
-            <translation>Отдельные серверные теги Comma (опционально)</translation>
+            <translation>Метки сервера через запятую (необязательно)</translation>
         </message>
         <message>
             <source>Not implemented in qBittorrent Remote.</source>
@@ -3656,7 +3656,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Retrieve supported torrent metadata first.</source>
-            <translation>Сначала восстановить поддерживаемые метаданные торрента.</translation>
+            <translation>Сначала получите поддерживаемые метаданные торрента.</translation>
         </message>
         <message>
             <source>Retrieve metadata without adding the torrent.</source>
@@ -3668,11 +3668,11 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Stop-condition support is not available from this server.</source>
-            <translation>Поддержка Stop-condition не доступна с этого сервера.</translation>
+            <translation>Этот сервер не поддерживает условия остановки.</translation>
         </message>
         <message>
             <source>Reading the selected server's torrent defaults…</source>
-            <translation>Читать дефолты торрента выбранного сервера...</translation>
+            <translation>Чтение настроек торрентов по умолчанию на выбранном сервере…</translation>
         </message>
         <message>
             <source>Torrent link(s)</source>
@@ -3696,7 +3696,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Magnet metadata is retrieved by the remote server after adding.</source>
-            <translation>Магнитные метаданные получаются удаленным сервером после добавления.</translation>
+            <translation>Метаданные magnet-ссылки получаются удалённым сервером после добавления.</translation>
         </message>
         <message>
             <source>File selection is available after adding, in the Content tab.</source>
@@ -3720,7 +3720,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Save .torrent metadata</source>
-            <translation>Сохранить .torrent метаданные</translation>
+            <translation>Сохранить метаданные .torrent</translation>
         </message>
         <message>
             <source>Torrent files (*.torrent);;All files (*)</source>
@@ -3732,27 +3732,27 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Could not write the .torrent metadata.</source>
-            <translation>Не мог написать метаданные .torrent.</translation>
+            <translation>Не удалось записать метаданные .torrent.</translation>
         </message>
         <message>
             <source>Metadata has not been retrieved.</source>
-            <translation>Метаданты не были получены.</translation>
+            <translation>Метаданные ещё не получены.</translation>
         </message>
         <message>
             <source>Could not write the .torrent metadata locally.</source>
-            <translation>Не мог написать метаданные .torrent локально.</translation>
+            <translation>Не удалось записать метаданные .torrent локально.</translation>
         </message>
         <message>
             <source>Torrent metadata saved locally. No torrent was added.</source>
-            <translation>Метаданные торрента сохранены локально. нет торрента.</translation>
+            <translation>Метаданные торрента сохранены локально. Торрент не добавлен.</translation>
         </message>
         <message>
             <source>Could not save torrent metadata: %1</source>
-            <translation>Нельзя сохранить метаданные торрента: %1</translation>
+            <translation>Не удалось сохранить метаданные торрента: %1</translation>
         </message>
         <message>
             <source>Saving metadata timed out. Try retrieving metadata again.</source>
-            <translation>Сберегайте метаданные своевременно. попробуйте восстановить метаданные снова.</translation>
+            <translation>Истекло время ожидания сохранения метаданных. Попробуйте получить их снова.</translation>
         </message>
         <message>
             <source>Server disconnected. Retrieve metadata again, or edit the link to continue without preview.</source>
@@ -3764,11 +3764,11 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Retrieving metadata on the selected server…</source>
-            <translation>Передача метаданных на выбранный сервер...</translation>
+            <translation>Получение метаданных на выбранном сервере…</translation>
         </message>
         <message>
             <source>Metadata preview timed out. The server may continue retrieval.</source>
-            <translation>Метаданный пересмотр истекает. сервер может продолжать восстановление.</translation>
+            <translation>Истекло время ожидания предварительного просмотра метаданных. Сервер может продолжать их получение.</translation>
         </message>
         <message>
             <source>The originating server is no longer connected.</source>
@@ -3796,7 +3796,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Could not preview metadata; the server will validate the file.</source>
-            <translation>Нельзя предотвратить метаданные; сервер будет валидировать файл.</translation>
+            <translation>Не удалось просмотреть метаданные; сервер проверит файл.</translation>
         </message>
         <message>
             <source>Not applicable</source>
@@ -3808,19 +3808,19 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Cannot open directory</source>
-            <translation>Не может открыть каталог</translation>
+            <translation>Не удалось открыть каталог</translation>
         </message>
         <message>
             <source>The desktop could not open the mapped directory.</source>
-            <translation>Десктоп не мог открыть картографированный каталог.</translation>
+            <translation>Не удалось открыть сопоставленный каталог на этом компьютере.</translation>
         </message>
         <message>
             <source>Choose mapped local NAS directory</source>
-            <translation>Выберите локальный каталог NAS</translation>
+            <translation>Выбрать сопоставленный локальный каталог NAS</translation>
         </message>
         <message>
             <source>Unmapped local directory</source>
-            <translation>Неподаренный локальный каталог</translation>
+            <translation>Локальный каталог без сопоставления</translation>
         </message>
         <message>
             <source>The chosen directory is not covered by a mapping for %1. No save path has been changed.</source>
@@ -3872,7 +3872,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Invalid remote incomplete path</source>
-            <translation>Неполный дистанционный неполный путь</translation>
+            <translation>Недопустимый удалённый путь незавершённых загрузок</translation>
         </message>
         <message>
             <source>Unavailable</source>
@@ -4141,7 +4141,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Browse locally mounted filesystem…</source>
-            <translation>Просмотр локально монтированной файловой системы...</translation>
+            <translation>Просмотреть локально подключённую файловую систему…</translation>
         </message>
         <message>
             <source>Open in file manager</source>
@@ -4149,11 +4149,11 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Browse locally mounted filesystem</source>
-            <translation>Просмотр локально монтированной файловой системы</translation>
+            <translation>Просмотреть локально подключённую файловую систему</translation>
         </message>
         <message>
             <source>Browse remote filesystem</source>
-            <translation>Просмотр удаленной файловой системы</translation>
+            <translation>Просмотреть удалённую файловую систему</translation>
         </message>
         <message>
             <source>No filesystem browser currently available</source>
@@ -4161,15 +4161,15 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Cannot open directory</source>
-            <translation>Не может открыть каталог</translation>
+            <translation>Не удалось открыть каталог</translation>
         </message>
         <message>
             <source>The desktop could not open the mapped directory.</source>
-            <translation>Десктоп не мог открыть картографированный каталог.</translation>
+            <translation>Не удалось открыть сопоставленный каталог на этом компьютере.</translation>
         </message>
         <message>
             <source>Choose mapped local NAS directory</source>
-            <translation>Выберите локальный каталог NAS</translation>
+            <translation>Выбрать сопоставленный локальный каталог NAS</translation>
         </message>
         <message>
             <source>Choose mapped local NAS file</source>
@@ -4177,7 +4177,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Unmapped local directory</source>
-            <translation>Неподаренный локальный каталог</translation>
+            <translation>Локальный каталог без сопоставления</translation>
         </message>
         <message>
             <source>Unmapped local file</source>
@@ -4311,7 +4311,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Invalid server network binding</source>
-            <translation>Инвалид серверная сетевая связь</translation>
+            <translation>Недопустимая сетевая привязка сервера</translation>
         </message>
         <message>
             <source>Choose a verified server interface and address before applying.</source>
@@ -8148,7 +8148,7 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>Choose mapped local NAS directory</source>
-            <translation>Выберите локальный каталог NAS</translation>
+            <translation>Выбрать сопоставленный локальный каталог NAS</translation>
         </message>
         <message>
             <source>Unmapped directory</source>

@@ -3361,11 +3361,11 @@ Use ';' pra dividir múltiplas entradas. Pode usar o wildcard '*'.</translation>
         </message>
         <message>
             <source>Choose locally mounted NAS directory</source>
-            <translation>Escolha o diretório NAS montado localmente</translation>
+            <translation>Escolher diretório NAS montado localmente</translation>
         </message>
         <message>
             <source>Local directory:</source>
-            <translation>Direção Local:</translation>
+            <translation>Diretório local:</translation>
         </message>
         <message>
             <source>Browse the selected server's filesystem</source>
@@ -3385,7 +3385,7 @@ Use ';' pra dividir múltiplas entradas. Pode usar o wildcard '*'.</translation>
         </message>
         <message>
             <source>Invalid mapping</source>
-            <translation>Invalidação de mapas</translation>
+            <translation>Mapeamento de caminhos inválido</translation>
         </message>
         <message>
             <source>Not implemented in qBittorrent Remote. Displayed defaults are not live values from the selected server.</source>
@@ -3497,15 +3497,15 @@ Use ';' pra dividir múltiplas entradas. Pode usar o wildcard '*'.</translation>
         </message>
         <message>
             <source>Select a saved server before editing mappings.</source>
-            <translation>Selecione um servidor salvo antes de editar mapas.</translation>
+            <translation>Selecione um servidor salvo antes de editar os mapeamentos.</translation>
         </message>
         <message>
             <source>Could not save filesystem mappings.</source>
-            <translation>Não pode salvar arquivos de sistema de mapas.</translation>
+            <translation>Não foi possível salvar os mapeamentos de caminhos.</translation>
         </message>
         <message>
             <source>Could not parse the selected .torrent metadata.</source>
-            <translation>Não podia passar os metadados .torrent selecionados.</translation>
+            <translation>Não foi possível analisar os metadados do arquivo .torrent selecionado.</translation>
         </message>
         <message>
             <source>Secure password storage is unavailable. Install QtKeychain and a supported system credential service.</source>
@@ -3572,15 +3572,15 @@ Use ';' pra dividir múltiplas entradas. Pode usar o wildcard '*'.</translation>
         </message>
         <message>
             <source>Server default download folder</source>
-            <translation>arquivo de download do servidor</translation>
+            <translation>Pasta de downloads padrão do servidor</translation>
         </message>
         <message>
             <source>Server default incomplete-download folder</source>
-            <translation>arquivo de download incomplete-download</translation>
+            <translation>Pasta padrão do servidor para downloads incompletos</translation>
         </message>
         <message>
             <source>Comma-separated server tags (optional)</source>
-            <translation>Tag de servidor separado comma (opcional)</translation>
+            <translation>Etiquetas do servidor separadas por vírgulas (opcional)</translation>
         </message>
         <message>
             <source>Not implemented in qBittorrent Remote.</source>
@@ -3652,7 +3652,7 @@ Use ';' pra dividir múltiplas entradas. Pode usar o wildcard '*'.</translation>
         </message>
         <message>
             <source>Retrieve supported torrent metadata first.</source>
-            <translation>Retirar metadados de torrent suportados primeiro.</translation>
+            <translation>Obtenha primeiro os metadados do torrent compatível.</translation>
         </message>
         <message>
             <source>Retrieve metadata without adding the torrent.</source>
@@ -3664,11 +3664,11 @@ Use ';' pra dividir múltiplas entradas. Pode usar o wildcard '*'.</translation>
         </message>
         <message>
             <source>Stop-condition support is not available from this server.</source>
-            <translation>O suporte Stop-condition não está disponível a partir deste servidor.</translation>
+            <translation>Este servidor não oferece suporte a condições de parada.</translation>
         </message>
         <message>
             <source>Reading the selected server's torrent defaults…</source>
-            <translation>Leia as falhas de torrent do servidor selecionado...</translation>
+            <translation>Lendo as configurações padrão de torrents do servidor selecionado…</translation>
         </message>
         <message>
             <source>Torrent link(s)</source>
@@ -3692,7 +3692,7 @@ Use ';' pra dividir múltiplas entradas. Pode usar o wildcard '*'.</translation>
         </message>
         <message>
             <source>Magnet metadata is retrieved by the remote server after adding.</source>
-            <translation>Os metadados magnéticos são recuperados pelo servidor remoto após a adição.</translation>
+            <translation>O servidor remoto obtém os metadados do link magnet após a adição.</translation>
         </message>
         <message>
             <source>File selection is available after adding, in the Content tab.</source>
@@ -3716,7 +3716,7 @@ Use ';' pra dividir múltiplas entradas. Pode usar o wildcard '*'.</translation>
         </message>
         <message>
             <source>Save .torrent metadata</source>
-            <translation>Salve metadados .torrent</translation>
+            <translation>Salvar metadados .torrent</translation>
         </message>
         <message>
             <source>Torrent files (*.torrent);;All files (*)</source>
@@ -3728,27 +3728,27 @@ Use ';' pra dividir múltiplas entradas. Pode usar o wildcard '*'.</translation>
         </message>
         <message>
             <source>Could not write the .torrent metadata.</source>
-            <translation>Não podia escrever os metadados .torrent.</translation>
+            <translation>Não foi possível gravar os metadados .torrent.</translation>
         </message>
         <message>
             <source>Metadata has not been retrieved.</source>
-            <translation>Metadatos não foram recuperados.</translation>
+            <translation>Os metadados ainda não foram obtidos.</translation>
         </message>
         <message>
             <source>Could not write the .torrent metadata locally.</source>
-            <translation>Não podia escrever os metadados .torrent localmente.</translation>
+            <translation>Não foi possível gravar localmente os metadados .torrent.</translation>
         </message>
         <message>
             <source>Torrent metadata saved locally. No torrent was added.</source>
-            <translation>Os metadados de torrent foram salvos localmente.Não foi adicionado nenhum torrent.</translation>
+            <translation>Metadados do torrent salvos localmente. Nenhum torrent foi adicionado.</translation>
         </message>
         <message>
             <source>Could not save torrent metadata: %1</source>
-            <translation>Não poderia salvar metadados de torrente: %1</translation>
+            <translation>Não foi possível salvar os metadados do torrent: %1</translation>
         </message>
         <message>
             <source>Saving metadata timed out. Try retrieving metadata again.</source>
-            <translation>Salve metadados temporários. tente recuperar metadados novamente.</translation>
+            <translation>Tempo limite excedido ao salvar os metadados. Tente obtê-los novamente.</translation>
         </message>
         <message>
             <source>Server disconnected. Retrieve metadata again, or edit the link to continue without preview.</source>
@@ -3760,11 +3760,11 @@ Use ';' pra dividir múltiplas entradas. Pode usar o wildcard '*'.</translation>
         </message>
         <message>
             <source>Retrieving metadata on the selected server…</source>
-            <translation>Retirando metadados no servidor selecionado...</translation>
+            <translation>Obtendo metadados no servidor selecionado…</translation>
         </message>
         <message>
             <source>Metadata preview timed out. The server may continue retrieval.</source>
-            <translation>Previsão de metadados terminada. o servidor pode continuar a ser recuperado.</translation>
+            <translation>Tempo limite excedido na visualização dos metadados. O servidor pode continuar a obtê-los.</translation>
         </message>
         <message>
             <source>The originating server is no longer connected.</source>
@@ -3792,7 +3792,7 @@ Use ';' pra dividir múltiplas entradas. Pode usar o wildcard '*'.</translation>
         </message>
         <message>
             <source>Could not preview metadata; the server will validate the file.</source>
-            <translation>Não pode prever metadados; o servidor validará o arquivo.</translation>
+            <translation>Não foi possível visualizar os metadados; o servidor validará o arquivo.</translation>
         </message>
         <message>
             <source>Not applicable</source>
@@ -3804,19 +3804,19 @@ Use ';' pra dividir múltiplas entradas. Pode usar o wildcard '*'.</translation>
         </message>
         <message>
             <source>Cannot open directory</source>
-            <translation>Não se pode abrir diretório</translation>
+            <translation>Não foi possível abrir o diretório</translation>
         </message>
         <message>
             <source>The desktop could not open the mapped directory.</source>
-            <translation>O desktop não podia abrir o diretório mapeado.</translation>
+            <translation>Não foi possível abrir o diretório mapeado neste computador.</translation>
         </message>
         <message>
             <source>Choose mapped local NAS directory</source>
-            <translation>Escolha o diretório NAS local</translation>
+            <translation>Escolher um diretório NAS local mapeado</translation>
         </message>
         <message>
             <source>Unmapped local directory</source>
-            <translation>Diretório Local Descarregado</translation>
+            <translation>Diretório local sem mapeamento</translation>
         </message>
         <message>
             <source>The chosen directory is not covered by a mapping for %1. No save path has been changed.</source>
@@ -3868,7 +3868,7 @@ Use ';' pra dividir múltiplas entradas. Pode usar o wildcard '*'.</translation>
         </message>
         <message>
             <source>Invalid remote incomplete path</source>
-            <translation>Caminho Invalido Remote Incomplete</translation>
+            <translation>Caminho remoto de downloads incompletos inválido</translation>
         </message>
         <message>
             <source>Unavailable</source>
@@ -4137,7 +4137,7 @@ Use ';' pra dividir múltiplas entradas. Pode usar o wildcard '*'.</translation>
         </message>
         <message>
             <source>Browse locally mounted filesystem…</source>
-            <translation>Navegue o sistema de arquivos montado localmente...</translation>
+            <translation>Navegar pelo sistema de arquivos montado localmente…</translation>
         </message>
         <message>
             <source>Open in file manager</source>
@@ -4145,11 +4145,11 @@ Use ';' pra dividir múltiplas entradas. Pode usar o wildcard '*'.</translation>
         </message>
         <message>
             <source>Browse locally mounted filesystem</source>
-            <translation>Navegar no sistema de arquivos montados localmente</translation>
+            <translation>Navegar pelo sistema de arquivos montado localmente</translation>
         </message>
         <message>
             <source>Browse remote filesystem</source>
-            <translation>Sistemas de arquivos remotos</translation>
+            <translation>Navegar pelo sistema de arquivos remoto</translation>
         </message>
         <message>
             <source>No filesystem browser currently available</source>
@@ -4157,15 +4157,15 @@ Use ';' pra dividir múltiplas entradas. Pode usar o wildcard '*'.</translation>
         </message>
         <message>
             <source>Cannot open directory</source>
-            <translation>Não se pode abrir diretório</translation>
+            <translation>Não foi possível abrir o diretório</translation>
         </message>
         <message>
             <source>The desktop could not open the mapped directory.</source>
-            <translation>O desktop não podia abrir o diretório mapeado.</translation>
+            <translation>Não foi possível abrir o diretório mapeado neste computador.</translation>
         </message>
         <message>
             <source>Choose mapped local NAS directory</source>
-            <translation>Escolha o diretório NAS local</translation>
+            <translation>Escolher um diretório NAS local mapeado</translation>
         </message>
         <message>
             <source>Choose mapped local NAS file</source>
@@ -4173,7 +4173,7 @@ Use ';' pra dividir múltiplas entradas. Pode usar o wildcard '*'.</translation>
         </message>
         <message>
             <source>Unmapped local directory</source>
-            <translation>Diretório Local Descarregado</translation>
+            <translation>Diretório local sem mapeamento</translation>
         </message>
         <message>
             <source>Unmapped local file</source>
@@ -4323,7 +4323,7 @@ Desativar encriptação: Só conectar com os pares sem encriptação do protocol
         </message>
         <message>
             <source>Invalid server network binding</source>
-            <translation>Invalida ligação de rede de servidor</translation>
+            <translation>Vinculação de rede do servidor inválida</translation>
         </message>
         <message>
             <source>Choose a verified server interface and address before applying.</source>
@@ -8144,7 +8144,7 @@ Somente metadados torrent serão enviados. confirme que estes são os mesmos dad
         </message>
         <message>
             <source>Choose mapped local NAS directory</source>
-            <translation>Escolha o diretório NAS local</translation>
+            <translation>Escolher um diretório NAS local mapeado</translation>
         </message>
         <message>
             <source>Unmapped directory</source>

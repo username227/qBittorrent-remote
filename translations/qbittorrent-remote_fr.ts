@@ -397,7 +397,7 @@
         </message>
         <message>
             <source>Trackers</source>
-            <translation>Traceurs</translation>
+            <translation>Trackers</translation>
         </message>
         <message>
             <source>Directories</source>
@@ -3146,11 +3146,11 @@ In order to defend against DNS rebinding attack,
 you should put in domain names used by WebUI server.
 
 Use ';' to split multiple entries. Can use wildcard '*'.</source>
-            <translation>Whitelist pour filtrer les valeurs du titre d'hébergement HTTP.
-Afin de défendre contre l'attaque de rebounds DNS,
-Vous devez mettre dans les noms de domaine utilisés par le serveur WebUI.
+            <translation>Liste d’autorisation pour filtrer les valeurs de l’en-tête HTTP Host.
+Pour se protéger contre les attaques par rebinding DNS,
+saisissez les noms de domaine utilisés par le serveur WebUI.
 
-Utilisez ';' pour diviser plusieurs entrées. Vous pouvez utiliser la carte sauvage '*'.</translation>
+Séparez les entrées par ';'. Le caractère générique '*' est autorisé.</translation>
         </message>
         <message>
             <source>Window state on start up:</source>
@@ -3174,7 +3174,7 @@ Utilisez ';' pour diviser plusieurs entrées. Vous pouvez utiliser la carte sauv
         </message>
         <message>
             <source>Trackers</source>
-            <translation>Traceurs</translation>
+            <translation>Trackers</translation>
         </message>
         <message>
             <source>Peers</source>
@@ -3353,7 +3353,7 @@ Utilisez ';' pour diviser plusieurs entrées. Vous pouvez utiliser la carte sauv
         </message>
         <message>
             <source>Local / Remote Directory Mapping</source>
-            <translation>Mappage local / Remote Directory</translation>
+            <translation>Correspondance des répertoires locaux et distants</translation>
         </message>
         <message>
             <source>Browse…</source>
@@ -3361,11 +3361,11 @@ Utilisez ';' pour diviser plusieurs entrées. Vous pouvez utiliser la carte sauv
         </message>
         <message>
             <source>Choose locally mounted NAS directory</source>
-            <translation>Choisissez le catalogue NAS localisé</translation>
+            <translation>Choisir un répertoire NAS monté localement</translation>
         </message>
         <message>
             <source>Local directory:</source>
-            <translation>Directeur local :</translation>
+            <translation>Répertoire local :</translation>
         </message>
         <message>
             <source>Browse the selected server's filesystem</source>
@@ -3377,7 +3377,7 @@ Utilisez ';' pour diviser plusieurs entrées. Vous pouvez utiliser la carte sauv
         </message>
         <message>
             <source>Server directory:</source>
-            <translation>Directoire du serveur :</translation>
+            <translation>Répertoire du serveur :</translation>
         </message>
         <message>
             <source>The local directory is a mount on THIS computer. The server directory must be an absolute path visible to qBittorrent on the selected server. Browse each filesystem independently or enter the paths manually.</source>
@@ -3385,7 +3385,7 @@ Utilisez ';' pour diviser plusieurs entrées. Vous pouvez utiliser la carte sauv
         </message>
         <message>
             <source>Invalid mapping</source>
-            <translation>Invalidité de cartographie</translation>
+            <translation>Correspondance de chemins invalide</translation>
         </message>
         <message>
             <source>Not implemented in qBittorrent Remote. Displayed defaults are not live values from the selected server.</source>
@@ -3497,15 +3497,15 @@ Utilisez ';' pour diviser plusieurs entrées. Vous pouvez utiliser la carte sauv
         </message>
         <message>
             <source>Select a saved server before editing mappings.</source>
-            <translation>Sélectionnez un serveur sauvé avant d’éditer les cartes.</translation>
+            <translation>Sélectionnez un serveur enregistré avant de modifier les correspondances.</translation>
         </message>
         <message>
             <source>Could not save filesystem mappings.</source>
-            <translation>Il ne pouvait pas enregistrer des cartes de fichier.</translation>
+            <translation>Impossible d’enregistrer les correspondances de chemins.</translation>
         </message>
         <message>
             <source>Could not parse the selected .torrent metadata.</source>
-            <translation>Il ne pouvait pas parser les métadonnées .torrent sélectionnées.</translation>
+            <translation>Impossible d’analyser les métadonnées du fichier .torrent sélectionné.</translation>
         </message>
         <message>
             <source>Secure password storage is unavailable. Install QtKeychain and a supported system credential service.</source>
@@ -3572,15 +3572,15 @@ Utilisez ';' pour diviser plusieurs entrées. Vous pouvez utiliser la carte sauv
         </message>
         <message>
             <source>Server default download folder</source>
-            <translation>Le fichier de téléchargement par défaut</translation>
+            <translation>Dossier de téléchargement par défaut du serveur</translation>
         </message>
         <message>
             <source>Server default incomplete-download folder</source>
-            <translation>Mise à jour de la carte de téléchargement incomplète</translation>
+            <translation>Dossier des téléchargements incomplets par défaut du serveur</translation>
         </message>
         <message>
             <source>Comma-separated server tags (optional)</source>
-            <translation>Étiquettes de serveur séparées (optionnelle)</translation>
+            <translation>Étiquettes du serveur séparées par des virgules (facultatif)</translation>
         </message>
         <message>
             <source>Not implemented in qBittorrent Remote.</source>
@@ -3652,7 +3652,7 @@ Utilisez ';' pour diviser plusieurs entrées. Vous pouvez utiliser la carte sauv
         </message>
         <message>
             <source>Retrieve supported torrent metadata first.</source>
-            <translation>Retrouvez les métadonnées torrent supportées d’abord.</translation>
+            <translation>Récupérez d’abord les métadonnées du torrent pris en charge.</translation>
         </message>
         <message>
             <source>Retrieve metadata without adding the torrent.</source>
@@ -3664,11 +3664,11 @@ Utilisez ';' pour diviser plusieurs entrées. Vous pouvez utiliser la carte sauv
         </message>
         <message>
             <source>Stop-condition support is not available from this server.</source>
-            <translation>Le support Stop-condition n'est pas disponible depuis ce serveur.</translation>
+            <translation>Ce serveur ne prend pas en charge les conditions d’arrêt.</translation>
         </message>
         <message>
             <source>Reading the selected server's torrent defaults…</source>
-            <translation>Lire les défauts torrents du serveur sélectionné ...</translation>
+            <translation>Lecture des réglages de torrent par défaut du serveur sélectionné…</translation>
         </message>
         <message>
             <source>Torrent link(s)</source>
@@ -3692,7 +3692,7 @@ Utilisez ';' pour diviser plusieurs entrées. Vous pouvez utiliser la carte sauv
         </message>
         <message>
             <source>Magnet metadata is retrieved by the remote server after adding.</source>
-            <translation>Les métadonnées magnétiques sont récupérées par le serveur à distance après l'ajout.</translation>
+            <translation>Les métadonnées du lien magnet sont récupérées par le serveur distant après l’ajout.</translation>
         </message>
         <message>
             <source>File selection is available after adding, in the Content tab.</source>
@@ -3716,7 +3716,7 @@ Utilisez ';' pour diviser plusieurs entrées. Vous pouvez utiliser la carte sauv
         </message>
         <message>
             <source>Save .torrent metadata</source>
-            <translation>Réserver les métadonnées .torrent</translation>
+            <translation>Enregistrer les métadonnées .torrent</translation>
         </message>
         <message>
             <source>Torrent files (*.torrent);;All files (*)</source>
@@ -3728,7 +3728,7 @@ Utilisez ';' pour diviser plusieurs entrées. Vous pouvez utiliser la carte sauv
         </message>
         <message>
             <source>Could not write the .torrent metadata.</source>
-            <translation>Je ne pouvais pas écrire les métadonnées .torrent.</translation>
+            <translation>Impossible d’écrire les métadonnées .torrent.</translation>
         </message>
         <message>
             <source>Metadata has not been retrieved.</source>
@@ -3736,19 +3736,19 @@ Utilisez ';' pour diviser plusieurs entrées. Vous pouvez utiliser la carte sauv
         </message>
         <message>
             <source>Could not write the .torrent metadata locally.</source>
-            <translation>Je ne pouvais pas écrire les métadonnées .torrent localement.</translation>
+            <translation>Impossible d’écrire localement les métadonnées .torrent.</translation>
         </message>
         <message>
             <source>Torrent metadata saved locally. No torrent was added.</source>
-            <translation>Les métadonnées de torrent ont été sauvées localement. aucun torrent n'a été ajouté.</translation>
+            <translation>Métadonnées du torrent enregistrées localement. Aucun torrent n’a été ajouté.</translation>
         </message>
         <message>
             <source>Could not save torrent metadata: %1</source>
-            <translation>Je ne pouvais pas enregistrer les métadonnées de torrent : %1</translation>
+            <translation>Impossible d’enregistrer les métadonnées du torrent : %1</translation>
         </message>
         <message>
             <source>Saving metadata timed out. Try retrieving metadata again.</source>
-            <translation>Économisez les métadonnées à temps. essayez de récupérer les métadonnées à nouveau.</translation>
+            <translation>Délai d’enregistrement des métadonnées dépassé. Essayez de les récupérer à nouveau.</translation>
         </message>
         <message>
             <source>Server disconnected. Retrieve metadata again, or edit the link to continue without preview.</source>
@@ -3760,11 +3760,11 @@ Utilisez ';' pour diviser plusieurs entrées. Vous pouvez utiliser la carte sauv
         </message>
         <message>
             <source>Retrieving metadata on the selected server…</source>
-            <translation>Retrait des métadonnées sur le serveur sélectionné...</translation>
+            <translation>Récupération des métadonnées sur le serveur sélectionné…</translation>
         </message>
         <message>
             <source>Metadata preview timed out. The server may continue retrieval.</source>
-            <translation>La prévision des métadonnées est terminée. le serveur peut continuer à récupérer.</translation>
+            <translation>Délai d’aperçu des métadonnées dépassé. Le serveur peut poursuivre la récupération.</translation>
         </message>
         <message>
             <source>The originating server is no longer connected.</source>
@@ -3792,7 +3792,7 @@ Utilisez ';' pour diviser plusieurs entrées. Vous pouvez utiliser la carte sauv
         </message>
         <message>
             <source>Could not preview metadata; the server will validate the file.</source>
-            <translation>Vous ne pouvez pas prévoir les métadonnées ; le serveur validera le fichier.</translation>
+            <translation>Impossible d’afficher l’aperçu des métadonnées ; le serveur validera le fichier.</translation>
         </message>
         <message>
             <source>Not applicable</source>
@@ -3804,19 +3804,19 @@ Utilisez ';' pour diviser plusieurs entrées. Vous pouvez utiliser la carte sauv
         </message>
         <message>
             <source>Cannot open directory</source>
-            <translation>Il n'est pas possible d'ouvrir un catalogue</translation>
+            <translation>Impossible d’ouvrir le répertoire</translation>
         </message>
         <message>
             <source>The desktop could not open the mapped directory.</source>
-            <translation>Le bureau ne pouvait pas ouvrir le dossier mappé.</translation>
+            <translation>Impossible d’ouvrir le répertoire correspondant sur cet ordinateur.</translation>
         </message>
         <message>
             <source>Choose mapped local NAS directory</source>
-            <translation>Choisissez le catalogue local NAS</translation>
+            <translation>Choisir un répertoire NAS local associé</translation>
         </message>
         <message>
             <source>Unmapped local directory</source>
-            <translation>Directeur local non mappé</translation>
+            <translation>Répertoire local sans correspondance</translation>
         </message>
         <message>
             <source>The chosen directory is not covered by a mapping for %1. No save path has been changed.</source>
@@ -3868,7 +3868,7 @@ Utilisez ';' pour diviser plusieurs entrées. Vous pouvez utiliser la carte sauv
         </message>
         <message>
             <source>Invalid remote incomplete path</source>
-            <translation>Remote incomplète Remote incomplète</translation>
+            <translation>Chemin distant des téléchargements incomplets invalide</translation>
         </message>
         <message>
             <source>Unavailable</source>
@@ -4137,7 +4137,7 @@ Utilisez ';' pour diviser plusieurs entrées. Vous pouvez utiliser la carte sauv
         </message>
         <message>
             <source>Browse locally mounted filesystem…</source>
-            <translation>Surveillez le système de fichiers localisé...</translation>
+            <translation>Parcourir le système de fichiers monté localement…</translation>
         </message>
         <message>
             <source>Open in file manager</source>
@@ -4145,11 +4145,11 @@ Utilisez ';' pour diviser plusieurs entrées. Vous pouvez utiliser la carte sauv
         </message>
         <message>
             <source>Browse locally mounted filesystem</source>
-            <translation>Système de fichiers localisé</translation>
+            <translation>Parcourir le système de fichiers monté localement</translation>
         </message>
         <message>
             <source>Browse remote filesystem</source>
-            <translation>Système de fichiers à distance</translation>
+            <translation>Parcourir le système de fichiers distant</translation>
         </message>
         <message>
             <source>No filesystem browser currently available</source>
@@ -4157,15 +4157,15 @@ Utilisez ';' pour diviser plusieurs entrées. Vous pouvez utiliser la carte sauv
         </message>
         <message>
             <source>Cannot open directory</source>
-            <translation>Il n'est pas possible d'ouvrir un catalogue</translation>
+            <translation>Impossible d’ouvrir le répertoire</translation>
         </message>
         <message>
             <source>The desktop could not open the mapped directory.</source>
-            <translation>Le bureau ne pouvait pas ouvrir le dossier mappé.</translation>
+            <translation>Impossible d’ouvrir le répertoire correspondant sur cet ordinateur.</translation>
         </message>
         <message>
             <source>Choose mapped local NAS directory</source>
-            <translation>Choisissez le catalogue local NAS</translation>
+            <translation>Choisir un répertoire NAS local associé</translation>
         </message>
         <message>
             <source>Choose mapped local NAS file</source>
@@ -4173,7 +4173,7 @@ Utilisez ';' pour diviser plusieurs entrées. Vous pouvez utiliser la carte sauv
         </message>
         <message>
             <source>Unmapped local directory</source>
-            <translation>Directeur local non mappé</translation>
+            <translation>Répertoire local sans correspondance</translation>
         </message>
         <message>
             <source>Unmapped local file</source>
@@ -4307,7 +4307,7 @@ Désactiver le chiffrement : Se connecter uniquement aux pairs sans protocole de
         </message>
         <message>
             <source>Invalid server network binding</source>
-            <translation>L’invalidité du réseau du serveur</translation>
+            <translation>Liaison réseau du serveur invalide</translation>
         </message>
         <message>
             <source>Choose a verified server interface and address before applying.</source>
@@ -5535,7 +5535,7 @@ Le profil sauvé est inchangé. le serveur peut déjà avoir appliqué certains 
         </message>
         <message>
             <source>Asynchronous I/O threads</source>
-            <translation>Fils d'E/S asynchrones</translation>
+            <translation>Threads d’E/S asynchrones</translation>
         </message>
         <message>
             <source>Attach "Add new torrent" dialog to main window</source>
@@ -8144,7 +8144,7 @@ Seuls les métadonnées torrent seront envoyées. confirmer que ces données son
         </message>
         <message>
             <source>Choose mapped local NAS directory</source>
-            <translation>Choisissez le catalogue local NAS</translation>
+            <translation>Choisir un répertoire NAS local associé</translation>
         </message>
         <message>
             <source>Unmapped directory</source>
@@ -9090,7 +9090,7 @@ Aucun torrent n’a été changé.</translation>
         </message>
         <message>
             <source>Tracker</source>
-            <translation>Traceur</translation>
+            <translation>Tracker</translation>
         </message>
         <message>
             <source>Down Limit</source>

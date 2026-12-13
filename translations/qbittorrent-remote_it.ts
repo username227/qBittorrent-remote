@@ -1903,7 +1903,7 @@ Approvare solo se hai verificato questa impronta contro il certificato installat
         </message>
         <message>
             <source>Allocate full file sizes on disk before starting downloads, to minimize fragmentation. Only useful for HDDs.</source>
-            <translation>Allocare le dimensioni di file complete sul disco prima di iniziare i download, per ridurre al minimo la fragmentazione.</translation>
+            <translation>Prealloca sul disco l’intera dimensione dei file prima di avviare i download, per ridurre la frammentazione. Utile solo per i dischi rigidi (HDD).</translation>
         </message>
         <message>
             <source>Allow closing tabs with middle-click</source>
@@ -2037,19 +2037,19 @@ Examples
 readme.txt: filter exact file name.
 ?.txt: filter 'a.txt', 'b.txt' but not 'aa.txt'.
 readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</source>
-            <translation>Blacklist filtra i nomi dei file da essere scaricati da torrent(s).
-I file che corrispondono a uno dei filtri in questa lista avranno la loro priorità automaticamente impostata a "Non scaricare".
+            <translation>Esclude dal download i file dei torrent i cui nomi corrispondono ai filtri della lista di blocco.
+Ai file che corrispondono a uno dei filtri viene assegnata automaticamente la priorità "Non scaricare".
 
-Utilizzare notizie per separare più entrate. Può usare wildcards come indicato di seguito.
-*: gioca zero o più di qualsiasi personaggio.
-E’ in grado di soddisfare ogni singolo personaggio.
-[...]: set di personaggi possono essere rappresentati in brackets quadrati.
+Usa una nuova riga per ogni voce. Puoi utilizzare i caratteri jolly descritti di seguito.
+*: corrisponde a zero o più caratteri.
+?: corrisponde a un singolo carattere.
+[...]: rappresenta un insieme di caratteri tra parentesi quadre.
 
 Esempi
-*.exe: filtrare l’estensione del file .exe.
-readme.txt: filtrare il nome esatto del file.
-.txt: filtro 'a.txt', 'b.txt' ma non 'aa.txt'.
-readme[0-9].txt: filtrare 'readme1.txt', 'readme2.txt' ma non 'readme10.txt'.</translation>
+*.exe: filtra l’estensione '.exe'.
+readme.txt: filtra il nome esatto del file.
+?.txt: filtra 'a.txt', 'b.txt', ma non 'aa.txt'.
+readme[0-9].txt: filtra 'readme1.txt', 'readme2.txt', ma non 'readme10.txt'.</translation>
         </message>
         <message>
             <source>Bring torrent dialog to the front</source>
@@ -3361,7 +3361,7 @@ Per dividere voci multiple usa ';' . Si può usare il carattere jolly '*'.</tran
         </message>
         <message>
             <source>Local / Remote Directory Mapping</source>
-            <translation>Mappa locale / Remote Directory</translation>
+            <translation>Associazione delle directory locali e remote</translation>
         </message>
         <message>
             <source>Browse…</source>
@@ -3369,11 +3369,11 @@ Per dividere voci multiple usa ';' . Si può usare il carattere jolly '*'.</tran
         </message>
         <message>
             <source>Choose locally mounted NAS directory</source>
-            <translation>Scegliere la directory NAS montata localmente</translation>
+            <translation>Scegli una directory NAS montata localmente</translation>
         </message>
         <message>
             <source>Local directory:</source>
-            <translation>Direttore locale:</translation>
+            <translation>Directory locale:</translation>
         </message>
         <message>
             <source>Browse the selected server's filesystem</source>
@@ -3385,7 +3385,7 @@ Per dividere voci multiple usa ';' . Si può usare il carattere jolly '*'.</tran
         </message>
         <message>
             <source>Server directory:</source>
-            <translation>Direttore del server:</translation>
+            <translation>Directory del server:</translation>
         </message>
         <message>
             <source>The local directory is a mount on THIS computer. The server directory must be an absolute path visible to qBittorrent on the selected server. Browse each filesystem independently or enter the paths manually.</source>
@@ -3393,7 +3393,7 @@ Per dividere voci multiple usa ';' . Si può usare il carattere jolly '*'.</tran
         </message>
         <message>
             <source>Invalid mapping</source>
-            <translation>Invalidità di mappatura</translation>
+            <translation>Associazione di percorsi non valida</translation>
         </message>
         <message>
             <source>Not implemented in qBittorrent Remote. Displayed defaults are not live values from the selected server.</source>
@@ -3497,15 +3497,15 @@ Per dividere voci multiple usa ';' . Si può usare il carattere jolly '*'.</tran
         </message>
         <message>
             <source>Select a saved server before editing mappings.</source>
-            <translation>Selezionare un server salvato prima di modificare le mappe.</translation>
+            <translation>Seleziona un server salvato prima di modificare le associazioni.</translation>
         </message>
         <message>
             <source>Could not save filesystem mappings.</source>
-            <translation>Non è possibile salvare file system mapping.</translation>
+            <translation>Impossibile salvare le associazioni dei percorsi.</translation>
         </message>
         <message>
             <source>Could not parse the selected .torrent metadata.</source>
-            <translation>Non è possibile disattivare i metadati selezionati .torrent.</translation>
+            <translation>Impossibile analizzare i metadati del file .torrent selezionato.</translation>
         </message>
         <message>
             <source>Secure password storage is unavailable. Install QtKeychain and a supported system credential service.</source>
@@ -3572,15 +3572,15 @@ Per dividere voci multiple usa ';' . Si può usare il carattere jolly '*'.</tran
         </message>
         <message>
             <source>Server default download folder</source>
-            <translation>Scarica la mappa server default</translation>
+            <translation>Cartella di download predefinita del server</translation>
         </message>
         <message>
             <source>Server default incomplete-download folder</source>
-            <translation>Server default mappa di download incomplete</translation>
+            <translation>Cartella predefinita del server per i download incompleti</translation>
         </message>
         <message>
             <source>Comma-separated server tags (optional)</source>
-            <translation>Tag server separati (opzionale)</translation>
+            <translation>Etichette del server separate da virgole (facoltativo)</translation>
         </message>
         <message>
             <source>Not implemented in qBittorrent Remote.</source>
@@ -3652,7 +3652,7 @@ Per dividere voci multiple usa ';' . Si può usare il carattere jolly '*'.</tran
         </message>
         <message>
             <source>Retrieve supported torrent metadata first.</source>
-            <translation>Ripristinare i metadati torrent supportati prima.</translation>
+            <translation>Recupera prima i metadati del torrent supportato.</translation>
         </message>
         <message>
             <source>Retrieve metadata without adding the torrent.</source>
@@ -3664,11 +3664,11 @@ Per dividere voci multiple usa ';' . Si può usare il carattere jolly '*'.</tran
         </message>
         <message>
             <source>Stop-condition support is not available from this server.</source>
-            <translation>Il supporto Stop-condition non è disponibile da questo server.</translation>
+            <translation>Questo server non supporta le condizioni di arresto.</translation>
         </message>
         <message>
             <source>Reading the selected server's torrent defaults…</source>
-            <translation>Leggere i default torrent del server selezionato ...</translation>
+            <translation>Lettura delle impostazioni predefinite dei torrent sul server selezionato…</translation>
         </message>
         <message>
             <source>Torrent link(s)</source>
@@ -3692,7 +3692,7 @@ Per dividere voci multiple usa ';' . Si può usare il carattere jolly '*'.</tran
         </message>
         <message>
             <source>Magnet metadata is retrieved by the remote server after adding.</source>
-            <translation>I metadati magnetici vengono recuperati dal server remoto dopo l'aggiunta.</translation>
+            <translation>I metadati del link magnet vengono recuperati dal server remoto dopo l'aggiunta.</translation>
         </message>
         <message>
             <source>File selection is available after adding, in the Content tab.</source>
@@ -3716,7 +3716,7 @@ Per dividere voci multiple usa ';' . Si può usare il carattere jolly '*'.</tran
         </message>
         <message>
             <source>Save .torrent metadata</source>
-            <translation>Salva i metadati .torrent</translation>
+            <translation>Salva metadati .torrent</translation>
         </message>
         <message>
             <source>Torrent files (*.torrent);;All files (*)</source>
@@ -3728,7 +3728,7 @@ Per dividere voci multiple usa ';' . Si può usare il carattere jolly '*'.</tran
         </message>
         <message>
             <source>Could not write the .torrent metadata.</source>
-            <translation>Non è possibile scrivere i metadati .torrent.</translation>
+            <translation>Impossibile scrivere i metadati .torrent.</translation>
         </message>
         <message>
             <source>Metadata has not been retrieved.</source>
@@ -3736,19 +3736,19 @@ Per dividere voci multiple usa ';' . Si può usare il carattere jolly '*'.</tran
         </message>
         <message>
             <source>Could not write the .torrent metadata locally.</source>
-            <translation>Non poteva scrivere i metadati .torrent localmente.</translation>
+            <translation>Impossibile scrivere localmente i metadati .torrent.</translation>
         </message>
         <message>
             <source>Torrent metadata saved locally. No torrent was added.</source>
-            <translation>I metadati di torrent sono stati salvati localmente. nessun torrent è stato aggiunto.</translation>
+            <translation>Metadati del torrent salvati localmente. Nessun torrent è stato aggiunto.</translation>
         </message>
         <message>
             <source>Could not save torrent metadata: %1</source>
-            <translation>Non poteva salvare i metadati di torrent: %1</translation>
+            <translation>Impossibile salvare i metadati del torrent: %1</translation>
         </message>
         <message>
             <source>Saving metadata timed out. Try retrieving metadata again.</source>
-            <translation>Sconfiggere i metadati in tempo. cercare di recuperare i metadati di nuovo.</translation>
+            <translation>Tempo scaduto durante il salvataggio dei metadati. Prova a recuperarli di nuovo.</translation>
         </message>
         <message>
             <source>Server disconnected. Retrieve metadata again, or edit the link to continue without preview.</source>
@@ -3760,11 +3760,11 @@ Per dividere voci multiple usa ';' . Si può usare il carattere jolly '*'.</tran
         </message>
         <message>
             <source>Retrieving metadata on the selected server…</source>
-            <translation>Il recupero dei metadati sul server selezionato ...</translation>
+            <translation>Recupero dei metadati sul server selezionato…</translation>
         </message>
         <message>
             <source>Metadata preview timed out. The server may continue retrieval.</source>
-            <translation>Previsione dei metadati temporanea. il server può continuare a recuperare.</translation>
+            <translation>Tempo scaduto per l'anteprima dei metadati. Il server potrebbe continuare a recuperarli.</translation>
         </message>
         <message>
             <source>The originating server is no longer connected.</source>
@@ -3792,7 +3792,7 @@ Per dividere voci multiple usa ';' . Si può usare il carattere jolly '*'.</tran
         </message>
         <message>
             <source>Could not preview metadata; the server will validate the file.</source>
-            <translation>Non è possibile prevedere i metadati; il server validerà il file.</translation>
+            <translation>Impossibile visualizzare l'anteprima dei metadati; il server convaliderà il file.</translation>
         </message>
         <message>
             <source>Not applicable</source>
@@ -3804,19 +3804,19 @@ Per dividere voci multiple usa ';' . Si può usare il carattere jolly '*'.</tran
         </message>
         <message>
             <source>Cannot open directory</source>
-            <translation>Non è possibile aprire la directory</translation>
+            <translation>Impossibile aprire la directory</translation>
         </message>
         <message>
             <source>The desktop could not open the mapped directory.</source>
-            <translation>Il desktop non poteva aprire il directory mappato.</translation>
+            <translation>Impossibile aprire la directory associata su questo computer.</translation>
         </message>
         <message>
             <source>Choose mapped local NAS directory</source>
-            <translation>Scegliere la mappa locale NAS directory</translation>
+            <translation>Scegli una directory NAS locale associata</translation>
         </message>
         <message>
             <source>Unmapped local directory</source>
-            <translation>Direttore locale senza mappa</translation>
+            <translation>Directory locale senza associazione</translation>
         </message>
         <message>
             <source>The chosen directory is not covered by a mapping for %1. No save path has been changed.</source>
@@ -3868,7 +3868,7 @@ Per dividere voci multiple usa ';' . Si può usare il carattere jolly '*'.</tran
         </message>
         <message>
             <source>Invalid remote incomplete path</source>
-            <translation>Percorso remoto dei file incompleti non valido</translation>
+            <translation>Percorso remoto dei download incompleti non valido</translation>
         </message>
         <message>
             <source>Unavailable</source>
@@ -4137,7 +4137,7 @@ Per dividere voci multiple usa ';' . Si può usare il carattere jolly '*'.</tran
         </message>
         <message>
             <source>Browse locally mounted filesystem…</source>
-            <translation>Scopri il file system localizzato...</translation>
+            <translation>Esplora il file system montato localmente…</translation>
         </message>
         <message>
             <source>Open in file manager</source>
@@ -4145,11 +4145,11 @@ Per dividere voci multiple usa ';' . Si può usare il carattere jolly '*'.</tran
         </message>
         <message>
             <source>Browse locally mounted filesystem</source>
-            <translation>Scopri il sistema di file montato localmente</translation>
+            <translation>Esplora il file system montato localmente</translation>
         </message>
         <message>
             <source>Browse remote filesystem</source>
-            <translation>Il sistema di file remote</translation>
+            <translation>Esplora il file system remoto</translation>
         </message>
         <message>
             <source>No filesystem browser currently available</source>
@@ -4157,15 +4157,15 @@ Per dividere voci multiple usa ';' . Si può usare il carattere jolly '*'.</tran
         </message>
         <message>
             <source>Cannot open directory</source>
-            <translation>Non è possibile aprire la directory</translation>
+            <translation>Impossibile aprire la directory</translation>
         </message>
         <message>
             <source>The desktop could not open the mapped directory.</source>
-            <translation>Il desktop non poteva aprire il directory mappato.</translation>
+            <translation>Impossibile aprire la directory associata su questo computer.</translation>
         </message>
         <message>
             <source>Choose mapped local NAS directory</source>
-            <translation>Scegliere la mappa locale NAS directory</translation>
+            <translation>Scegli una directory NAS locale associata</translation>
         </message>
         <message>
             <source>Choose mapped local NAS file</source>
@@ -4173,7 +4173,7 @@ Per dividere voci multiple usa ';' . Si può usare il carattere jolly '*'.</tran
         </message>
         <message>
             <source>Unmapped local directory</source>
-            <translation>Direttore locale senza mappa</translation>
+            <translation>Directory locale senza associazione</translation>
         </message>
         <message>
             <source>Unmapped local file</source>
@@ -4307,7 +4307,7 @@ Disabilita la crittografia: connettiti solo ai peer senza crittografia protocoll
         </message>
         <message>
             <source>Invalid server network binding</source>
-            <translation>Invalid server network di collegamento</translation>
+            <translation>Associazione di rete del server non valida</translation>
         </message>
         <message>
             <source>Choose a verified server interface and address before applying.</source>
@@ -8144,7 +8144,7 @@ Solo i metadati torrent saranno inviati. conferma che questi dati sono gli stess
         </message>
         <message>
             <source>Choose mapped local NAS directory</source>
-            <translation>Scegliere la mappa locale NAS directory</translation>
+            <translation>Scegli una directory NAS locale associata</translation>
         </message>
         <message>
             <source>Unmapped directory</source>
