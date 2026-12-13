@@ -1249,11 +1249,11 @@ Os torrentes remotos continuam a correr.</translation>
         </message>
         <message>
             <source>Free: —</source>
-            <translation>Grátis –</translation>
+            <translation>Livre: —</translation>
         </message>
         <message>
             <source>Free space on the selected server's default save drive, not this computer.</source>
-            <translation>Espaço livre no disco de armazenamento padrão do servidor selecionado, não este computador.</translation>
+            <translation>Espaço livre na unidade de salvamento padrão do servidor selecionado, não neste computador.</translation>
         </message>
         <message>
             <source>%1 Preferences...</source>
@@ -1447,7 +1447,7 @@ Verifique a quantia NAS montada e o seu mapeamento em Preferências → Servidor
         </message>
         <message>
             <source>Free: %1</source>
-            <translation>Grátis: %1</translation>
+            <translation>Livre: %1</translation>
         </message>
         <message>
             <source>Current transfer speed: %1
@@ -1475,7 +1475,7 @@ Sessão transferida: %3</translation>
         </message>
         <message>
             <source>%1 selected file(s) are incomplete and cannot be retrieved. Save the %2 completed file(s)?</source>
-            <translation>%1 arquivo(s) selecionado são incompletos e não podem ser recuperados. salvar o arquivo(s) completado %2?</translation>
+            <translation>%1 arquivo(s) selecionado(s) estão incompletos e não podem ser recuperados. Salvar os %2 arquivo(s) completos?</translation>
         </message>
         <message>
             <source>%1: unsafe or duplicate destination</source>
@@ -1523,7 +1523,7 @@ Substitui-o depois que o novo arquivo tenha sido completamente baixado?</transla
         </message>
         <message>
             <source>Automatically managed torrents may be relocated or switched to Manual Mode on the server. Continue?</source>
-            <translation>Os torrentes automaticamente gerenciados podem ser deslocados ou trocados para o modo manual no servidor.</translation>
+            <translation>Os torrents gerenciados automaticamente podem ser movidos ou passar para o modo manual no servidor. Continuar?</translation>
         </message>
         <message>
             <source>Category changed</source>
@@ -1567,7 +1567,7 @@ Substitui-o depois que o novo arquivo tenha sido completamente baixado?</transla
         </message>
         <message>
             <source>Enable Automatic Torrent Management?</source>
-            <translation>É possível o gerenciamento de torrent automático?</translation>
+            <translation>Ativar o gerenciamento automático de torrents?</translation>
         </message>
         <message>
             <source>qBittorrent may move downloaded files for %1 selected torrent(s) on server %2.</source>
@@ -3381,7 +3381,7 @@ Use ';' pra dividir múltiplas entradas. Pode usar o wildcard '*'.</translation>
         </message>
         <message>
             <source>The local directory is a mount on THIS computer. The server directory must be an absolute path visible to qBittorrent on the selected server. Browse each filesystem independently or enter the paths manually.</source>
-            <translation>O directorio local é uma montanha no computador. o directorio do servidor deve ser um caminho absoluto visível para qBittorrent no servidor selecionado. Navegue cada sistema de arquivos independentemente ou entre os caminhos manualmente.</translation>
+            <translation>O diretório local está montado NESTE computador. O diretório do servidor deve ser um caminho absoluto acessível ao qBittorrent no servidor selecionado. Navegue em cada sistema de arquivos separadamente ou digite os caminhos manualmente.</translation>
         </message>
         <message>
             <source>Invalid mapping</source>
@@ -3489,11 +3489,11 @@ Use ';' pra dividir múltiplas entradas. Pode usar o wildcard '*'.</translation>
         </message>
         <message>
             <source>Both paths must be absolute directories. The remote path must be a POSIX path starting with /, and neither mapping root can be /.</source>
-            <translation>O caminho remoto deve ser um caminho POSIX que começa com /, e nem a raiz de mapeamento pode ser /.</translation>
+            <translation>Ambos os caminhos devem ser diretórios absolutos. O caminho remoto deve ser POSIX, começando com /, e nenhuma das duas raízes pode ser /.</translation>
         </message>
         <message>
             <source>Each remote directory may appear only once in a server's mappings. Local directories may be shared.</source>
-            <translation>Cada diretório remoto pode aparecer apenas uma vez nos mapas de um servidor. diretórios locais podem ser compartilhados.</translation>
+            <translation>Cada diretório remoto só pode aparecer uma vez nos mapeamentos de um servidor. Os diretórios locais podem ser compartilhados.</translation>
         </message>
         <message>
             <source>Select a saved server before editing mappings.</source>
@@ -3656,7 +3656,7 @@ Use ';' pra dividir múltiplas entradas. Pode usar o wildcard '*'.</translation>
         </message>
         <message>
             <source>Retrieve metadata without adding the torrent.</source>
-            <translation>Retirar metadados sem adicionar o torrent.</translation>
+            <translation>Obter metadados sem adicionar o torrent.</translation>
         </message>
         <message>
             <source>Pre-add link metadata requires qBittorrent 5.2.0 or later with a supported Web API.</source>
@@ -3676,11 +3676,11 @@ Use ';' pra dividir múltiplas entradas. Pode usar o wildcard '*'.</translation>
         </message>
         <message>
             <source>Paste a magnet, HTTP or HTTPS link, one per line</source>
-            <translation>Coloque um magnet, HTTP ou HTTPS link, um por linha</translation>
+            <translation>Cole links magnet, HTTP ou HTTPS, um por linha</translation>
         </message>
         <message>
             <source>Retrieve metadata</source>
-            <translation>Recuperar metadados</translation>
+            <translation>Obter metadados</translation>
         </message>
         <message>
             <source>Preview canceled locally; the server may continue retrieving metadata.</source>
@@ -3820,7 +3820,7 @@ Use ';' pra dividir múltiplas entradas. Pode usar o wildcard '*'.</translation>
         </message>
         <message>
             <source>The chosen directory is not covered by a mapping for %1. No save path has been changed.</source>
-            <translation>O diretório escolhido não está coberto por um mapeamento para %1. Não houve alteração no caminho de salva.</translation>
+            <translation>O diretório escolhido não está coberto por um mapeamento de %1. O caminho de salvamento não foi alterado.</translation>
         </message>
         <message>
             <source>Enter an absolute server path on %1, or use Browse.</source>
@@ -3946,7 +3946,7 @@ Use ';' pra dividir múltiplas entradas. Pode usar o wildcard '*'.</translation>
         </message>
         <message>
             <source>The server may automatically delete downloaded files when these share limits are reached. Continue?</source>
-            <translation>O servidor pode automaticamente excluir arquivos baixados quando esses limites de partilha são alcançados.</translation>
+            <translation>O servidor pode excluir automaticamente os arquivos baixados ao atingir esses limites de compartilhamento. Continuar?</translation>
         </message>
         <message>
             <source>The server has not provided the category's configured share limits.</source>
@@ -4343,27 +4343,27 @@ Desativar encriptação: Só conectar com os pares sem encriptação do protocol
         </message>
         <message>
             <source>These settings modify the selected server's torrent engine and may affect performance, security or tracker connectivity. Ensure you have independent server access. Settings marked as requiring restart must be activated by restarting the daemon separately; this application will not restart it. Apply the changes?</source>
-            <translation>Essas configurações alteram o motor torrent do servidor selecionado e podem afetar o desempenho, a segurança ou a conectividade do tracker. Assegure-se de que você tenha acesso independente ao servidor. As configurações marcadas como exigindo reiniciar devem ser ativadas ao reiniciar o daemon separadamente; esta aplicação não o reiniciará.</translation>
+            <translation>Estas configurações modificam o mecanismo BitTorrent do servidor selecionado e podem afetar o desempenho, a segurança ou a conectividade com rastreadores. Certifique-se de ter acesso independente ao servidor. As configurações que exigem reinicialização devem ser ativadas reiniciando o serviço separadamente; este aplicativo não o reiniciará. Aplicar as alterações?</translation>
         </message>
         <message>
             <source>Server and Remote Paths</source>
-            <translation>Servidores e Remote Paths</translation>
+            <translation>Servidor e caminhos remotos</translation>
         </message>
         <message>
             <source>Saved server:</source>
-            <translation>Serviço Salvatório:</translation>
+            <translation>Servidor salvo:</translation>
         </message>
         <message>
             <source>Map local NAS mounts to directories on the selected server. Each server has its own mappings.</source>
-            <translation>Mapa local NAS coloca diretórios no servidor selecionado. cada servidor tem seus próprios mapas.</translation>
+            <translation>Associe os diretórios NAS montados localmente aos diretórios do servidor selecionado. Cada servidor tem seus próprios mapeamentos.</translation>
         </message>
         <message>
             <source>Local mounted directory</source>
-            <translation>Diretório local montado</translation>
+            <translation>Diretório montado localmente</translation>
         </message>
         <message>
             <source>Remote server directory</source>
-            <translation>Diretório de servidor remoto</translation>
+            <translation>Diretório no servidor</translation>
         </message>
         <message>
             <source>Add…</source>
@@ -4391,19 +4391,19 @@ Desativar encriptação: Só conectar com os pares sem encriptação do protocol
         </message>
         <message>
             <source>Move this mapping to the top. If multiple mappings match the same local directory, the first equally specific mapping is used for remote destinations.</source>
-            <translation>Se múltiplos mapas correspondem ao mesmo directorio local, o primeiro mapa igualmente específico é usado para destinos remotos.</translation>
+            <translation>Move este mapeamento para o início da lista. Se vários mapeamentos corresponderem ao mesmo diretório local, o primeiro de igual especificidade será usado para os destinos remotos.</translation>
         </message>
         <message>
             <source>Check Local Mount</source>
-            <translation>Verifique a montanha local</translation>
+            <translation>Verificar montagem local</translation>
         </message>
         <message>
             <source>Multiple remote directories may share a local mount. The most specific mapping wins; for equal local roots, the first listed mapping is preferred. Mount check is local only.</source>
-            <translation>Muitas diretrizes remotas podem compartilhar uma montanha local. os mais específicos de mapeamento ganham; para raízes locais iguais, o primeiro listado de mapeamento é preferido.</translation>
+            <translation>Vários diretórios remotos podem compartilhar uma montagem local. O mapeamento mais específico tem prioridade; se as raízes locais forem iguais, usa-se o primeiro da lista. A verificação da montagem é apenas local.</translation>
         </message>
         <message>
             <source>A local mount check cannot verify the server filesystem. Filesystem mapping never alters or deletes any files.</source>
-            <translation>Uma verificação local de montagem não pode verificar o sistema de arquivos do servidor. o sistema de arquivos de mapeamento nunca altera ou exclui quaisquer arquivos.</translation>
+            <translation>A verificação da montagem local não verifica o sistema de arquivos do servidor. O mapeamento de caminhos nunca altera nem exclui arquivos.</translation>
         </message>
         <message>
             <source>Servers</source>
@@ -4451,7 +4451,7 @@ Desativar encriptação: Só conectar com os pares sem encriptação do protocol
         </message>
         <message>
             <source>Remote settings apply only to this server. Desktop settings apply to the application. The local path-mapping selector does not change the remote target.</source>
-            <translation>As configurações remotas aplicam-se apenas a este servidor. as configurações de desktop aplicam-se à aplicação. o seletor de mapa de rota local não muda o alvo remoto.</translation>
+            <translation>As configurações remotas se aplicam apenas a este servidor. As configurações da área de trabalho se aplicam ao aplicativo. O seletor de servidor para mapeamentos locais não altera o servidor de destino das configurações remotas.</translation>
         </message>
         <message>
             <source>Server settings: %1</source>
@@ -4555,7 +4555,7 @@ Desativar encriptação: Só conectar com os pares sem encriptação do protocol
         </message>
         <message>
             <source>Show available space on the connected server's default save drive, as reported by its Web API. This is not your desktop's free space.</source>
-            <translation>Mostre espaço disponível no disco de armazenamento padrão do servidor conectado, como informado pela sua API Web.</translation>
+            <translation>Mostrar o espaço disponível na unidade de salvamento padrão do servidor conectado, conforme informado por sua API Web. Não é o espaço livre do seu computador.</translation>
         </message>
         <message>
             <source>Local setting for all servers. Images are fetched directly by this desktop, which may reveal your IP address to their hosts. Disabled by default.</source>
@@ -4599,7 +4599,7 @@ Desativar encriptação: Só conectar com os pares sem encriptação do protocol
         </message>
         <message>
             <source>The connected server may immediately evaluate existing RSS auto-download rules and add matching torrents. This can continue when qBittorrent Remote is closed. Apply these settings?</source>
-            <translation>O servidor conectado pode avaliar imediatamente as regras de download automático da RSS existentes e adicionar torrentes correspondentes. Isso pode continuar quando a qBittorrent Remote é fechada.</translation>
+            <translation>O servidor conectado pode avaliar imediatamente as regras de download automático RSS existentes e adicionar os torrents correspondentes. Isso pode continuar mesmo com o qBittorrent Remote fechado. Aplicar estas configurações?</translation>
         </message>
         <message>
             <source>Changing this server setting requires a fresh connection and verification before updating the saved profile.</source>
@@ -4679,7 +4679,7 @@ Desativar encriptação: Só conectar com os pares sem encriptação do protocol
         </message>
         <message>
             <source>Trusted reverse-proxy IP addresses or CIDR subnets, separated by semicolons. Only trust proxies you control.</source>
-            <translation>Endereços IP reverse-proxy confiáveis ou subnetes CIDR, separados por semicolões.</translation>
+            <translation>Endereços IP ou sub-redes CIDR de proxies reversos confiáveis, separados por ponto e vírgula. Confie apenas em proxies que você controla.</translation>
         </message>
         <message>
             <source>The selected server updates its public DNS record, not the desktop client.</source>
@@ -4731,7 +4731,7 @@ Esta ação entra em vigor imediatamente; Cancelar em Preferências não pode se
         </message>
         <message>
             <source>The selected server will manage these DNS settings. Updating its DNS record may affect access by hostname. The client does not change its saved server address or contact the DNS provider. Apply these changes?</source>
-            <translation>O servidor selecionado irá gerenciar essas configurações do DNS. A atualização do seu registro DNS pode afetar o acesso por nome de hospedagem. O cliente não muda o endereço do servidor salvo ou contacte o provedor do DNS. Aplique essas alterações?</translation>
+            <translation>O servidor selecionado gerenciará estas configurações DNS. Atualizar seu registro DNS pode afetar o acesso pelo nome do host. O cliente não altera o endereço salvo do servidor nem entra em contato com o provedor DNS. Aplicar estas alterações?</translation>
         </message>
         <message>
             <source>Alternative WebUI</source>
@@ -4747,7 +4747,7 @@ Esta ação entra em vigor imediatamente; Cancelar em Preferências não pode se
         </message>
         <message>
             <source>These settings affect access to the selected server. Authentication bypass and router forwarding may expose the WebUI; changes to session and security policy may interrupt existing clients. Ensure you have independent access to the server before applying. Continue?</source>
-            <translation>Essas configurações afetam o acesso ao servidor selecionado. o bypass de autenticação e a transmissão do roteador podem expor o WebUI; as alterações na sessão e na política de segurança podem interromper os clientes existentes.</translation>
+            <translation>Estas configurações afetam o acesso ao servidor selecionado. Ignorar a autenticação e encaminhar portas no roteador pode expor a interface Web; alterações nas sessões e na política de segurança podem interromper conexões de clientes existentes. Certifique-se de ter acesso independente ao servidor antes de aplicar. Continuar?</translation>
         </message>
         <message>
             <source>Rate limit on the selected server in KiB/s; 0 means unlimited.</source>
@@ -4827,7 +4827,7 @@ Esta ação entra em vigor imediatamente; Cancelar em Preferências não pode se
         </message>
         <message>
             <source>The connected server may automatically remove torrents%1 when these limits are met, including existing torrents using global limits. These actions can occur even when qBittorrent Remote is closed. Apply changes?</source>
-            <translation>O servidor conectado pode automaticamente remover torrents%1 quando esses limites são cumpridos, incluindo torrents existentes usando limites globais. Essas ações podem ocorrer mesmo quando qBittorrent Remote é fechado.</translation>
+            <translation>O servidor conectado pode remover automaticamente torrents%1 quando esses limites forem atingidos, incluindo torrents existentes que usam os limites globais. Isso pode ocorrer mesmo com o qBittorrent Remote fechado. Aplicar as alterações?</translation>
         </message>
         <message>
             <source> and delete their downloaded files</source>
@@ -5131,7 +5131,7 @@ Exemplos: *.exe, readme.txt, .txt, readme[0-9].txt.</translation>
         </message>
         <message>
             <source>Default save path</source>
-            <translation>Definição salva caminho</translation>
+            <translation>Caminho de salvamento padrão</translation>
         </message>
         <message>
             <source>Only server paths and download destinations are available through the Web API.</source>
@@ -5147,7 +5147,7 @@ Exemplos: *.exe, readme.txt, .txt, readme[0-9].txt.</translation>
         </message>
         <message>
             <source>Custom save path</source>
-            <translation>Caminho de salvação</translation>
+            <translation>Caminho de salvamento personalizado</translation>
         </message>
         <message>
             <source>The server's legacy Web API cannot reset an existing explicit destination to the default save path.</source>
@@ -5223,7 +5223,7 @@ Exemplos: *.exe, readme.txt, .txt, readme[0-9].txt.</translation>
         </message>
         <message>
             <source>These commands will run on the connected server when the configured torrent events occur, even when this application is closed. Verify the commands and server paths. Apply these changes?</source>
-            <translation>Esses comandos serão executados no servidor conectado quando os eventos de torrent configurados ocorrem, mesmo quando esta aplicação é fechada. Verifique os comandos e as vias do servidor.</translation>
+            <translation>Estes comandos serão executados no servidor conectado quando ocorrerem os eventos de torrent configurados, mesmo com este aplicativo fechado. Verifique os comandos e os caminhos no servidor. Aplicar estas alterações?</translation>
         </message>
         <message>
             <source>Enter an absolute directory on the connected server, or choose a mapped local NAS directory.</source>
@@ -5243,7 +5243,7 @@ Exemplos: *.exe, readme.txt, .txt, readme[0-9].txt.</translation>
         </message>
         <message>
             <source>The selected server will start monitoring new folders and stop monitoring removed folders. Existing .torrent files in monitored folders may be added automatically. Only folder paths and save destinations are exposed by the Web API. Apply these changes?</source>
-            <translation>O servidor selecionado começará a monitorar novas folhas e parar de monitorar as folhas removidas. Os arquivos .torrent existentes em folhas monitoradas podem ser adicionados automaticamente. Somente os caminhos de folhas e os destinos salvos são expostos pela API da Web. Aplique essas alterações?</translation>
+            <translation>O servidor selecionado começará a monitorar novas pastas e deixará de monitorar as removidas. Arquivos .torrent já existentes nas pastas monitoradas podem ser adicionados automaticamente. A API Web fornece apenas os caminhos das pastas e os destinos de salvamento. Aplicar estas alterações?</translation>
         </message>
         <message>
             <source>Change server download locations</source>
@@ -5251,7 +5251,7 @@ Exemplos: *.exe, readme.txt, .txt, readme[0-9].txt.</translation>
         </message>
         <message>
             <source>These settings affect the connected server. Depending on its torrent management policies, existing torrents may be relocated or switched to Manual Mode. The server performs those changes, even if this application is closed. Apply these settings?</source>
-            <translation>Estas configurações afetam o servidor conectado.Dependendo das suas políticas de gerenciamento de torrentes, os torrentes existentes podem ser deslocados ou trocados para o modo manual.O servidor realiza essas alterações, mesmo se esta aplicação for fechada.</translation>
+            <translation>Estas configurações afetam o servidor conectado. Dependendo de suas regras de gerenciamento de torrents, os torrents existentes podem ser movidos ou passar para o modo manual. O servidor realiza essas alterações mesmo com o aplicativo fechado. Aplicar estas configurações?</translation>
         </message>
         <message>
             <source>Not supported or not verified for the connected server's build.</source>
@@ -5315,19 +5315,19 @@ Exemplos: *.exe, readme.txt, .txt, readme[0-9].txt.</translation>
         </message>
         <message>
             <source>Local mount check</source>
-            <translation>Local de montanha cheque</translation>
+            <translation>Verificação da montagem local</translation>
         </message>
         <message>
             <source>The local directory is currently accessible: %1
 This does not verify that the remote server can access its mapping.</source>
-            <translation>O diretório local está atualmente disponível: %1
-Isso não verifica que o servidor remoto pode acessar o seu mapeamento.</translation>
+            <translation>O diretório local está acessível no momento: %1
+Isso não confirma que o servidor remoto tenha acesso ao diretório correspondente.</translation>
         </message>
         <message>
             <source>The local directory is not accessible: %1
 You can keep the mapping for a share that is mounted later.</source>
-            <translation>O diretório local não está disponível: %1
-Você pode manter o mapeamento para uma parcela que é montada mais tarde.</translation>
+            <translation>O diretório local não está acessível: %1
+Você pode manter o mapeamento de um compartilhamento que será montado posteriormente.</translation>
         </message>
         <message>
             <source>The server is no longer available. Reopen Preferences after reconnecting.</source>
@@ -6341,7 +6341,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>This rule may automatically add matching torrents on the server. Save it?</source>
-            <translation>Esta regra pode automaticamente adicionar torrents correspondentes no servidor.</translation>
+            <translation>Esta regra pode adicionar automaticamente os torrents correspondentes no servidor. Salvar?</translation>
         </message>
         <message>
             <source>RSS rule torrent options</source>
@@ -8356,7 +8356,7 @@ Nenhum torrente foi alterado.</translation>
         </message>
         <message>
             <source>Free: %1</source>
-            <translation>Grátis: %1</translation>
+            <translation>Livre: %1</translation>
         </message>
         <message>
             <source>Start</source>
