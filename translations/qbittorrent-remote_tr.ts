@@ -1245,11 +1245,11 @@ Remote torrents devam ediyor.</translation>
         </message>
         <message>
             <source>Free: —</source>
-            <translation>Ücretsiz : -</translation>
+            <translation>Boş alan: —</translation>
         </message>
         <message>
             <source>Free space on the selected server's default save drive, not this computer.</source>
-            <translation>Seçilen sunucunun varsayılan kaydetme sürücüsünde ücretsiz alan, bu bilgisayar değil.</translation>
+            <translation>Bu bilgisayarın değil, seçili sunucunun varsayılan kaydetme sürücüsündeki boş alan.</translation>
         </message>
         <message>
             <source>%1 Preferences...</source>
@@ -1443,7 +1443,7 @@ Toplanan NAS payını ve haritalama alanını Değerlendirmeler → Sunucu altı
         </message>
         <message>
             <source>Free: %1</source>
-            <translation>Ücretsiz: %1</translation>
+            <translation>Boş alan: %1</translation>
         </message>
         <message>
             <source>Current transfer speed: %1
@@ -1471,7 +1471,7 @@ Gönderilen oturum: %3</translation>
         </message>
         <message>
             <source>%1 selected file(s) are incomplete and cannot be retrieved. Save the %2 completed file(s)?</source>
-            <translation>%1 seçilmiş dosya(lar) eksik ve geri alınamaz. %2 tamamlanmış dosyayı(lar) kaydedin?</translation>
+            <translation>Seçilen %1 dosya tamamlanmadığı için alınamıyor. Tamamlanan %2 dosya kaydedilsin mi?</translation>
         </message>
         <message>
             <source>%1: unsafe or duplicate destination</source>
@@ -1519,7 +1519,7 @@ Yeni dosyayı tamamen indirdikten sonra değiştirir misiniz?</translation>
         </message>
         <message>
             <source>Automatically managed torrents may be relocated or switched to Manual Mode on the server. Continue?</source>
-            <translation>Otomatik olarak yönetilen torrentler sunucuda Manual Mode'a taşınabilir veya değiştirilebilir.</translation>
+            <translation>Otomatik yönetilen torrentler sunucuda taşınabilir veya el ile yönetim kipine geçirilebilir. Devam edilsin mi?</translation>
         </message>
         <message>
             <source>Category changed</source>
@@ -1563,7 +1563,7 @@ Yeni dosyayı tamamen indirdikten sonra değiştirir misiniz?</translation>
         </message>
         <message>
             <source>Enable Automatic Torrent Management?</source>
-            <translation>Otomatik Torrent Yönetimi Mümkün mü?</translation>
+            <translation>Otomatik torrent yönetimi etkinleştirilsin mi?</translation>
         </message>
         <message>
             <source>qBittorrent may move downloaded files for %1 selected torrent(s) on server %2.</source>
@@ -3377,7 +3377,7 @@ sunucusu tarafından kullanılan etki alanı adlarına eklemelisiniz.
         </message>
         <message>
             <source>The local directory is a mount on THIS computer. The server directory must be an absolute path visible to qBittorrent on the selected server. Browse each filesystem independently or enter the paths manually.</source>
-            <translation>Yerel dizin bu bilgisayarda bir montajdır. sunucu dizinleri seçilen sunucu üzerinde qBittorrent'ye görünür bir mutlak yol olmalıdır. her dosya sistemini bağımsız olarak tarayın veya yolları manuel olarak girin.</translation>
+            <translation>Yerel dizin BU bilgisayara bağlanmıştır. Sunucu dizini, seçili sunucuda qBittorrent'in erişebildiği mutlak bir yol olmalıdır. Her dosya sistemine ayrı ayrı göz atın veya yolları elle girin.</translation>
         </message>
         <message>
             <source>Invalid mapping</source>
@@ -3485,11 +3485,11 @@ sunucusu tarafından kullanılan etki alanı adlarına eklemelisiniz.
         </message>
         <message>
             <source>Both paths must be absolute directories. The remote path must be a POSIX path starting with /, and neither mapping root can be /.</source>
-            <translation>Her iki yol da mutlak dizinler olmalıdır. uzaktan yol / ile başlayan bir POSIX yolu olmalıdır ve haritalama kökü / olamaz.</translation>
+            <translation>Her iki yol da mutlak dizin yolu olmalıdır. Uzak yol / ile başlayan bir POSIX yolu olmalı ve iki eşleme kökünden hiçbiri / olmamalıdır.</translation>
         </message>
         <message>
             <source>Each remote directory may appear only once in a server's mappings. Local directories may be shared.</source>
-            <translation>Her uzaktan dizin yalnızca bir sunucu haritalarında bir kez görünebilir. yerel dizinler paylaşılabilir.</translation>
+            <translation>Her uzak dizin bir sunucunun eşlemelerinde yalnızca bir kez bulunabilir. Yerel dizinler ortak kullanılabilir.</translation>
         </message>
         <message>
             <source>Select a saved server before editing mappings.</source>
@@ -3652,7 +3652,7 @@ sunucusu tarafından kullanılan etki alanı adlarına eklemelisiniz.
         </message>
         <message>
             <source>Retrieve metadata without adding the torrent.</source>
-            <translation>Metadata eklemeden kurtarın.</translation>
+            <translation>Torrenti eklemeden üst veriyi al.</translation>
         </message>
         <message>
             <source>Pre-add link metadata requires qBittorrent 5.2.0 or later with a supported Web API.</source>
@@ -3672,11 +3672,11 @@ sunucusu tarafından kullanılan etki alanı adlarına eklemelisiniz.
         </message>
         <message>
             <source>Paste a magnet, HTTP or HTTPS link, one per line</source>
-            <translation>Bir mıknatıs, HTTP veya HTTPS bağlantısı, çizgide bir</translation>
+            <translation>Magnet, HTTP veya HTTPS bağlantılarını her satıra bir tane olacak şekilde yapıştırın</translation>
         </message>
         <message>
             <source>Retrieve metadata</source>
-            <translation>Metadata kurtarma</translation>
+            <translation>Üst veriyi al</translation>
         </message>
         <message>
             <source>Preview canceled locally; the server may continue retrieving metadata.</source>
@@ -3816,7 +3816,7 @@ sunucusu tarafından kullanılan etki alanı adlarına eklemelisiniz.
         </message>
         <message>
             <source>The chosen directory is not covered by a mapping for %1. No save path has been changed.</source>
-            <translation>Seçilen dizin, %1 için bir haritalama ile kaplı değildir.</translation>
+            <translation>Seçilen dizin %1 için bir yol eşlemesinin kapsamında değil. Kaydetme yolu değiştirilmedi.</translation>
         </message>
         <message>
             <source>Enter an absolute server path on %1, or use Browse.</source>
@@ -3942,7 +3942,7 @@ sunucusu tarafından kullanılan etki alanı adlarına eklemelisiniz.
         </message>
         <message>
             <source>The server may automatically delete downloaded files when these share limits are reached. Continue?</source>
-            <translation>Sunucu, bu pay sınırlarına ulaştığında indirilmiş dosyaları otomatik olarak silebilir.</translation>
+            <translation>Bu paylaşım sınırlarına ulaşıldığında sunucu indirilen dosyaları otomatik olarak silebilir. Devam edilsin mi?</translation>
         </message>
         <message>
             <source>The server has not provided the category's configured share limits.</source>
@@ -4323,27 +4323,27 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>These settings modify the selected server's torrent engine and may affect performance, security or tracker connectivity. Ensure you have independent server access. Settings marked as requiring restart must be activated by restarting the daemon separately; this application will not restart it. Apply the changes?</source>
-            <translation>Bu ayarlar seçilen sunucunun torrent motorunu değiştirir ve performansı, güvenliği veya izleyicinin bağlantısını etkileyebilir. bağımsız sunucuda erişiminiz olduğundan emin olun. yeniden başlatma gerektiren ayarlar daemon'u ayrı olarak yeniden başlatarak etkinleştirilmelidir; bu uygulama yeniden başlatmayacaktır. değişiklikleri uygulayın?</translation>
+            <translation>Bu ayarlar seçili sunucunun BitTorrent motorunu değiştirir ve performansı, güvenliği veya izleyici bağlantılarını etkileyebilir. Sunucuya bağımsız olarak erişebildiğinizden emin olun. Yeniden başlatma gerektiren ayarlar, arka plan hizmeti ayrı olarak yeniden başlatılarak etkinleştirilmelidir; bu uygulama hizmeti yeniden başlatmaz. Değişiklikler uygulansın mı?</translation>
         </message>
         <message>
             <source>Server and Remote Paths</source>
-            <translation>Server ve uzaktan yollar</translation>
+            <translation>Sunucu ve uzak yollar</translation>
         </message>
         <message>
             <source>Saved server:</source>
-            <translation>kurtarılan server:</translation>
+            <translation>Kayıtlı sunucu:</translation>
         </message>
         <message>
             <source>Map local NAS mounts to directories on the selected server. Each server has its own mappings.</source>
-            <translation>Harita yerel NAS seçilen sunucuda dizinlere yerleştirilir. her sunucunun kendi haritaları vardır.</translation>
+            <translation>Yerel olarak bağlanan NAS dizinlerini seçili sunucudaki dizinlerle eşleyin. Her sunucunun kendi yol eşlemeleri vardır.</translation>
         </message>
         <message>
             <source>Local mounted directory</source>
-            <translation>Yerel Madencilik Direktifi</translation>
+            <translation>Yerel olarak bağlanan dizin</translation>
         </message>
         <message>
             <source>Remote server directory</source>
-            <translation>Remote Server Direktifi</translation>
+            <translation>Sunucudaki dizin</translation>
         </message>
         <message>
             <source>Add…</source>
@@ -4371,19 +4371,19 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Move this mapping to the top. If multiple mappings match the same local directory, the first equally specific mapping is used for remote destinations.</source>
-            <translation>Eğer birden fazla harita aynı yerel dizinle eşleşirse, ilk eşit derecede belirli harita uzak destinasyonlar için kullanılır.</translation>
+            <translation>Bu eşlemeyi listenin başına taşır. Birden fazla eşleme aynı yerel dizinle eşleşirse uzak hedefler için aynı özgüllüğe sahip ilk eşleme kullanılır.</translation>
         </message>
         <message>
             <source>Check Local Mount</source>
-            <translation>Yerel dağları kontrol edin</translation>
+            <translation>Yerel bağlamayı denetle</translation>
         </message>
         <message>
             <source>Multiple remote directories may share a local mount. The most specific mapping wins; for equal local roots, the first listed mapping is preferred. Mount check is local only.</source>
-            <translation>Çeşitli uzaktan dizinler yerel bir dağ paylaşabilir. en spesifik haritalama kazanır; eşit yerel kökleri için, ilk listelenen haritalama tercih edilir. dağ kontrolü sadece yerel.</translation>
+            <translation>Birden fazla uzak dizin aynı yerel bağlama noktasını paylaşabilir. En özgül eşleme önceliklidir; yerel kökler aynıysa listedeki ilk eşleme kullanılır. Bağlama denetimi yalnızca yerel olarak yapılır.</translation>
         </message>
         <message>
             <source>A local mount check cannot verify the server filesystem. Filesystem mapping never alters or deletes any files.</source>
-            <translation>Yerel bir montaj kontrolü sunucu dosya sistemini doğrulamıyor. dosya sistemi haritalama hiçbir zaman herhangi bir dosyayı değiştirmez veya silemez.</translation>
+            <translation>Yerel bağlama denetimi sunucunun dosya sistemini doğrulayamaz. Yol eşlemeleri hiçbir dosyayı değiştirmez veya silmez.</translation>
         </message>
         <message>
             <source>Servers</source>
@@ -4431,7 +4431,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Remote settings apply only to this server. Desktop settings apply to the application. The local path-mapping selector does not change the remote target.</source>
-            <translation>Uzaktan ayarlar yalnızca bu sunucu için geçerlidir. masaüstü ayarları uygulama için geçerlidir. yerel yol haritası seçicisi uzaktan hedef değiştirmez.</translation>
+            <translation>Uzak ayarlar yalnızca bu sunucuya uygulanır. Masaüstü ayarları uygulamaya uygulanır. Yerel yol eşleme sunucusu seçicisi, uzak ayarların hedef sunucusunu değiştirmez.</translation>
         </message>
         <message>
             <source>Server settings: %1</source>
@@ -4535,7 +4535,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Show available space on the connected server's default save drive, as reported by its Web API. This is not your desktop's free space.</source>
-            <translation>Bağlantılı sunucunun varsayılan kaydetme sürücüsünde mevcut alanı göster, Web API tarafından bildirildiği gibi. bu masaüstünüzün ücretsiz alanı değildir.</translation>
+            <translation>Bağlı sunucunun varsayılan kaydetme sürücüsündeki boş alanı Web API'nin bildirdiği şekilde gösterir. Bu, bilgisayarınızdaki boş alan değildir.</translation>
         </message>
         <message>
             <source>Local setting for all servers. Images are fetched directly by this desktop, which may reveal your IP address to their hosts. Disabled by default.</source>
@@ -4579,7 +4579,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>The connected server may immediately evaluate existing RSS auto-download rules and add matching torrents. This can continue when qBittorrent Remote is closed. Apply these settings?</source>
-            <translation>Bağlantılı sunucu, mevcut RSS otomatik indirme kurallarını derhal değerlendirebilir ve eşleşen torrentler ekleyebilir. qBittorrent Remote kapatıldığında devam edebilir.</translation>
+            <translation>Bağlı sunucu mevcut RSS otomatik indirme kurallarını hemen değerlendirebilir ve eşleşen torrentleri ekleyebilir. qBittorrent Remote kapalıyken de bu işlem sürebilir. Ayarlar uygulansın mı?</translation>
         </message>
         <message>
             <source>Changing this server setting requires a fresh connection and verification before updating the saved profile.</source>
@@ -4659,7 +4659,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Trusted reverse-proxy IP addresses or CIDR subnets, separated by semicolons. Only trust proxies you control.</source>
-            <translation>Güvenilir reverse-proxy IP adresleri veya CIDR alt ağları, semikolonlar tarafından ayrılmıştır.</translation>
+            <translation>Güvenilen ters vekil sunucuların IP adresleri veya CIDR alt ağları, noktalı virgülle ayrılmış olarak. Yalnızca denetiminizdeki vekil sunuculara güvenin.</translation>
         </message>
         <message>
             <source>The selected server updates its public DNS record, not the desktop client.</source>
@@ -4711,7 +4711,7 @@ Bu eylem hemen yürürlüğe girer; Önceliklerde iptal edilemez.</translation>
         </message>
         <message>
             <source>The selected server will manage these DNS settings. Updating its DNS record may affect access by hostname. The client does not change its saved server address or contact the DNS provider. Apply these changes?</source>
-            <translation>Seçilen sunucu bu DNS ayarlarını yönetecektir. DNS kayıtlarını güncelleştirmek barındırma adı ile erişimi etkileyebilir. Müşteri kaydedilen sunucu adresini değiştirmez veya DNS sağlayıcısıyla iletişime geçmez. Bu değişiklikleri uygulayın?</translation>
+            <translation>Seçili sunucu bu DNS ayarlarını yönetecektir. DNS kaydının güncellenmesi ana makine adıyla erişimi etkileyebilir. İstemci kayıtlı sunucu adresini değiştirmez ve DNS sağlayıcısıyla iletişime geçmez. Değişiklikler uygulansın mı?</translation>
         </message>
         <message>
             <source>Alternative WebUI</source>
@@ -4727,7 +4727,7 @@ Bu eylem hemen yürürlüğe girer; Önceliklerde iptal edilemez.</translation>
         </message>
         <message>
             <source>These settings affect access to the selected server. Authentication bypass and router forwarding may expose the WebUI; changes to session and security policy may interrupt existing clients. Ensure you have independent access to the server before applying. Continue?</source>
-            <translation>Bu ayarlar seçilen sunucuya erişimi etkiler. Doğrulama bypass ve yönlendirici iletimi WebUI'yi ortaya çıkarabilir; oturum ve güvenlik politikasındaki değişiklikler mevcut müşterileri kesebilir.</translation>
+            <translation>Bu ayarlar seçili sunucuya erişimi etkiler. Kimlik doğrulamanın atlanması ve yönlendiricide bağlantı noktası yönlendirme, WebUI'yi erişime açabilir; oturum ve güvenlik ilkesi değişiklikleri mevcut istemcilerin bağlantısını kesebilir. Uygulamadan önce sunucuya bağımsız erişiminiz olduğundan emin olun. Devam edilsin mi?</translation>
         </message>
         <message>
             <source>Rate limit on the selected server in KiB/s; 0 means unlimited.</source>
@@ -4807,7 +4807,7 @@ Bu eylem hemen yürürlüğe girer; Önceliklerde iptal edilemez.</translation>
         </message>
         <message>
             <source>The connected server may automatically remove torrents%1 when these limits are met, including existing torrents using global limits. These actions can occur even when qBittorrent Remote is closed. Apply changes?</source>
-            <translation>Bağlantılı sunucular otomatik olarak torrentleri silebilir%1 Bu sınırlar yerine getirildiğinde, mevcut torrentler de dahil olmak üzere küresel sınırları kullanarak. qBittorrent Remote Kapatıldı mı? değişiklikler yapıldı mı?</translation>
+            <translation>Bu sınırlara ulaşıldığında bağlı sunucu torrentleri%1 otomatik olarak kaldırabilir; genel sınırları kullanan mevcut torrentler de buna dahildir. Bu işlemler qBittorrent Remote kapalıyken bile gerçekleşebilir. Değişiklikler uygulansın mı?</translation>
         </message>
         <message>
             <source> and delete their downloaded files</source>
@@ -5111,7 +5111,7 @@ Wildcards: * (zero veya daha fazla karakter), ? (bir karakter), [...] (karakter 
         </message>
         <message>
             <source>Default save path</source>
-            <translation>Default kurtarma yolu</translation>
+            <translation>Varsayılan kaydetme yolu</translation>
         </message>
         <message>
             <source>Only server paths and download destinations are available through the Web API.</source>
@@ -5127,7 +5127,7 @@ Wildcards: * (zero veya daha fazla karakter), ? (bir karakter), [...] (karakter 
         </message>
         <message>
             <source>Custom save path</source>
-            <translation>Yönlendirilmiş kurtarma yolu</translation>
+            <translation>Özel kaydetme yolu</translation>
         </message>
         <message>
             <source>The server's legacy Web API cannot reset an existing explicit destination to the default save path.</source>
@@ -5143,7 +5143,7 @@ Wildcards: * (zero veya daha fazla karakter), ? (bir karakter), [...] (karakter 
         </message>
         <message>
             <source>Custom save path:</source>
-            <translation>Özel kurtarma yolu:</translation>
+            <translation>Özel kaydetme yolu:</translation>
         </message>
         <message>
             <source>Invalid server directory</source>
@@ -5203,7 +5203,7 @@ Wildcards: * (zero veya daha fazla karakter), ? (bir karakter), [...] (karakter 
         </message>
         <message>
             <source>These commands will run on the connected server when the configured torrent events occur, even when this application is closed. Verify the commands and server paths. Apply these changes?</source>
-            <translation>Bu komutlar, yapılandırılmış torrent olayları meydana geldiğinde, bu uygulama kapatıldığında bile, bağlantılı sunucuda çalışacaktır. komutları ve sunucunun yollarını kontrol edin. Bu değişiklikleri uygulayın?</translation>
+            <translation>Yapılandırılan torrent olayları gerçekleştiğinde bu komutlar, uygulama kapalı olsa bile bağlı sunucuda çalıştırılacaktır. Komutları ve sunucu yollarını doğrulayın. Değişiklikler uygulansın mı?</translation>
         </message>
         <message>
             <source>Enter an absolute directory on the connected server, or choose a mapped local NAS directory.</source>
@@ -5223,7 +5223,7 @@ Wildcards: * (zero veya daha fazla karakter), ? (bir karakter), [...] (karakter 
         </message>
         <message>
             <source>The selected server will start monitoring new folders and stop monitoring removed folders. Existing .torrent files in monitored folders may be added automatically. Only folder paths and save destinations are exposed by the Web API. Apply these changes?</source>
-            <translation>Seçilen sunucular yeni klasörleri izlemeye başlayacak ve kaldırılan klasörleri izlemeyi durduracak. izlenen klasörlerde mevcut .torrent dosyaları otomatik olarak eklenebilir. yalnızca klasör yolları ve kaydetme hedefleri Web API tarafından maruz kalır. Bu değişiklikleri uygulayın?</translation>
+            <translation>Seçili sunucu yeni klasörleri izlemeye başlayacak ve listeden kaldırılan klasörleri izlemeyi bırakacaktır. İzlenen klasörlerdeki mevcut .torrent dosyaları otomatik olarak eklenebilir. Web API yalnızca klasör yollarını ve kaydetme hedeflerini sunar. Değişiklikler uygulansın mı?</translation>
         </message>
         <message>
             <source>Change server download locations</source>
@@ -5231,7 +5231,7 @@ Wildcards: * (zero veya daha fazla karakter), ? (bir karakter), [...] (karakter 
         </message>
         <message>
             <source>These settings affect the connected server. Depending on its torrent management policies, existing torrents may be relocated or switched to Manual Mode. The server performs those changes, even if this application is closed. Apply these settings?</source>
-            <translation>Bu ayarlar bağlantılı sunucuyu etkiler. torrent yönetimi politikalarına bağlı olarak, mevcut torrentler taşınabilir veya Manual Mode'a geçilebilir. bu uygulama kapalı olsa bile, bu değişiklikleri sunucusu yapar. Bu ayarları uygulayın?</translation>
+            <translation>Bu ayarlar bağlı sunucuyu etkiler. Torrent yönetim ilkelerine bağlı olarak mevcut torrentler taşınabilir veya el ile yönetim kipine geçirilebilir. Uygulama kapalı olsa bile sunucu bu değişiklikleri gerçekleştirir. Ayarlar uygulansın mı?</translation>
         </message>
         <message>
             <source>Not supported or not verified for the connected server's build.</source>
@@ -5295,19 +5295,19 @@ Wildcards: * (zero veya daha fazla karakter), ? (bir karakter), [...] (karakter 
         </message>
         <message>
             <source>Local mount check</source>
-            <translation>Yerel Dağ Kontrolü</translation>
+            <translation>Yerel bağlama denetimi</translation>
         </message>
         <message>
             <source>The local directory is currently accessible: %1
 This does not verify that the remote server can access its mapping.</source>
-            <translation>Yerel dizin şu anda erişilebilir: %1
-Bu, uzaktan sunucunun haritalama alanına erişebileceğini doğrulamıyor.</translation>
+            <translation>Yerel dizine şu anda erişilebiliyor: %1
+Bu denetim uzak sunucunun eşlenen dizine erişebildiğini doğrulamaz.</translation>
         </message>
         <message>
             <source>The local directory is not accessible: %1
 You can keep the mapping for a share that is mounted later.</source>
-            <translation>Yerel dizin erişilemez: %1
-Daha sonra monte edilen bir pay için haritalama yapabilirsiniz.</translation>
+            <translation>Yerel dizine erişilemiyor: %1
+Daha sonra bağlanacak bir paylaşım için eşlemeyi koruyabilirsiniz.</translation>
         </message>
         <message>
             <source>The server is no longer available. Reopen Preferences after reconnecting.</source>
@@ -6337,7 +6337,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>This rule may automatically add matching torrents on the server. Save it?</source>
-            <translation>Bu kural otomatik olarak sunucuya eşleşen torrentler ekleyebilir.</translation>
+            <translation>Bu kural sunucuda eşleşen torrentleri otomatik olarak ekleyebilir. Kaydedilsin mi?</translation>
         </message>
         <message>
             <source>RSS rule torrent options</source>
@@ -8356,7 +8356,7 @@ Torrentler değişmemiştir.</translation>
         </message>
         <message>
             <source>Free: %1</source>
-            <translation>Ücretsiz: %1</translation>
+            <translation>Boş alan: %1</translation>
         </message>
         <message>
             <source>Start</source>

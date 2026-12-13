@@ -1523,7 +1523,7 @@ Ersetzen Sie es, nachdem die neue Datei vollständig heruntergeladen wurde?</tra
         </message>
         <message>
             <source>Automatically managed torrents may be relocated or switched to Manual Mode on the server. Continue?</source>
-            <translation>Automatisch verwalte Torrents können auf dem Server in manueller Modus übertragen oder übertragen werden.</translation>
+            <translation>Automatisch verwaltete Torrents können auf dem Server verschoben oder in den manuellen Modus umgeschaltet werden. Fortfahren?</translation>
         </message>
         <message>
             <source>Category changed</source>
@@ -4327,7 +4327,7 @@ Verschlüsselung deaktivieren: Nur zu Peers ohne Prokokollverschlüsselung verbi
         </message>
         <message>
             <source>These settings modify the selected server's torrent engine and may affect performance, security or tracker connectivity. Ensure you have independent server access. Settings marked as requiring restart must be activated by restarting the daemon separately; this application will not restart it. Apply the changes?</source>
-            <translation>Diese Einstellungen ändern den Torrent-Motor des ausgewählten Server und können die Leistung, Sicherheit oder Tracker-Verbindung beeinträchtigen. Stellen Sie sicher, dass Sie unabhängig Server-Zugang haben. Einstellungen, die als Wiederstart erforderlich sind, müssen aktiviert werden, indem Sie den Daemon separat neu starten; diese Anwendung wird es nicht neu starten.</translation>
+            <translation>Diese Einstellungen ändern die BitTorrent-Engine des ausgewählten Servers und können Leistung, Sicherheit oder Tracker-Verbindungen beeinträchtigen. Stellen Sie sicher, dass Sie unabhängig von dieser Anwendung auf den Server zugreifen können. Einstellungen, die einen Neustart erfordern, müssen durch einen separaten Neustart des Daemons aktiviert werden; diese Anwendung startet ihn nicht neu. Änderungen anwenden?</translation>
         </message>
         <message>
             <source>Server and Remote Paths</source>
@@ -4583,7 +4583,7 @@ Verschlüsselung deaktivieren: Nur zu Peers ohne Prokokollverschlüsselung verbi
         </message>
         <message>
             <source>The connected server may immediately evaluate existing RSS auto-download rules and add matching torrents. This can continue when qBittorrent Remote is closed. Apply these settings?</source>
-            <translation>Der verbundene Server kann sofort bestehende RSS Auto-Download-Regeln bewerten und matching torrents hinzufügen. Dies kann fortgesetzt werden, wenn qBittorrent Remote geschlossen ist.</translation>
+            <translation>Der verbundene Server kann vorhandene Regeln für automatische RSS-Downloads sofort auswerten und passende Torrents hinzufügen. Dies kann auch bei geschlossenem qBittorrent Remote fortgesetzt werden. Einstellungen anwenden?</translation>
         </message>
         <message>
             <source>Changing this server setting requires a fresh connection and verification before updating the saved profile.</source>
@@ -4731,7 +4731,7 @@ Diese Aktion trägt unverzüglich Wirkung; Annullierung in Preferenzen kann nich
         </message>
         <message>
             <source>These settings affect access to the selected server. Authentication bypass and router forwarding may expose the WebUI; changes to session and security policy may interrupt existing clients. Ensure you have independent access to the server before applying. Continue?</source>
-            <translation>Diese Einstellungen beeinflussen den Zugriff auf den ausgewählten Server. Authentication Bypass und Routerübertragung können die WebUI exponieren; Änderungen an der Sitzung und Sicherheitspolitik können bestehende Kunden unterbrechen.</translation>
+            <translation>Diese Einstellungen beeinflussen den Zugriff auf den ausgewählten Server. Die Umgehung der Authentifizierung und Portweiterleitungen am Router können die Weboberfläche zugänglich machen; Änderungen an Sitzungen und Sicherheitsrichtlinien können bestehende Clientverbindungen unterbrechen. Stellen Sie vor dem Anwenden sicher, dass Sie unabhängig von dieser Anwendung auf den Server zugreifen können. Fortfahren?</translation>
         </message>
         <message>
             <source>Rate limit on the selected server in KiB/s; 0 means unlimited.</source>
@@ -5207,7 +5207,7 @@ Beispiele: *.exe, readme.txt, .txt, readme[0-9].txt.</translation>
         </message>
         <message>
             <source>These commands will run on the connected server when the configured torrent events occur, even when this application is closed. Verify the commands and server paths. Apply these changes?</source>
-            <translation>Diese Befehle werden auf dem verbundenen Server ausgeführt, wenn die konfigurierten Torrent-Events auftreten, auch wenn diese Anwendung geschlossen ist. Überprüfen Sie die Befehle und Server-Routen.</translation>
+            <translation>Diese Befehle werden beim Eintreten der festgelegten Torrent-Ereignisse auf dem verbundenen Server ausgeführt, selbst wenn diese Anwendung geschlossen ist. Prüfen Sie die Befehle und Serverpfade. Änderungen anwenden?</translation>
         </message>
         <message>
             <source>Enter an absolute directory on the connected server, or choose a mapped local NAS directory.</source>
@@ -5235,7 +5235,7 @@ Beispiele: *.exe, readme.txt, .txt, readme[0-9].txt.</translation>
         </message>
         <message>
             <source>These settings affect the connected server. Depending on its torrent management policies, existing torrents may be relocated or switched to Manual Mode. The server performs those changes, even if this application is closed. Apply these settings?</source>
-            <translation>Diese Einstellungen beeinflussen den verbundenen Server. Abhängig von seinen Torrent-Management-Politiken können bestehende Torrents in Manual-Modus übertragen oder wechseln. Der Server führt diese Änderungen durch, auch wenn diese Anwendung geschlossen ist.</translation>
+            <translation>Diese Einstellungen betreffen den verbundenen Server. Je nach dessen Regeln zur Torrent-Verwaltung können vorhandene Torrents verschoben oder in den manuellen Modus umgeschaltet werden. Der Server führt diese Änderungen selbst bei geschlossener Anwendung durch. Einstellungen anwenden?</translation>
         </message>
         <message>
             <source>Not supported or not verified for the connected server's build.</source>
@@ -6341,7 +6341,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>This rule may automatically add matching torrents on the server. Save it?</source>
-            <translation>Diese Regel kann automatisch matching torrents auf dem Server hinzufügen.</translation>
+            <translation>Diese Regel kann passende Torrents auf dem Server automatisch hinzufügen. Regel speichern?</translation>
         </message>
         <message>
             <source>RSS rule torrent options</source>

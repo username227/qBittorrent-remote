@@ -1245,11 +1245,11 @@ Remote torrents continue running.</source>
         </message>
         <message>
             <source>Free: —</source>
-            <translation>무료 : -</translation>
+            <translation>여유 공간: —</translation>
         </message>
         <message>
             <source>Free space on the selected server's default save drive, not this computer.</source>
-            <translation>선택한 서버의 기본 저장 드라이브에 무료 공간이 아니라이 컴퓨터입니다.</translation>
+            <translation>선택한 서버의 기본 저장 드라이브 여유 공간이며, 이 컴퓨터의 여유 공간이 아닙니다.</translation>
         </message>
         <message>
             <source>%1 Preferences...</source>
@@ -1443,7 +1443,7 @@ Check the mounted NAS share and its mapping under Preferences → Servers. The r
         </message>
         <message>
             <source>Free: %1</source>
-            <translation>무료 : %1</translation>
+            <translation>여유 공간: %1</translation>
         </message>
         <message>
             <source>Current transfer speed: %1
@@ -1471,7 +1471,7 @@ Session transferred: %3</source>
         </message>
         <message>
             <source>%1 selected file(s) are incomplete and cannot be retrieved. Save the %2 completed file(s)?</source>
-            <translation>%1 선택된 파일(s)은 불완전하며 복구할 수 없습니다. %2 완료된 파일(s)을 저장하세요?</translation>
+            <translation>선택한 파일 %1개는 미완료 상태이므로 가져올 수 없습니다. 완료된 파일 %2개를 저장하시겠습니까?</translation>
         </message>
         <message>
             <source>%1: unsafe or duplicate destination</source>
@@ -1519,7 +1519,7 @@ Replace it after the new file has been fully downloaded?</source>
         </message>
         <message>
             <source>Automatically managed torrents may be relocated or switched to Manual Mode on the server. Continue?</source>
-            <translation>자동으로 관리되는 토렌트는 서버에서 수동 모드로 이동하거나 전환할 수 있습니다.</translation>
+            <translation>자동 관리 중인 토렌트가 서버에서 이동되거나 수동 모드로 전환될 수 있습니다. 계속하시겠습니까?</translation>
         </message>
         <message>
             <source>Category changed</source>
@@ -1563,7 +1563,7 @@ Replace it after the new file has been fully downloaded?</source>
         </message>
         <message>
             <source>Enable Automatic Torrent Management?</source>
-            <translation>자동 토렌트 관리 가능?</translation>
+            <translation>자동 토렌트 관리를 활성화하시겠습니까?</translation>
         </message>
         <message>
             <source>qBittorrent may move downloaded files for %1 selected torrent(s) on server %2.</source>
@@ -3377,7 +3377,7 @@ DNS 재결합 공격을 방어하기 위해
         </message>
         <message>
             <source>The local directory is a mount on THIS computer. The server directory must be an absolute path visible to qBittorrent on the selected server. Browse each filesystem independently or enter the paths manually.</source>
-            <translation>서버 디렉토리는 선택한 서버에서 qBittorrent로 볼 수 있는 절대적인 경로가 되어야 합니다. 각 파일 시스템을 독립적으로 탐색하거나 경로를 수동으로 입력합니다.</translation>
+            <translation>로컬 디렉터리는 이 컴퓨터에 마운트되어 있습니다. 서버 디렉터리는 선택한 서버의 qBittorrent에서 접근할 수 있는 절대 경로여야 합니다. 각 파일 시스템을 별도로 탐색하거나 경로를 직접 입력하세요.</translation>
         </message>
         <message>
             <source>Invalid mapping</source>
@@ -3485,11 +3485,11 @@ DNS 재결합 공격을 방어하기 위해
         </message>
         <message>
             <source>Both paths must be absolute directories. The remote path must be a POSIX path starting with /, and neither mapping root can be /.</source>
-            <translation>원격 경로는 /로 시작하는 POSIX 경로가 있어야하며, 지도 뿌리도 /가 될 수 없습니다.</translation>
+            <translation>두 경로 모두 절대 디렉터리 경로여야 합니다. 원격 경로는 /로 시작하는 POSIX 경로여야 하며, 두 매핑의 루트 모두 /일 수 없습니다.</translation>
         </message>
         <message>
             <source>Each remote directory may appear only once in a server's mappings. Local directories may be shared.</source>
-            <translation>각 원격 디렉토리는 서버의 지도에서 한 번만 나타날 수 있습니다.</translation>
+            <translation>각 원격 디렉터리는 한 서버의 매핑에 한 번만 나타날 수 있습니다. 로컬 디렉터리는 공유할 수 있습니다.</translation>
         </message>
         <message>
             <source>Select a saved server before editing mappings.</source>
@@ -3652,7 +3652,7 @@ DNS 재결합 공격을 방어하기 위해
         </message>
         <message>
             <source>Retrieve metadata without adding the torrent.</source>
-            <translation>토렌트를 추가하지 않고 메타 데이터를 복구합니다.</translation>
+            <translation>토렌트를 추가하지 않고 메타데이터를 가져옵니다.</translation>
         </message>
         <message>
             <source>Pre-add link metadata requires qBittorrent 5.2.0 or later with a supported Web API.</source>
@@ -3672,11 +3672,11 @@ DNS 재결합 공격을 방어하기 위해
         </message>
         <message>
             <source>Paste a magnet, HTTP or HTTPS link, one per line</source>
-            <translation>마그네트, HTTP 또는 HTTPS 링크, 라인에 따라 하나를 붙이십시오.</translation>
+            <translation>마그넷, HTTP 또는 HTTPS 링크를 한 줄에 하나씩 붙여넣으세요</translation>
         </message>
         <message>
             <source>Retrieve metadata</source>
-            <translation>메타데이터 복구</translation>
+            <translation>메타데이터 가져오기</translation>
         </message>
         <message>
             <source>Preview canceled locally; the server may continue retrieving metadata.</source>
@@ -3816,7 +3816,7 @@ DNS 재결합 공격을 방어하기 위해
         </message>
         <message>
             <source>The chosen directory is not covered by a mapping for %1. No save path has been changed.</source>
-            <translation>선택한 디렉토리는 %1에 대한 맵링으로 덮여 있지 않습니다 저장 경로는 변경되지 않았습니다.</translation>
+            <translation>선택한 디렉터리는 %1의 매핑에 포함되지 않습니다. 저장 경로는 변경되지 않았습니다.</translation>
         </message>
         <message>
             <source>Enter an absolute server path on %1, or use Browse.</source>
@@ -3942,7 +3942,7 @@ DNS 재결합 공격을 방어하기 위해
         </message>
         <message>
             <source>The server may automatically delete downloaded files when these share limits are reached. Continue?</source>
-            <translation>서버는 이러한 공유 제한이 달성되면 자동으로 다운로드 된 파일을 삭제할 수 있습니다.</translation>
+            <translation>이 공유 제한에 도달하면 서버가 다운로드한 파일을 자동으로 삭제할 수 있습니다. 계속하시겠습니까?</translation>
         </message>
         <message>
             <source>The server has not provided the category's configured share limits.</source>
@@ -4323,7 +4323,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>These settings modify the selected server's torrent engine and may affect performance, security or tracker connectivity. Ensure you have independent server access. Settings marked as requiring restart must be activated by restarting the daemon separately; this application will not restart it. Apply the changes?</source>
-            <translation>이 설정은 선택한 서버의 토렌트 엔진을 변경하고 성능, 보안 또는 트랙터 연결성에 영향을 미칠 수 있습니다. 독립적 인 서버 액세스가 있는지 확인합니다. 재시작을 요구하는 설정은 DAEMON을 개별적으로 재시작하여 활성화되어야 합니다.이 응용 프로그램은 재시작하지 않습니다.</translation>
+            <translation>이 설정은 선택한 서버의 BitTorrent 엔진을 변경하며 성능, 보안 또는 트래커 연결에 영향을 줄 수 있습니다. 서버에 별도의 방법으로 접근할 수 있는지 확인하세요. 재시작이 필요한 설정은 데몬을 별도로 재시작해야 적용됩니다. 이 앱은 데몬을 재시작하지 않습니다. 변경 사항을 적용하시겠습니까?</translation>
         </message>
         <message>
             <source>Server and Remote Paths</source>
@@ -4331,19 +4331,19 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Saved server:</source>
-            <translation>저장된 서버 :</translation>
+            <translation>저장된 서버:</translation>
         </message>
         <message>
             <source>Map local NAS mounts to directories on the selected server. Each server has its own mappings.</source>
-            <translation>지도 현지 NAS는 선택한 서버의 디렉토리에 집합합니다. 각 서버는 자신의 지도를 가지고 있습니다.</translation>
+            <translation>로컬에 마운트된 NAS 디렉터리를 선택한 서버의 디렉터리에 매핑합니다. 각 서버에는 고유한 경로 매핑이 있습니다.</translation>
         </message>
         <message>
             <source>Local mounted directory</source>
-            <translation>현지 모니터링 디렉토리</translation>
+            <translation>로컬 마운트 디렉터리</translation>
         </message>
         <message>
             <source>Remote server directory</source>
-            <translation>원격 서버 디렉토리</translation>
+            <translation>서버 디렉터리</translation>
         </message>
         <message>
             <source>Add…</source>
@@ -4371,19 +4371,19 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Move this mapping to the top. If multiple mappings match the same local directory, the first equally specific mapping is used for remote destinations.</source>
-            <translation>여러 개의 지도가 동일한 지역 디렉토리와 일치하는 경우, 첫 번째 똑같이 특정 지도는 원격 목적지에 사용됩니다.</translation>
+            <translation>이 매핑을 목록 맨 위로 이동합니다. 여러 매핑이 동일한 로컬 디렉터리와 일치하면 원격 대상에는 동일한 구체성을 가진 첫 번째 매핑이 사용됩니다.</translation>
         </message>
         <message>
             <source>Check Local Mount</source>
-            <translation>현지 산을 확인하세요.</translation>
+            <translation>로컬 마운트 확인</translation>
         </message>
         <message>
             <source>Multiple remote directories may share a local mount. The most specific mapping wins; for equal local roots, the first listed mapping is preferred. Mount check is local only.</source>
-            <translation>여러 원격 디렉토리가 지역 산을 공유할 수 있습니다. 가장 구체적인 맵링 우승; 동일한 지역 뿌리, 첫 번째 나열 된 맵링이 선호됩니다.</translation>
+            <translation>여러 원격 디렉터리가 하나의 로컬 마운트를 공유할 수 있습니다. 가장 구체적인 매핑이 우선하며, 로컬 루트가 같으면 목록의 첫 번째 매핑이 사용됩니다. 마운트 확인은 로컬에서만 수행됩니다.</translation>
         </message>
         <message>
             <source>A local mount check cannot verify the server filesystem. Filesystem mapping never alters or deletes any files.</source>
-            <translation>현지 마운트 체크는 서버 파일 시스템을 확인할 수 없습니다.Filesystem mapping never changes or deletes any files.</translation>
+            <translation>로컬 마운트 확인으로는 서버 파일 시스템을 검증할 수 없습니다. 경로 매핑은 파일을 변경하거나 삭제하지 않습니다.</translation>
         </message>
         <message>
             <source>Servers</source>
@@ -4431,7 +4431,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Remote settings apply only to this server. Desktop settings apply to the application. The local path-mapping selector does not change the remote target.</source>
-            <translation>원격 설정은 이 서버에만 적용됩니다. 데스크톱 설정은 응용 프로그램에 적용됩니다. 로컬 경로 지도 선택기는 원격 목표를 변경하지 않습니다.</translation>
+            <translation>원격 설정은 이 서버에만 적용됩니다. 데스크톱 설정은 이 앱에 적용됩니다. 로컬 경로 매핑의 서버 선택은 원격 설정의 대상 서버를 변경하지 않습니다.</translation>
         </message>
         <message>
             <source>Server settings: %1</source>
@@ -4535,7 +4535,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Show available space on the connected server's default save drive, as reported by its Web API. This is not your desktop's free space.</source>
-            <translation>연결된 서버의 기본 저장 드라이브에서 사용할 수 있는 공간을 표시합니다.이것은 웹 API에 의해 알려진 바와 같이 데스크톱의 무료 공간이 아닙니다.</translation>
+            <translation>연결된 서버의 Web API가 보고하는 기본 저장 드라이브의 여유 공간을 표시합니다. 이 컴퓨터의 여유 공간이 아닙니다.</translation>
         </message>
         <message>
             <source>Local setting for all servers. Images are fetched directly by this desktop, which may reveal your IP address to their hosts. Disabled by default.</source>
@@ -4579,7 +4579,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>The connected server may immediately evaluate existing RSS auto-download rules and add matching torrents. This can continue when qBittorrent Remote is closed. Apply these settings?</source>
-            <translation>연결된 서버는 즉시 기존의 RSS 자동 다운로드 규칙을 평가하고 해당 토렌트를 추가할 수 있습니다.이것은 qBittorrent Remote가 닫혀있을 때 계속될 수 있습니다.</translation>
+            <translation>연결된 서버가 기존 RSS 자동 다운로드 규칙을 즉시 평가하고 일치하는 토렌트를 추가할 수 있습니다. qBittorrent Remote를 종료해도 계속될 수 있습니다. 이 설정을 적용하시겠습니까?</translation>
         </message>
         <message>
             <source>Changing this server setting requires a fresh connection and verification before updating the saved profile.</source>
@@ -4659,7 +4659,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Trusted reverse-proxy IP addresses or CIDR subnets, separated by semicolons. Only trust proxies you control.</source>
-            <translation>신뢰할 수 있는 반대 프로크시 IP 주소 또는 CIDR 하위 네트워크, 반 콜론에 의해 분리.</translation>
+            <translation>신뢰할 수 있는 역방향 프록시의 IP 주소 또는 CIDR 서브넷을 세미콜론으로 구분하세요. 직접 관리하는 프록시만 신뢰하세요.</translation>
         </message>
         <message>
             <source>The selected server updates its public DNS record, not the desktop client.</source>
@@ -4711,7 +4711,7 @@ This action takes effect immediately; Cancel in Preferences cannot undo it.</sou
         </message>
         <message>
             <source>The selected server will manage these DNS settings. Updating its DNS record may affect access by hostname. The client does not change its saved server address or contact the DNS provider. Apply these changes?</source>
-            <translation>선택한 서버는 이러한 DNS 설정을 관리합니다. DNS 레코드를 업데이트하면 호스트 이름으로 액세스하는 데 영향을 미칠 수 있습니다. 클라이언트는 저장된 서버 주소를 변경하지 않거나 DNS 공급자에게 연락하지 않습니다.</translation>
+            <translation>선택한 서버가 이 DNS 설정을 관리합니다. DNS 레코드를 갱신하면 호스트 이름을 통한 접근에 영향을 줄 수 있습니다. 클라이언트는 저장된 서버 주소를 변경하거나 DNS 제공업체에 연결하지 않습니다. 변경 사항을 적용하시겠습니까?</translation>
         </message>
         <message>
             <source>Alternative WebUI</source>
@@ -4727,7 +4727,7 @@ This action takes effect immediately; Cancel in Preferences cannot undo it.</sou
         </message>
         <message>
             <source>These settings affect access to the selected server. Authentication bypass and router forwarding may expose the WebUI; changes to session and security policy may interrupt existing clients. Ensure you have independent access to the server before applying. Continue?</source>
-            <translation>이 설정은 선택한 서버에 대한 액세스에 영향을 미칩니다.인증 비파스 및 라우터 전송은 WebUI를 노출 할 수 있습니다; 세션 및 보안 정책의 변경은 기존 클라이언트를 중단 할 수 있습니다.</translation>
+            <translation>이 설정은 선택한 서버에 대한 접근에 영향을 줍니다. 인증 우회 및 라우터 포트 전달로 WebUI가 노출될 수 있으며, 세션 및 보안 정책 변경으로 기존 클라이언트의 연결이 끊길 수 있습니다. 적용 전에 서버에 별도로 접근할 수 있는지 확인하세요. 계속하시겠습니까?</translation>
         </message>
         <message>
             <source>Rate limit on the selected server in KiB/s; 0 means unlimited.</source>
@@ -4807,7 +4807,7 @@ This action takes effect immediately; Cancel in Preferences cannot undo it.</sou
         </message>
         <message>
             <source>The connected server may automatically remove torrents%1 when these limits are met, including existing torrents using global limits. These actions can occur even when qBittorrent Remote is closed. Apply changes?</source>
-            <translation>연결된 서버는 이러한 제한이 충족되면 %1 토렌트를 자동으로 제거할 수 있습니다.이 행동은 qBittorrent Remote가 닫힌 경우에도 발생할 수 있습니다.</translation>
+            <translation>제한에 도달하면 연결된 서버가 토렌트%1을 자동으로 제거할 수 있습니다. 전역 제한을 사용하는 기존 토렌트도 포함됩니다. qBittorrent Remote를 종료해도 실행될 수 있습니다. 변경 사항을 적용하시겠습니까?</translation>
         </message>
         <message>
             <source> and delete their downloaded files</source>
@@ -5111,7 +5111,7 @@ Wildcards: * (제로 또는 더 많은 캐릭터), ? (한 캐릭터), [...] (캐
         </message>
         <message>
             <source>Default save path</source>
-            <translation>도로를 절약하는 방법</translation>
+            <translation>기본 저장 경로</translation>
         </message>
         <message>
             <source>Only server paths and download destinations are available through the Web API.</source>
@@ -5127,7 +5127,7 @@ Wildcards: * (제로 또는 더 많은 캐릭터), ? (한 캐릭터), [...] (캐
         </message>
         <message>
             <source>Custom save path</source>
-            <translation>자격을 절약하는 경로</translation>
+            <translation>사용자 지정 저장 경로</translation>
         </message>
         <message>
             <source>The server's legacy Web API cannot reset an existing explicit destination to the default save path.</source>
@@ -5143,7 +5143,7 @@ Wildcards: * (제로 또는 더 많은 캐릭터), ? (한 캐릭터), [...] (캐
         </message>
         <message>
             <source>Custom save path:</source>
-            <translation>Custom Saving 경로 :</translation>
+            <translation>사용자 지정 저장 경로:</translation>
         </message>
         <message>
             <source>Invalid server directory</source>
@@ -5203,7 +5203,7 @@ Wildcards: * (제로 또는 더 많은 캐릭터), ? (한 캐릭터), [...] (캐
         </message>
         <message>
             <source>These commands will run on the connected server when the configured torrent events occur, even when this application is closed. Verify the commands and server paths. Apply these changes?</source>
-            <translation>이 명령은 구성된 토렌트 이벤트가 발생할 때 연결된 서버에서 실행됩니다, 심지어 이 응용 프로그램이 닫혀있을 때.</translation>
+            <translation>설정된 토렌트 이벤트가 발생하면 이 앱이 종료된 상태에서도 연결된 서버에서 해당 명령이 실행됩니다. 명령과 서버 경로를 확인하세요. 변경 사항을 적용하시겠습니까?</translation>
         </message>
         <message>
             <source>Enter an absolute directory on the connected server, or choose a mapped local NAS directory.</source>
@@ -5223,7 +5223,7 @@ Wildcards: * (제로 또는 더 많은 캐릭터), ? (한 캐릭터), [...] (캐
         </message>
         <message>
             <source>The selected server will start monitoring new folders and stop monitoring removed folders. Existing .torrent files in monitored folders may be added automatically. Only folder paths and save destinations are exposed by the Web API. Apply these changes?</source>
-            <translation>선택한 서버는 새로운 폴더를 모니터링하기 시작하고 제거 된 폴더를 모니터링하는 것을 중단합니다. 모니터링 된 폴더에 있는 기존 .torrent 파일은 자동으로 추가될 수 있습니다. 폴더 경로 및 저장 목적지 만 웹 API에 의해 노출됩니다. 이러한 변경 사항을 적용하십시오?</translation>
+            <translation>선택한 서버는 새 폴더의 감시를 시작하고 목록에서 제거된 폴더의 감시를 중단합니다. 감시 중인 폴더에 있는 기존 .torrent 파일이 자동으로 추가될 수 있습니다. Web API는 폴더 경로와 저장 대상만 제공합니다. 변경 사항을 적용하시겠습니까?</translation>
         </message>
         <message>
             <source>Change server download locations</source>
@@ -5231,7 +5231,7 @@ Wildcards: * (제로 또는 더 많은 캐릭터), ? (한 캐릭터), [...] (캐
         </message>
         <message>
             <source>These settings affect the connected server. Depending on its torrent management policies, existing torrents may be relocated or switched to Manual Mode. The server performs those changes, even if this application is closed. Apply these settings?</source>
-            <translation>이러한 설정은 연결된 서버에 영향을 미칩니다. 토렌트 관리 정책에 따라 기존 토렌트가 이동하거나 수동 모드로 전환될 수 있습니다. 서버는 이 응용 프로그램이 닫혀 있더라도 이러한 변경 사항을 수행합니다.</translation>
+            <translation>이 설정은 연결된 서버에 영향을 줍니다. 토렌트 관리 정책에 따라 기존 토렌트가 이동되거나 수동 모드로 전환될 수 있습니다. 앱이 종료된 상태에서도 서버가 이러한 변경을 수행합니다. 설정을 적용하시겠습니까?</translation>
         </message>
         <message>
             <source>Not supported or not verified for the connected server's build.</source>
@@ -5295,19 +5295,19 @@ Wildcards: * (제로 또는 더 많은 캐릭터), ? (한 캐릭터), [...] (캐
         </message>
         <message>
             <source>Local mount check</source>
-            <translation>현지 마운트 체크</translation>
+            <translation>로컬 마운트 확인</translation>
         </message>
         <message>
             <source>The local directory is currently accessible: %1
 This does not verify that the remote server can access its mapping.</source>
-            <translation>현지 디렉토리가 현재 사용할 수 있습니다: %1
-이것은 원격 서버가 그것의 지도에 액세스 할 수 있는지 확인하지 않습니다.</translation>
+            <translation>현재 로컬 디렉터리에 접근할 수 있습니다: %1
+이는 원격 서버에서 대응하는 디렉터리에 접근할 수 있는지 확인한 것이 아닙니다.</translation>
         </message>
         <message>
             <source>The local directory is not accessible: %1
 You can keep the mapping for a share that is mounted later.</source>
-            <translation>현지 디렉토리가 접근할 수 없습니다: %1
-당신은 나중에 모인 주식에 대한 맵링을 유지할 수 있습니다.</translation>
+            <translation>로컬 디렉터리에 접근할 수 없습니다: %1
+나중에 마운트할 공유 디렉터리의 매핑을 유지할 수 있습니다.</translation>
         </message>
         <message>
             <source>The server is no longer available. Reopen Preferences after reconnecting.</source>
@@ -6337,7 +6337,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>This rule may automatically add matching torrents on the server. Save it?</source>
-            <translation>이 규칙은 서버에 자동으로 일치하는 토렌트를 추가할 수 있습니다.</translation>
+            <translation>이 규칙은 서버에서 일치하는 토렌트를 자동으로 추가할 수 있습니다. 저장하시겠습니까?</translation>
         </message>
         <message>
             <source>RSS rule torrent options</source>
@@ -8356,7 +8356,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Free: %1</source>
-            <translation>무료 : %1</translation>
+            <translation>여유 공간: %1</translation>
         </message>
         <message>
             <source>Start</source>
