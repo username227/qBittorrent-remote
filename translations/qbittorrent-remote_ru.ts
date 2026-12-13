@@ -1253,11 +1253,11 @@ Remote torrents continue running.</source>
         </message>
         <message>
             <source>Free: —</source>
-            <translation>Бесплатный : —</translation>
+            <translation>Свободно: —</translation>
         </message>
         <message>
             <source>Free space on the selected server's default save drive, not this computer.</source>
-            <translation>Свободное пространство на выбранном сервере по умолчанию хранится на диске, а не на этом компьютере.</translation>
+            <translation>Свободное место на диске сохранения по умолчанию выбранного сервера, а не этого компьютера.</translation>
         </message>
         <message>
             <source>%1 Preferences...</source>
@@ -1451,7 +1451,7 @@ Check the mounted NAS share and its mapping under Preferences → Servers. The r
         </message>
         <message>
             <source>Free: %1</source>
-            <translation>Бесплатно: %1</translation>
+            <translation>Свободно: %1</translation>
         </message>
         <message>
             <source>Current transfer speed: %1
@@ -1479,7 +1479,7 @@ Session transferred: %3</source>
         </message>
         <message>
             <source>%1 selected file(s) are incomplete and cannot be retrieved. Save the %2 completed file(s)?</source>
-            <translation>%1 Выбранные файлы(и) являются неполными и не могут быть восстановлены. %2 Заполненный файл (с)</translation>
+            <translation>Выбранные файлы (%1) неполные и не могут быть получены. Сохранить завершённые файлы (%2)?</translation>
         </message>
         <message>
             <source>%1: unsafe or duplicate destination</source>
@@ -1527,7 +1527,7 @@ Replace it after the new file has been fully downloaded?</source>
         </message>
         <message>
             <source>Automatically managed torrents may be relocated or switched to Manual Mode on the server. Continue?</source>
-            <translation>Автоматически управляемые торренты могут быть перемещены или переведены в Ручный режим на сервере.</translation>
+            <translation>Торренты с автоматическим управлением могут быть перемещены или переведены в ручной режим на сервере. Продолжить?</translation>
         </message>
         <message>
             <source>Category changed</source>
@@ -1571,7 +1571,7 @@ Replace it after the new file has been fully downloaded?</source>
         </message>
         <message>
             <source>Enable Automatic Torrent Management?</source>
-            <translation>Возможность автоматического управления торрентом.</translation>
+            <translation>Включить автоматическое управление торрентами?</translation>
         </message>
         <message>
             <source>qBittorrent may move downloaded files for %1 selected torrent(s) on server %2.</source>
@@ -3385,7 +3385,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>The local directory is a mount on THIS computer. The server directory must be an absolute path visible to qBittorrent on the selected server. Browse each filesystem independently or enter the paths manually.</source>
-            <translation>Местный каталог является монтажем на этом компьютере.Серверный каталог должен быть абсолютным видимым маршрутом к qBittorrent на выбранном сервере.Просматривайте каждую файловую систему самостоятельно или введите маршруты вручную.</translation>
+            <translation>Локальный каталог подключён на ЭТОМ компьютере. Каталог сервера должен быть абсолютным путём, доступным qBittorrent на выбранном сервере. Просматривайте каждую файловую систему отдельно или введите пути вручную.</translation>
         </message>
         <message>
             <source>Invalid mapping</source>
@@ -3493,11 +3493,11 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Both paths must be absolute directories. The remote path must be a POSIX path starting with /, and neither mapping root can be /.</source>
-            <translation>Удаленный путь должен быть POSIX-путом, начинающимся с /, и ни корен картографирования не может быть /.</translation>
+            <translation>Оба пути должны быть абсолютными путями к каталогам. Удалённый путь должен быть путём POSIX, начинающимся с /; ни один из корней не может быть /.</translation>
         </message>
         <message>
             <source>Each remote directory may appear only once in a server's mappings. Local directories may be shared.</source>
-            <translation>Каждый удаленный каталог может появляться только один раз в карточках сервера.</translation>
+            <translation>Каждый удалённый каталог может присутствовать в соответствиях путей сервера только один раз. Локальные каталоги могут использоваться совместно.</translation>
         </message>
         <message>
             <source>Select a saved server before editing mappings.</source>
@@ -3680,11 +3680,11 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Paste a magnet, HTTP or HTTPS link, one per line</source>
-            <translation>Поставьте магнит, HTTP или HTTPS связь, один по линии</translation>
+            <translation>Вставьте magnet-, HTTP- или HTTPS-ссылки, по одной на строку</translation>
         </message>
         <message>
             <source>Retrieve metadata</source>
-            <translation>Открыть метаданные</translation>
+            <translation>Получить метаданные</translation>
         </message>
         <message>
             <source>Preview canceled locally; the server may continue retrieving metadata.</source>
@@ -3824,7 +3824,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>The chosen directory is not covered by a mapping for %1. No save path has been changed.</source>
-            <translation>Выбранный каталог не охватывается картографированием для %1. Никакой маршрут сохранения не изменился.</translation>
+            <translation>Выбранный каталог не охвачен сопоставлением путей для %1. Путь сохранения не изменён.</translation>
         </message>
         <message>
             <source>Enter an absolute server path on %1, or use Browse.</source>
@@ -3950,7 +3950,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>The server may automatically delete downloaded files when these share limits are reached. Continue?</source>
-            <translation>Сервер может автоматически удалить загруженные файлы, когда эти ограничения доступа достигнуты.</translation>
+            <translation>Сервер может автоматически удалить загруженные файлы при достижении этих ограничений раздачи. Продолжить?</translation>
         </message>
         <message>
             <source>The server has not provided the category's configured share limits.</source>
@@ -4331,27 +4331,27 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>These settings modify the selected server's torrent engine and may affect performance, security or tracker connectivity. Ensure you have independent server access. Settings marked as requiring restart must be activated by restarting the daemon separately; this application will not restart it. Apply the changes?</source>
-            <translation>Эти настройки модифицируют торрент-двигатель выбранного сервера и могут повлиять на производительность, безопасность или связь отслеживателя. Убедитесь, что у вас есть независимый серверный доступ. Настройки, отмеченные как требующие перезапуска, должны быть активированы путем перезапуска дамона отдельно; это приложение не перезапускает его.</translation>
+            <translation>Эти настройки изменяют движок BitTorrent выбранного сервера и могут повлиять на производительность, безопасность или связь с трекерами. Убедитесь, что у вас есть независимый доступ к серверу. Настройки, требующие перезапуска, необходимо активировать отдельным перезапуском службы; это приложение не будет её перезапускать. Применить изменения?</translation>
         </message>
         <message>
             <source>Server and Remote Paths</source>
-            <translation>Серверы и дистанционные маршруты</translation>
+            <translation>Сервер и удалённые пути</translation>
         </message>
         <message>
             <source>Saved server:</source>
-            <translation>Спасенный сервер:</translation>
+            <translation>Сохранённый сервер:</translation>
         </message>
         <message>
             <source>Map local NAS mounts to directories on the selected server. Each server has its own mappings.</source>
-            <translation>Карта локального NAS приспосабливается к каталогам на выбранном сервере.У каждого сервера есть свои собственные карты.</translation>
+            <translation>Сопоставьте локально подключённые каталоги NAS с каталогами на выбранном сервере. У каждого сервера свои соответствия путей.</translation>
         </message>
         <message>
             <source>Local mounted directory</source>
-            <translation>Местный монтажный каталог</translation>
+            <translation>Локально подключённый каталог</translation>
         </message>
         <message>
             <source>Remote server directory</source>
-            <translation>Дистанционный серверный каталог</translation>
+            <translation>Каталог на сервере</translation>
         </message>
         <message>
             <source>Add…</source>
@@ -4379,19 +4379,19 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Move this mapping to the top. If multiple mappings match the same local directory, the first equally specific mapping is used for remote destinations.</source>
-            <translation>Если несколько карточек соответствуют одному и тому же местному каталогу, то первое равноспецифическое картографирование используется для удаленных направлений.</translation>
+            <translation>Перемещает это соответствие в начало списка. Если несколько соответствий указывают на один локальный каталог, для удалённых путей используется первое из одинаково конкретных соответствий.</translation>
         </message>
         <message>
             <source>Check Local Mount</source>
-            <translation>Проверьте местную гору</translation>
+            <translation>Проверить локальное подключение</translation>
         </message>
         <message>
             <source>Multiple remote directories may share a local mount. The most specific mapping wins; for equal local roots, the first listed mapping is preferred. Mount check is local only.</source>
-            <translation>Большинство дистанционных каталогов могут делиться местной горой. Наиболее конкретные карты выигрывают; для равных местных корней предпочтительнее первое перечисленное картографирование.</translation>
+            <translation>Несколько удалённых каталогов могут использовать одну локальную точку подключения. Приоритет имеет наиболее конкретное соответствие; при одинаковых локальных корнях используется первое в списке. Подключение проверяется только локально.</translation>
         </message>
         <message>
             <source>A local mount check cannot verify the server filesystem. Filesystem mapping never alters or deletes any files.</source>
-            <translation>Местная проверка монтажа не может проверить серверную файловую систему. файловая система картографирования никогда не меняет или удаляет любые файлы.</translation>
+            <translation>Проверка локального подключения не проверяет файловую систему сервера. Сопоставление путей никогда не изменяет и не удаляет файлы.</translation>
         </message>
         <message>
             <source>Servers</source>
@@ -4439,7 +4439,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Remote settings apply only to this server. Desktop settings apply to the application. The local path-mapping selector does not change the remote target.</source>
-            <translation>Удаленные настройки распространяются только на этот сервер. Десктопные настройки распространяются на приложение. Местный карточный селектор не меняет удаленную цель.</translation>
+            <translation>Удалённые настройки применяются только к этому серверу. Настройки рабочего стола относятся к приложению. Выбор сервера для локальных соответствий не меняет целевой сервер удалённых настроек.</translation>
         </message>
         <message>
             <source>Server settings: %1</source>
@@ -4543,7 +4543,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Show available space on the connected server's default save drive, as reported by its Web API. This is not your desktop's free space.</source>
-            <translation>Показать доступное пространство на стандартном диске сохранения подключенного сервера, как сообщается его веб-API.</translation>
+            <translation>Показывать свободное место на диске сохранения по умолчанию подключённого сервера по данным его веб-API. Это не свободное место на вашем компьютере.</translation>
         </message>
         <message>
             <source>Local setting for all servers. Images are fetched directly by this desktop, which may reveal your IP address to their hosts. Disabled by default.</source>
@@ -4587,7 +4587,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>The connected server may immediately evaluate existing RSS auto-download rules and add matching torrents. This can continue when qBittorrent Remote is closed. Apply these settings?</source>
-            <translation>Подключенный сервер может немедленно оценить существующие правила автоматического загрузки RSS и добавить соответствующие торренты. Это может продолжаться, когда qBittorrent Remote закрывается.</translation>
+            <translation>Подключённый сервер может немедленно проверить существующие правила автоматической загрузки RSS и добавить соответствующие торренты. Это может продолжаться даже после закрытия qBittorrent Remote. Применить эти настройки?</translation>
         </message>
         <message>
             <source>Changing this server setting requires a fresh connection and verification before updating the saved profile.</source>
@@ -4667,7 +4667,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Trusted reverse-proxy IP addresses or CIDR subnets, separated by semicolons. Only trust proxies you control.</source>
-            <translation>Доверенные обратные прокси IP-адресы или CIDR субнетки, отделенные полуколонами.</translation>
+            <translation>IP-адреса или подсети CIDR доверенных обратных прокси-серверов, разделённые точками с запятой. Доверяйте только прокси-серверам, которыми управляете.</translation>
         </message>
         <message>
             <source>The selected server updates its public DNS record, not the desktop client.</source>
@@ -4719,7 +4719,7 @@ This action takes effect immediately; Cancel in Preferences cannot undo it.</sou
         </message>
         <message>
             <source>The selected server will manage these DNS settings. Updating its DNS record may affect access by hostname. The client does not change its saved server address or contact the DNS provider. Apply these changes?</source>
-            <translation>Выбранный сервер будет управлять этими настройками DNS. Обновление его DNS-записи может повлиять на доступ по хостингу. Клиент не меняет свою сохранившуюся адресу сервера или свяжитесь с поставщиком DNS. Применить эти изменения?</translation>
+            <translation>Выбранный сервер будет управлять этими настройками DNS. Обновление его записи DNS может повлиять на доступ по имени хоста. Клиент не изменяет сохранённый адрес сервера и не обращается к поставщику DNS. Применить изменения?</translation>
         </message>
         <message>
             <source>Alternative WebUI</source>
@@ -4735,7 +4735,7 @@ This action takes effect immediately; Cancel in Preferences cannot undo it.</sou
         </message>
         <message>
             <source>These settings affect access to the selected server. Authentication bypass and router forwarding may expose the WebUI; changes to session and security policy may interrupt existing clients. Ensure you have independent access to the server before applying. Continue?</source>
-            <translation>Эти настройки влияют на доступ к выбранному серверу. аутентификационный бипас и маршрутизаторная передача могут выявить WebUI; изменения сессии и политики безопасности могут прервать существующие клиенты.</translation>
+            <translation>Эти настройки влияют на доступ к выбранному серверу. Обход аутентификации и перенаправление портов маршрутизатора могут открыть доступ к веб-интерфейсу; изменения сеансов и политики безопасности могут нарушить соединения существующих клиентов. Перед применением убедитесь, что у вас есть независимый доступ к серверу. Продолжить?</translation>
         </message>
         <message>
             <source>Rate limit on the selected server in KiB/s; 0 means unlimited.</source>
@@ -4815,7 +4815,7 @@ This action takes effect immediately; Cancel in Preferences cannot undo it.</sou
         </message>
         <message>
             <source>The connected server may automatically remove torrents%1 when these limits are met, including existing torrents using global limits. These actions can occur even when qBittorrent Remote is closed. Apply changes?</source>
-            <translation>Подключенный сервер может автоматически удалить торенты %1, когда эти ограничения исполняются, включая существующие торенты с использованием глобальных ограничений. Эти действия могут происходить даже при закрытии qBittorrent Remote.</translation>
+            <translation>Подключённый сервер может автоматически удалять торренты%1 при достижении этих ограничений, включая существующие торренты с глобальными ограничениями. Это может происходить даже после закрытия qBittorrent Remote. Применить изменения?</translation>
         </message>
         <message>
             <source> and delete their downloaded files</source>
@@ -5119,7 +5119,7 @@ Examples: *.exe, readme.txt, ?.txt, readme[0-9].txt.</source>
         </message>
         <message>
             <source>Default save path</source>
-            <translation>Дефолт спасает путь</translation>
+            <translation>Путь сохранения по умолчанию</translation>
         </message>
         <message>
             <source>Only server paths and download destinations are available through the Web API.</source>
@@ -5135,7 +5135,7 @@ Examples: *.exe, readme.txt, ?.txt, readme[0-9].txt.</source>
         </message>
         <message>
             <source>Custom save path</source>
-            <translation>Каждая спасательная дорога</translation>
+            <translation>Пользовательский путь сохранения</translation>
         </message>
         <message>
             <source>The server's legacy Web API cannot reset an existing explicit destination to the default save path.</source>
@@ -5151,7 +5151,7 @@ Examples: *.exe, readme.txt, ?.txt, readme[0-9].txt.</source>
         </message>
         <message>
             <source>Custom save path:</source>
-            <translation>Установленный маршрут спасения:</translation>
+            <translation>Пользовательский путь сохранения:</translation>
         </message>
         <message>
             <source>Invalid server directory</source>
@@ -5211,7 +5211,7 @@ Examples: *.exe, readme.txt, ?.txt, readme[0-9].txt.</source>
         </message>
         <message>
             <source>These commands will run on the connected server when the configured torrent events occur, even when this application is closed. Verify the commands and server paths. Apply these changes?</source>
-            <translation>Эти команды будут выполняться на подключенном сервере, когда происходят конфигурированные события торрента, даже когда это приложение закрыто.</translation>
+            <translation>Эти команды будут выполняться на подключённом сервере при наступлении настроенных событий торрента, даже когда приложение закрыто. Проверьте команды и пути на сервере. Применить изменения?</translation>
         </message>
         <message>
             <source>Enter an absolute directory on the connected server, or choose a mapped local NAS directory.</source>
@@ -5231,7 +5231,7 @@ Examples: *.exe, readme.txt, ?.txt, readme[0-9].txt.</source>
         </message>
         <message>
             <source>The selected server will start monitoring new folders and stop monitoring removed folders. Existing .torrent files in monitored folders may be added automatically. Only folder paths and save destinations are exposed by the Web API. Apply these changes?</source>
-            <translation>Выбранный сервер начнет наблюдать за новыми папками и прекратит наблюдение за удаленными папками. Существующие файлы .torrent в контролируемых папках могут быть автоматически добавлены. Только папковые пути и спасательные направления подвергаются воздействию Web API. Применить эти изменения?</translation>
+            <translation>Выбранный сервер начнёт отслеживать новые папки и перестанет отслеживать удалённые из списка. Существующие файлы .torrent в отслеживаемых папках могут быть добавлены автоматически. Веб-API предоставляет только пути к папкам и пути сохранения. Применить изменения?</translation>
         </message>
         <message>
             <source>Change server download locations</source>
@@ -5239,7 +5239,7 @@ Examples: *.exe, readme.txt, ?.txt, readme[0-9].txt.</source>
         </message>
         <message>
             <source>These settings affect the connected server. Depending on its torrent management policies, existing torrents may be relocated or switched to Manual Mode. The server performs those changes, even if this application is closed. Apply these settings?</source>
-            <translation>Эти настройки влияют на подключенный сервер. В зависимости от его политики управления торентом, существующие торенты могут быть перемещены или переведены в Ручный режим. Сервер выполняет эти изменения, даже если это приложение закрыто.</translation>
+            <translation>Эти настройки влияют на подключённый сервер. В зависимости от правил управления торрентами существующие торренты могут быть перемещены или переведены в ручной режим. Сервер выполняет изменения даже после закрытия приложения. Применить настройки?</translation>
         </message>
         <message>
             <source>Not supported or not verified for the connected server's build.</source>
@@ -5303,19 +5303,19 @@ Examples: *.exe, readme.txt, ?.txt, readme[0-9].txt.</source>
         </message>
         <message>
             <source>Local mount check</source>
-            <translation>Местный горный чек</translation>
+            <translation>Проверка локального подключения</translation>
         </message>
         <message>
             <source>The local directory is currently accessible: %1
 This does not verify that the remote server can access its mapping.</source>
-            <translation>Местный каталог в настоящее время доступен: %1
-Это не подтверждает, что удаленный сервер может получить доступ к его картографированию.</translation>
+            <translation>Локальный каталог сейчас доступен: %1
+Это не подтверждает доступ удалённого сервера к соответствующему каталогу.</translation>
         </message>
         <message>
             <source>The local directory is not accessible: %1
 You can keep the mapping for a share that is mounted later.</source>
-            <translation>Местный каталог недоступен: %1
-Вы можете сохранить карточку для доли, которая собирается позже.</translation>
+            <translation>Локальный каталог недоступен: %1
+Можно сохранить соответствие для общего ресурса, который будет подключён позже.</translation>
         </message>
         <message>
             <source>The server is no longer available. Reopen Preferences after reconnecting.</source>
@@ -6345,7 +6345,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>This rule may automatically add matching torrents on the server. Save it?</source>
-            <translation>Это правило может автоматически добавлять соответствующие торренты на сервере.</translation>
+            <translation>Это правило может автоматически добавлять соответствующие торренты на сервере. Сохранить его?</translation>
         </message>
         <message>
             <source>RSS rule torrent options</source>
@@ -8364,7 +8364,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Free: %1</source>
-            <translation>Бесплатно: %1</translation>
+            <translation>Свободно: %1</translation>
         </message>
         <message>
             <source>Start</source>
