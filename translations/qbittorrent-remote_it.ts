@@ -7256,15 +7256,15 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>Peer addition requires a selected non-private torrent and valid IP:port addresses.</source>
-            <translation>L'aggiunta di Peer richiede un torrent non privato selezionato e gli indirizzi IP:port validi.</translation>
+            <translation>Per aggiungere peer occorre selezionare un torrent non privato e fornire indirizzi IP:porta validi.</translation>
         </message>
         <message>
             <source>The server did not return valid peer-addition results.</source>
-            <translation>Il server non ha restituito i risultati di aggiunta di pari validi.</translation>
+            <translation>Il server non ha restituito risultati validi per l’aggiunta dei peer.</translation>
         </message>
         <message>
             <source>Peers added: %1; failed: %2.</source>
-            <translation>Peres aggiunto: %1; fallito: %2.</translation>
+            <translation>Peer aggiunti: %1; non riusciti: %2.</translation>
         </message>
         <message>
             <source>Ban peers</source>
@@ -7276,7 +7276,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>Peer ban accepted by the server.</source>
-            <translation>Interdizione di Peer accettata dal server.</translation>
+            <translation>Il server ha accettato il blocco dei peer.</translation>
         </message>
         <message>
             <source>Change web seeds</source>
@@ -7308,7 +7308,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>Choose Manual or Automatic Torrent Management before requesting destination overrides.</source>
-            <translation>Selezionare Manual o Automatic Torrent Management prima di richiedere la destinazione.</translation>
+            <translation>Selezionare la gestione manuale o automatica dei torrent prima di richiedere percorsi di destinazione personalizzati.</translation>
         </message>
         <message>
             <source>Tags</source>
@@ -7328,7 +7328,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>Add stopped</source>
-            <translation>Aggiungi sospeso</translation>
+            <translation>Aggiungi come arrestato</translation>
         </message>
         <message>
             <source>Seed mode</source>
@@ -7336,7 +7336,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>Force subfolder</source>
-            <translation>Forza di sottoscrizione</translation>
+            <translation>Forza sottocartella</translation>
         </message>
         <message>
             <source>No subfolder</source>
@@ -7356,7 +7356,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>File priorities require one supported link with retrieved metadata and valid priorities.</source>
-            <translation>Le priorità dei file richiedono un collegamento supportato con i metadati recuperati e le priorità valide.</translation>
+            <translation>Le priorità dei file richiedono un unico collegamento supportato con metadati recuperati e priorità valide.</translation>
         </message>
         <message>
             <source>Merge torrent trackers</source>
@@ -7412,7 +7412,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>Tracker tier editing is unavailable or the selection is invalid.</source>
-            <translation>L'editing di livello del tracciatore non è disponibile o la selezione è invalida.</translation>
+            <translation>La modifica dei livelli dei tracker non è disponibile oppure la selezione non è valida.</translation>
         </message>
         <message>
             <source>Invalid tracker URL or tier.</source>
@@ -7420,7 +7420,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>%1 tracker edit(s) failed. The server's current tiers will be refreshed.</source>
-            <translation>%1 tracker edit(s) fallito. i terzi attuali del server saranno rinnovati.</translation>
+            <translation>%1 modifiche dei tracker non riuscite. I livelli attuali dei tracker del server verranno aggiornati.</translation>
         </message>
         <message>
             <source>Remove torrent trackers</source>
@@ -7436,7 +7436,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>Invalid torrent hash or tracker URL. No trackers were modified.</source>
-            <translation>Invalid torrent hash o tracker URL. nessun tracker è stato modificato.</translation>
+            <translation>Hash del torrent o URL del tracker non valido. Nessun tracker è stato modificato.</translation>
         </message>
         <message>
             <source>Adding additional trackers to private torrents is blocked. Use the server's Web UI if necessary.</source>
@@ -7456,7 +7456,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>Restore original private tracker</source>
-            <translation>Ristrutturazione del tracker privato originale</translation>
+            <translation>Ripristina il tracker privato originale</translation>
         </message>
         <message>
             <source>Add torrent file</source>

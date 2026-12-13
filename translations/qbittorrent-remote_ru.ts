@@ -7260,15 +7260,15 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Peer addition requires a selected non-private torrent and valid IP:port addresses.</source>
-            <translation>Добавление Peer требует выбранного не-приватного торрента и валидных IP:port адресов.</translation>
+            <translation>Для добавления пиров необходимо выбрать неприватный торрент и указать допустимые адреса в формате IP:порт.</translation>
         </message>
         <message>
             <source>The server did not return valid peer-addition results.</source>
-            <translation>Сервер не возвращает валидные результаты передового добавления.</translation>
+            <translation>Сервер не вернул допустимые результаты добавления пиров.</translation>
         </message>
         <message>
             <source>Peers added: %1; failed: %2.</source>
-            <translation>Пейеры добавили: %1; провалился: %2.</translation>
+            <translation>Добавлено пиров: %1; не удалось добавить: %2.</translation>
         </message>
         <message>
             <source>Ban peers</source>
@@ -7280,7 +7280,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Peer ban accepted by the server.</source>
-            <translation>Запрет Peer принят сервером.</translation>
+            <translation>Сервер принял запрос на блокировку пиров.</translation>
         </message>
         <message>
             <source>Change web seeds</source>
@@ -7312,7 +7312,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Choose Manual or Automatic Torrent Management before requesting destination overrides.</source>
-            <translation>Выберите Ручное или Автоматическое управление торентом, прежде чем запрашивать перегрузки назначения.</translation>
+            <translation>Выберите ручное или автоматическое управление торрентами, прежде чем переопределять пути назначения.</translation>
         </message>
         <message>
             <source>Incomplete-download path</source>
@@ -7328,7 +7328,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Add stopped</source>
-            <translation>Добавить остановка</translation>
+            <translation>Добавить в остановленном состоянии</translation>
         </message>
         <message>
             <source>Seed mode</source>
@@ -7336,7 +7336,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Force subfolder</source>
-            <translation>Сила подполковника</translation>
+            <translation>Принудительно создать подпапку</translation>
         </message>
         <message>
             <source>No subfolder</source>
@@ -7356,7 +7356,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>File priorities require one supported link with retrieved metadata and valid priorities.</source>
-            <translation>Приоритеты файлов требуют одного поддерживаемого ссылки с полученными метаданными и валидными приоритетами.</translation>
+            <translation>Для задания приоритетов файлов необходима одна поддерживаемая ссылка с полученными метаданными и допустимые приоритеты.</translation>
         </message>
         <message>
             <source>Merge torrent trackers</source>
@@ -7412,7 +7412,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Tracker tier editing is unavailable or the selection is invalid.</source>
-            <translation>Редактирование уровня отслеживания недоступно или выбор недействителен.</translation>
+            <translation>Редактирование уровней трекеров недоступно или выбор недопустим.</translation>
         </message>
         <message>
             <source>Invalid tracker URL or tier.</source>
@@ -7420,7 +7420,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>%1 tracker edit(s) failed. The server's current tiers will be refreshed.</source>
-            <translation>%1 tracker edit(s) провалился. текущие третьи части сервера будут обновлены.</translation>
+            <translation>Не удалось выполнить %1 изменений трекеров. Текущие уровни трекеров на сервере будут обновлены.</translation>
         </message>
         <message>
             <source>Remove torrent trackers</source>
@@ -7436,7 +7436,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid torrent hash or tracker URL. No trackers were modified.</source>
-            <translation>Инвалидный торрент-адрес или URL-адрес тракера. ни один тракер не изменился.</translation>
+            <translation>Недопустимый хеш торрента или URL трекера. Ни один трекер не был изменён.</translation>
         </message>
         <message>
             <source>Adding additional trackers to private torrents is blocked. Use the server's Web UI if necessary.</source>
@@ -7456,7 +7456,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Restore original private tracker</source>
-            <translation>Обновление оригинального частного тракера</translation>
+            <translation>Восстановить исходный приватный трекер</translation>
         </message>
         <message>
             <source>Add torrent file</source>

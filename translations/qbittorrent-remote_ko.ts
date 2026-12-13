@@ -7252,15 +7252,15 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Peer addition requires a selected non-private torrent and valid IP:port addresses.</source>
-            <translation>페어 추가에는 선택된 비개인 토렌트 및 유효한 IP:포트 주소가 필요합니다.</translation>
+            <translation>피어를 추가하려면 비공개가 아닌 토렌트를 선택하고 유효한 IP:포트 주소를 지정해야 합니다.</translation>
         </message>
         <message>
             <source>The server did not return valid peer-addition results.</source>
-            <translation>서버는 유효한 페어 추가 결과를 반환하지 않았습니다.</translation>
+            <translation>서버가 유효한 피어 추가 결과를 반환하지 않았습니다.</translation>
         </message>
         <message>
             <source>Peers added: %1; failed: %2.</source>
-            <translation>페어스 추가 : %1; 실패 : %2.</translation>
+            <translation>추가된 피어: %1; 실패: %2.</translation>
         </message>
         <message>
             <source>Ban peers</source>
@@ -7272,7 +7272,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Peer ban accepted by the server.</source>
-            <translation>서버에 의해 허용되는 피어 금지.</translation>
+            <translation>서버가 피어 차단을 수락했습니다.</translation>
         </message>
         <message>
             <source>Change web seeds</source>
@@ -7304,7 +7304,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Choose Manual or Automatic Torrent Management before requesting destination overrides.</source>
-            <translation>목적지 초과를 요청하기 전에 수동 또는 자동 토렌트 관리를 선택합니다.</translation>
+            <translation>대상 경로를 재지정하기 전에 수동 또는 자동 토렌트 관리를 선택하세요.</translation>
         </message>
         <message>
             <source>Incomplete-download path</source>
@@ -7320,7 +7320,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Add stopped</source>
-            <translation>추가 중지</translation>
+            <translation>정지 상태로 추가</translation>
         </message>
         <message>
             <source>Seed mode</source>
@@ -7328,7 +7328,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Force subfolder</source>
-            <translation>강력한 Subfolder</translation>
+            <translation>하위 폴더 강제 생성</translation>
         </message>
         <message>
             <source>No subfolder</source>
@@ -7348,7 +7348,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>File priorities require one supported link with retrieved metadata and valid priorities.</source>
-            <translation>파일 우선 순위는 수신 된 메타 데이터와 유효한 우선 순위와 함께 하나의 지원 링크가 필요합니다.</translation>
+            <translation>파일 우선순위를 지정하려면 메타데이터를 가져온 지원 링크 하나와 유효한 우선순위가 필요합니다.</translation>
         </message>
         <message>
             <source>Merge torrent trackers</source>
@@ -7404,7 +7404,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Tracker tier editing is unavailable or the selection is invalid.</source>
-            <translation>트랙터 레인 편집은 사용할 수 없거나 선택이 불가능합니다.</translation>
+            <translation>트래커 티어 편집을 사용할 수 없거나 선택 항목이 올바르지 않습니다.</translation>
         </message>
         <message>
             <source>Invalid tracker URL or tier.</source>
@@ -7412,7 +7412,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>%1 tracker edit(s) failed. The server's current tiers will be refreshed.</source>
-            <translation>%1 트레이커 편집(s) 실패. 서버의 현재 삼각형은 새롭게 될 것입니다.</translation>
+            <translation>트래커 편집 %1건이 실패했습니다. 서버의 현재 트래커 티어를 새로 고칩니다.</translation>
         </message>
         <message>
             <source>Remove torrent trackers</source>
@@ -7428,7 +7428,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid torrent hash or tracker URL. No trackers were modified.</source>
-            <translation>무효 토렌트 해시 또는 트레이커 URL. 트레이커가 변경되지 않았습니다.</translation>
+            <translation>토렌트 해시 또는 트래커 URL이 올바르지 않습니다. 변경된 트래커는 없습니다.</translation>
         </message>
         <message>
             <source>Adding additional trackers to private torrents is blocked. Use the server's Web UI if necessary.</source>
@@ -7448,7 +7448,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Restore original private tracker</source>
-            <translation>원래 개인 트랙터 복구</translation>
+            <translation>원래 비공개 트래커 복원</translation>
         </message>
         <message>
             <source>Add torrent file</source>

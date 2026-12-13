@@ -7256,15 +7256,15 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Peer addition requires a selected non-private torrent and valid IP:port addresses.</source>
-            <translation>Peer eklemesi seçilen özel olmayan torrent ve geçerli IP:port adresleri gerektirir.</translation>
+            <translation>Eş eklemek için özel olmayan bir torrent seçilmeli ve geçerli IP:port adresleri belirtilmelidir.</translation>
         </message>
         <message>
             <source>The server did not return valid peer-addition results.</source>
-            <translation>Sunucu geçerli peer-addition sonuçlarını iade etmedi.</translation>
+            <translation>Sunucu, eş ekleme işleminin geçerli sonuçlarını döndürmedi.</translation>
         </message>
         <message>
             <source>Peers added: %1; failed: %2.</source>
-            <translation>%1 eklendi; başarısız: %2.</translation>
+            <translation>Eklenen eşler: %1; başarısız: %2.</translation>
         </message>
         <message>
             <source>Ban peers</source>
@@ -7276,7 +7276,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Peer ban accepted by the server.</source>
-            <translation>Sunucu tarafından kabul edilen peer yasak.</translation>
+            <translation>Eş engelleme isteği sunucu tarafından kabul edildi.</translation>
         </message>
         <message>
             <source>Change web seeds</source>
@@ -7308,7 +7308,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Choose Manual or Automatic Torrent Management before requesting destination overrides.</source>
-            <translation>Manual veya Otomatik Torrent Yönetimi'ni seçin, hedefe geçiş talep etmeden önce.</translation>
+            <translation>Hedef yollarını yeniden belirlemeden önce Elle veya Otomatik Torrent Yönetimi'ni seçin.</translation>
         </message>
         <message>
             <source>Incomplete-download path</source>
@@ -7320,7 +7320,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Add stopped</source>
-            <translation>ekleme durdurma</translation>
+            <translation>Durdurulmuş olarak ekle</translation>
         </message>
         <message>
             <source>Seed mode</source>
@@ -7328,7 +7328,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Force subfolder</source>
-            <translation>Güç Subfolder</translation>
+            <translation>Alt klasör oluşturmayı zorla</translation>
         </message>
         <message>
             <source>No subfolder</source>
@@ -7348,7 +7348,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>File priorities require one supported link with retrieved metadata and valid priorities.</source>
-            <translation>Dosya öncelikleri, elde edilen metadata ve geçerli önceliklerle bir destekli bağlantı gerektirir.</translation>
+            <translation>Dosya öncelikleri için üst verileri alınmış, desteklenen tek bir bağlantı ve geçerli öncelikler gerekir.</translation>
         </message>
         <message>
             <source>Merge torrent trackers</source>
@@ -7404,7 +7404,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Tracker tier editing is unavailable or the selection is invalid.</source>
-            <translation>Tracker seviyesi düzenleme mevcut değildir veya seçim geçersizdir.</translation>
+            <translation>İzleyici katmanları düzenlenemiyor veya seçim geçersiz.</translation>
         </message>
         <message>
             <source>Invalid tracker URL or tier.</source>
@@ -7412,7 +7412,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>%1 tracker edit(s) failed. The server's current tiers will be refreshed.</source>
-            <translation>%1 tracker edit(s) başarısız oldu. sunucunun mevcut terleri yenilenecektir.</translation>
+            <translation>%1 izleyici düzenlemesi başarısız oldu. Sunucudaki güncel izleyici katmanları yenilenecek.</translation>
         </message>
         <message>
             <source>Remove torrent trackers</source>
@@ -7428,7 +7428,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Invalid torrent hash or tracker URL. No trackers were modified.</source>
-            <translation>Torrent hash veya tracker URL geçersizdir. hiçbir tracker değiştirilmemiştir.</translation>
+            <translation>Torrent karması veya izleyici URL'si geçersiz. Hiçbir izleyici değiştirilmedi.</translation>
         </message>
         <message>
             <source>Adding additional trackers to private torrents is blocked. Use the server's Web UI if necessary.</source>
@@ -7448,7 +7448,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Restore original private tracker</source>
-            <translation>Orijinal özel tracker kurtarma</translation>
+            <translation>Özgün özel izleyiciyi geri yükle</translation>
         </message>
         <message>
             <source>Add torrent file</source>

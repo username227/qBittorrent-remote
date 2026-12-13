@@ -7252,15 +7252,15 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Peer addition requires a selected non-private torrent and valid IP:port addresses.</source>
-            <translation>Peer 新增需要選擇的非私人 torrent 和有效的 IP:port 地址。</translation>
+            <translation>新增 Peer 需要選取一個非私有 Torrent，並提供有效的 IP:連接埠 位址。</translation>
         </message>
         <message>
             <source>The server did not return valid peer-addition results.</source>
-            <translation>伺服器沒有返回有效的Peer新增結果。</translation>
+            <translation>伺服器未傳回有效的 Peer 新增結果。</translation>
         </message>
         <message>
             <source>Peers added: %1; failed: %2.</source>
-            <translation>新增: %1;失敗: %2。</translation>
+            <translation>已新增 Peer：%1；失敗：%2。</translation>
         </message>
         <message>
             <source>Ban peers</source>
@@ -7272,7 +7272,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Peer ban accepted by the server.</source>
-            <translation>Peer 禁止由伺服器接受。</translation>
+            <translation>伺服器已接受封鎖 Peer 的請求。</translation>
         </message>
         <message>
             <source>Change web seeds</source>
@@ -7304,7 +7304,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Choose Manual or Automatic Torrent Management before requesting destination overrides.</source>
-            <translation>在要求目的地過渡之前選擇手動或自動轉折管理。</translation>
+            <translation>在要求覆寫目的地路徑之前，請先選擇手動或自動 Torrent 管理模式。</translation>
         </message>
         <message>
             <source>Incomplete-download path</source>
@@ -7320,7 +7320,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Add stopped</source>
-            <translation>新增停止</translation>
+            <translation>以停止狀態新增</translation>
         </message>
         <message>
             <source>Seed mode</source>
@@ -7328,7 +7328,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Force subfolder</source>
-            <translation>強度下載</translation>
+            <translation>強制建立子資料夾</translation>
         </message>
         <message>
             <source>No subfolder</source>
@@ -7348,7 +7348,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>File priorities require one supported link with retrieved metadata and valid priorities.</source>
-            <translation>檔案優先事項需要一個支援的連結與獲取的資料和有效的優先事項。</translation>
+            <translation>設定檔案優先順序需要一個已擷取中繼資料的受支援連結，以及有效的優先順序。</translation>
         </message>
         <message>
             <source>Merge torrent trackers</source>
@@ -7404,7 +7404,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Tracker tier editing is unavailable or the selection is invalid.</source>
-            <translation>跟蹤層編輯不適用,或者選擇是無效的。</translation>
+            <translation>無法編輯 Tracker 層級，或選取項目無效。</translation>
         </message>
         <message>
             <source>Invalid tracker URL or tier.</source>
@@ -7412,7 +7412,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>%1 tracker edit(s) failed. The server's current tiers will be refreshed.</source>
-            <translation>%1 tracker edit(s) 失敗 伺服器的當前第三方將被更新。</translation>
+            <translation>%1 項 Tracker 編輯失敗。將重新整理伺服器目前的 Tracker 層級。</translation>
         </message>
         <message>
             <source>Remove torrent trackers</source>
@@ -7428,7 +7428,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid torrent hash or tracker URL. No trackers were modified.</source>
-            <translation>無效的 torrent hash 或 tracker URL. 沒有跟蹤器被修改。</translation>
+            <translation>Torrent 雜湊或 Tracker URL 無效。未修改任何 Tracker。</translation>
         </message>
         <message>
             <source>Adding additional trackers to private torrents is blocked. Use the server's Web UI if necessary.</source>
@@ -7448,7 +7448,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Restore original private tracker</source>
-            <translation>恢復原始私人跟蹤器</translation>
+            <translation>還原原始私有 Tracker</translation>
         </message>
         <message>
             <source>Add torrent file</source>

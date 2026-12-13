@@ -7256,15 +7256,15 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Peer addition requires a selected non-private torrent and valid IP:port addresses.</source>
-            <translation>ペアの追加には、選択された非プライベートトレントと有効なIP:ポートアドレスが必要です。</translation>
+            <translation>ピアを追加するには、非プライベートトレントを選択し、有効な IP:ポート 形式のアドレスを指定する必要があります。</translation>
         </message>
         <message>
             <source>The server did not return valid peer-addition results.</source>
-            <translation>サーバーは有効な peer-addition の結果を返すことはできませんでした。</translation>
+            <translation>サーバーから有効なピア追加結果が返されませんでした。</translation>
         </message>
         <message>
             <source>Peers added: %1; failed: %2.</source>
-            <translation>%1; 失敗: %2。</translation>
+            <translation>追加したピア: %1、失敗: %2。</translation>
         </message>
         <message>
             <source>Ban peers</source>
@@ -7276,7 +7276,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Peer ban accepted by the server.</source>
-            <translation>サーバーによって受け入れられたペア禁止。</translation>
+            <translation>サーバーがピアのブロックを受け付けました。</translation>
         </message>
         <message>
             <source>Change web seeds</source>
@@ -7308,7 +7308,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Choose Manual or Automatic Torrent Management before requesting destination overrides.</source>
-            <translation>目的地上昇を要求する前に、マニュアルまたは自動トレント管理を選択します。</translation>
+            <translation>保存先の上書きを指定する前に、手動または自動のトレント管理を選択してください。</translation>
         </message>
         <message>
             <source>Tags</source>
@@ -7324,7 +7324,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Add stopped</source>
-            <translation>追加停止</translation>
+            <translation>停止状態で追加</translation>
         </message>
         <message>
             <source>Seed mode</source>
@@ -7332,7 +7332,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Force subfolder</source>
-            <translation>パワーサブフォルダー</translation>
+            <translation>サブフォルダーを強制</translation>
         </message>
         <message>
             <source>No subfolder</source>
@@ -7352,7 +7352,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>File priorities require one supported link with retrieved metadata and valid priorities.</source>
-            <translation>ファイルの優先事項には、収集されたメタデータと有効な優先事項を含む1つのサポートされたリンクが必要です。</translation>
+            <translation>ファイルの優先度を指定するには、メタデータを取得済みの対応リンクが1つあり、有効な優先度が指定されている必要があります。</translation>
         </message>
         <message>
             <source>Merge torrent trackers</source>
@@ -7408,7 +7408,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Tracker tier editing is unavailable or the selection is invalid.</source>
-            <translation>トラッカーレベルの編集は利用できず、または選択は無効です。</translation>
+            <translation>トラッカーの階層を編集できないか、選択内容が無効です。</translation>
         </message>
         <message>
             <source>Invalid tracker URL or tier.</source>
@@ -7416,7 +7416,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>%1 tracker edit(s) failed. The server's current tiers will be refreshed.</source>
-            <translation>%1 tracker edit(s) が失敗しました. サーバーの現在の三角形が更新されます。</translation>
+            <translation>%1 件のトラッカー編集に失敗しました。サーバーの現在のトラッカー階層を再取得します。</translation>
         </message>
         <message>
             <source>Remove torrent trackers</source>
@@ -7432,7 +7432,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid torrent hash or tracker URL. No trackers were modified.</source>
-            <translation>Invalid torrent hash or tracker URL. トラッカーは変更されていません。</translation>
+            <translation>トレントのハッシュまたはトラッカー URL が無効です。トラッカーは変更されていません。</translation>
         </message>
         <message>
             <source>Adding additional trackers to private torrents is blocked. Use the server's Web UI if necessary.</source>

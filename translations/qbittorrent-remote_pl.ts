@@ -7264,15 +7264,15 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Peer addition requires a selected non-private torrent and valid IP:port addresses.</source>
-            <translation>Dodanie Peer wymaga wybranego nieprywatnego torrentu i ważnych adresów IP:port.</translation>
+            <translation>Dodanie peerów wymaga wybrania nieprywatnego torrenta i podania prawidłowych adresów IP:port.</translation>
         </message>
         <message>
             <source>The server did not return valid peer-addition results.</source>
-            <translation>Serwer nie zwrócił ważnych wyników dodatku peer.</translation>
+            <translation>Serwer nie zwrócił prawidłowych wyników dodawania peerów.</translation>
         </message>
         <message>
             <source>Peers added: %1; failed: %2.</source>
-            <translation>Peers dodał: %1; nie udało się: %2.</translation>
+            <translation>Dodano peerów: %1; niepowodzenia: %2.</translation>
         </message>
         <message>
             <source>Ban peers</source>
@@ -7284,7 +7284,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Peer ban accepted by the server.</source>
-            <translation>Peer ban akceptowane przez serwer.</translation>
+            <translation>Serwer zaakceptował blokadę peerów.</translation>
         </message>
         <message>
             <source>Change web seeds</source>
@@ -7316,7 +7316,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Choose Manual or Automatic Torrent Management before requesting destination overrides.</source>
-            <translation>Wybierz ręczne lub automatyczne zarządzanie torrentami, zanim poprosisz o przekroczenie przeznaczenia.</translation>
+            <translation>Wybierz ręczne lub automatyczne zarządzanie torrentami przed żądaniem nadpisania ścieżek docelowych.</translation>
         </message>
         <message>
             <source>Incomplete-download path</source>
@@ -7336,7 +7336,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Force subfolder</source>
-            <translation>siła subfolder</translation>
+            <translation>Wymuś podfolder</translation>
         </message>
         <message>
             <source>No subfolder</source>
@@ -7356,7 +7356,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>File priorities require one supported link with retrieved metadata and valid priorities.</source>
-            <translation>Priorytety plików wymagają jednego wspieranego linku z odzyskanymi metadatami i ważnymi priorytetami.</translation>
+            <translation>Ustawienie priorytetów plików wymaga jednego obsługiwanego łącza z pobranymi metadanymi i prawidłowych priorytetów.</translation>
         </message>
         <message>
             <source>Merge torrent trackers</source>
@@ -7412,7 +7412,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Tracker tier editing is unavailable or the selection is invalid.</source>
-            <translation>Edycja poziomu śledzenia nie jest dostępna lub wybór jest nieważny.</translation>
+            <translation>Edycja poziomów trackerów jest niedostępna lub wybór jest nieprawidłowy.</translation>
         </message>
         <message>
             <source>Invalid tracker URL or tier.</source>
@@ -7420,7 +7420,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>%1 tracker edit(s) failed. The server's current tiers will be refreshed.</source>
-            <translation>%1 tracker edit(s) nie powiodł. aktualne trzecie serwera zostaną odświeżone.</translation>
+            <translation>Nieudane edycje trackerów: %1. Bieżące poziomy trackerów na serwerze zostaną odświeżone.</translation>
         </message>
         <message>
             <source>Remove torrent trackers</source>
@@ -7436,7 +7436,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Invalid torrent hash or tracker URL. No trackers were modified.</source>
-            <translation>Nieprawidłowy hash torrent lub URL śledzącego. żaden śledzący nie został zmieniony.</translation>
+            <translation>Nieprawidłowy hash torrenta lub adres URL trackera. Nie zmodyfikowano żadnych trackerów.</translation>
         </message>
         <message>
             <source>Adding additional trackers to private torrents is blocked. Use the server's Web UI if necessary.</source>
@@ -7456,7 +7456,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Restore original private tracker</source>
-            <translation>Odzyskiwanie oryginalnego prywatnego śledzącego</translation>
+            <translation>Przywróć oryginalny prywatny tracker</translation>
         </message>
         <message>
             <source>Add torrent file</source>

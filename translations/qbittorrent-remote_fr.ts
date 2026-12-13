@@ -7260,15 +7260,15 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Peer addition requires a selected non-private torrent and valid IP:port addresses.</source>
-            <translation>L’ajout de peer nécessite un torrent non privé sélectionné et des adresses IP:port valides.</translation>
+            <translation>L’ajout de pairs nécessite de sélectionner un torrent non privé et de fournir des adresses IP:port valides.</translation>
         </message>
         <message>
             <source>The server did not return valid peer-addition results.</source>
-            <translation>Le serveur n'a pas retourné les résultats valides de l'ajout de peer.</translation>
+            <translation>Le serveur n’a pas renvoyé de résultats valides pour l’ajout de pairs.</translation>
         </message>
         <message>
             <source>Peers added: %1; failed: %2.</source>
-            <translation>Peers ajouté: %1; échoué: %2.</translation>
+            <translation>Pairs ajoutés : %1 ; échecs : %2.</translation>
         </message>
         <message>
             <source>Ban peers</source>
@@ -7280,7 +7280,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Peer ban accepted by the server.</source>
-            <translation>Peer ban accepté par le serveur.</translation>
+            <translation>Le serveur a accepté le bannissement des pairs.</translation>
         </message>
         <message>
             <source>Change web seeds</source>
@@ -7312,7 +7312,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Choose Manual or Automatic Torrent Management before requesting destination overrides.</source>
-            <translation>Choisissez Manual ou Automatic Torrent Management avant de demander les surrides de destination.</translation>
+            <translation>Choisissez la gestion manuelle ou automatique des torrents avant de demander des chemins de destination personnalisés.</translation>
         </message>
         <message>
             <source>Incomplete-download path</source>
@@ -7324,7 +7324,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Add stopped</source>
-            <translation>Ajouter arrêté</translation>
+            <translation>Ajouter à l’état arrêté</translation>
         </message>
         <message>
             <source>Seed mode</source>
@@ -7332,7 +7332,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Force subfolder</source>
-            <translation>La force sous-folder</translation>
+            <translation>Forcer le sous-dossier</translation>
         </message>
         <message>
             <source>No subfolder</source>
@@ -7352,7 +7352,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>File priorities require one supported link with retrieved metadata and valid priorities.</source>
-            <translation>Les priorités de fichiers nécessitent un lien soutenu avec des métadonnées récupérées et des priorités valides.</translation>
+            <translation>Les priorités de fichiers nécessitent un seul lien pris en charge, dont les métadonnées ont été récupérées, et des priorités valides.</translation>
         </message>
         <message>
             <source>Merge torrent trackers</source>
@@ -7408,7 +7408,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Tracker tier editing is unavailable or the selection is invalid.</source>
-            <translation>L'édition de niveau de tracker n'est pas disponible ou la sélection est invalide.</translation>
+            <translation>La modification des niveaux de trackers est indisponible ou la sélection est non valide.</translation>
         </message>
         <message>
             <source>Invalid tracker URL or tier.</source>
@@ -7416,7 +7416,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>%1 tracker edit(s) failed. The server's current tiers will be refreshed.</source>
-            <translation>%1 tracker edit(s) a échoué. les tiers actuels du serveur seront rafraîchis.</translation>
+            <translation>%1 modification(s) de trackers ont échoué. Les niveaux actuels des trackers du serveur seront actualisés.</translation>
         </message>
         <message>
             <source>Remove torrent trackers</source>
@@ -7432,7 +7432,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Invalid torrent hash or tracker URL. No trackers were modified.</source>
-            <translation>Invalid torrent hash ou tracker URL. aucun tracker n'a été modifié.</translation>
+            <translation>Hash du torrent ou URL du tracker non valide. Aucun tracker n’a été modifié.</translation>
         </message>
         <message>
             <source>Adding additional trackers to private torrents is blocked. Use the server's Web UI if necessary.</source>
@@ -7452,7 +7452,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Restore original private tracker</source>
-            <translation>Récupérer un tracker privé original</translation>
+            <translation>Restaurer le tracker privé d’origine</translation>
         </message>
         <message>
             <source>Add torrent file</source>
