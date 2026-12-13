@@ -8277,19 +8277,19 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Compatibility is unknown for this operation on qBittorrent %1 (Web API %2).</source>
-            <translation>互換性は qBittorrent %1 (Web API %2) でこの操作には不明です。</translation>
+            <translation>qBittorrent %1 (Web API %2) でのこの操作の互換性は不明です。</translation>
         </message>
         <message>
             <source>Incompatible Web API generation; this client requires Web API v2.</source>
-            <translation>互換性のない Web API 生成; このクライアントは Web API v2 を必要とします。</translation>
+            <translation>互換性のない世代の Web API です。このクライアントには Web API v2 が必要です。</translation>
         </message>
         <message>
             <source>Unrecognized stable release or Web API version; some operations are unavailable.</source>
-            <translation>認められていない安定したリリースまたはWeb API バージョン; いくつかの操作は利用できません。</translation>
+            <translation>不明な安定版または Web API バージョンです。一部の操作は利用できません。</translation>
         </message>
         <message>
             <source>Daemon and Web API versions disagree on some capabilities; affected operations are unavailable.</source>
-            <translation>Daemon と Web API のバージョンは、いくつかの機能に反対し、影響を受けた操作は利用できません。</translation>
+            <translation>デーモンと Web API のバージョンで一部の機能の対応状況が一致しないため、該当する操作は利用できません。</translation>
         </message>
         <message>
             <source>Older server: available features depend on its version and build. Not every release has been live-tested. Keep the server updated for security.</source>
@@ -8499,7 +8499,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Only local .torrent files and magnet links can be opened.</source>
-            <translation>地元の .torrent ファイルと磁気リンクのみが開くことができます。</translation>
+            <translation>ローカルの .torrent ファイルとマグネットリンクのみ開くことができます。</translation>
         </message>
         <message>
             <source>Cannot create the application data directory.</source>
@@ -8511,7 +8511,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>The file-opening request is too large.</source>
-            <translation>ファイル開設の要請は大きすぎる。</translation>
+            <translation>ファイルを開く要求のサイズが大きすぎます。</translation>
         </message>
         <message>
             <source>Cannot acquire the desktop instance lock.</source>
@@ -8519,7 +8519,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Cannot start the local file-opening service: %1</source>
-            <translation>地元のファイルオープンサービスを開始することはできません: %1</translation>
+            <translation>ローカルのファイルを開くサービスを開始できません: %1</translation>
         </message>
         <message>
             <source>The existing qBittorrent Remote instance is not responding. No second instance was opened.</source>
@@ -8527,7 +8527,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Cannot send the file-opening request.</source>
-            <translation>ファイルオープンリクエストを送信できません。</translation>
+            <translation>ファイルを開く要求を送信できません。</translation>
         </message>
         <message>
             <source>The existing instance did not acknowledge the file-opening request. Check its window before retrying.</source>
@@ -9425,7 +9425,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Installer verification failed. Nothing will be executed.</source>
-            <translation>インストール検証が失敗し、実行されない。</translation>
+            <translation>インストーラーの検証に失敗しました。何も実行されません。</translation>
         </message>
         <message>
             <source>Install update</source>
@@ -9437,11 +9437,11 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Could not protect the downloaded installer for verification.</source>
-            <translation>ダウンロードインストラクターを確認するために保護することはできませんでした。</translation>
+            <translation>検証のためにダウンロード済みのインストーラーを保護できませんでした。</translation>
         </message>
         <message>
             <source>The downloaded installer changed after verification.</source>
-            <translation>ダウンロードしたインストラクターは確認後に変更されました。</translation>
+            <translation>ダウンロードしたインストーラーが検証後に変更されました。</translation>
         </message>
         <message>
             <source>The installer could not be started.</source>
@@ -9449,7 +9449,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>The existing installation could not be verified. Download the installer manually.</source>
-            <translation>既存のインストールは確認できません. インストーラーを手動でダウンロードします。</translation>
+            <translation>既存のインストールを検証できませんでした。インストーラーを手動でダウンロードしてください。</translation>
         </message>
         <message>
             <source>The existing installation path is invalid.</source>
@@ -9457,7 +9457,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Windows did not start the installer (error %1).</source>
-            <translation>Windows はインストラクターを起動しませんでした(エラー %1)。</translation>
+            <translation>Windows がインストーラーを起動しませんでした（エラー %1）。</translation>
         </message>
     </context>
 </TS>

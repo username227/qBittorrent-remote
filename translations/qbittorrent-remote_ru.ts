@@ -8289,15 +8289,15 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Incompatible Web API generation; this client requires Web API v2.</source>
-            <translation>Несовместимое генерирование веб-API; этот клиент требует веб-API v2.</translation>
+            <translation>Несовместимое поколение Web API; этому клиенту требуется Web API v2.</translation>
         </message>
         <message>
             <source>Unrecognized stable release or Web API version; some operations are unavailable.</source>
-            <translation>Неидентифицированная стабильная версия или веб-API; некоторые операции недоступны.</translation>
+            <translation>Неизвестная стабильная версия программы или версия Web API; некоторые операции недоступны.</translation>
         </message>
         <message>
             <source>Daemon and Web API versions disagree on some capabilities; affected operations are unavailable.</source>
-            <translation>Версии Daemon и Web API не согласны с некоторыми возможностями; затрагиваемые операции недоступны.</translation>
+            <translation>Версии демона и Web API указывают на разные возможности; соответствующие операции недоступны.</translation>
         </message>
         <message>
             <source>Older server: available features depend on its version and build. Not every release has been live-tested. Keep the server updated for security.</source>
@@ -8503,7 +8503,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Invalid local file URL.</source>
-            <translation>Недействительный локальный файл URL.</translation>
+            <translation>Недопустимый URL локального файла.</translation>
         </message>
         <message>
             <source>Only local .torrent files and magnet links can be opened.</source>
@@ -8523,7 +8523,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Cannot acquire the desktop instance lock.</source>
-            <translation>Нельзя приобретать десктоп-инстанционный замк.</translation>
+            <translation>Не удалось получить блокировку экземпляра настольного приложения.</translation>
         </message>
         <message>
             <source>Cannot start the local file-opening service: %1</source>
@@ -9377,7 +9377,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Download exceeded its allowed size or could not be written.</source>
-            <translation>Загрузка превысила допустимый размер или не могла быть написана.</translation>
+            <translation>Размер загрузки превысил допустимый предел или файл не удалось записать.</translation>
         </message>
         <message>
             <source>The update request timed out.</source>
@@ -9401,11 +9401,11 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Checking GitHub for updates...</source>
-            <translation>Проверка GitHub для обновлений...</translation>
+            <translation>Проверка обновлений на GitHub...</translation>
         </message>
         <message>
             <source>GitHub returned an invalid release list.</source>
-            <translation>GitHub вернул недействительный список выпусков.</translation>
+            <translation>GitHub вернул недопустимый список выпусков.</translation>
         </message>
         <message>
             <source>No newer compatible release was found.</source>
@@ -9429,11 +9429,11 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Downloading and verifying the Windows installer...</source>
-            <translation>Скачать и проверить Windows Installer...</translation>
+            <translation>Загрузка и проверка установщика Windows...</translation>
         </message>
         <message>
             <source>Installer verification failed. Nothing will be executed.</source>
-            <translation>Инсталляторная проверка провалилась. ничего не будет выполнено.</translation>
+            <translation>Не удалось проверить установщик. Ничего не будет запущено.</translation>
         </message>
         <message>
             <source>Install update</source>
@@ -9445,7 +9445,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Could not protect the downloaded installer for verification.</source>
-            <translation>Не может защитить загруженный инсталлятор для проверки.</translation>
+            <translation>Не удалось защитить загруженный установщик для проверки.</translation>
         </message>
         <message>
             <source>The downloaded installer changed after verification.</source>
@@ -9453,11 +9453,11 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>The installer could not be started.</source>
-            <translation>Инсталлятор не мог быть запущен.</translation>
+            <translation>Не удалось запустить установщик.</translation>
         </message>
         <message>
             <source>The existing installation could not be verified. Download the installer manually.</source>
-            <translation>Существующая установка не может быть проверена. скачать инсталлятор вручную.</translation>
+            <translation>Не удалось проверить существующую установку. Скачайте установщик вручную.</translation>
         </message>
         <message>
             <source>The existing installation path is invalid.</source>

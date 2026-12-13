@@ -8277,19 +8277,19 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Compatibility is unknown for this operation on qBittorrent %1 (Web API %2).</source>
-            <translation>qBittorrent %1(Web API %2)的兼容性为此操作不明。</translation>
+            <translation>无法确定此操作与 qBittorrent %1（Web API %2）的兼容性。</translation>
         </message>
         <message>
             <source>Incompatible Web API generation; this client requires Web API v2.</source>
-            <translation>不兼容的 Web API 生成;此客户端需要 Web API v2.</translation>
+            <translation>Web API 代际不兼容；此客户端需要 Web API v2。</translation>
         </message>
         <message>
             <source>Unrecognized stable release or Web API version; some operations are unavailable.</source>
-            <translation>未识别的稳定发布或 Web API 版本;某些操作不可用。</translation>
+            <translation>无法识别稳定版或 Web API 版本；部分操作不可用。</translation>
         </message>
         <message>
             <source>Daemon and Web API versions disagree on some capabilities; affected operations are unavailable.</source>
-            <translation>Daemon 和 Web API 版本不同意某些功能;受影响的操作不可用。</translation>
+            <translation>守护进程与 Web API 版本所支持的部分功能不一致；相关操作不可用。</translation>
         </message>
         <message>
             <source>Older server: available features depend on its version and build. Not every release has been live-tested. Keep the server updated for security.</source>
@@ -8499,7 +8499,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Only local .torrent files and magnet links can be opened.</source>
-            <translation>只有本地 .torrent 文件和磁性链接可以打开。</translation>
+            <translation>只能打开本地 .torrent 文件和磁力链接。</translation>
         </message>
         <message>
             <source>Cannot create the application data directory.</source>
@@ -8511,7 +8511,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>The file-opening request is too large.</source>
-            <translation>文件开放请求太大了。</translation>
+            <translation>文件打开请求过大。</translation>
         </message>
         <message>
             <source>Cannot acquire the desktop instance lock.</source>
@@ -8527,7 +8527,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Cannot send the file-opening request.</source>
-            <translation>无法发送文件开放请求。</translation>
+            <translation>无法发送文件打开请求。</translation>
         </message>
         <message>
             <source>The existing instance did not acknowledge the file-opening request. Check its window before retrying.</source>
@@ -9397,7 +9397,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>GitHub returned an invalid release list.</source>
-            <translation>GitHub 已返回不合格的发布列表。</translation>
+            <translation>GitHub 返回了无效的版本列表。</translation>
         </message>
         <message>
             <source>No newer compatible release was found.</source>
@@ -9425,7 +9425,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Installer verification failed. Nothing will be executed.</source>
-            <translation>安装验证失败了,没有什么可执行。</translation>
+            <translation>安装程序验证失败。不会执行任何程序。</translation>
         </message>
         <message>
             <source>Install update</source>
@@ -9437,11 +9437,11 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Could not protect the downloaded installer for verification.</source>
-            <translation>无法保护下载的安装器进行验证。</translation>
+            <translation>无法保护已下载的安装程序以进行验证。</translation>
         </message>
         <message>
             <source>The downloaded installer changed after verification.</source>
-            <translation>下载的安装程序在验证后更改。</translation>
+            <translation>已下载的安装程序在验证后发生了变化。</translation>
         </message>
         <message>
             <source>The installer could not be started.</source>
@@ -9449,7 +9449,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>The existing installation could not be verified. Download the installer manually.</source>
-            <translation>现有安装无法验证. 手动下载安装器。</translation>
+            <translation>无法验证现有安装。请手动下载安装程序。</translation>
         </message>
         <message>
             <source>The existing installation path is invalid.</source>
@@ -9457,7 +9457,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Windows did not start the installer (error %1).</source>
-            <translation>Windows 不启动安装器(错误 %1)。</translation>
+            <translation>Windows 未启动安装程序（错误 %1）。</translation>
         </message>
     </context>
 </TS>

@@ -8281,15 +8281,15 @@ Torrentler değişmemiştir.</translation>
         </message>
         <message>
             <source>Incompatible Web API generation; this client requires Web API v2.</source>
-            <translation>Uyumsuz Web API üretimi; bu istemci Web API v2 gerektirir.</translation>
+            <translation>Uyumsuz Web API nesli; bu istemci Web API v2 gerektirir.</translation>
         </message>
         <message>
             <source>Unrecognized stable release or Web API version; some operations are unavailable.</source>
-            <translation>Tanımlanmamış istikrarlı sürüm veya Web API versiyonu; bazı işlemler mevcut değildir.</translation>
+            <translation>Tanınmayan kararlı sürüm veya Web API sürümü; bazı işlemler kullanılamıyor.</translation>
         </message>
         <message>
             <source>Daemon and Web API versions disagree on some capabilities; affected operations are unavailable.</source>
-            <translation>Daemon ve Web API sürümleri bazı özellikler hakkında anlaşmazlıklar; etkilenen işlemler mevcut değildir.</translation>
+            <translation>Arka plan hizmeti ve Web API sürümleri bazı özellikler konusunda uyuşmuyor; ilgili işlemler kullanılamıyor.</translation>
         </message>
         <message>
             <source>Older server: available features depend on its version and build. Not every release has been live-tested. Keep the server updated for security.</source>
@@ -8515,7 +8515,7 @@ Torrentler değişmemiştir.</translation>
         </message>
         <message>
             <source>Cannot acquire the desktop instance lock.</source>
-            <translation>Masaüstü örneği kilidini elde edemezsiniz.</translation>
+            <translation>Masaüstü uygulaması örneğinin kilidi alınamıyor.</translation>
         </message>
         <message>
             <source>Cannot start the local file-opening service: %1</source>
@@ -9369,7 +9369,7 @@ Torrentler değişmemiştir.</translation>
         </message>
         <message>
             <source>Download exceeded its allowed size or could not be written.</source>
-            <translation>İndirme izin verilen büyüklüğünü aştı veya yazılamazdı.</translation>
+            <translation>İndirme izin verilen boyutu aştı veya dosya yazılamadı.</translation>
         </message>
         <message>
             <source>The update request timed out.</source>
@@ -9393,11 +9393,11 @@ Torrentler değişmemiştir.</translation>
         </message>
         <message>
             <source>Checking GitHub for updates...</source>
-            <translation>Güncellemeler için GitHub kontrolü...</translation>
+            <translation>GitHub’da güncellemeler denetleniyor...</translation>
         </message>
         <message>
             <source>GitHub returned an invalid release list.</source>
-            <translation>GitHub, geçersiz bir yayın listesini iade etti.</translation>
+            <translation>GitHub geçersiz bir sürüm listesi döndürdü.</translation>
         </message>
         <message>
             <source>No newer compatible release was found.</source>
@@ -9421,11 +9421,11 @@ Torrentler değişmemiştir.</translation>
         </message>
         <message>
             <source>Downloading and verifying the Windows installer...</source>
-            <translation>Windows Installer’ı indirmek ve kontrol etmek...</translation>
+            <translation>Windows kurulum programı indiriliyor ve doğrulanıyor...</translation>
         </message>
         <message>
             <source>Installer verification failed. Nothing will be executed.</source>
-            <translation>Yükleme kontrolü başarısız oldu; hiçbir şey yapılmayacak.</translation>
+            <translation>Kurulum programı doğrulanamadı. Hiçbir şey çalıştırılmayacak.</translation>
         </message>
         <message>
             <source>Install update</source>
@@ -9437,7 +9437,7 @@ Torrentler değişmemiştir.</translation>
         </message>
         <message>
             <source>Could not protect the downloaded installer for verification.</source>
-            <translation>İndirilmiş yüklemeyi doğrulama için koruyamaz.</translation>
+            <translation>İndirilen kurulum programı doğrulama için koruma altına alınamadı.</translation>
         </message>
         <message>
             <source>The downloaded installer changed after verification.</source>
@@ -9445,11 +9445,11 @@ Torrentler değişmemiştir.</translation>
         </message>
         <message>
             <source>The installer could not be started.</source>
-            <translation>Yükleme başlatılamazdı.</translation>
+            <translation>Kurulum programı başlatılamadı.</translation>
         </message>
         <message>
             <source>The existing installation could not be verified. Download the installer manually.</source>
-            <translation>Mevcut yükleme doğrulanamaz. yüklemeyi manuel olarak indirin.</translation>
+            <translation>Mevcut kurulum doğrulanamadı. Kurulum programını elle indirin.</translation>
         </message>
         <message>
             <source>The existing installation path is invalid.</source>

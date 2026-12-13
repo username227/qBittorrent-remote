@@ -8277,19 +8277,19 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Compatibility is unknown for this operation on qBittorrent %1 (Web API %2).</source>
-            <translation>이 작업에 대한 호환성은 qBittorrent %1 (Web API %2)에 대해 알려지지 않습니다.</translation>
+            <translation>qBittorrent %1 (Web API %2)에서 이 작업의 호환성을 확인할 수 없습니다.</translation>
         </message>
         <message>
             <source>Incompatible Web API generation; this client requires Web API v2.</source>
-            <translation>호환되지 않은 웹 API 생성; 이 클라이언트는 웹 API v2를 필요로합니다.</translation>
+            <translation>호환되지 않는 Web API 세대입니다. 이 클라이언트에는 Web API v2가 필요합니다.</translation>
         </message>
         <message>
             <source>Unrecognized stable release or Web API version; some operations are unavailable.</source>
-            <translation>인식되지 않은 안정적인 출시 또는 웹 API 버전; 일부 작업은 사용할 수 없습니다.</translation>
+            <translation>인식할 수 없는 안정 버전 또는 Web API 버전입니다. 일부 작업을 사용할 수 없습니다.</translation>
         </message>
         <message>
             <source>Daemon and Web API versions disagree on some capabilities; affected operations are unavailable.</source>
-            <translation>Daemon 및 Web API 버전은 일부 기능에 대해 동의하지 않습니다; 영향을받는 작업은 사용할 수 없습니다.</translation>
+            <translation>데몬과 Web API 버전이 일부 기능의 지원 여부에 대해 일치하지 않아 해당 작업을 사용할 수 없습니다.</translation>
         </message>
         <message>
             <source>Older server: available features depend on its version and build. Not every release has been live-tested. Keep the server updated for security.</source>
@@ -8499,7 +8499,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Only local .torrent files and magnet links can be opened.</source>
-            <translation>오직 현지 .torrent 파일과 마그네틱 링크만 열 수 있습니다.</translation>
+            <translation>로컬 .torrent 파일 및 마그넷 링크만 열 수 있습니다.</translation>
         </message>
         <message>
             <source>Cannot create the application data directory.</source>
@@ -8511,7 +8511,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>The file-opening request is too large.</source>
-            <translation>파일 개방 요청이 너무 크다.</translation>
+            <translation>파일 열기 요청의 크기가 너무 큽니다.</translation>
         </message>
         <message>
             <source>Cannot acquire the desktop instance lock.</source>
@@ -8519,7 +8519,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Cannot start the local file-opening service: %1</source>
-            <translation>현지 파일 열기 서비스를 시작할 수 없습니다: %1</translation>
+            <translation>로컬 파일 열기 서비스를 시작할 수 없습니다: %1</translation>
         </message>
         <message>
             <source>The existing qBittorrent Remote instance is not responding. No second instance was opened.</source>
@@ -8527,7 +8527,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Cannot send the file-opening request.</source>
-            <translation>파일 개방 요청을 전송할 수 없습니다.</translation>
+            <translation>파일 열기 요청을 전송할 수 없습니다.</translation>
         </message>
         <message>
             <source>The existing instance did not acknowledge the file-opening request. Check its window before retrying.</source>
@@ -9397,7 +9397,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>GitHub returned an invalid release list.</source>
-            <translation>GitHub는 불법 출시 목록을 반환했습니다.</translation>
+            <translation>GitHub에서 잘못된 릴리스 목록을 반환했습니다.</translation>
         </message>
         <message>
             <source>No newer compatible release was found.</source>
@@ -9425,7 +9425,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Installer verification failed. Nothing will be executed.</source>
-            <translation>설치 확인 실패; 아무것도 실행되지 않습니다.</translation>
+            <translation>설치 프로그램 검증에 실패했습니다. 아무것도 실행되지 않습니다.</translation>
         </message>
         <message>
             <source>Install update</source>
@@ -9437,11 +9437,11 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Could not protect the downloaded installer for verification.</source>
-            <translation>확인을 위해 다운로드된 설치기를 보호할 수 없었습니다.</translation>
+            <translation>검증을 위해 다운로드한 설치 프로그램을 보호할 수 없습니다.</translation>
         </message>
         <message>
             <source>The downloaded installer changed after verification.</source>
-            <translation>다운로드된 설치기는 확인 후 변경되었습니다.</translation>
+            <translation>다운로드한 설치 프로그램이 검증 후 변경되었습니다.</translation>
         </message>
         <message>
             <source>The installer could not be started.</source>
@@ -9449,7 +9449,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>The existing installation could not be verified. Download the installer manually.</source>
-            <translation>기존 설치는 확인할 수 없습니다. 설치기를 수동으로 다운로드합니다.</translation>
+            <translation>기존 설치를 검증할 수 없습니다. 설치 프로그램을 직접 다운로드하세요.</translation>
         </message>
         <message>
             <source>The existing installation path is invalid.</source>
@@ -9457,7 +9457,7 @@ No torrents were changed.</source>
         </message>
         <message>
             <source>Windows did not start the installer (error %1).</source>
-            <translation>윈도우는 설치기를 시작하지 않았습니다 (%1 오류).</translation>
+            <translation>Windows에서 설치 프로그램을 시작하지 않았습니다(오류 %1).</translation>
         </message>
     </context>
 </TS>

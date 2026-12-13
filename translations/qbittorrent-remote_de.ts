@@ -8285,15 +8285,15 @@ Torrents wurden nicht geändert.</translation>
         </message>
         <message>
             <source>Incompatible Web API generation; this client requires Web API v2.</source>
-            <translation>Inkompatible Web API Generation; dieser Client benötigt Web API v2.</translation>
+            <translation>Inkompatible Web-API-Generation; dieser Client benötigt die Web-API v2.</translation>
         </message>
         <message>
             <source>Unrecognized stable release or Web API version; some operations are unavailable.</source>
-            <translation>Unbekannte stabile Release oder Web API-Version; einige Operationen sind nicht verfügbar.</translation>
+            <translation>Unbekannte stabile Programmversion oder Web-API-Version; einige Vorgänge sind nicht verfügbar.</translation>
         </message>
         <message>
             <source>Daemon and Web API versions disagree on some capabilities; affected operations are unavailable.</source>
-            <translation>Daemon und Web API-Versionen widersprechen sich auf einige Kapazitäten; betroffene Operationen sind nicht verfügbar.</translation>
+            <translation>Die Versionen des Daemons und der Web-API stimmen bei einigen Funktionen nicht überein; die betroffenen Vorgänge sind nicht verfügbar.</translation>
         </message>
         <message>
             <source>Older server: available features depend on its version and build. Not every release has been live-tested. Keep the server updated for security.</source>
@@ -8519,11 +8519,11 @@ Torrents wurden nicht geändert.</translation>
         </message>
         <message>
             <source>Cannot acquire the desktop instance lock.</source>
-            <translation>Es ist nicht möglich, den Desktop Instance Lock zu erwerben.</translation>
+            <translation>Die Sperre für die Desktop-Anwendungsinstanz kann nicht gesetzt werden.</translation>
         </message>
         <message>
             <source>Cannot start the local file-opening service: %1</source>
-            <translation>Sie können den lokalen Datei-Open-Service nicht starten: %1</translation>
+            <translation>Der lokale Dienst zum Öffnen von Dateien konnte nicht gestartet werden: %1</translation>
         </message>
         <message>
             <source>The existing qBittorrent Remote instance is not responding. No second instance was opened.</source>
@@ -9397,15 +9397,15 @@ Torrents wurden nicht geändert.</translation>
         </message>
         <message>
             <source>Checking GitHub for updates...</source>
-            <translation>Überprüfen Sie GitHub für Updates ...</translation>
+            <translation>GitHub wird auf Aktualisierungen geprüft...</translation>
         </message>
         <message>
             <source>GitHub returned an invalid release list.</source>
-            <translation>GitHub kehrte eine unerlaubte Release-Liste zurück.</translation>
+            <translation>GitHub hat eine ungültige Liste veröffentlichter Versionen zurückgegeben.</translation>
         </message>
         <message>
             <source>No newer compatible release was found.</source>
-            <translation>Neuer kompatible Release wurde nicht gefunden.</translation>
+            <translation>Es wurde keine neuere kompatible Version gefunden.</translation>
         </message>
         <message>
             <source>Version %1 is available, but its Windows installer or SHA-256 digest is missing or invalid. No installer was downloaded.</source>
@@ -9421,15 +9421,15 @@ Torrents wurden nicht geändert.</translation>
         </message>
         <message>
             <source>Could not create a temporary installer file.</source>
-            <translation>Sie könnten keine temporäre Installationsdatei erstellen.</translation>
+            <translation>Eine temporäre Installationsdatei konnte nicht erstellt werden.</translation>
         </message>
         <message>
             <source>Downloading and verifying the Windows installer...</source>
-            <translation>Download und Überprüfung des Windows-Installers ...</translation>
+            <translation>Windows-Installationsprogramm wird heruntergeladen und überprüft...</translation>
         </message>
         <message>
             <source>Installer verification failed. Nothing will be executed.</source>
-            <translation>Die Installationsprüfung fehlte.Nichts wird ausgeführt.</translation>
+            <translation>Die Überprüfung des Installationsprogramms ist fehlgeschlagen. Es wird nichts ausgeführt.</translation>
         </message>
         <message>
             <source>Install update</source>
@@ -9441,7 +9441,7 @@ Torrents wurden nicht geändert.</translation>
         </message>
         <message>
             <source>Could not protect the downloaded installer for verification.</source>
-            <translation>Sie konnte den heruntergeladenen Installer nicht für die Überprüfung schützen.</translation>
+            <translation>Das heruntergeladene Installationsprogramm konnte für die Überprüfung nicht geschützt werden.</translation>
         </message>
         <message>
             <source>The downloaded installer changed after verification.</source>
@@ -9453,7 +9453,7 @@ Torrents wurden nicht geändert.</translation>
         </message>
         <message>
             <source>The existing installation could not be verified. Download the installer manually.</source>
-            <translation>Die bestehende Installation konnte nicht verifiziert werden. Download der Installator manuell.</translation>
+            <translation>Die vorhandene Installation konnte nicht überprüft werden. Laden Sie das Installationsprogramm manuell herunter.</translation>
         </message>
         <message>
             <source>The existing installation path is invalid.</source>

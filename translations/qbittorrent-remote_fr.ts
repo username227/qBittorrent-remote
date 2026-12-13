@@ -8285,15 +8285,15 @@ Aucun torrent n’a été changé.</translation>
         </message>
         <message>
             <source>Incompatible Web API generation; this client requires Web API v2.</source>
-            <translation>Génération d'API Web incompatible; ce client a besoin d'API Web v2.</translation>
+            <translation>Génération d’API Web incompatible ; ce client nécessite l’API Web v2.</translation>
         </message>
         <message>
             <source>Unrecognized stable release or Web API version; some operations are unavailable.</source>
-            <translation>Résolution stable non reconnue ou version Web API; certaines opérations ne sont pas disponibles.</translation>
+            <translation>Version stable ou version de l’API Web non reconnue ; certaines opérations sont indisponibles.</translation>
         </message>
         <message>
             <source>Daemon and Web API versions disagree on some capabilities; affected operations are unavailable.</source>
-            <translation>Les versions Daemon et Web API ne sont pas d'accord sur certaines fonctionnalités; les opérations affectées ne sont pas disponibles.</translation>
+            <translation>Les versions du démon et de l’API Web indiquent des fonctionnalités différentes ; les opérations concernées sont indisponibles.</translation>
         </message>
         <message>
             <source>Older server: available features depend on its version and build. Not every release has been live-tested. Keep the server updated for security.</source>
@@ -8519,11 +8519,11 @@ Aucun torrent n’a été changé.</translation>
         </message>
         <message>
             <source>Cannot acquire the desktop instance lock.</source>
-            <translation>Il n'est pas possible d'acquérir le lock de l'instance de bureau.</translation>
+            <translation>Impossible d’obtenir le verrou de l’instance de l’application de bureau.</translation>
         </message>
         <message>
             <source>Cannot start the local file-opening service: %1</source>
-            <translation>Vous ne pouvez pas démarrer le service d'ouverture de fichiers local : %1</translation>
+            <translation>Impossible de démarrer le service local d’ouverture de fichiers : %1</translation>
         </message>
         <message>
             <source>The existing qBittorrent Remote instance is not responding. No second instance was opened.</source>
@@ -9397,11 +9397,11 @@ Aucun torrent n’a été changé.</translation>
         </message>
         <message>
             <source>Checking GitHub for updates...</source>
-            <translation>Vérifier GitHub pour les mises à jour...</translation>
+            <translation>Recherche de mises à jour sur GitHub...</translation>
         </message>
         <message>
             <source>GitHub returned an invalid release list.</source>
-            <translation>GitHub a restitué une liste de sortie invalide.</translation>
+            <translation>GitHub a renvoyé une liste de versions non valide.</translation>
         </message>
         <message>
             <source>No newer compatible release was found.</source>
@@ -9421,15 +9421,15 @@ Aucun torrent n’a été changé.</translation>
         </message>
         <message>
             <source>Could not create a temporary installer file.</source>
-            <translation>Vous ne pouvez pas créer un fichier installer temporaire.</translation>
+            <translation>Impossible de créer un fichier d’installation temporaire.</translation>
         </message>
         <message>
             <source>Downloading and verifying the Windows installer...</source>
-            <translation>Téléchargement et vérification de l’installateur Windows...</translation>
+            <translation>Téléchargement et vérification du programme d’installation Windows...</translation>
         </message>
         <message>
             <source>Installer verification failed. Nothing will be executed.</source>
-            <translation>La vérification de l'installateur a échoué. rien ne sera exécuté.</translation>
+            <translation>La vérification du programme d’installation a échoué. Rien ne sera exécuté.</translation>
         </message>
         <message>
             <source>Install update</source>
@@ -9441,7 +9441,7 @@ Aucun torrent n’a été changé.</translation>
         </message>
         <message>
             <source>Could not protect the downloaded installer for verification.</source>
-            <translation>Il ne pouvait pas protéger l'installateur téléchargé pour la vérification.</translation>
+            <translation>Impossible de protéger le programme d’installation téléchargé en vue de sa vérification.</translation>
         </message>
         <message>
             <source>The downloaded installer changed after verification.</source>
@@ -9453,7 +9453,7 @@ Aucun torrent n’a été changé.</translation>
         </message>
         <message>
             <source>The existing installation could not be verified. Download the installer manually.</source>
-            <translation>L'installation existante ne pouvait pas être vérifiée. télécharger manuellement l'installateur.</translation>
+            <translation>Impossible de vérifier l’installation existante. Téléchargez manuellement le programme d’installation.</translation>
         </message>
         <message>
             <source>The existing installation path is invalid.</source>

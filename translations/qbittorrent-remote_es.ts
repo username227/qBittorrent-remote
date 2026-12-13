@@ -8285,15 +8285,15 @@ No se cambiaron los torrentes.</translation>
         </message>
         <message>
             <source>Incompatible Web API generation; this client requires Web API v2.</source>
-            <translation>Incompatible Web API generación; este cliente requiere Web API v2.</translation>
+            <translation>Generación de API web incompatible; este cliente requiere la API web v2.</translation>
         </message>
         <message>
             <source>Unrecognized stable release or Web API version; some operations are unavailable.</source>
-            <translation>Desconocida versión estable o Web API; algunas operaciones no están disponibles.</translation>
+            <translation>Versión estable o versión de la API web no reconocida; algunas operaciones no están disponibles.</translation>
         </message>
         <message>
             <source>Daemon and Web API versions disagree on some capabilities; affected operations are unavailable.</source>
-            <translation>Las versiones de Daemon y Web API no están de acuerdo en algunas capacidades; las operaciones afectadas no están disponibles.</translation>
+            <translation>Las versiones del demonio y de la API web indican capacidades diferentes; las operaciones afectadas no están disponibles.</translation>
         </message>
         <message>
             <source>Older server: available features depend on its version and build. Not every release has been live-tested. Keep the server updated for security.</source>
@@ -8503,7 +8503,7 @@ No se cambiaron los torrentes.</translation>
         </message>
         <message>
             <source>Only local .torrent files and magnet links can be opened.</source>
-            <translation>Sólo se pueden abrir archivos y enlaces magnéticos .torrent locales.</translation>
+            <translation>Solo se pueden abrir archivos .torrent locales y enlaces magnet.</translation>
         </message>
         <message>
             <source>Cannot create the application data directory.</source>
@@ -8519,7 +8519,7 @@ No se cambiaron los torrentes.</translation>
         </message>
         <message>
             <source>Cannot acquire the desktop instance lock.</source>
-            <translation>No se puede adquirir el bloqueo de instancia de escritorio.</translation>
+            <translation>No se puede adquirir el bloqueo de instancia de la aplicación de escritorio.</translation>
         </message>
         <message>
             <source>Cannot start the local file-opening service: %1</source>
@@ -9397,11 +9397,11 @@ No se cambiaron los torrentes.</translation>
         </message>
         <message>
             <source>Checking GitHub for updates...</source>
-            <translation>Checking GitHub para actualizaciones...</translation>
+            <translation>Buscando actualizaciones en GitHub...</translation>
         </message>
         <message>
             <source>GitHub returned an invalid release list.</source>
-            <translation>GitHub devuelve una lista de lanzamiento invalida.</translation>
+            <translation>GitHub devolvió una lista de versiones no válida.</translation>
         </message>
         <message>
             <source>No newer compatible release was found.</source>
@@ -9421,15 +9421,15 @@ No se cambiaron los torrentes.</translation>
         </message>
         <message>
             <source>Could not create a temporary installer file.</source>
-            <translation>No podría crear un archivo de instalar temporalmente.</translation>
+            <translation>No se pudo crear un archivo temporal para el instalador.</translation>
         </message>
         <message>
             <source>Downloading and verifying the Windows installer...</source>
-            <translation>Descargar y verificar el installer de Windows...</translation>
+            <translation>Descargando y verificando el instalador de Windows...</translation>
         </message>
         <message>
             <source>Installer verification failed. Nothing will be executed.</source>
-            <translation>La verificación de la instalación ha fallado. nada se ejecutará.</translation>
+            <translation>Error al verificar el instalador. No se ejecutará nada.</translation>
         </message>
         <message>
             <source>Install update</source>
@@ -9441,7 +9441,7 @@ No se cambiaron los torrentes.</translation>
         </message>
         <message>
             <source>Could not protect the downloaded installer for verification.</source>
-            <translation>No podría proteger el instalador descargado para la verificación.</translation>
+            <translation>No se pudo proteger el instalador descargado para su verificación.</translation>
         </message>
         <message>
             <source>The downloaded installer changed after verification.</source>
@@ -9453,7 +9453,7 @@ No se cambiaron los torrentes.</translation>
         </message>
         <message>
             <source>The existing installation could not be verified. Download the installer manually.</source>
-            <translation>La instalación existente no pudo ser verificada. descarga el installer manualmente.</translation>
+            <translation>No se pudo verificar la instalación existente. Descargue el instalador manualmente.</translation>
         </message>
         <message>
             <source>The existing installation path is invalid.</source>
