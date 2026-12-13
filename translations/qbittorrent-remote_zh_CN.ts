@@ -1269,7 +1269,7 @@ Replace it after the new file has been fully downloaded?</source>
         </message>
         <message>
             <source>Remove all tags from %1 selected torrent(s) on this server? Global tag definitions will be kept.</source>
-            <translation>在此服务器上删除 %1 所选择的 torrent(s) 的所有标签? 全球标签定义将保持。</translation>
+            <translation>是否移除此服务器上所选 %1 个种子的所有标签？全局标签定义将保留。</translation>
         </message>
         <message>
             <source>Enable Automatic Torrent Management?</source>
@@ -3628,7 +3628,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Check to use an incomplete-download folder (leave the path empty for the server-resolved default). Uncheck to download directly to the save path.</source>
-            <translation>检查使用不完整的下载文件夹(放下路径空白的服务器解决的默认情况)。</translation>
+            <translation>勾选以使用未完成下载文件夹（留空则使用服务器确定的默认路径）。取消勾选后将直接下载到保存路径。</translation>
         </message>
         <message>
             <source>The server's incomplete-download preference could not be read. Leaving this control unchanged preserves it; toggle to override.</source>
@@ -3748,7 +3748,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Server disconnected. Retrieve metadata again, or edit the link to continue without preview.</source>
-            <translation>重新获取代数据,或者编辑链接以继续,没有预览。</translation>
+            <translation>服务器已断开连接。请重新获取元数据，或编辑链接以在不预览的情况下继续。</translation>
         </message>
         <message>
             <source>Cancel retrieval</source>
@@ -3902,7 +3902,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>Path on the remote server. Empty uses the inherited default; relative paths are resolved by qBittorrent.</source>
-            <translation>Empty 使用继承的默认;相对路径由 qBittorrent 解决。</translation>
+            <translation>远程服务器上的路径。留空则使用继承的默认值；相对路径由 qBittorrent 解析。</translation>
         </message>
         <message>
             <source>The connected server has not advertised category-specific incomplete paths.</source>
@@ -4177,7 +4177,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         </message>
         <message>
             <source>The selected path is not covered by a mapping for this connected server. The server path has not been changed.</source>
-            <translation>选择的路径不由此连接服务器的地图覆盖,服务器路径未被更改。</translation>
+            <translation>所选路径不在当前连接服务器的映射范围内。服务器路径未更改。</translation>
         </message>
     </context>
     <context>
@@ -4635,7 +4635,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Request secure session cookies on trustworthy origins (HTTPS or localhost). A fresh connection will verify continued access.</source>
-            <translation>在可靠的起源(HTTPS或localhost)上请求安全的会话cookie。</translation>
+            <translation>对可信来源（HTTPS 或 localhost）请求安全会话 Cookie。将通过新的连接验证访问是否仍然可用。</translation>
         </message>
         <message>
             <source>Validate the server's HTTP Host header to protect against DNS rebinding.</source>
@@ -4759,7 +4759,7 @@ This action takes effect immediately; Cancel in Preferences cannot undo it.</sou
         </message>
         <message>
             <source>Reduce identifying information sent by the connected server. This does not enable a VPN or proxy or hide its IP address.</source>
-            <translation>减少由连接服务器发送的识别信息,这不允许VPN或proxy或隐藏其IP地址。</translation>
+            <translation>减少已连接服务器发送的身份识别信息。此功能不会启用 VPN 或代理，也不会隐藏服务器的 IP 地址。</translation>
         </message>
         <message>
             <source>Limit on the connected server; -1 means unlimited.</source>
@@ -4967,7 +4967,7 @@ This action takes effect immediately; Cancel in Preferences cannot undo it.</sou
         </message>
         <message>
             <source>Ask before merging trackers for a manually added duplicate. When unchecked, use the selected server's merge setting.</source>
-            <translation>在合并跟踪器之前请求手动添加复制,如果未检查,请使用所选择的服务器的合并设置。</translation>
+            <translation>手动添加重复种子时，在合并 Tracker 前询问。取消勾选后，将使用所选服务器的合并设置。</translation>
         </message>
         <message>
             <source>Warning: this permanently deletes the original .torrent files selected on this computer, not downloaded content. Files are removed after the selected server confirms their addition. Cancelled files are removed only if you explicitly cancel the Add Torrent dialog and allow deletion. Use Do not delete .torrent file to retain the originals.</source>
@@ -5335,7 +5335,7 @@ You can keep the mapping for a share that is mounted later.</source>
         </message>
         <message>
             <source>Enter domain names or wildcard patterns separated by semicolons, not URLs.</source>
-            <translation>输入域名或由半字符分开的 Wildcard 模式,而不是 URL。</translation>
+            <translation>请输入以分号分隔的域名或通配符模式，而不是 URL。</translation>
         </message>
         <message>
             <source>The allowed domains do not include the current server hostname (%1).</source>
@@ -6489,7 +6489,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Import %1 rules to this server? Existing rules with the same name may be replaced. Enabled rules may automatically add matching torrents.</source>
-            <translation>将 %1 规则导入到此服务器? 具有相同名称的现有规则可以被更换。</translation>
+            <translation>是否向此服务器导入 %1 条规则？现有同名规则可能被替换。已启用的规则可能自动添加匹配的种子。</translation>
         </message>
         <message>
             <source>Remove RSS rule</source>
@@ -8105,15 +8105,15 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>Remove this server task? If creation already finished, its torrent may already have been added for seeding.</source>
-            <translation>删除此服务器任务? 如果创建已经完成,其 torrent 可能已经添加到种植。</translation>
+            <translation>是否移除此服务器任务？如果创建已经完成，其种子可能已添加并开始做种。</translation>
         </message>
         <message>
             <source>The server disconnected. Any submitted task may still be running; check the server before retrying.</source>
-            <translation>任何提交的任务可能仍在运行;在退出之前检查服务器。</translation>
+            <translation>服务器已断开连接。已提交的任务可能仍在运行；重试前请检查服务器。</translation>
         </message>
         <message>
             <source>%1 Server disconnected; task %2 may still exist. Check the server before resubmitting.</source>
-            <translation>%1 服务器已关闭;任务 %2 可能仍然存在。</translation>
+            <translation>%1 服务器已断开连接；任务 %2 可能仍然存在。重新提交前请检查服务器。</translation>
         </message>
     </context>
     <context>

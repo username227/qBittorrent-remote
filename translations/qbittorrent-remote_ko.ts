@@ -1559,7 +1559,7 @@ Replace it after the new file has been fully downloaded?</source>
         </message>
         <message>
             <source>Remove all tags from %1 selected torrent(s) on this server? Global tag definitions will be kept.</source>
-            <translation>이 서버에서 %1 선택한 토렌트(s)에서 모든 태그를 제거합니까?</translation>
+            <translation>이 서버에서 선택한 토렌트 %1개의 모든 태그를 제거하시겠습니까? 전역 태그 정의는 유지됩니다.</translation>
         </message>
         <message>
             <source>Enable Automatic Torrent Management?</source>
@@ -3628,7 +3628,7 @@ DNS 재결합 공격을 방어하기 위해
         </message>
         <message>
             <source>Check to use an incomplete-download folder (leave the path empty for the server-resolved default). Uncheck to download directly to the save path.</source>
-            <translation>불완전한 다운로드 폴더를 사용하려면 확인하십시오 (서버에서 해결된 기본 옵션에 대해 경로가 텅 비어 있음).Uncheck to download directly to the save path.</translation>
+            <translation>미완료 다운로드 폴더를 사용하려면 선택하세요(경로를 비워 두면 서버에서 결정한 기본값을 사용합니다). 선택을 해제하면 저장 경로에 직접 다운로드합니다.</translation>
         </message>
         <message>
             <source>The server's incomplete-download preference could not be read. Leaving this control unchanged preserves it; toggle to override.</source>
@@ -3748,7 +3748,7 @@ DNS 재결합 공격을 방어하기 위해
         </message>
         <message>
             <source>Server disconnected. Retrieve metadata again, or edit the link to continue without preview.</source>
-            <translation>다시 메타데이터를 복구하거나 이전 보기 없이 계속하기 위해 링크를 편집합니다.</translation>
+            <translation>서버 연결이 끊겼습니다. 메타데이터를 다시 가져오거나 링크를 편집하여 미리 보기 없이 계속하세요.</translation>
         </message>
         <message>
             <source>Cancel retrieval</source>
@@ -3902,7 +3902,7 @@ DNS 재결합 공격을 방어하기 위해
         </message>
         <message>
             <source>Path on the remote server. Empty uses the inherited default; relative paths are resolved by qBittorrent.</source>
-            <translation>Empty는 유산된 기본을 사용합니다; 상대적 경로는 qBittorrent에 의해 해결됩니다.</translation>
+            <translation>원격 서버의 경로입니다. 비워 두면 상속된 기본값을 사용하며, 상대 경로는 qBittorrent에서 해석합니다.</translation>
         </message>
         <message>
             <source>The connected server has not advertised category-specific incomplete paths.</source>
@@ -4177,7 +4177,7 @@ DNS 재결합 공격을 방어하기 위해
         </message>
         <message>
             <source>The selected path is not covered by a mapping for this connected server. The server path has not been changed.</source>
-            <translation>선택한 경로는 이 연결된 서버에 대한 맵링으로 덮여 있지 않습니다. 서버 경로는 변경되지 않았습니다.</translation>
+            <translation>선택한 경로는 현재 연결된 서버의 매핑에 포함되지 않습니다. 서버 경로는 변경되지 않았습니다.</translation>
         </message>
     </context>
     <context>
@@ -4635,7 +4635,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Request secure session cookies on trustworthy origins (HTTPS or localhost). A fresh connection will verify continued access.</source>
-            <translation>신뢰할 수 있는 기원 (HTTPS 또는 localhost)에 안전한 세션 쿠키를 요청하십시오.새로운 연결은 계속 액세스를 확인합니다.</translation>
+            <translation>신뢰할 수 있는 출처(HTTPS 또는 localhost)에 보안 세션 쿠키를 요청합니다. 새 연결로 접근이 계속 가능한지 확인합니다.</translation>
         </message>
         <message>
             <source>Validate the server's HTTP Host header to protect against DNS rebinding.</source>
@@ -4759,7 +4759,7 @@ This action takes effect immediately; Cancel in Preferences cannot undo it.</sou
         </message>
         <message>
             <source>Reduce identifying information sent by the connected server. This does not enable a VPN or proxy or hide its IP address.</source>
-            <translation>연결된 서버에 의해 전송되는 식별 정보를 줄이십시오.이것은 VPN 또는 프로시를 허용하거나 IP 주소를 숨기지 않습니다.</translation>
+            <translation>연결된 서버가 보내는 식별 정보를 줄입니다. VPN이나 프록시를 활성화하거나 서버의 IP 주소를 숨기지는 않습니다.</translation>
         </message>
         <message>
             <source>Limit on the connected server; -1 means unlimited.</source>
@@ -4967,7 +4967,7 @@ This action takes effect immediately; Cancel in Preferences cannot undo it.</sou
         </message>
         <message>
             <source>Ask before merging trackers for a manually added duplicate. When unchecked, use the selected server's merge setting.</source>
-            <translation>추적기를 결합하기 전에 수동으로 추가된 복제본을 요청하십시오. 검사되지 않은 경우 선택한 서버의 결합 설정을 사용하십시오.</translation>
+            <translation>수동으로 추가한 중복 토렌트의 트래커를 병합하기 전에 확인합니다. 선택을 해제하면 선택한 서버의 병합 설정을 사용합니다.</translation>
         </message>
         <message>
             <source>Warning: this permanently deletes the original .torrent files selected on this computer, not downloaded content. Files are removed after the selected server confirms their addition. Cancelled files are removed only if you explicitly cancel the Add Torrent dialog and allow deletion. Use Do not delete .torrent file to retain the originals.</source>
@@ -5335,7 +5335,7 @@ You can keep the mapping for a share that is mounted later.</source>
         </message>
         <message>
             <source>Enter domain names or wildcard patterns separated by semicolons, not URLs.</source>
-            <translation>도메인 이름 또는 wildcard 패턴을 입력하여 URL이 아닌 semicolons에 의해 분리됩니다.</translation>
+            <translation>URL이 아닌 도메인 이름 또는 와일드카드 패턴을 세미콜론으로 구분하여 입력하세요.</translation>
         </message>
         <message>
             <source>The allowed domains do not include the current server hostname (%1).</source>
@@ -6489,7 +6489,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Import %1 rules to this server? Existing rules with the same name may be replaced. Enabled rules may automatically add matching torrents.</source>
-            <translation>이 서버에 %1 규칙을 가져오나요? 같은 이름의 기존 규칙이 대체될 수 있습니다.</translation>
+            <translation>이 서버로 규칙 %1개를 가져오시겠습니까? 이름이 같은 기존 규칙이 대체될 수 있습니다. 활성화된 규칙은 일치하는 토렌트를 자동으로 추가할 수 있습니다.</translation>
         </message>
         <message>
             <source>Remove RSS rule</source>
@@ -8105,15 +8105,15 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>Remove this server task? If creation already finished, its torrent may already have been added for seeding.</source>
-            <translation>이 서버 작업을 제거하십시오.창조가 이미 완료되면 토렌트가 이미 씨앗을 위해 추가되었을 수 있습니다.</translation>
+            <translation>이 서버 작업을 제거하시겠습니까? 생성이 이미 완료되었다면 토렌트가 시딩을 위해 추가되었을 수 있습니다.</translation>
         </message>
         <message>
             <source>The server disconnected. Any submitted task may still be running; check the server before retrying.</source>
-            <translation>서버가 연결되지 않았습니다.모든 제출된 작업은 여전히 실행될 수 있습니다; 회복하기 전에 서버를 확인합니다.</translation>
+            <translation>서버 연결이 끊겼습니다. 제출된 작업이 아직 실행 중일 수 있으므로 다시 시도하기 전에 서버를 확인하세요.</translation>
         </message>
         <message>
             <source>%1 Server disconnected; task %2 may still exist. Check the server before resubmitting.</source>
-            <translation>%1 서버가 연결되지 않았습니다; %2 작업은 여전히 존재할 수 있습니다.</translation>
+            <translation>%1 서버 연결이 끊겼습니다. 작업 %2가 아직 존재할 수 있습니다. 다시 제출하기 전에 서버를 확인하세요.</translation>
         </message>
     </context>
     <context>

@@ -1559,7 +1559,7 @@ Yeni dosyayı tamamen indirdikten sonra değiştirir misiniz?</translation>
         </message>
         <message>
             <source>Remove all tags from %1 selected torrent(s) on this server? Global tag definitions will be kept.</source>
-            <translation>Bu sunucu üzerinde %1 seçilmiş torrent(s) tüm etiketleri kaldırın?</translation>
+            <translation>Bu sunucuda seçili %1 torrentin tüm etiketleri kaldırılsın mı? Genel etiket tanımları korunacaktır.</translation>
         </message>
         <message>
             <source>Enable Automatic Torrent Management?</source>
@@ -3628,7 +3628,7 @@ sunucusu tarafından kullanılan etki alanı adlarına eklemelisiniz.
         </message>
         <message>
             <source>Check to use an incomplete-download folder (leave the path empty for the server-resolved default). Uncheck to download directly to the save path.</source>
-            <translation>Tamamlanmamış indirme klasörünü kullanmak için kontrol edin (server çözülen varsayılan için yolu boş bırakın).</translation>
+            <translation>Tamamlanmamış indirme klasörünü kullanmak için işaretleyin (sunucunun belirlediği varsayılan yolu kullanmak için yolu boş bırakın). Doğrudan kaydetme yoluna indirmek için işareti kaldırın.</translation>
         </message>
         <message>
             <source>The server's incomplete-download preference could not be read. Leaving this control unchanged preserves it; toggle to override.</source>
@@ -3748,7 +3748,7 @@ sunucusu tarafından kullanılan etki alanı adlarına eklemelisiniz.
         </message>
         <message>
             <source>Server disconnected. Retrieve metadata again, or edit the link to continue without preview.</source>
-            <translation>Yine metadata geri getirin veya önceden görüntülenmeden devam etmek için bağlantıyı düzenleyin.</translation>
+            <translation>Sunucu bağlantısı kesildi. Üst veriyi yeniden alın veya önizleme olmadan devam etmek için bağlantıyı düzenleyin.</translation>
         </message>
         <message>
             <source>Cancel retrieval</source>
@@ -3902,7 +3902,7 @@ sunucusu tarafından kullanılan etki alanı adlarına eklemelisiniz.
         </message>
         <message>
             <source>Path on the remote server. Empty uses the inherited default; relative paths are resolved by qBittorrent.</source>
-            <translation>Empty varsayılanı kullanır; nispeten yollar qBittorrent tarafından çözülür.</translation>
+            <translation>Uzak sunucudaki yol. Boş bırakılırsa devralınan varsayılan değer kullanılır; göreli yollar qBittorrent tarafından çözümlenir.</translation>
         </message>
         <message>
             <source>The connected server has not advertised category-specific incomplete paths.</source>
@@ -4177,7 +4177,7 @@ sunucusu tarafından kullanılan etki alanı adlarına eklemelisiniz.
         </message>
         <message>
             <source>The selected path is not covered by a mapping for this connected server. The server path has not been changed.</source>
-            <translation>Seçilen yol bu bağlantılı sunucunun bir haritalama ile kaplı değildir. sunucunun yolu değiştirilmemiştir.</translation>
+            <translation>Seçilen yol, bağlı sunucunun bir eşlemesi kapsamında değil. Sunucu yolu değiştirilmedi.</translation>
         </message>
     </context>
     <context>
@@ -4635,7 +4635,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Request secure session cookies on trustworthy origins (HTTPS or localhost). A fresh connection will verify continued access.</source>
-            <translation>Güvenli oturum çerezlerini güvenilir kaynaklarda (HTTPS veya localhost) isteyin.</translation>
+            <translation>Güvenilir kaynaklarda (HTTPS veya localhost) güvenli oturum çerezleri iste. Yeni bir bağlantı erişimin devam ettiğini doğrulayacaktır.</translation>
         </message>
         <message>
             <source>Validate the server's HTTP Host header to protect against DNS rebinding.</source>
@@ -4759,7 +4759,7 @@ Bu eylem hemen yürürlüğe girer; Önceliklerde iptal edilemez.</translation>
         </message>
         <message>
             <source>Reduce identifying information sent by the connected server. This does not enable a VPN or proxy or hide its IP address.</source>
-            <translation>Bağlantılı sunucunun gönderdiği tanımlayıcı bilgileri azaltın.Bu, bir VPN veya proxy'nin veya IP adresinin gizlenmesine izin vermez.</translation>
+            <translation>Bağlı sunucunun gönderdiği tanımlayıcı bilgileri azaltır. Bu, VPN veya vekil sunucuyu etkinleştirmez ve sunucunun IP adresini gizlemez.</translation>
         </message>
         <message>
             <source>Limit on the connected server; -1 means unlimited.</source>
@@ -4967,7 +4967,7 @@ Bu eylem hemen yürürlüğe girer; Önceliklerde iptal edilemez.</translation>
         </message>
         <message>
             <source>Ask before merging trackers for a manually added duplicate. When unchecked, use the selected server's merge setting.</source>
-            <translation>Birleşmeden önce takipçileri manuel olarak eklenen bir çifte için isteyin. kontrol edilmediğinde, seçilen sunucunun birleşme ayarlarını kullanın.</translation>
+            <translation>Elle eklenen yinelenen torrentin izleyicilerini birleştirmeden önce sor. İşaret kaldırıldığında seçili sunucunun birleştirme ayarını kullan.</translation>
         </message>
         <message>
             <source>Warning: this permanently deletes the original .torrent files selected on this computer, not downloaded content. Files are removed after the selected server confirms their addition. Cancelled files are removed only if you explicitly cancel the Add Torrent dialog and allow deletion. Use Do not delete .torrent file to retain the originals.</source>
@@ -5335,7 +5335,7 @@ Daha sonra bağlanacak bir paylaşım için eşlemeyi koruyabilirsiniz.</transla
         </message>
         <message>
             <source>Enter domain names or wildcard patterns separated by semicolons, not URLs.</source>
-            <translation>Domain adlarını veya semikolonlar tarafından ayırt edilen wildcard desenlerini, URL'ler değil girin.</translation>
+            <translation>URL değil, noktalı virgülle ayrılmış alan adları veya joker karakter desenleri girin.</translation>
         </message>
         <message>
             <source>The allowed domains do not include the current server hostname (%1).</source>
@@ -6489,7 +6489,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Import %1 rules to this server? Existing rules with the same name may be replaced. Enabled rules may automatically add matching torrents.</source>
-            <translation>Bu sunucuya %1 kuralları ithal edebilir mi? aynı isimli mevcut kurallar değiştirilebilir. etkin kurallar otomatik olarak eşleşen torrentler ekleyebilir.</translation>
+            <translation>Bu sunucuya %1 kural içe aktarılsın mı? Aynı adlı mevcut kurallar değiştirilebilir. Etkin kurallar eşleşen torrentleri otomatik olarak ekleyebilir.</translation>
         </message>
         <message>
             <source>Remove RSS rule</source>
@@ -8105,15 +8105,15 @@ Sadece torrent metadata gönderilecektir. bu aynı veri olduğunu ve o sunucuya 
         </message>
         <message>
             <source>Remove this server task? If creation already finished, its torrent may already have been added for seeding.</source>
-            <translation>Bu sunucu görevi kaldırın? eğer oluşturma zaten bittiyse, torrent zaten tohum için eklenmiş olabilir.</translation>
+            <translation>Bu sunucu görevi kaldırılsın mı? Oluşturma tamamlandıysa torrent gönderim için zaten eklenmiş olabilir.</translation>
         </message>
         <message>
             <source>The server disconnected. Any submitted task may still be running; check the server before retrying.</source>
-            <translation>Gönderilen herhangi bir görev hala çalışıyor olabilir; geri çekilmeden önce sunucuyu kontrol edin.</translation>
+            <translation>Sunucu bağlantısı kesildi. Gönderilen görevler hâlâ çalışıyor olabilir; yeniden denemeden önce sunucuyu denetleyin.</translation>
         </message>
         <message>
             <source>%1 Server disconnected; task %2 may still exist. Check the server before resubmitting.</source>
-            <translation>%1 Server bağlantısız; %2 görevi hala mevcut olabilir. yeniden göndermeden önce sunucuyu kontrol edin.</translation>
+            <translation>%1 Sunucu bağlantısı kesildi; %2 görevi hâlâ mevcut olabilir. Yeniden göndermeden önce sunucuyu denetleyin.</translation>
         </message>
     </context>
     <context>

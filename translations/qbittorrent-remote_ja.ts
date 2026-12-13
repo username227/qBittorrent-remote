@@ -1559,7 +1559,7 @@ Replace it after the new file has been fully downloaded?</source>
         </message>
         <message>
             <source>Remove all tags from %1 selected torrent(s) on this server? Global tag definitions will be kept.</source>
-            <translation>このサーバー上の %1 からすべてのタグを削除しますか? グローバルタグの定義は保存されます。</translation>
+            <translation>このサーバーで選択した %1 件のトレントからすべてのタグを削除しますか？グローバルなタグ定義は保持されます。</translation>
         </message>
         <message>
             <source>Enable Automatic Torrent Management?</source>
@@ -3628,7 +3628,7 @@ DNSリバインディング攻撃を防ぐために、Web UIサーバーが使�
         </message>
         <message>
             <source>Check to use an incomplete-download folder (leave the path empty for the server-resolved default). Uncheck to download directly to the save path.</source>
-            <translation>未完のダウンロードフォルダーを使用するにはチェックしてください(サーバーが解決したデフォルトのためのパスが空いている)。</translation>
+            <translation>未完了ダウンロード用フォルダーを使用する場合はチェックしてください（空欄の場合はサーバーの既定値を使用します）。チェックを外すと保存先に直接ダウンロードします。</translation>
         </message>
         <message>
             <source>The server's incomplete-download preference could not be read. Leaving this control unchanged preserves it; toggle to override.</source>
@@ -3748,7 +3748,7 @@ DNSリバインディング攻撃を防ぐために、Web UIサーバーが使�
         </message>
         <message>
             <source>Server disconnected. Retrieve metadata again, or edit the link to continue without preview.</source>
-            <translation>再度メタデータを復元するか、リンクを編集して事前表示なしで継続します。</translation>
+            <translation>サーバーとの接続が切断されました。メタデータを再取得するか、リンクを編集してプレビューなしで続行してください。</translation>
         </message>
         <message>
             <source>Cancel retrieval</source>
@@ -3902,7 +3902,7 @@ DNSリバインディング攻撃を防ぐために、Web UIサーバーが使�
         </message>
         <message>
             <source>Path on the remote server. Empty uses the inherited default; relative paths are resolved by qBittorrent.</source>
-            <translation>Empty は相続的なデフォルトを使用し、相対的なパスは qBittorrent によって解決されます。</translation>
+            <translation>リモートサーバー上のパスです。空欄の場合は継承された既定値を使用し、相対パスは qBittorrent が解決します。</translation>
         </message>
         <message>
             <source>The connected server has not advertised category-specific incomplete paths.</source>
@@ -4177,7 +4177,7 @@ DNSリバインディング攻撃を防ぐために、Web UIサーバーが使�
         </message>
         <message>
             <source>The selected path is not covered by a mapping for this connected server. The server path has not been changed.</source>
-            <translation>選択したルートは、この接続されたサーバーのためのマッピングによってカバーされていません. サーバールートは変更されていません。</translation>
+            <translation>選択したパスは接続中のサーバーのマッピング対象外です。サーバー上のパスは変更されていません。</translation>
         </message>
     </context>
     <context>
@@ -4623,7 +4623,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Request secure session cookies on trustworthy origins (HTTPS or localhost). A fresh connection will verify continued access.</source>
-            <translation>信頼できる起源(HTTPSまたはlocalhost)でセキュアセッションクッキーを要求します。</translation>
+            <translation>信頼できるオリジン (HTTPS または localhost) に対して安全なセッション Cookie を要求します。新しい接続で引き続きアクセス可能か確認します。</translation>
         </message>
         <message>
             <source>Validate the server's HTTP Host header to protect against DNS rebinding.</source>
@@ -4759,7 +4759,7 @@ This action takes effect immediately; Cancel in Preferences cannot undo it.</sou
         </message>
         <message>
             <source>Reduce identifying information sent by the connected server. This does not enable a VPN or proxy or hide its IP address.</source>
-            <translation>接続されたサーバーが送信する情報の識別を減らします. これは、VPNやプロキシを可能にしたり、IPアドレスを隠したりしない。</translation>
+            <translation>接続中のサーバーが送信する識別情報を減らします。VPN やプロキシを有効にするものではなく、サーバーの IP アドレスも隠しません。</translation>
         </message>
         <message>
             <source>Limit on the connected server; -1 means unlimited.</source>
@@ -4967,7 +4967,7 @@ This action takes effect immediately; Cancel in Preferences cannot undo it.</sou
         </message>
         <message>
             <source>Ask before merging trackers for a manually added duplicate. When unchecked, use the selected server's merge setting.</source>
-            <translation>追跡を組み合わせる前に、手動で追加された複製を要求します. チェックされていない場合は、選択したサーバーの組み合わせ設定を使用します。</translation>
+            <translation>手動で追加した重複トレントのトラッカーを統合する前に確認します。チェックを外すと、選択したサーバーの統合設定を使用します。</translation>
         </message>
         <message>
             <source>Warning: this permanently deletes the original .torrent files selected on this computer, not downloaded content. Files are removed after the selected server confirms their addition. Cancelled files are removed only if you explicitly cancel the Add Torrent dialog and allow deletion. Use Do not delete .torrent file to retain the originals.</source>
@@ -5351,7 +5351,7 @@ You can keep the mapping for a share that is mounted later.</source>
         </message>
         <message>
             <source>Enter domain names or wildcard patterns separated by semicolons, not URLs.</source>
-            <translation>ドメイン名やワイルドカードパターンを入力し、URLではなく、セミコロンによって分離します。</translation>
+            <translation>URL ではなく、ドメイン名またはワイルドカードパターンをセミコロンで区切って入力してください。</translation>
         </message>
         <message>
             <source>The allowed domains do not include the current server hostname (%1).</source>
@@ -6489,7 +6489,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Import %1 rules to this server? Existing rules with the same name may be replaced. Enabled rules may automatically add matching torrents.</source>
-            <translation>このサーバーに %1 ルールをインポートする? 同じ名前の既存のルールが置き換えられます。</translation>
+            <translation>このサーバーに %1 件のルールをインポートしますか？既存の同名ルールが置き換えられる場合があります。有効なルールは一致するトレントを自動追加する場合があります。</translation>
         </message>
         <message>
             <source>Remove RSS rule</source>
@@ -8105,15 +8105,15 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>Remove this server task? If creation already finished, its torrent may already have been added for seeding.</source>
-            <translation>このサーバータスクを削除する? 作成がすでに完了した場合、そのトーレントはすでに種子のために追加されている可能性があります。</translation>
+            <translation>このサーバータスクを削除しますか？作成が完了している場合、トレントは既にシード用に追加されている可能性があります。</translation>
         </message>
         <message>
             <source>The server disconnected. Any submitted task may still be running; check the server before retrying.</source>
-            <translation>提出された任務はまだ実行されている可能性があります; リリースする前にサーバーをチェックします。</translation>
+            <translation>サーバーとの接続が切断されました。送信済みタスクはまだ実行中の可能性があります。再試行前にサーバーを確認してください。</translation>
         </message>
         <message>
             <source>%1 Server disconnected; task %2 may still exist. Check the server before resubmitting.</source>
-            <translation>%1 サーバーが切り離され、%2 タスクはまだ存在する可能性があります。</translation>
+            <translation>%1 サーバーとの接続が切断されました。タスク %2 はまだ存在する可能性があります。再送信前にサーバーを確認してください。</translation>
         </message>
     </context>
     <context>
