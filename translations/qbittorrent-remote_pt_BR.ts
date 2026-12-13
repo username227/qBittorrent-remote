@@ -1563,7 +1563,7 @@ Substitui-o depois que o novo arquivo tenha sido completamente baixado?</transla
         </message>
         <message>
             <source>Remove all tags from %1 selected torrent(s) on this server? Global tag definitions will be kept.</source>
-            <translation>Remover todas as tags de %1 selecionados torrent(s) neste servidor? definições de tags globais serão mantidas.</translation>
+            <translation>Remover todas as etiquetas dos %1 torrents selecionados neste servidor? As definições globais de etiquetas serão mantidas.</translation>
         </message>
         <message>
             <source>Enable Automatic Torrent Management?</source>
@@ -3632,7 +3632,7 @@ Use ';' pra dividir múltiplas entradas. Pode usar o wildcard '*'.</translation>
         </message>
         <message>
             <source>Check to use an incomplete-download folder (leave the path empty for the server-resolved default). Uncheck to download directly to the save path.</source>
-            <translation>Certifique-se de usar uma pasta de download incompleta (leve o caminho vazio para o padrão resolvido pelo servidor).</translation>
+            <translation>Marque para usar uma pasta de downloads incompletos (deixe o caminho vazio para usar o padrão do servidor). Desmarque para baixar diretamente no caminho de salvamento.</translation>
         </message>
         <message>
             <source>The server's incomplete-download preference could not be read. Leaving this control unchanged preserves it; toggle to override.</source>
@@ -3752,7 +3752,7 @@ Use ';' pra dividir múltiplas entradas. Pode usar o wildcard '*'.</translation>
         </message>
         <message>
             <source>Server disconnected. Retrieve metadata again, or edit the link to continue without preview.</source>
-            <translation>Retirar metadados novamente, ou editar o link para continuar sem previsão.</translation>
+            <translation>Servidor desconectado. Obtenha os metadados novamente ou edite o link para continuar sem visualização prévia.</translation>
         </message>
         <message>
             <source>Cancel retrieval</source>
@@ -3906,7 +3906,7 @@ Use ';' pra dividir múltiplas entradas. Pode usar o wildcard '*'.</translation>
         </message>
         <message>
             <source>Path on the remote server. Empty uses the inherited default; relative paths are resolved by qBittorrent.</source>
-            <translation>Empty usa o padrão herdado; os caminhos relativos são resolvidos por qBittorrent.</translation>
+            <translation>Caminho no servidor remoto. Se vazio, usa o padrão herdado; os caminhos relativos são resolvidos pelo qBittorrent.</translation>
         </message>
         <message>
             <source>The connected server has not advertised category-specific incomplete paths.</source>
@@ -4181,7 +4181,7 @@ Use ';' pra dividir múltiplas entradas. Pode usar o wildcard '*'.</translation>
         </message>
         <message>
             <source>The selected path is not covered by a mapping for this connected server. The server path has not been changed.</source>
-            <translation>O caminho selecionado não é coberto por um mapa para este servidor conectado. o caminho do servidor não foi alterado.</translation>
+            <translation>O caminho selecionado não está coberto por um mapeamento deste servidor conectado. O caminho no servidor não foi alterado.</translation>
         </message>
     </context>
     <context>
@@ -4655,7 +4655,7 @@ Desativar encriptação: Só conectar com os pares sem encriptação do protocol
         </message>
         <message>
             <source>Request secure session cookies on trustworthy origins (HTTPS or localhost). A fresh connection will verify continued access.</source>
-            <translation>Solicite cookies de sessão seguras em origens confiáveis (HTTPS ou localhost).</translation>
+            <translation>Solicitar cookies de sessão seguros em origens confiáveis (HTTPS ou localhost). Uma nova conexão verificará se o acesso continua disponível.</translation>
         </message>
         <message>
             <source>Validate the server's HTTP Host header to protect against DNS rebinding.</source>
@@ -4779,7 +4779,7 @@ Esta ação entra em vigor imediatamente; Cancelar em Preferências não pode se
         </message>
         <message>
             <source>Reduce identifying information sent by the connected server. This does not enable a VPN or proxy or hide its IP address.</source>
-            <translation>Reduzir as informações de identificação enviadas pelo servidor conectado. isto não permite que uma VPN ou proxy ou esconda seu endereço IP.</translation>
+            <translation>Reduz as informações de identificação enviadas pelo servidor conectado. Isso não ativa uma VPN ou proxy nem oculta seu endereço IP.</translation>
         </message>
         <message>
             <source>Limit on the connected server; -1 means unlimited.</source>
@@ -4987,7 +4987,7 @@ Esta ação entra em vigor imediatamente; Cancelar em Preferências não pode se
         </message>
         <message>
             <source>Ask before merging trackers for a manually added duplicate. When unchecked, use the selected server's merge setting.</source>
-            <translation>Pergunte antes de combinar os rastreadores para um duplicado manualmente adicionado. Quando não verificado, use a configuração de fusão do servidor selecionado.</translation>
+            <translation>Perguntar antes de mesclar rastreadores de um torrent duplicado adicionado manualmente. Se desmarcado, usar a configuração de mesclagem do servidor selecionado.</translation>
         </message>
         <message>
             <source>Warning: this permanently deletes the original .torrent files selected on this computer, not downloaded content. Files are removed after the selected server confirms their addition. Cancelled files are removed only if you explicitly cancel the Add Torrent dialog and allow deletion. Use Do not delete .torrent file to retain the originals.</source>
@@ -5355,7 +5355,7 @@ Você pode manter o mapeamento de um compartilhamento que será montado posterio
         </message>
         <message>
             <source>Enter domain names or wildcard patterns separated by semicolons, not URLs.</source>
-            <translation>Introduza nomes de domínio ou padrões de cartão selvagem separados por semicolões, não por URLs.</translation>
+            <translation>Insira nomes de domínio ou padrões com curingas separados por ponto e vírgula, não URLs.</translation>
         </message>
         <message>
             <source>The allowed domains do not include the current server hostname (%1).</source>
@@ -6493,7 +6493,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Import %1 rules to this server? Existing rules with the same name may be replaced. Enabled rules may automatically add matching torrents.</source>
-            <translation>Importar as regras %1 para este servidor? as regras existentes com o mesmo nome podem ser substituídas. regras ativadas podem automaticamente adicionar torrentes correspondentes.</translation>
+            <translation>Importar %1 regras para este servidor? Regras existentes com o mesmo nome podem ser substituídas. Regras ativadas podem adicionar automaticamente torrents correspondentes.</translation>
         </message>
         <message>
             <source>Remove RSS rule</source>
@@ -8109,15 +8109,15 @@ Somente metadados torrent serão enviados. confirme que estes são os mesmos dad
         </message>
         <message>
             <source>Remove this server task? If creation already finished, its torrent may already have been added for seeding.</source>
-            <translation>Remover esta tarefa do servidor?Se a criação já terminou, seu torrent pode já ter sido adicionado para semear.</translation>
+            <translation>Remover esta tarefa do servidor? Se a criação já terminou, o torrent pode já ter sido adicionado para compartilhamento.</translation>
         </message>
         <message>
             <source>The server disconnected. Any submitted task may still be running; check the server before retrying.</source>
-            <translation>Qualquer tarefa submetida pode ainda estar em andamento; verifique o servidor antes de se retirar.</translation>
+            <translation>O servidor se desconectou. Tarefas já enviadas podem continuar em execução; verifique o servidor antes de tentar novamente.</translation>
         </message>
         <message>
             <source>%1 Server disconnected; task %2 may still exist. Check the server before resubmitting.</source>
-            <translation>%1 Server desligado; tarefa %2 ainda pode existir.</translation>
+            <translation>%1 Servidor desconectado; a tarefa %2 ainda pode existir. Verifique o servidor antes de reenviá-la.</translation>
         </message>
     </context>
     <context>
