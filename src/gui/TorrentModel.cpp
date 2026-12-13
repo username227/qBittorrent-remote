@@ -6,6 +6,7 @@
 #include <QUrl>
 #include "gui/ProgressDisplay.h"
 
+#include <QCoreApplication>
 #include <QDateTime>
 #include <QIcon>
 #include <QGuiApplication>
@@ -36,25 +37,25 @@ bool singleTrackerFailure(const QJsonObject &record)
         && !record.value(QStringLiteral("has_tracker_warning")).toBool();
 }
 
-const QStringList &columnNames()
+const QList<const char *> &columnNames()
 {
-    static const QStringList names {
-        QStringLiteral("Name"), QStringLiteral("Size"), QStringLiteral("Progress"),
-        QStringLiteral("Status"), QStringLiteral("Seeds"), QStringLiteral("Peers"),
-        QStringLiteral("Down Speed"), QStringLiteral("Up Speed"), QStringLiteral("ETA"),
-        QStringLiteral("Ratio"), QStringLiteral("Category"), QStringLiteral("Tags"),
-        QStringLiteral("Availability"), QStringLiteral("Added On"),
-        QStringLiteral("Completed On"), QStringLiteral("Created On"),
-        QStringLiteral("Tracker"), QStringLiteral("Down Limit"), QStringLiteral("Up Limit"),
-        QStringLiteral("Downloaded"), QStringLiteral("Uploaded"),
-        QStringLiteral("Session Downloaded"), QStringLiteral("Session Uploaded"),
-        QStringLiteral("Remaining"), QStringLiteral("Time Active"), QStringLiteral("Save Path"),
-        QStringLiteral("Incomplete Save Path"), QStringLiteral("Completed"),
-        QStringLiteral("Ratio Limit"), QStringLiteral("Last Seen Complete"),
-        QStringLiteral("Last Activity"), QStringLiteral("Total Size"),
-        QStringLiteral("Info Hash v1"), QStringLiteral("Info Hash v2"),
-        QStringLiteral("Reannounce In"), QStringLiteral("Private"),
-        QStringLiteral("Popularity"), QStringLiteral("Queue Position")
+    static const QList<const char *> names {
+        QT_TRANSLATE_NOOP("TorrentModel", "Name"), QT_TRANSLATE_NOOP("TorrentModel", "Size"), QT_TRANSLATE_NOOP("TorrentModel", "Progress"),
+        QT_TRANSLATE_NOOP("TorrentModel", "Status"), QT_TRANSLATE_NOOP("TorrentModel", "Seeds"), QT_TRANSLATE_NOOP("TorrentModel", "Peers"),
+        QT_TRANSLATE_NOOP("TorrentModel", "Down Speed"), QT_TRANSLATE_NOOP("TorrentModel", "Up Speed"), QT_TRANSLATE_NOOP("TorrentModel", "ETA"),
+        QT_TRANSLATE_NOOP("TorrentModel", "Ratio"), QT_TRANSLATE_NOOP("TorrentModel", "Category"), QT_TRANSLATE_NOOP("TorrentModel", "Tags"),
+        QT_TRANSLATE_NOOP("TorrentModel", "Availability"), QT_TRANSLATE_NOOP("TorrentModel", "Added On"),
+        QT_TRANSLATE_NOOP("TorrentModel", "Completed On"), QT_TRANSLATE_NOOP("TorrentModel", "Created On"),
+        QT_TRANSLATE_NOOP("TorrentModel", "Tracker"), QT_TRANSLATE_NOOP("TorrentModel", "Down Limit"), QT_TRANSLATE_NOOP("TorrentModel", "Up Limit"),
+        QT_TRANSLATE_NOOP("TorrentModel", "Downloaded"), QT_TRANSLATE_NOOP("TorrentModel", "Uploaded"),
+        QT_TRANSLATE_NOOP("TorrentModel", "Session Downloaded"), QT_TRANSLATE_NOOP("TorrentModel", "Session Uploaded"),
+        QT_TRANSLATE_NOOP("TorrentModel", "Remaining"), QT_TRANSLATE_NOOP("TorrentModel", "Time Active"), QT_TRANSLATE_NOOP("TorrentModel", "Save Path"),
+        QT_TRANSLATE_NOOP("TorrentModel", "Incomplete Save Path"), QT_TRANSLATE_NOOP("TorrentModel", "Completed"),
+        QT_TRANSLATE_NOOP("TorrentModel", "Ratio Limit"), QT_TRANSLATE_NOOP("TorrentModel", "Last Seen Complete"),
+        QT_TRANSLATE_NOOP("TorrentModel", "Last Activity"), QT_TRANSLATE_NOOP("TorrentModel", "Total Size"),
+        QT_TRANSLATE_NOOP("TorrentModel", "Info Hash v1"), QT_TRANSLATE_NOOP("TorrentModel", "Info Hash v2"),
+        QT_TRANSLATE_NOOP("TorrentModel", "Reannounce In"), QT_TRANSLATE_NOOP("TorrentModel", "Private"),
+        QT_TRANSLATE_NOOP("TorrentModel", "Popularity"), QT_TRANSLATE_NOOP("TorrentModel", "Queue Position")
     };
     return names;
 }
@@ -106,31 +107,32 @@ QString durationText(qint64 seconds, bool eta)
 
 QString stateText(const QString &state)
 {
-    static const QHash<QString, QString> friendly {
-        {QStringLiteral("downloading"), QStringLiteral("Downloading")},
-        {QStringLiteral("metaDL"), QStringLiteral("Downloading metadata")},
-        {QStringLiteral("forcedMetaDL"), QStringLiteral("Forced downloading metadata")},
-        {QStringLiteral("allocating"), QStringLiteral("Allocating")},
-        {QStringLiteral("queuedForChecking"), QStringLiteral("Queued for checking")},
-        {QStringLiteral("forcedDL"), QStringLiteral("Forced downloading")},
-        {QStringLiteral("stalledDL"), QStringLiteral("Stalled downloading")},
-        {QStringLiteral("uploading"), QStringLiteral("Seeding")},
-        {QStringLiteral("forcedUP"), QStringLiteral("Forced seeding")},
-        {QStringLiteral("stalledUP"), QStringLiteral("Seeding")},
-        {QStringLiteral("pausedDL"), QStringLiteral("Paused")},
-        {QStringLiteral("pausedUP"), QStringLiteral("Paused")},
-        {QStringLiteral("stoppedDL"), QStringLiteral("Stopped")},
-        {QStringLiteral("stoppedUP"), QStringLiteral("Stopped")},
-        {QStringLiteral("queuedDL"), QStringLiteral("Queued")},
-        {QStringLiteral("queuedUP"), QStringLiteral("Queued")},
-        {QStringLiteral("checkingDL"), QStringLiteral("Checking")},
-        {QStringLiteral("checkingUP"), QStringLiteral("Checking")},
-        {QStringLiteral("checkingResumeData"), QStringLiteral("Checking")},
-        {QStringLiteral("moving"), QStringLiteral("Moving")},
-        {QStringLiteral("error"), QStringLiteral("Errored")},
-        {QStringLiteral("missingFiles"), QStringLiteral("Missing files")}
+    static const QHash<QString, const char *> friendly {
+        {QStringLiteral("downloading"), QT_TRANSLATE_NOOP("TorrentModel", "Downloading")},
+        {QStringLiteral("metaDL"), QT_TRANSLATE_NOOP("TorrentModel", "Downloading metadata")},
+        {QStringLiteral("forcedMetaDL"), QT_TRANSLATE_NOOP("TorrentModel", "Forced downloading metadata")},
+        {QStringLiteral("allocating"), QT_TRANSLATE_NOOP("TorrentModel", "Allocating")},
+        {QStringLiteral("queuedForChecking"), QT_TRANSLATE_NOOP("TorrentModel", "Queued for checking")},
+        {QStringLiteral("forcedDL"), QT_TRANSLATE_NOOP("TorrentModel", "Forced downloading")},
+        {QStringLiteral("stalledDL"), QT_TRANSLATE_NOOP("TorrentModel", "Stalled downloading")},
+        {QStringLiteral("uploading"), QT_TRANSLATE_NOOP("TorrentModel", "Seeding")},
+        {QStringLiteral("forcedUP"), QT_TRANSLATE_NOOP("TorrentModel", "Forced seeding")},
+        {QStringLiteral("stalledUP"), QT_TRANSLATE_NOOP("TorrentModel", "Seeding")},
+        {QStringLiteral("pausedDL"), QT_TRANSLATE_NOOP("TorrentModel", "Paused")},
+        {QStringLiteral("pausedUP"), QT_TRANSLATE_NOOP("TorrentModel", "Paused")},
+        {QStringLiteral("stoppedDL"), QT_TRANSLATE_NOOP("TorrentModel", "Stopped")},
+        {QStringLiteral("stoppedUP"), QT_TRANSLATE_NOOP("TorrentModel", "Stopped")},
+        {QStringLiteral("queuedDL"), QT_TRANSLATE_NOOP("TorrentModel", "Queued")},
+        {QStringLiteral("queuedUP"), QT_TRANSLATE_NOOP("TorrentModel", "Queued")},
+        {QStringLiteral("checkingDL"), QT_TRANSLATE_NOOP("TorrentModel", "Checking")},
+        {QStringLiteral("checkingUP"), QT_TRANSLATE_NOOP("TorrentModel", "Checking")},
+        {QStringLiteral("checkingResumeData"), QT_TRANSLATE_NOOP("TorrentModel", "Checking")},
+        {QStringLiteral("moving"), QT_TRANSLATE_NOOP("TorrentModel", "Moving")},
+        {QStringLiteral("error"), QT_TRANSLATE_NOOP("TorrentModel", "Errored")},
+        {QStringLiteral("missingFiles"), QT_TRANSLATE_NOOP("TorrentModel", "Missing files")}
     };
-    return friendly.value(state, state);
+    const auto it = friendly.constFind(state);
+    return it == friendly.cend() ? state : QCoreApplication::translate("TorrentModel", it.value());
 }
 
 QString stateIcon(const QString &state)
@@ -176,7 +178,7 @@ QVariant TorrentModel::headerData(int section, Qt::Orientation orientation, int 
     if (role != Qt::DisplayRole || orientation != Qt::Horizontal
         || section < 0 || section >= columnNames().size())
         return {};
-    return columnNames().at(section);
+    return QCoreApplication::translate("TorrentModel", columnNames().at(section));
 }
 
 QVariant TorrentModel::data(const QModelIndex &index, int role) const
@@ -303,7 +305,7 @@ QVariant TorrentModel::data(const QModelIndex &index, int role) const
     if (col == 3)
         return stateText(value.toString());
     if (value.isBool())
-        return value.toBool() ? QStringLiteral("Yes") : QStringLiteral("No");
+        return value.toBool() ? QCoreApplication::translate("TorrentModel", "Yes") : QCoreApplication::translate("TorrentModel", "No");
     if (value.isString())
     {
         if (col == 16)
@@ -327,7 +329,7 @@ QVariant TorrentModel::data(const QModelIndex &index, int role) const
     // As in native qBittorrent: the Web API's "availability" is the
     // number of distributed copies, not a percentage. -1 means unknown.
     if (col == 12)
-        return number < 0 ? QStringLiteral("N/A")
+        return number < 0 ? QCoreApplication::translate("TorrentModel", "N/A")
             : QLocale().toString(number, 'f', 3);
     if (byteColumn(col))
         return bytesText(number, col == 1 ? 2 : 1);

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "gui/Localization.h"
 #include "gui/MainWindow.h"
+#include "gui/TorrentModel.h"
 
 #include <QApplication>
 #include <QAction>
@@ -51,8 +52,10 @@ private slots:
         QCOMPARE(QCoreApplication::translate("MainWindow", "Language..."), QStringLiteral("Language..."));
         {
             auto translation = Localization::install(*qApp, settings, dir.path());
-            QVERIFY(translation);
+            QVERIFY(translation != nullptr);
             QCOMPARE(QCoreApplication::translate("MainWindow", "Language..."), QStringLiteral("Sprache..."));
+            TorrentModel model;
+            QCOMPARE(model.headerData(1, Qt::Horizontal).toString(), QStringLiteral("Größe"));
             MainWindow window(nullptr, &settings);
             auto *action = window.findChild<QAction *>("interfaceLanguageAction");
             QVERIFY(action);
@@ -64,7 +67,7 @@ private slots:
             if (language.id == QStringLiteral("en")) continue;
             settings.setValue("Appearance/Language", language.id);
             auto translation = Localization::install(*qApp, settings, dir.path());
-            QVERIFY2(translation, qPrintable(language.id));
+            QVERIFY2(translation != nullptr, qPrintable(language.id));
             QVERIFY(QCoreApplication::translate("MainWindow", "Language...") != QStringLiteral("Language..."));
         }
 
@@ -73,7 +76,7 @@ private slots:
         settings.setValue("Appearance/Language", QStringLiteral("external:") + externalName);
         {
             auto translation = Localization::install(*qApp, settings, dir.path());
-            QVERIFY(translation);
+            QVERIFY(translation != nullptr);
             QCOMPARE(QCoreApplication::translate("MainWindow", "Language..."), QStringLiteral("Sprache..."));
         }
         QVERIFY(QFile::remove(dir.filePath(externalName)));

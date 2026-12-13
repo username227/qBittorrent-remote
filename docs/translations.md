@@ -39,3 +39,12 @@ qBittorrent, with attribution per catalog. Application-specific initial
 translations are AI-assisted and not yet human-reviewed. Qt Linguist
 tools are build-time dependencies; bundled catalogs are embedded in
 the executable, not a new runtime package dependency.
+
+The initial catalogs cover part of the interface, including upstream
+widgets, transfer table, connection and language controls, and additional
+remote workflows. They are not complete translations. The English seed
+is provisional; use Qt's update target to extract the actual context and
+source keys. On the localization feature branch, Arch CI publishes the
+regenerated catalogs as a development artifact after the native tests.
+Review the extracted keys and translate remaining entries before declaring
+coverage complete.
