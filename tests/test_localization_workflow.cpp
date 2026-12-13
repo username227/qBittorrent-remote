@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "gui/Localization.h"
 #include "gui/MainWindow.h"
+#include "gui/RemotePreferencesDialog.h"
 #include "gui/TorrentModel.h"
 
 #include <QApplication>
@@ -33,33 +34,49 @@ private slots:
             [](const auto &language) { return language.id == QStringLiteral("de"); });
         if (german == available.cend())
             QFAIL("German experimental catalog was not embedded");
-        bool selected = false;
-        QTimer::singleShot(0, this, [&] {
-            auto *dialog = qobject_cast<QDialog *>(QApplication::activeModalWidget());
-            if (!dialog) return;
-            auto *combo = dialog->findChild<QComboBox *>("interfaceLanguageCombo");
-            auto *buttons = dialog->findChild<QDialogButtonBox *>();
-            if (!combo || !buttons) { dialog->reject(); return; }
-            const int index = combo->findData(QStringLiteral("de"));
-            if (index < 0) { dialog->reject(); return; }
-            combo->setCurrentIndex(index);
-            selected = true;
-            buttons->button(QDialogButtonBox::Ok)->click();
-        });
-        Localization::showLanguageDialog(nullptr, settings, dir.path());
-        QVERIFY(selected);
-        QCOMPARE(settings.value("Appearance/Language").toString(), QStringLiteral("de"));
-        QCOMPARE(QCoreApplication::translate("MainWindow", "Language..."), QStringLiteral("Language..."));
+        QCOMPARE(available.size(), 13);
+        {
+            MainWindow window(nullptr, &settings);
+            QVERIFY(!window.findChild<QAction *>("interfaceLanguageAction"));
+            RemotePreferencesDialog preferences(settings);
+            auto *combo = preferences.findChild<QComboBox *>("comboLanguage");
+            auto *buttons = preferences.findChild<QDialogButtonBox *>("buttonBox");
+            QVERIFY(combo);
+            QVERIFY(combo->isEnabled());
+            QVERIFY(buttons);
+            QCOMPARE(combo->currentData().toString(), QStringLiteral("en"));
+            const QStringList ids{"de", "fr", "es", "pt_BR", "it", "ru", "pl", "zh_CN", "zh_TW", "ja", "ko", "tr"};
+            for (const auto &id : ids)
+            {
+                const int index = combo->findData(id);
+                QVERIFY2(index >= 0, qPrintable(id));
+                QVERIFY(combo->itemText(index).contains(QStringLiteral("Experimental")));
+            }
+            combo->setCurrentIndex(combo->findData(QStringLiteral("de")));
+            buttons->button(QDialogButtonBox::Cancel)->click();
+            QCOMPARE(settings.value("Appearance/Language", "en").toString(), QStringLiteral("en"));
+        }
+        {
+            RemotePreferencesDialog preferences(settings);
+            auto *combo = preferences.findChild<QComboBox *>("comboLanguage");
+            auto *buttons = preferences.findChild<QDialogButtonBox *>("buttonBox");
+            QVERIFY(combo);
+            QVERIFY(buttons);
+            combo->setCurrentIndex(combo->findData(QStringLiteral("de")));
+            QVERIFY(buttons->button(QDialogButtonBox::Apply)->isEnabled());
+            buttons->button(QDialogButtonBox::Apply)->click();
+            QCOMPARE(settings.value("Appearance/Language").toString(), QStringLiteral("de"));
+        }
+        QCOMPARE(QCoreApplication::translate("TorrentModel", "Size"), QStringLiteral("Size"));
         {
             auto translation = Localization::install(*qApp, settings, dir.path());
             QVERIFY(translation != nullptr);
-            QCOMPARE(QCoreApplication::translate("MainWindow", "Language..."), QStringLiteral("Sprache..."));
             TorrentModel model;
             QCOMPARE(model.headerData(1, Qt::Horizontal).toString(), QStringLiteral("Größe"));
-            MainWindow window(nullptr, &settings);
-            auto *action = window.findChild<QAction *>("interfaceLanguageAction");
-            QVERIFY(action);
-            QCOMPARE(action->text(), QStringLiteral("Sprache..."));
+            RemotePreferencesDialog preferences(settings);
+            auto *combo = preferences.findChild<QComboBox *>("comboLanguage");
+            QVERIFY(combo);
+            QCOMPARE(combo->currentData().toString(), QStringLiteral("de"));
         }
 
         for (const auto &language : available)
@@ -68,7 +85,6 @@ private slots:
             settings.setValue("Appearance/Language", language.id);
             auto translation = Localization::install(*qApp, settings, dir.path());
             QVERIFY2(translation != nullptr, qPrintable(language.id));
-            QVERIFY(QCoreApplication::translate("MainWindow", "Language...") != QStringLiteral("Language..."));
         }
 
         const QString externalName = QStringLiteral("qbittorrent-remote_custom.qm");
@@ -82,11 +98,11 @@ private slots:
         {
             auto translation = Localization::install(*qApp, settings, dir.path());
             QVERIFY(translation != nullptr);
-            QCOMPARE(QCoreApplication::translate("MainWindow", "Language..."), QStringLiteral("Sprache..."));
+            QCOMPARE(QCoreApplication::translate("TorrentModel", "Size"), QStringLiteral("Größe"));
         }
         QVERIFY(QFile::remove(dir.filePath(externalName)));
         QVERIFY(!Localization::install(*qApp, settings, dir.path()));
-        QCOMPARE(QCoreApplication::translate("MainWindow", "Language..."), QStringLiteral("Language..."));
+        QCOMPARE(QCoreApplication::translate("TorrentModel", "Size"), QStringLiteral("Size"));
     }
 };
 QTEST_MAIN(LocalizationWorkflow)

@@ -2,7 +2,7 @@
 
 English is the original interface language. Other bundled catalogs are
 experimental until reviewed by fluent speakers. They are never selected
-automatically. Choose **View → Language…**, then restart the application.
+automatically. Choose **Preferences → Behavior → Interface → Language**, then restart the application.
 Untranslated strings remain in English. This does not change the language
 or configuration of a remote server.
 
@@ -21,8 +21,8 @@ Copy it to a new locale file, set its language in Qt Linguist, translate
 messages, and release a compiled .qm catalog (File → Release).
 Name it qbittorrent-remote_<locale>.qm.
 
-Open View → Language… → Open translations folder, place the file there,
-then reopen the language dialog. Select the entry marked External and
+Open Preferences → Behavior → Interface → Open translations folder, place the file there,
+then reopen Preferences. Select the entry marked External and
 restart. External catalogs are local, explicit opt-in and never replace
 bundled translations. To return to English, choose English and restart.
 Do not install translation files from sources you do not trust.

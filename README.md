@@ -165,7 +165,7 @@ Features are determined independently for each connected server. Older versions 
 
 The native Search interface is not yet implemented and is deferred until after the initial release.
 
-English is the original interface language. Experimental and user-supplied translations can be selected under **View → Language…**. See [translation instructions](docs/translations.md) for contributing and testing.
+English is the original interface language. Experimental and user-supplied translations can be selected under **Preferences → Behavior → Interface → Language**. See [translation instructions](docs/translations.md) for contributing and testing.
 
 ## Build from source
 

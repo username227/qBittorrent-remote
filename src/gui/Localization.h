@@ -9,6 +9,7 @@
 class QApplication;
 class QSettings;
 class QWidget;
+class QComboBox;
 
 namespace Localization
 {
@@ -23,6 +24,7 @@ QString externalDirectory();
 QList<Language> languages(const QString &directory = externalDirectory());
 std::unique_ptr<QTranslator> install(QApplication &app, const QSettings &settings,
     const QString &directory = externalDirectory());
-void showLanguageDialog(QWidget *parent, QSettings &settings,
+void populateLanguageCombo(QComboBox &combo, const QSettings &settings,
     const QString &directory = externalDirectory());
+void openTranslationsFolder(QWidget *parent, const QString &directory = externalDirectory());
 }

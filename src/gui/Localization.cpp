@@ -5,17 +5,12 @@
 #include <QComboBox>
 #include <QCoreApplication>
 #include <QDesktopServices>
-#include <QDialog>
-#include <QDialogButtonBox>
 #include <QDir>
 #include <QFileInfo>
-#include <QLabel>
 #include <QMessageBox>
-#include <QPushButton>
 #include <QSettings>
 #include <QStandardPaths>
 #include <QUrl>
-#include <QVBoxLayout>
 
 static void initializeTranslationResources()
 {
@@ -83,48 +78,28 @@ std::unique_ptr<QTranslator> install(QApplication &app, const QSettings &setting
     return {};
 }
 
-void showLanguageDialog(QWidget *parent, QSettings &settings, const QString &directory)
+void populateLanguageCombo(QComboBox &combo, const QSettings &settings, const QString &directory)
 {
-    QDialog dialog(parent);
-    dialog.setObjectName(QStringLiteral("interfaceLanguageDialog"));
-    dialog.setWindowTitle(QCoreApplication::translate("Localization", "Interface language"));
-    auto *layout = new QVBoxLayout(&dialog);
-    auto *combo = new QComboBox(&dialog);
-    combo->setObjectName(QStringLiteral("interfaceLanguageCombo"));
+    combo.clear();
     for (const auto &language : languages(directory))
     {
         const QString label = language.id == englishId ? QCoreApplication::translate("Localization", "English")
             : (language.external ? QCoreApplication::translate("Localization", "External — %1")
                 : QCoreApplication::translate("Localization", "Experimental — %1")).arg(language.name);
-        combo->addItem(label, language.id);
+        combo.addItem(label, language.id);
     }
-    const int index = combo->findData(settings.value(settingKey, englishId).toString());
-    combo->setCurrentIndex(index < 0 ? 0 : index);
-    layout->addWidget(combo);
-    auto *notice = new QLabel(QCoreApplication::translate("Localization",
-        "Experimental translations are not fully human-reviewed. External translations are supplied by users. Untranslated text remains in English."), &dialog);
-    notice->setWordWrap(true);
-    layout->addWidget(notice);
-    auto *restart = new QLabel(QCoreApplication::translate("Localization",
-        "Changes take effect the next time you start qBittorrent Remote."), &dialog);
-    restart->setWordWrap(true);
-    layout->addWidget(restart);
-    auto *folder = new QPushButton(QCoreApplication::translate("Localization", "Open translations folder"), &dialog);
-    layout->addWidget(folder);
-    QObject::connect(folder, &QPushButton::clicked, &dialog, [&dialog, directory] {
-        if (!QDir().mkpath(directory) || !QDesktopServices::openUrl(QUrl::fromLocalFile(directory)))
-            QMessageBox::warning(&dialog, QCoreApplication::translate("Localization", "Interface language"),
-                QCoreApplication::translate("Localization", "Cannot open translations folder."));
-    });
-    auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dialog);
-    layout->addWidget(buttons);
-    QObject::connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
-    QObject::connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
-    dialog.resize(480, dialog.sizeHint().height());
-    if (dialog.exec() == QDialog::Accepted)
-    {
-        settings.setValue(settingKey, combo->currentData().toString());
-        settings.sync();
-    }
+    const int index = combo.findData(settings.value(settingKey, englishId).toString());
+    combo.setCurrentIndex(index < 0 ? 0 : index);
+    combo.setToolTip(QCoreApplication::translate("Localization",
+        "Experimental translations are not fully human-reviewed. External translations are supplied by users. Untranslated text remains in English.")
+        + QLatin1Char('\n') + QCoreApplication::translate("Localization",
+        "Changes take effect the next time you start qBittorrent Remote."));
+}
+
+void openTranslationsFolder(QWidget *parent, const QString &directory)
+{
+    if (!QDir().mkpath(directory) || !QDesktopServices::openUrl(QUrl::fromLocalFile(directory)))
+        QMessageBox::warning(parent, QCoreApplication::translate("Localization", "Interface language"),
+            QCoreApplication::translate("Localization", "Cannot open translations folder."));
 }
 }
