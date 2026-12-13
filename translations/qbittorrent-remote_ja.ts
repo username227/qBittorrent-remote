@@ -427,6 +427,58 @@
             <source>Warning</source>
             <translation>警告</translation>
         </message>
+        <message>
+            <source>Downloading</source>
+            <translation>ダウンロード中</translation>
+        </message>
+        <message>
+            <source>Seeding</source>
+            <translation>シード中</translation>
+        </message>
+        <message>
+            <source>Completed</source>
+            <translation>完了</translation>
+        </message>
+        <message>
+            <source>Running</source>
+            <translation>実行中</translation>
+        </message>
+        <message>
+            <source>Stopped</source>
+            <translation>停止中</translation>
+        </message>
+        <message>
+            <source>Active</source>
+            <translation>アクティブ</translation>
+        </message>
+        <message>
+            <source>Inactive</source>
+            <translation>非アクティブ</translation>
+        </message>
+        <message>
+            <source>Stalled</source>
+            <translation>停滞中</translation>
+        </message>
+        <message>
+            <source>Stalled Uploading</source>
+            <translation>アップロード停滞中</translation>
+        </message>
+        <message>
+            <source>Stalled Downloading</source>
+            <translation>ダウンロード停滞中</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>確認中</translation>
+        </message>
+        <message>
+            <source>Moving</source>
+            <translation>移動中</translation>
+        </message>
+        <message>
+            <source>Errored</source>
+            <translation>エラー</translation>
+        </message>
     </context>
     <context>
         <name>Localization</name>

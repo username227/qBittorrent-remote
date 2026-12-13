@@ -435,6 +435,58 @@
             <source>Warning</source>
             <translation>Предупреждение</translation>
         </message>
+        <message>
+            <source>Downloading</source>
+            <translation>Загрузка</translation>
+        </message>
+        <message>
+            <source>Seeding</source>
+            <translation>Раздача</translation>
+        </message>
+        <message>
+            <source>Completed</source>
+            <translation>Завершённые</translation>
+        </message>
+        <message>
+            <source>Running</source>
+            <translation>Запущенные</translation>
+        </message>
+        <message>
+            <source>Stopped</source>
+            <translation>Остановленные</translation>
+        </message>
+        <message>
+            <source>Active</source>
+            <translation>Активные</translation>
+        </message>
+        <message>
+            <source>Inactive</source>
+            <translation>Неактивные</translation>
+        </message>
+        <message>
+            <source>Stalled</source>
+            <translation>Простаивающие</translation>
+        </message>
+        <message>
+            <source>Stalled Uploading</source>
+            <translation>Простой отдачи</translation>
+        </message>
+        <message>
+            <source>Stalled Downloading</source>
+            <translation>Простой загрузки</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Проверка</translation>
+        </message>
+        <message>
+            <source>Moving</source>
+            <translation>Перемещение</translation>
+        </message>
+        <message>
+            <source>Errored</source>
+            <translation>С ошибками</translation>
+        </message>
     </context>
     <context>
         <name>Localization</name>

@@ -427,6 +427,58 @@
             <source>Warning</source>
             <translation>경고</translation>
         </message>
+        <message>
+            <source>Downloading</source>
+            <translation>다운로드 중</translation>
+        </message>
+        <message>
+            <source>Seeding</source>
+            <translation>시딩 중</translation>
+        </message>
+        <message>
+            <source>Completed</source>
+            <translation>완료됨</translation>
+        </message>
+        <message>
+            <source>Running</source>
+            <translation>실행 중</translation>
+        </message>
+        <message>
+            <source>Stopped</source>
+            <translation>중지됨</translation>
+        </message>
+        <message>
+            <source>Active</source>
+            <translation>활성</translation>
+        </message>
+        <message>
+            <source>Inactive</source>
+            <translation>비활성</translation>
+        </message>
+        <message>
+            <source>Stalled</source>
+            <translation>정체됨</translation>
+        </message>
+        <message>
+            <source>Stalled Uploading</source>
+            <translation>업로드 정체</translation>
+        </message>
+        <message>
+            <source>Stalled Downloading</source>
+            <translation>다운로드 정체</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>검사 중</translation>
+        </message>
+        <message>
+            <source>Moving</source>
+            <translation>이동 중</translation>
+        </message>
+        <message>
+            <source>Errored</source>
+            <translation>오류</translation>
+        </message>
     </context>
     <context>
         <name>Localization</name>

@@ -428,6 +428,58 @@
             <source>Warning</source>
             <translation type="unfinished"></translation>
         </message>
+        <message>
+            <source>Downloading</source>
+            <translation>Downloading</translation>
+        </message>
+        <message>
+            <source>Seeding</source>
+            <translation>Seeding</translation>
+        </message>
+        <message>
+            <source>Completed</source>
+            <translation>Completed</translation>
+        </message>
+        <message>
+            <source>Running</source>
+            <translation>Running</translation>
+        </message>
+        <message>
+            <source>Stopped</source>
+            <translation>Stopped</translation>
+        </message>
+        <message>
+            <source>Active</source>
+            <translation>Active</translation>
+        </message>
+        <message>
+            <source>Inactive</source>
+            <translation>Inactive</translation>
+        </message>
+        <message>
+            <source>Stalled</source>
+            <translation>Stalled</translation>
+        </message>
+        <message>
+            <source>Stalled Uploading</source>
+            <translation>Stalled Uploading</translation>
+        </message>
+        <message>
+            <source>Stalled Downloading</source>
+            <translation>Stalled Downloading</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Checking</translation>
+        </message>
+        <message>
+            <source>Moving</source>
+            <translation>Moving</translation>
+        </message>
+        <message>
+            <source>Errored</source>
+            <translation>Errored</translation>
+        </message>
     </context>
     <context>
         <name>Localization</name>

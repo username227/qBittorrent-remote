@@ -431,6 +431,58 @@
             <source>Warning</source>
             <translation>Warnung</translation>
         </message>
+        <message>
+            <source>Downloading</source>
+            <translation>Wird heruntergeladen</translation>
+        </message>
+        <message>
+            <source>Seeding</source>
+            <translation>Seeden</translation>
+        </message>
+        <message>
+            <source>Completed</source>
+            <translation>Abgeschlossen</translation>
+        </message>
+        <message>
+            <source>Running</source>
+            <translation>Laufend</translation>
+        </message>
+        <message>
+            <source>Stopped</source>
+            <translation>Angehalten</translation>
+        </message>
+        <message>
+            <source>Active</source>
+            <translation>Aktiv</translation>
+        </message>
+        <message>
+            <source>Inactive</source>
+            <translation>Inaktiv</translation>
+        </message>
+        <message>
+            <source>Stalled</source>
+            <translation>Inaktiv (wartend)</translation>
+        </message>
+        <message>
+            <source>Stalled Uploading</source>
+            <translation>Upload inaktiv</translation>
+        </message>
+        <message>
+            <source>Stalled Downloading</source>
+            <translation>Download inaktiv</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Wird überprüft</translation>
+        </message>
+        <message>
+            <source>Moving</source>
+            <translation>Wird verschoben</translation>
+        </message>
+        <message>
+            <source>Errored</source>
+            <translation>Fehlerhaft</translation>
+        </message>
     </context>
     <context>
         <name>Localization</name>

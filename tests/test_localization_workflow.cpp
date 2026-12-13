@@ -3,6 +3,8 @@
 #include "gui/MainWindow.h"
 #include "gui/RemotePreferencesDialog.h"
 #include "gui/TorrentModel.h"
+#include "gui/FilterSidebar.h"
+#include <QListWidget>
 
 #include <QApplication>
 #include <QAction>
@@ -90,6 +92,27 @@ private slots:
             settings.setValue("Appearance/Language", language.id);
             auto translation = Localization::install(*qApp, settings, dir.path());
             QVERIFY2(translation != nullptr, qPrintable(language.id));
+            FilterSidebar sidebar;
+            sidebar.updateCounts({});
+            auto *statuses = sidebar.findChild<QListWidget *>("statusFilterList");
+            if (!statuses)
+            {
+                for (auto *list : sidebar.findChildren<QListWidget *>())
+                    if (list->count() == 14) { statuses = list; break; }
+            }
+            QVERIFY(statuses);
+            const QStringList sourceStatuses{"Downloading", "Seeding", "Completed", "Running", "Stopped",
+                "Active", "Inactive", "Stalled", "Stalled Uploading", "Stalled Downloading", "Checking", "Moving", "Errored"};
+            for (const auto &source : sourceStatuses)
+            {
+                const auto translated = QCoreApplication::translate("FilterSidebar", source.toUtf8().constData());
+                QVERIFY2(translated != source, qPrintable(language.id + QStringLiteral(": ") + source));
+                bool displayed = false;
+                for (int i = 0; i < statuses->count(); ++i)
+                    if (statuses->item(i)->text() == QStringLiteral("%1 (%2)").arg(translated).arg(0))
+                        displayed = true;
+                QVERIFY2(displayed, qPrintable(translated));
+            }
             QDialogButtonBox standard(QDialogButtonBox::Cancel | QDialogButtonBox::Apply
                 | QDialogButtonBox::Open | QDialogButtonBox::Save | QDialogButtonBox::Yes | QDialogButtonBox::No);
             for (auto *button : standard.buttons())

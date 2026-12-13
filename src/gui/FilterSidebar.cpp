@@ -429,13 +429,13 @@ void FilterSidebar::updateCounts(const QHash<QString, QJsonObject> &torrents,
                                  const QHash<QString, QSet<QString>> &trackers)
 {
     static const struct { const char *key; const char *label; const char *icon; } statuses[] = {
-        {"all", "All", "filter-all"}, {"downloading", "Downloading", "downloading"},
-        {"seeding", "Seeding", "upload"}, {"completed", "Completed", "checked-completed"},
-        {"running", "Running", "torrent-start"}, {"stopped", "Stopped", "stopped"},
-        {"active", "Active", "filter-active"}, {"inactive", "Inactive", "filter-inactive"},
-        {"stalled", "Stalled", "filter-stalled"}, {"stalledUP", "Stalled Uploading", "stalledUP"},
-        {"stalledDL", "Stalled Downloading", "stalledDL"}, {"checking", "Checking", "force-recheck"},
-        {"moving", "Moving", "set-location"}, {"errored", "Errored", "error"}
+        {"all", QT_TR_NOOP("All"), "filter-all"}, {"downloading", QT_TR_NOOP("Downloading"), "downloading"},
+        {"seeding", QT_TR_NOOP("Seeding"), "upload"}, {"completed", QT_TR_NOOP("Completed"), "checked-completed"},
+        {"running", QT_TR_NOOP("Running"), "torrent-start"}, {"stopped", QT_TR_NOOP("Stopped"), "stopped"},
+        {"active", QT_TR_NOOP("Active"), "filter-active"}, {"inactive", QT_TR_NOOP("Inactive"), "filter-inactive"},
+        {"stalled", QT_TR_NOOP("Stalled"), "filter-stalled"}, {"stalledUP", QT_TR_NOOP("Stalled Uploading"), "stalledUP"},
+        {"stalledDL", QT_TR_NOOP("Stalled Downloading"), "stalledDL"}, {"checking", QT_TR_NOOP("Checking"), "force-recheck"},
+        {"moving", QT_TR_NOOP("Moving"), "set-location"}, {"errored", QT_TR_NOOP("Errored"), "error"}
     };
 
     QList<Entry> statusRows;

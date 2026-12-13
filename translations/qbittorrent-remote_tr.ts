@@ -427,6 +427,58 @@
             <source>Warning</source>
             <translation>Uyarı</translation>
         </message>
+        <message>
+            <source>Downloading</source>
+            <translation>İndiriliyor</translation>
+        </message>
+        <message>
+            <source>Seeding</source>
+            <translation>Gönderiliyor</translation>
+        </message>
+        <message>
+            <source>Completed</source>
+            <translation>Tamamlanan</translation>
+        </message>
+        <message>
+            <source>Running</source>
+            <translation>Çalışan</translation>
+        </message>
+        <message>
+            <source>Stopped</source>
+            <translation>Durdurulan</translation>
+        </message>
+        <message>
+            <source>Active</source>
+            <translation>Etkin</translation>
+        </message>
+        <message>
+            <source>Inactive</source>
+            <translation>Etkin olmayan</translation>
+        </message>
+        <message>
+            <source>Stalled</source>
+            <translation>Takılan</translation>
+        </message>
+        <message>
+            <source>Stalled Uploading</source>
+            <translation>Gönderme takıldı</translation>
+        </message>
+        <message>
+            <source>Stalled Downloading</source>
+            <translation>İndirme takıldı</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Denetleniyor</translation>
+        </message>
+        <message>
+            <source>Moving</source>
+            <translation>Taşınıyor</translation>
+        </message>
+        <message>
+            <source>Errored</source>
+            <translation>Hatalı</translation>
+        </message>
     </context>
     <context>
         <name>Localization</name>

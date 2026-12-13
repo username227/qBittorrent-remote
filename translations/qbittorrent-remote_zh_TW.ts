@@ -427,6 +427,58 @@
             <source>Warning</source>
             <translation>警告</translation>
         </message>
+        <message>
+            <source>Downloading</source>
+            <translation>正在下載</translation>
+        </message>
+        <message>
+            <source>Seeding</source>
+            <translation>正在做種</translation>
+        </message>
+        <message>
+            <source>Completed</source>
+            <translation>已完成</translation>
+        </message>
+        <message>
+            <source>Running</source>
+            <translation>執行中</translation>
+        </message>
+        <message>
+            <source>Stopped</source>
+            <translation>已停止</translation>
+        </message>
+        <message>
+            <source>Active</source>
+            <translation>作用中</translation>
+        </message>
+        <message>
+            <source>Inactive</source>
+            <translation>非作用中</translation>
+        </message>
+        <message>
+            <source>Stalled</source>
+            <translation>停滯</translation>
+        </message>
+        <message>
+            <source>Stalled Uploading</source>
+            <translation>上傳停滯</translation>
+        </message>
+        <message>
+            <source>Stalled Downloading</source>
+            <translation>下載停滯</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>正在檢查</translation>
+        </message>
+        <message>
+            <source>Moving</source>
+            <translation>正在移動</translation>
+        </message>
+        <message>
+            <source>Errored</source>
+            <translation>發生錯誤</translation>
+        </message>
     </context>
     <context>
         <name>Localization</name>
