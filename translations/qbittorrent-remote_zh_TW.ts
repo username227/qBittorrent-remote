@@ -7787,7 +7787,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Absolute file or folder path</source>
-            <translation>絕對檔案或資料夾路徑</translation>
+            <translation>檔案或資料夾的絕對路徑</translation>
         </message>
         <message>
             <source>Ignore share ratio limits for this torrent</source>
@@ -7835,7 +7835,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Start seeding immediately</source>
-            <translation>現在開始做種</translation>
+            <translation>立即開始做種</translation>
         </message>
         <message>
             <source>Torrent Creator</source>
@@ -7975,7 +7975,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Enter valid tracker and web seed URLs, one per line.</source>
-            <translation>輸入有效的跟蹤器和網頁種子的URL,每行一行。</translation>
+            <translation>請輸入有效的追蹤器及 Web Seed URL，每行一個。</translation>
         </message>
         <message>
             <source>Choose an absolute local output filename.</source>

@@ -7839,7 +7839,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Start seeding immediately</source>
-            <translation>Comenzar la siembra inmediatamente</translation>
+            <translation>Comenzar a compartir inmediatamente</translation>
         </message>
         <message>
             <source>Torrent Creator</source>
@@ -7975,11 +7975,11 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Enter an absolute path on the selected server.</source>
-            <translation>Introduce un camino absoluto en el servidor seleccionado.</translation>
+            <translation>Introduce una ruta absoluta en el servidor seleccionado.</translation>
         </message>
         <message>
             <source>Enter valid tracker and web seed URLs, one per line.</source>
-            <translation>Introduce URLs de rastreador válidos y web seed, uno por línea.</translation>
+            <translation>Introduce URL válidas de rastreadores y semillas web, una por línea.</translation>
         </message>
         <message>
             <source>Choose an absolute local output filename.</source>

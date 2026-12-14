@@ -7979,7 +7979,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Enter valid tracker and web seed URLs, one per line.</source>
-            <translation>Entrez le tracker valide et les URL de web seed, un par ligne.</translation>
+            <translation>Saisissez des URL valides de trackers et de sources HTTP, une par ligne.</translation>
         </message>
         <message>
             <source>Choose an absolute local output filename.</source>

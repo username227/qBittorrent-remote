@@ -7787,7 +7787,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Absolute file or folder path</source>
-            <translation>절대 파일 또는 폴더 경로</translation>
+            <translation>파일 또는 폴더의 절대 경로</translation>
         </message>
         <message>
             <source>Ignore share ratio limits for this torrent</source>
@@ -7971,11 +7971,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Enter an absolute path on the selected server.</source>
-            <translation>선택한 서버에 절대적인 경로를 입력합니다.</translation>
+            <translation>선택한 서버의 절대 경로를 입력하세요.</translation>
         </message>
         <message>
             <source>Enter valid tracker and web seed URLs, one per line.</source>
-            <translation>유효한 트래커 및 웹 씨앗 URL을 입력, 라인에 따라 하나.</translation>
+            <translation>유효한 트래커 및 웹 시드 URL을 한 줄에 하나씩 입력하세요.</translation>
         </message>
         <message>
             <source>Choose an absolute local output filename.</source>

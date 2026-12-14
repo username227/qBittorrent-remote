@@ -7839,7 +7839,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>Start seeding immediately</source>
-            <translation>Avvia immediatamente seed</translation>
+            <translation>Avvia immediatamente la condivisione</translation>
         </message>
         <message>
             <source>Torrent Creator</source>
@@ -7979,7 +7979,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>Enter valid tracker and web seed URLs, one per line.</source>
-            <translation>Inserisci URL valid tracker e web seed, uno per linea.</translation>
+            <translation>Inserisci URL validi di tracker e web seed, uno per riga.</translation>
         </message>
         <message>
             <source>Choose an absolute local output filename.</source>

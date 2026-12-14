@@ -7979,11 +7979,11 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Enter an absolute path on the selected server.</source>
-            <translation>Wprowadź absolutną ścieżkę na wybranym serwerze.</translation>
+            <translation>Wprowadź ścieżkę bezwzględną na wybranym serwerze.</translation>
         </message>
         <message>
             <source>Enter valid tracker and web seed URLs, one per line.</source>
-            <translation>Wprowadź ważny tracker i URL sieci Web, jeden na linie.</translation>
+            <translation>Wprowadź prawidłowe adresy URL trackerów i źródeł HTTP (web seed), po jednym w każdym wierszu.</translation>
         </message>
         <message>
             <source>Choose an absolute local output filename.</source>

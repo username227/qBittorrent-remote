@@ -7975,7 +7975,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Enter valid tracker and web seed URLs, one per line.</source>
-            <translation>Geçerli izleyiciler ve web tohumları URL'leri girin, bir satır başına.</translation>
+            <translation>Geçerli izleyici ve web seed URL'lerini her satıra bir tane gelecek şekilde girin.</translation>
         </message>
         <message>
             <source>Choose an absolute local output filename.</source>

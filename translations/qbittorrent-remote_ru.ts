@@ -7983,7 +7983,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Enter valid tracker and web seed URLs, one per line.</source>
-            <translation>Введите валидный тракер и веб-семенные URL, один по линии.</translation>
+            <translation>Введите действительные URL трекеров и веб-сидов, по одному в каждой строке.</translation>
         </message>
         <message>
             <source>Choose an absolute local output filename.</source>

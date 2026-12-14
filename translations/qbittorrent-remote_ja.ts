@@ -7971,11 +7971,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Enter an absolute path on the selected server.</source>
-            <translation>選択したサーバーに絶対的なルートを入力します。</translation>
+            <translation>選択したサーバー上の絶対パスを入力してください。</translation>
         </message>
         <message>
             <source>Enter valid tracker and web seed URLs, one per line.</source>
-            <translation>有効なトラッカーとウェブ種子のURLを入力し、1行ごとに。</translation>
+            <translation>有効なトラッカーおよび Web シードの URL を 1 行に 1 つずつ入力してください。</translation>
         </message>
         <message>
             <source>Choose an absolute local output filename.</source>
