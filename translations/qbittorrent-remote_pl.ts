@@ -7260,7 +7260,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Add peers</source>
-            <translation>Dodaj peer</translation>
+            <translation>Dodaj peery</translation>
         </message>
         <message>
             <source>Peer addition requires a selected non-private torrent and valid IP:port addresses.</source>
@@ -7276,11 +7276,11 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Ban peers</source>
-            <translation>Zabronione peers</translation>
+            <translation>Zablokuj peery</translation>
         </message>
         <message>
             <source>Invalid peer selection.</source>
-            <translation>Niepełnosprawny wybór partnerów.</translation>
+            <translation>Nieprawidłowy wybór peerów.</translation>
         </message>
         <message>
             <source>Peer ban accepted by the server.</source>
@@ -7292,15 +7292,15 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Invalid torrent selection or web seed URL.</source>
-            <translation>Nieprawidłowy wybór torrentów lub URL serwisu internetowego.</translation>
+            <translation>Nieprawidłowy wybór torrentów lub adres URL źródła WWW.</translation>
         </message>
         <message>
             <source>Edit torrent comment</source>
-            <translation>Edit torrent komentarz</translation>
+            <translation>Edytuj komentarz torrenta</translation>
         </message>
         <message>
             <source>Comment editing is unavailable or the torrent selection is invalid.</source>
-            <translation>Redakcja komentarza nie jest dostępna lub wybór torrent jest nieważny.</translation>
+            <translation>Edycja komentarza jest niedostępna lub wybór torrentów jest nieprawidłowy.</translation>
         </message>
         <message>
             <source>Rename torrent</source>
@@ -7320,11 +7320,11 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Incomplete-download path</source>
-            <translation>Niekompletna droga do pobrania</translation>
+            <translation>Ścieżka nieukończonych pobrań</translation>
         </message>
         <message>
             <source>Stop condition</source>
-            <translation>Zatrzymaj warunek</translation>
+            <translation>Warunek zatrzymania</translation>
         </message>
         <message>
             <source>Add stopped</source>
@@ -7340,7 +7340,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>No subfolder</source>
-            <translation>Nie podłoga</translation>
+            <translation>Bez podfolderu</translation>
         </message>
         <message>
             <source>Add torrent links</source>
@@ -7364,7 +7364,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Invalid torrent hash or tracker list.</source>
-            <translation>Invalid torrent hash lub tracker list.</translation>
+            <translation>Nieprawidłowy skrót torrenta lub lista trackerów.</translation>
         </message>
         <message>
             <source>Invalid tracker URL.</source>
@@ -7372,19 +7372,19 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Edit torrent tracker</source>
-            <translation>Wyświetlanie torrent tracker</translation>
+            <translation>Edytuj tracker torrenta</translation>
         </message>
         <message>
             <source>Invalid hash or tracker URL.</source>
-            <translation>Nieprawidłowy hash lub tracker URL.</translation>
+            <translation>Nieprawidłowy skrót lub adres URL trackera.</translation>
         </message>
         <message>
             <source>Change trackers</source>
-            <translation>Zmiana śladów</translation>
+            <translation>Zmień trackery</translation>
         </message>
         <message>
             <source>Invalid torrent selection or tracker list.</source>
-            <translation>Nieprawidłowy wybór torrentów lub lista śledzących.</translation>
+            <translation>Nieprawidłowy wybór torrentów lub lista trackerów.</translation>
         </message>
         <message>
             <source>Adding additional trackers to private or unknown torrents is blocked.</source>
@@ -7400,11 +7400,11 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Invalid or duplicate replacement tracker.</source>
-            <translation>Nieprawidłowy lub podwójny śledźnik zastępczy.</translation>
+            <translation>Nieprawidłowy lub zduplikowany tracker zastępczy.</translation>
         </message>
         <message>
             <source>Invalid tracker action.</source>
-            <translation>Nieprawidłowe działania śledzące.</translation>
+            <translation>Nieprawidłowe działanie na trackerze.</translation>
         </message>
         <message>
             <source>Change tracker tiers</source>
@@ -7416,7 +7416,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Invalid tracker URL or tier.</source>
-            <translation>Nieprawidłowy tracker URL lub tier.</translation>
+            <translation>Nieprawidłowy adres URL lub poziom trackera.</translation>
         </message>
         <message>
             <source>%1 tracker edit(s) failed. The server's current tiers will be refreshed.</source>
@@ -7452,7 +7452,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Replace private torrent tracker</source>
-            <translation>Wymiana prywatnego torrent tracker</translation>
+            <translation>Zastąp tracker prywatnego torrenta</translation>
         </message>
         <message>
             <source>Restore original private tracker</source>
@@ -7491,7 +7491,7 @@ Filtr odcinka: %4
         <name>RemoteSpeedLimitsDialog</name>
         <message>
             <source>The selected server is disconnected.</source>
-            <translation>Wybrany serwer jest odłączony.</translation>
+            <translation>Wybrany serwer jest rozłączony.</translation>
         </message>
         <message>
             <source>The server did not supply a usable %1 rate limit.</source>
@@ -7507,7 +7507,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Cannot read remote speed limits</source>
-            <translation>Nie można czytać ograniczeń prędkości zdalnej</translation>
+            <translation>Nie można odczytać limitów prędkości serwera</translation>
         </message>
         <message>
             <source>Cannot change remote speed limits</source>

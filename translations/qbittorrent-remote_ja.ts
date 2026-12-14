@@ -7252,7 +7252,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Add peers</source>
-            <translation>ペアを追加</translation>
+            <translation>ピアを追加</translation>
         </message>
         <message>
             <source>Peer addition requires a selected non-private torrent and valid IP:port addresses.</source>
@@ -7268,11 +7268,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Ban peers</source>
-            <translation>バン・ペア</translation>
+            <translation>ピアをブロック</translation>
         </message>
         <message>
             <source>Invalid peer selection.</source>
-            <translation>障害者選び方</translation>
+            <translation>ピアの選択が無効です。</translation>
         </message>
         <message>
             <source>Peer ban accepted by the server.</source>
@@ -7284,15 +7284,15 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid torrent selection or web seed URL.</source>
-            <translation>無効なトレント選択またはWeb種 URL。</translation>
+            <translation>トレントの選択またはウェブシードの URL が無効です。</translation>
         </message>
         <message>
             <source>Edit torrent comment</source>
-            <translation>トレントコメント編集</translation>
+            <translation>トレントのコメントを編集</translation>
         </message>
         <message>
             <source>Comment editing is unavailable or the torrent selection is invalid.</source>
-            <translation>コメント編集は利用できず、トーレントの選択は無効です。</translation>
+            <translation>コメントの編集は利用できないか、トレントの選択が無効です。</translation>
         </message>
         <message>
             <source>Rename torrent</source>
@@ -7316,7 +7316,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Incomplete-download path</source>
-            <translation>ダウンロードコース</translation>
+            <translation>未完了ダウンロードの保存先</translation>
         </message>
         <message>
             <source>Stop condition</source>
@@ -7360,7 +7360,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid torrent hash or tracker list.</source>
-            <translation>無効なトレントハッシュまたはトラッカーリスト</translation>
+            <translation>トレントのハッシュまたはトラッカーリストが無効です。</translation>
         </message>
         <message>
             <source>Invalid tracker URL.</source>
@@ -7368,19 +7368,19 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Edit torrent tracker</source>
-            <translation>トレントトラッカー トレントトラッカー</translation>
+            <translation>トレントのトラッカーを編集</translation>
         </message>
         <message>
             <source>Invalid hash or tracker URL.</source>
-            <translation>無効なハッシュまたはトラッカーURL</translation>
+            <translation>ハッシュまたはトラッカーの URL が無効です。</translation>
         </message>
         <message>
             <source>Change trackers</source>
-            <translation>トラッカーの変更</translation>
+            <translation>トラッカーを変更</translation>
         </message>
         <message>
             <source>Invalid torrent selection or tracker list.</source>
-            <translation>無効なトレント選択またはトラッカーリスト。</translation>
+            <translation>トレントの選択またはトラッカーリストが無効です。</translation>
         </message>
         <message>
             <source>Adding additional trackers to private or unknown torrents is blocked.</source>
@@ -7396,11 +7396,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid or duplicate replacement tracker.</source>
-            <translation>無効または複数の代替トラッカー。</translation>
+            <translation>置き換え先のトラッカーが無効か重複しています。</translation>
         </message>
         <message>
             <source>Invalid tracker action.</source>
-            <translation>無効なトラッカーアクション</translation>
+            <translation>トラッカーの操作が無効です。</translation>
         </message>
         <message>
             <source>Change tracker tiers</source>
@@ -7412,7 +7412,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid tracker URL or tier.</source>
-            <translation>Invalid tracker URL または tier を有効にします。</translation>
+            <translation>トラッカーの URL または階層が無効です。</translation>
         </message>
         <message>
             <source>%1 tracker edit(s) failed. The server's current tiers will be refreshed.</source>
@@ -7424,7 +7424,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid torrent or tracker list.</source>
-            <translation>トラッカーリストまたはトラッカーリスト</translation>
+            <translation>トレントまたはトラッカーリストが無効です。</translation>
         </message>
         <message>
             <source>Replace torrent trackers</source>
@@ -7448,11 +7448,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Replace private torrent tracker</source>
-            <translation>プライベートトレントトラッカーの代わり</translation>
+            <translation>プライベートトレントのトラッカーを置き換え</translation>
         </message>
         <message>
             <source>Restore original private tracker</source>
-            <translation>オリジナルのプライベートトラッカーを復元</translation>
+            <translation>元のプライベートトラッカーを復元</translation>
         </message>
         <message>
             <source>Add torrent file</source>
@@ -7483,7 +7483,7 @@ Feeds: %5</source>
         <name>RemoteSpeedLimitsDialog</name>
         <message>
             <source>The selected server is disconnected.</source>
-            <translation>選択したサーバーが無効です。</translation>
+            <translation>選択したサーバーに接続されていません。</translation>
         </message>
         <message>
             <source>The server did not supply a usable %1 rate limit.</source>
@@ -7499,7 +7499,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Cannot read remote speed limits</source>
-            <translation>遠隔速度制限は読めません。</translation>
+            <translation>サーバーの速度制限を読み取れません</translation>
         </message>
         <message>
             <source>Cannot change remote speed limits</source>

@@ -7252,7 +7252,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Add peers</source>
-            <translation>Adicionar peers</translation>
+            <translation>Adicionar pares</translation>
         </message>
         <message>
             <source>Peer addition requires a selected non-private torrent and valid IP:port addresses.</source>
@@ -7272,7 +7272,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Invalid peer selection.</source>
-            <translation>Invalidação da seleção de pares.</translation>
+            <translation>Seleção de pares inválida.</translation>
         </message>
         <message>
             <source>Peer ban accepted by the server.</source>
@@ -7284,15 +7284,15 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Invalid torrent selection or web seed URL.</source>
-            <translation>Invalida seleção de torrent ou URL da Web Seed.</translation>
+            <translation>Seleção de torrents ou URL de semente web inválida.</translation>
         </message>
         <message>
             <source>Edit torrent comment</source>
-            <translation>Edit torrent comentário</translation>
+            <translation>Editar comentário do torrent</translation>
         </message>
         <message>
             <source>Comment editing is unavailable or the torrent selection is invalid.</source>
-            <translation>A edição de comentários não está disponível ou a seleção de torrents é invalida.</translation>
+            <translation>A edição do comentário não está disponível ou a seleção de torrents é inválida.</translation>
         </message>
         <message>
             <source>Rename torrent</source>
@@ -7312,7 +7312,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Incomplete-download path</source>
-            <translation>Caminho de download incompleto</translation>
+            <translation>Caminho de downloads incompletos</translation>
         </message>
         <message>
             <source>Add to top of queue</source>
@@ -7320,7 +7320,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Stop condition</source>
-            <translation>Parar condição</translation>
+            <translation>Condição de parada</translation>
         </message>
         <message>
             <source>Add stopped</source>
@@ -7336,7 +7336,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>No subfolder</source>
-            <translation>NÃO SUBFOLDER</translation>
+            <translation>Sem subpasta</translation>
         </message>
         <message>
             <source>Add torrent links</source>
@@ -7360,7 +7360,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Invalid torrent hash or tracker list.</source>
-            <translation>Invalid torrent hash ou lista de tracker.</translation>
+            <translation>Hash do torrent ou lista de rastreadores inválidos.</translation>
         </message>
         <message>
             <source>Invalid tracker URL.</source>
@@ -7368,19 +7368,19 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Edit torrent tracker</source>
-            <translation>Resumo do torrent tracker</translation>
+            <translation>Editar rastreador do torrent</translation>
         </message>
         <message>
             <source>Invalid hash or tracker URL.</source>
-            <translation>Invalid hash ou URL de rastreador.</translation>
+            <translation>Hash ou URL do rastreador inválidos.</translation>
         </message>
         <message>
             <source>Change trackers</source>
-            <translation>Mudança de rastreadores</translation>
+            <translation>Alterar rastreadores</translation>
         </message>
         <message>
             <source>Invalid torrent selection or tracker list.</source>
-            <translation>Invalida seleção de torrent ou lista de tracker.</translation>
+            <translation>Seleção de torrents ou lista de rastreadores inválida.</translation>
         </message>
         <message>
             <source>Adding additional trackers to private or unknown torrents is blocked.</source>
@@ -7396,11 +7396,11 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Invalid or duplicate replacement tracker.</source>
-            <translation>rastreador de substituição falso ou duplicado.</translation>
+            <translation>Rastreador substituto inválido ou duplicado.</translation>
         </message>
         <message>
             <source>Invalid tracker action.</source>
-            <translation>Invalidação do Tracker.</translation>
+            <translation>Ação do rastreador inválida.</translation>
         </message>
         <message>
             <source>Change tracker tiers</source>
@@ -7412,7 +7412,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Invalid tracker URL or tier.</source>
-            <translation>Invalid tracker URL ou nível.</translation>
+            <translation>URL ou nível do rastreador inválido.</translation>
         </message>
         <message>
             <source>%1 tracker edit(s) failed. The server's current tiers will be refreshed.</source>
@@ -7424,7 +7424,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Invalid torrent or tracker list.</source>
-            <translation>Torrent ou lista de rastreadores.</translation>
+            <translation>Torrent ou lista de rastreadores inválidos.</translation>
         </message>
         <message>
             <source>Replace torrent trackers</source>
@@ -7448,11 +7448,11 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Replace private torrent tracker</source>
-            <translation>Substituição do torrent tracker</translation>
+            <translation>Substituir rastreador de torrent privado</translation>
         </message>
         <message>
             <source>Restore original private tracker</source>
-            <translation>Restaurar rastreador privado original</translation>
+            <translation>Restaurar o rastreador privado original</translation>
         </message>
         <message>
             <source>Add torrent file</source>
@@ -7487,7 +7487,7 @@ Arquivo da tag: %5</translation>
         <name>RemoteSpeedLimitsDialog</name>
         <message>
             <source>The selected server is disconnected.</source>
-            <translation>O servidor selecionado é desligado.</translation>
+            <translation>O servidor selecionado está desconectado.</translation>
         </message>
         <message>
             <source>The server did not supply a usable %1 rate limit.</source>
@@ -7503,7 +7503,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Cannot read remote speed limits</source>
-            <translation>Não pode ler limites de velocidade remotas</translation>
+            <translation>Não foi possível ler os limites de velocidade do servidor</translation>
         </message>
         <message>
             <source>Cannot change remote speed limits</source>

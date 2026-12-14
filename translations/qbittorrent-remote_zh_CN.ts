@@ -7252,7 +7252,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Add peers</source>
-            <translation>添加Peers</translation>
+            <translation>添加对等节点</translation>
         </message>
         <message>
             <source>Peer addition requires a selected non-private torrent and valid IP:port addresses.</source>
@@ -7268,11 +7268,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Ban peers</source>
-            <translation>禁止对比</translation>
+            <translation>封禁对等节点</translation>
         </message>
         <message>
             <source>Invalid peer selection.</source>
-            <translation>残疾人选择。</translation>
+            <translation>选择的对等节点无效。</translation>
         </message>
         <message>
             <source>Peer ban accepted by the server.</source>
@@ -7284,15 +7284,15 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid torrent selection or web seed URL.</source>
-            <translation>无效的托伦特选项或网页种子URL。</translation>
+            <translation>选择的 Torrent 或 Web 种子 URL 无效。</translation>
         </message>
         <message>
             <source>Edit torrent comment</source>
-            <translation>编辑Torrent评论</translation>
+            <translation>编辑 Torrent 注释</translation>
         </message>
         <message>
             <source>Comment editing is unavailable or the torrent selection is invalid.</source>
-            <translation>评论编辑不适用,或者 torrent 选择是无效的。</translation>
+            <translation>无法编辑注释，或选择的 Torrent 无效。</translation>
         </message>
         <message>
             <source>Rename torrent</source>
@@ -7312,7 +7312,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Incomplete-download path</source>
-            <translation>不完整下载路径</translation>
+            <translation>未完成下载的保存路径</translation>
         </message>
         <message>
             <source>Stop condition</source>
@@ -7332,7 +7332,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>No subfolder</source>
-            <translation>没有字幕</translation>
+            <translation>不创建子文件夹</translation>
         </message>
         <message>
             <source>Add torrent links</source>
@@ -7356,7 +7356,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid torrent hash or tracker list.</source>
-            <translation>无效的 torrent hash 或 tracker 列表</translation>
+            <translation>Torrent 哈希值或 Tracker 列表无效。</translation>
         </message>
         <message>
             <source>Invalid tracker URL.</source>
@@ -7364,19 +7364,19 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Edit torrent tracker</source>
-            <translation>编辑Torrent Tracker</translation>
+            <translation>编辑 Torrent 的 Tracker</translation>
         </message>
         <message>
             <source>Invalid hash or tracker URL.</source>
-            <translation>错误的Hash或Tracker URL。</translation>
+            <translation>哈希值或 Tracker URL 无效。</translation>
         </message>
         <message>
             <source>Change trackers</source>
-            <translation>更改跟踪器</translation>
+            <translation>更改 Tracker</translation>
         </message>
         <message>
             <source>Invalid torrent selection or tracker list.</source>
-            <translation>无效的托伦特选择或跟踪列表。</translation>
+            <translation>选择的 Torrent 或 Tracker 列表无效。</translation>
         </message>
         <message>
             <source>Adding additional trackers to private or unknown torrents is blocked.</source>
@@ -7392,11 +7392,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid or duplicate replacement tracker.</source>
-            <translation>无效或重复的替代跟踪器。</translation>
+            <translation>替换用的 Tracker 无效或重复。</translation>
         </message>
         <message>
             <source>Invalid tracker action.</source>
-            <translation>无效的跟踪操作。</translation>
+            <translation>Tracker 操作无效。</translation>
         </message>
         <message>
             <source>Change tracker tiers</source>
@@ -7408,7 +7408,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid tracker URL or tier.</source>
-            <translation>Invalid Tracker URL 或 Tier。</translation>
+            <translation>Tracker URL 或层级无效。</translation>
         </message>
         <message>
             <source>%1 tracker edit(s) failed. The server's current tiers will be refreshed.</source>
@@ -7420,7 +7420,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid torrent or tracker list.</source>
-            <translation>无效的托伦特或跟踪列表。</translation>
+            <translation>Torrent 或 Tracker 列表无效。</translation>
         </message>
         <message>
             <source>Replace torrent trackers</source>
@@ -7444,7 +7444,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Replace private torrent tracker</source>
-            <translation>替换私人Torrent Tracker</translation>
+            <translation>替换私有 Torrent 的 Tracker</translation>
         </message>
         <message>
             <source>Restore original private tracker</source>
@@ -7483,7 +7483,7 @@ Feeds: %5</source>
         <name>RemoteSpeedLimitsDialog</name>
         <message>
             <source>The selected server is disconnected.</source>
-            <translation>选择的服务器已关闭。</translation>
+            <translation>所选服务器未连接。</translation>
         </message>
         <message>
             <source>The server did not supply a usable %1 rate limit.</source>
@@ -7499,7 +7499,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Cannot read remote speed limits</source>
-            <translation>无法阅读远程速度限制</translation>
+            <translation>无法读取服务器的速度限制</translation>
         </message>
         <message>
             <source>Cannot change remote speed limits</source>

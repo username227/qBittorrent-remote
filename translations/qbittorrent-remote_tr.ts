@@ -7252,7 +7252,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Add peers</source>
-            <translation>Peer ekleyin</translation>
+            <translation>Eş ekle</translation>
         </message>
         <message>
             <source>Peer addition requires a selected non-private torrent and valid IP:port addresses.</source>
@@ -7268,11 +7268,11 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Ban peers</source>
-            <translation>Yasak Peerler</translation>
+            <translation>Eşleri engelle</translation>
         </message>
         <message>
             <source>Invalid peer selection.</source>
-            <translation>Invalid peer seçimi.</translation>
+            <translation>Geçersiz eş seçimi.</translation>
         </message>
         <message>
             <source>Peer ban accepted by the server.</source>
@@ -7284,15 +7284,15 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Invalid torrent selection or web seed URL.</source>
-            <translation>Geçersiz torrent seçimi veya web tohum URL.</translation>
+            <translation>Geçersiz torrent seçimi veya web kaynağı URL’si.</translation>
         </message>
         <message>
             <source>Edit torrent comment</source>
-            <translation>Edit torrent yorumları</translation>
+            <translation>Torrent açıklamasını düzenle</translation>
         </message>
         <message>
             <source>Comment editing is unavailable or the torrent selection is invalid.</source>
-            <translation>Yorum düzenleme mevcut değildir veya torrent seçimi geçersizdir.</translation>
+            <translation>Açıklama düzenleme kullanılamıyor veya torrent seçimi geçersiz.</translation>
         </message>
         <message>
             <source>Rename torrent</source>
@@ -7312,11 +7312,11 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Incomplete-download path</source>
-            <translation>İndirme Yolu</translation>
+            <translation>Tamamlanmamış indirmelerin yolu</translation>
         </message>
         <message>
             <source>Stop condition</source>
-            <translation>Durum durdurma</translation>
+            <translation>Durdurma koşulu</translation>
         </message>
         <message>
             <source>Add stopped</source>
@@ -7332,7 +7332,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>No subfolder</source>
-            <translation>Hiçbir subfolder</translation>
+            <translation>Alt klasör yok</translation>
         </message>
         <message>
             <source>Add torrent links</source>
@@ -7356,7 +7356,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Invalid torrent hash or tracker list.</source>
-            <translation>Torrent hash veya tracker listesi geçersizdir.</translation>
+            <translation>Geçersiz torrent özeti veya izleyici listesi.</translation>
         </message>
         <message>
             <source>Invalid tracker URL.</source>
@@ -7364,19 +7364,19 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Edit torrent tracker</source>
-            <translation>Torrent Tracker Hakkında</translation>
+            <translation>Torrent izleyicisini düzenle</translation>
         </message>
         <message>
             <source>Invalid hash or tracker URL.</source>
-            <translation>Geçersiz hash veya tracker URL.</translation>
+            <translation>Geçersiz özet veya izleyici URL’si.</translation>
         </message>
         <message>
             <source>Change trackers</source>
-            <translation>Tracker Değişimi</translation>
+            <translation>İzleyicileri değiştir</translation>
         </message>
         <message>
             <source>Invalid torrent selection or tracker list.</source>
-            <translation>Torrent seçimi veya Tracker listesi geçersizdir.</translation>
+            <translation>Geçersiz torrent seçimi veya izleyici listesi.</translation>
         </message>
         <message>
             <source>Adding additional trackers to private or unknown torrents is blocked.</source>
@@ -7392,11 +7392,11 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Invalid or duplicate replacement tracker.</source>
-            <translation>Değişken veya çifte değiştirme izleyicisi.</translation>
+            <translation>Yeni izleyici geçersiz veya yineleniyor.</translation>
         </message>
         <message>
             <source>Invalid tracker action.</source>
-            <translation>Invalid Tracker eylemleri</translation>
+            <translation>Geçersiz izleyici işlemi.</translation>
         </message>
         <message>
             <source>Change tracker tiers</source>
@@ -7408,7 +7408,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Invalid tracker URL or tier.</source>
-            <translation>Invalid tracker URL veya tier.</translation>
+            <translation>Geçersiz izleyici URL’si veya kademesi.</translation>
         </message>
         <message>
             <source>%1 tracker edit(s) failed. The server's current tiers will be refreshed.</source>
@@ -7420,7 +7420,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Invalid torrent or tracker list.</source>
-            <translation>Torrent veya Tracker listesi geçersizdir.</translation>
+            <translation>Geçersiz torrent veya izleyici listesi.</translation>
         </message>
         <message>
             <source>Replace torrent trackers</source>
@@ -7444,7 +7444,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Replace private torrent tracker</source>
-            <translation>Özel Torrent Tracker Değiştirme</translation>
+            <translation>Özel torrentin izleyicisini değiştir</translation>
         </message>
         <message>
             <source>Restore original private tracker</source>
@@ -7483,7 +7483,7 @@ Bölüm Filtresi: %4
         <name>RemoteSpeedLimitsDialog</name>
         <message>
             <source>The selected server is disconnected.</source>
-            <translation>Seçilen sunucunun bağlantısı kesilir.</translation>
+            <translation>Seçilen sunucuya bağlı değil.</translation>
         </message>
         <message>
             <source>The server did not supply a usable %1 rate limit.</source>
@@ -7499,7 +7499,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Cannot read remote speed limits</source>
-            <translation>Uzaktan Hız Sınırlarını Okunamıyor</translation>
+            <translation>Sunucunun hız sınırları okunamıyor</translation>
         </message>
         <message>
             <source>Cannot change remote speed limits</source>

@@ -7248,7 +7248,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Add peers</source>
-            <translation>페어를 추가</translation>
+            <translation>피어 추가</translation>
         </message>
         <message>
             <source>Peer addition requires a selected non-private torrent and valid IP:port addresses.</source>
@@ -7264,11 +7264,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Ban peers</source>
-            <translation>금지 페어</translation>
+            <translation>피어 차단</translation>
         </message>
         <message>
             <source>Invalid peer selection.</source>
-            <translation>취약한 페어 선택</translation>
+            <translation>피어 선택이 유효하지 않습니다.</translation>
         </message>
         <message>
             <source>Peer ban accepted by the server.</source>
@@ -7280,15 +7280,15 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid torrent selection or web seed URL.</source>
-            <translation>무효 토렌트 선택 또는 웹 씨앗 URL.</translation>
+            <translation>토렌트 선택 또는 웹 시드 URL이 유효하지 않습니다.</translation>
         </message>
         <message>
             <source>Edit torrent comment</source>
-            <translation>Edit 토렌트 코멘트</translation>
+            <translation>토렌트 설명 편집</translation>
         </message>
         <message>
             <source>Comment editing is unavailable or the torrent selection is invalid.</source>
-            <translation>코멘트 편집이 사용할 수 없거나 토렌트 선택이 불가능합니다.</translation>
+            <translation>설명 편집을 사용할 수 없거나 토렌트 선택이 유효하지 않습니다.</translation>
         </message>
         <message>
             <source>Rename torrent</source>
@@ -7308,7 +7308,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Incomplete-download path</source>
-            <translation>불완전 다운로드 경로</translation>
+            <translation>미완료 다운로드 저장 경로</translation>
         </message>
         <message>
             <source>Add to top of queue</source>
@@ -7316,7 +7316,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Stop condition</source>
-            <translation>멈추는 조건</translation>
+            <translation>중지 조건</translation>
         </message>
         <message>
             <source>Add stopped</source>
@@ -7332,7 +7332,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>No subfolder</source>
-            <translation>Subfolder 없음</translation>
+            <translation>하위 폴더 없음</translation>
         </message>
         <message>
             <source>Add torrent links</source>
@@ -7356,7 +7356,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid torrent hash or tracker list.</source>
-            <translation>무효 토렌트 해시 또는 트레이커 목록.</translation>
+            <translation>토렌트 해시 또는 트래커 목록이 유효하지 않습니다.</translation>
         </message>
         <message>
             <source>Invalid tracker URL.</source>
@@ -7364,19 +7364,19 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Edit torrent tracker</source>
-            <translation>토렌트 트레이커</translation>
+            <translation>토렌트 트래커 편집</translation>
         </message>
         <message>
             <source>Invalid hash or tracker URL.</source>
-            <translation>무효 해시 또는 트래커 URL.</translation>
+            <translation>해시 또는 트래커 URL이 유효하지 않습니다.</translation>
         </message>
         <message>
             <source>Change trackers</source>
-            <translation>트랙터 변경</translation>
+            <translation>트래커 변경</translation>
         </message>
         <message>
             <source>Invalid torrent selection or tracker list.</source>
-            <translation>무효 토렌트 선택 또는 트레이커 목록.</translation>
+            <translation>토렌트 선택 또는 트래커 목록이 유효하지 않습니다.</translation>
         </message>
         <message>
             <source>Adding additional trackers to private or unknown torrents is blocked.</source>
@@ -7392,11 +7392,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid or duplicate replacement tracker.</source>
-            <translation>무효 또는 복제 교체 트랙터.</translation>
+            <translation>교체할 트래커가 유효하지 않거나 중복됩니다.</translation>
         </message>
         <message>
             <source>Invalid tracker action.</source>
-            <translation>무효 트래커 액션</translation>
+            <translation>트래커 작업이 유효하지 않습니다.</translation>
         </message>
         <message>
             <source>Change tracker tiers</source>
@@ -7408,7 +7408,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid tracker URL or tier.</source>
-            <translation>무효 추적자 URL 또는 tier.</translation>
+            <translation>트래커 URL 또는 계층이 유효하지 않습니다.</translation>
         </message>
         <message>
             <source>%1 tracker edit(s) failed. The server's current tiers will be refreshed.</source>
@@ -7420,7 +7420,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid torrent or tracker list.</source>
-            <translation>무효 토렌트 또는 트레이커 목록.</translation>
+            <translation>토렌트 또는 트래커 목록이 유효하지 않습니다.</translation>
         </message>
         <message>
             <source>Replace torrent trackers</source>
@@ -7444,7 +7444,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Replace private torrent tracker</source>
-            <translation>개인 토렌트 트랙터 교체</translation>
+            <translation>비공개 토렌트의 트래커 교체</translation>
         </message>
         <message>
             <source>Restore original private tracker</source>
@@ -7483,7 +7483,7 @@ Feeds: %5</source>
         <name>RemoteSpeedLimitsDialog</name>
         <message>
             <source>The selected server is disconnected.</source>
-            <translation>선택한 서버가 연결되어 있습니다.</translation>
+            <translation>선택한 서버에 연결되어 있지 않습니다.</translation>
         </message>
         <message>
             <source>The server did not supply a usable %1 rate limit.</source>
@@ -7499,7 +7499,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Cannot read remote speed limits</source>
-            <translation>원격 속도 제한을 읽을 수 없습니다.</translation>
+            <translation>서버의 속도 제한을 읽을 수 없습니다</translation>
         </message>
         <message>
             <source>Cannot change remote speed limits</source>

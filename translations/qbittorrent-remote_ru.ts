@@ -7256,7 +7256,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Add peers</source>
-            <translation>Добавить ПЕРС</translation>
+            <translation>Добавить пиры</translation>
         </message>
         <message>
             <source>Peer addition requires a selected non-private torrent and valid IP:port addresses.</source>
@@ -7272,11 +7272,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Ban peers</source>
-            <translation>Запрет ПЕРС</translation>
+            <translation>Заблокировать пиры</translation>
         </message>
         <message>
             <source>Invalid peer selection.</source>
-            <translation>Инвалидный отбор пары.</translation>
+            <translation>Недопустимый выбор пиров.</translation>
         </message>
         <message>
             <source>Peer ban accepted by the server.</source>
@@ -7288,15 +7288,15 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid torrent selection or web seed URL.</source>
-            <translation>Инвалидный выбор торрента или URL семян веб.</translation>
+            <translation>Недопустимый выбор торрентов или URL веб-сида.</translation>
         </message>
         <message>
             <source>Edit torrent comment</source>
-            <translation>Edit Торрент Комментарий</translation>
+            <translation>Изменить комментарий торрента</translation>
         </message>
         <message>
             <source>Comment editing is unavailable or the torrent selection is invalid.</source>
-            <translation>Редактирование комментариев недоступно или выбор торрента недействителен.</translation>
+            <translation>Редактирование комментария недоступно или выбраны недопустимые торренты.</translation>
         </message>
         <message>
             <source>Rename torrent</source>
@@ -7316,7 +7316,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Incomplete-download path</source>
-            <translation>Неполный маршрут загрузки</translation>
+            <translation>Путь для незавершённых загрузок</translation>
         </message>
         <message>
             <source>Add to top of queue</source>
@@ -7324,7 +7324,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Stop condition</source>
-            <translation>Прекращение состояния</translation>
+            <translation>Условие остановки</translation>
         </message>
         <message>
             <source>Add stopped</source>
@@ -7340,7 +7340,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>No subfolder</source>
-            <translation>Никаких подполодок</translation>
+            <translation>Без вложенной папки</translation>
         </message>
         <message>
             <source>Add torrent links</source>
@@ -7364,7 +7364,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid torrent hash or tracker list.</source>
-            <translation>Инвалидный торрент hash или тракерный список.</translation>
+            <translation>Недопустимый хеш торрента или список трекеров.</translation>
         </message>
         <message>
             <source>Invalid tracker URL.</source>
@@ -7372,19 +7372,19 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Edit torrent tracker</source>
-            <translation>Использование Torrent Tracker</translation>
+            <translation>Изменить трекер торрента</translation>
         </message>
         <message>
             <source>Invalid hash or tracker URL.</source>
-            <translation>Инвалидный шейх или URL-адрес тракера.</translation>
+            <translation>Недопустимый хеш или URL трекера.</translation>
         </message>
         <message>
             <source>Change trackers</source>
-            <translation>Изменение тракеров</translation>
+            <translation>Изменить трекеры</translation>
         </message>
         <message>
             <source>Invalid torrent selection or tracker list.</source>
-            <translation>Инвалидный торрент или тракерный список.</translation>
+            <translation>Недопустимый выбор торрентов или список трекеров.</translation>
         </message>
         <message>
             <source>Adding additional trackers to private or unknown torrents is blocked.</source>
@@ -7400,11 +7400,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid or duplicate replacement tracker.</source>
-            <translation>Инвалидный или дублированный заменительный тракер.</translation>
+            <translation>Недопустимый или повторяющийся трекер для замены.</translation>
         </message>
         <message>
             <source>Invalid tracker action.</source>
-            <translation>Инвалидный тракерный процесс.</translation>
+            <translation>Недопустимое действие с трекером.</translation>
         </message>
         <message>
             <source>Change tracker tiers</source>
@@ -7416,7 +7416,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid tracker URL or tier.</source>
-            <translation>Инвалидный тракер URL или tier.</translation>
+            <translation>Недопустимый URL или уровень трекера.</translation>
         </message>
         <message>
             <source>%1 tracker edit(s) failed. The server's current tiers will be refreshed.</source>
@@ -7428,7 +7428,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid torrent or tracker list.</source>
-            <translation>Инвалидный торрент или тракерный список.</translation>
+            <translation>Недопустимый торрент или список трекеров.</translation>
         </message>
         <message>
             <source>Replace torrent trackers</source>
@@ -7452,7 +7452,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Replace private torrent tracker</source>
-            <translation>Замена частного торрент-тракера</translation>
+            <translation>Заменить трекер приватного торрента</translation>
         </message>
         <message>
             <source>Restore original private tracker</source>
@@ -7491,7 +7491,7 @@ Feeds: %5</source>
         <name>RemoteSpeedLimitsDialog</name>
         <message>
             <source>The selected server is disconnected.</source>
-            <translation>Выбранный сервер отключен.</translation>
+            <translation>Нет подключения к выбранному серверу.</translation>
         </message>
         <message>
             <source>The server did not supply a usable %1 rate limit.</source>
@@ -7507,7 +7507,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Cannot read remote speed limits</source>
-            <translation>Нельзя читать дистанционные ограничения скорости</translation>
+            <translation>Не удалось прочитать ограничения скорости сервера</translation>
         </message>
         <message>
             <source>Cannot change remote speed limits</source>

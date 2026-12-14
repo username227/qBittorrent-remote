@@ -7248,7 +7248,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Add peers</source>
-            <translation>新增Peers</translation>
+            <translation>新增對等節點</translation>
         </message>
         <message>
             <source>Peer addition requires a selected non-private torrent and valid IP:port addresses.</source>
@@ -7264,11 +7264,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Ban peers</source>
-            <translation>禁止對比</translation>
+            <translation>封鎖對等節點</translation>
         </message>
         <message>
             <source>Invalid peer selection.</source>
-            <translation>殘疾人選擇。</translation>
+            <translation>選取的對等節點無效。</translation>
         </message>
         <message>
             <source>Peer ban accepted by the server.</source>
@@ -7280,15 +7280,15 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid torrent selection or web seed URL.</source>
-            <translation>無效的託倫特選項或網頁種子URL。</translation>
+            <translation>選取的 Torrent 或 Web 種子 URL 無效。</translation>
         </message>
         <message>
             <source>Edit torrent comment</source>
-            <translation>編輯Torrent評論</translation>
+            <translation>編輯 Torrent 註解</translation>
         </message>
         <message>
             <source>Comment editing is unavailable or the torrent selection is invalid.</source>
-            <translation>評論編輯不適用,或者 torrent 選擇是無效的。</translation>
+            <translation>無法編輯註解，或選取的 Torrent 無效。</translation>
         </message>
         <message>
             <source>Rename torrent</source>
@@ -7308,7 +7308,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Incomplete-download path</source>
-            <translation>不完整下載路徑</translation>
+            <translation>未完成下載的儲存路徑</translation>
         </message>
         <message>
             <source>Add to top of queue</source>
@@ -7332,7 +7332,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>No subfolder</source>
-            <translation>沒有字幕</translation>
+            <translation>不建立子資料夾</translation>
         </message>
         <message>
             <source>Add torrent links</source>
@@ -7356,7 +7356,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid torrent hash or tracker list.</source>
-            <translation>無效的 torrent hash 或 tracker 列表</translation>
+            <translation>Torrent 雜湊值或 Tracker 清單無效。</translation>
         </message>
         <message>
             <source>Invalid tracker URL.</source>
@@ -7364,19 +7364,19 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Edit torrent tracker</source>
-            <translation>編輯Torrent Tracker</translation>
+            <translation>編輯 Torrent 的 Tracker</translation>
         </message>
         <message>
             <source>Invalid hash or tracker URL.</source>
-            <translation>錯誤的Hash或Tracker URL。</translation>
+            <translation>雜湊值或 Tracker URL 無效。</translation>
         </message>
         <message>
             <source>Change trackers</source>
-            <translation>更改跟蹤器</translation>
+            <translation>變更 Tracker</translation>
         </message>
         <message>
             <source>Invalid torrent selection or tracker list.</source>
-            <translation>無效的託倫特選擇或跟蹤列表。</translation>
+            <translation>選取的 Torrent 或 Tracker 清單無效。</translation>
         </message>
         <message>
             <source>Adding additional trackers to private or unknown torrents is blocked.</source>
@@ -7392,11 +7392,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid or duplicate replacement tracker.</source>
-            <translation>無效或重複的替代跟蹤器。</translation>
+            <translation>替換用的 Tracker 無效或重複。</translation>
         </message>
         <message>
             <source>Invalid tracker action.</source>
-            <translation>無效的跟蹤操作。</translation>
+            <translation>Tracker 操作無效。</translation>
         </message>
         <message>
             <source>Change tracker tiers</source>
@@ -7408,7 +7408,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid tracker URL or tier.</source>
-            <translation>Invalid Tracker URL 或 Tier。</translation>
+            <translation>Tracker URL 或層級無效。</translation>
         </message>
         <message>
             <source>%1 tracker edit(s) failed. The server's current tiers will be refreshed.</source>
@@ -7420,7 +7420,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid torrent or tracker list.</source>
-            <translation>無效的託倫特或跟蹤列表。</translation>
+            <translation>Torrent 或 Tracker 清單無效。</translation>
         </message>
         <message>
             <source>Replace torrent trackers</source>
@@ -7444,11 +7444,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Replace private torrent tracker</source>
-            <translation>替換私人Torrent Tracker</translation>
+            <translation>替換私人 Torrent 的 Tracker</translation>
         </message>
         <message>
             <source>Restore original private tracker</source>
-            <translation>還原原始私有 Tracker</translation>
+            <translation>還原原始私人 Tracker</translation>
         </message>
         <message>
             <source>Add torrent file</source>
@@ -7483,7 +7483,7 @@ Feeds: %5</source>
         <name>RemoteSpeedLimitsDialog</name>
         <message>
             <source>The selected server is disconnected.</source>
-            <translation>選擇的伺服器已關閉。</translation>
+            <translation>所選伺服器未連線。</translation>
         </message>
         <message>
             <source>The server did not supply a usable %1 rate limit.</source>
@@ -7499,7 +7499,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Cannot read remote speed limits</source>
-            <translation>無法閱讀遠端速度限制</translation>
+            <translation>無法讀取伺服器的速度限制</translation>
         </message>
         <message>
             <source>Cannot change remote speed limits</source>

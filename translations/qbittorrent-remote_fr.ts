@@ -7256,7 +7256,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Add peers</source>
-            <translation>Ajoutez les peers</translation>
+            <translation>Ajouter des pairs</translation>
         </message>
         <message>
             <source>Peer addition requires a selected non-private torrent and valid IP:port addresses.</source>
@@ -7272,11 +7272,11 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Ban peers</source>
-            <translation>Les pairs interdits</translation>
+            <translation>Bannir des pairs</translation>
         </message>
         <message>
             <source>Invalid peer selection.</source>
-            <translation>Sélection de pairs invalides.</translation>
+            <translation>Sélection de pairs invalide.</translation>
         </message>
         <message>
             <source>Peer ban accepted by the server.</source>
@@ -7288,15 +7288,15 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Invalid torrent selection or web seed URL.</source>
-            <translation>Sélection de torrent invalide ou URL Web.</translation>
+            <translation>Sélection de torrents ou URL de source web invalide.</translation>
         </message>
         <message>
             <source>Edit torrent comment</source>
-            <translation>Réaliser le commentaire torrent</translation>
+            <translation>Modifier le commentaire du torrent</translation>
         </message>
         <message>
             <source>Comment editing is unavailable or the torrent selection is invalid.</source>
-            <translation>L'édition des commentaires n'est pas disponible ou la sélection de torrent est invalide.</translation>
+            <translation>La modification du commentaire est indisponible ou la sélection de torrents est invalide.</translation>
         </message>
         <message>
             <source>Rename torrent</source>
@@ -7316,11 +7316,11 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Incomplete-download path</source>
-            <translation>Route de téléchargement incomplète</translation>
+            <translation>Chemin des téléchargements incomplets</translation>
         </message>
         <message>
             <source>Stop condition</source>
-            <translation>Arrêter la condition</translation>
+            <translation>Condition d’arrêt</translation>
         </message>
         <message>
             <source>Add stopped</source>
@@ -7336,7 +7336,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>No subfolder</source>
-            <translation>Pas de sous-trait</translation>
+            <translation>Aucun sous-dossier</translation>
         </message>
         <message>
             <source>Add torrent links</source>
@@ -7360,7 +7360,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Invalid torrent hash or tracker list.</source>
-            <translation>Un hash torrent ou une liste de tracker.</translation>
+            <translation>Hachage du torrent ou liste de trackers invalide.</translation>
         </message>
         <message>
             <source>Invalid tracker URL.</source>
@@ -7368,19 +7368,19 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Edit torrent tracker</source>
-            <translation>Étiquette : Torrent Tracker</translation>
+            <translation>Modifier le tracker du torrent</translation>
         </message>
         <message>
             <source>Invalid hash or tracker URL.</source>
-            <translation>Un hash ou un URL de tracker.</translation>
+            <translation>Hachage ou URL du tracker invalide.</translation>
         </message>
         <message>
             <source>Change trackers</source>
-            <translation>Changement de traceurs</translation>
+            <translation>Modifier les trackers</translation>
         </message>
         <message>
             <source>Invalid torrent selection or tracker list.</source>
-            <translation>Sélection de torrent invalide ou liste de tracker.</translation>
+            <translation>Sélection de torrents ou liste de trackers invalide.</translation>
         </message>
         <message>
             <source>Adding additional trackers to private or unknown torrents is blocked.</source>
@@ -7396,11 +7396,11 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Invalid or duplicate replacement tracker.</source>
-            <translation>Tracker de remplacement défectueux ou dupliqué.</translation>
+            <translation>Tracker de remplacement invalide ou en double.</translation>
         </message>
         <message>
             <source>Invalid tracker action.</source>
-            <translation>L’action du tracker invalide.</translation>
+            <translation>Action sur le tracker invalide.</translation>
         </message>
         <message>
             <source>Change tracker tiers</source>
@@ -7412,7 +7412,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Invalid tracker URL or tier.</source>
-            <translation>Tracker Invalid URL ou tier.</translation>
+            <translation>URL ou niveau de priorité du tracker invalide.</translation>
         </message>
         <message>
             <source>%1 tracker edit(s) failed. The server's current tiers will be refreshed.</source>
@@ -7424,7 +7424,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Invalid torrent or tracker list.</source>
-            <translation>Liste de torrents ou de tracker.</translation>
+            <translation>Torrent ou liste de trackers invalide.</translation>
         </message>
         <message>
             <source>Replace torrent trackers</source>
@@ -7448,7 +7448,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Replace private torrent tracker</source>
-            <translation>Remplacer le torrent tracker privé</translation>
+            <translation>Remplacer le tracker d’un torrent privé</translation>
         </message>
         <message>
             <source>Restore original private tracker</source>
@@ -7487,7 +7487,7 @@ Filtre d'épisode : %4
         <name>RemoteSpeedLimitsDialog</name>
         <message>
             <source>The selected server is disconnected.</source>
-            <translation>Le serveur sélectionné est disconnecté.</translation>
+            <translation>Le serveur sélectionné est déconnecté.</translation>
         </message>
         <message>
             <source>The server did not supply a usable %1 rate limit.</source>
@@ -7503,7 +7503,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Cannot read remote speed limits</source>
-            <translation>Ne pas lire les limites de vitesse à distance</translation>
+            <translation>Impossible de lire les limites de vitesse du serveur</translation>
         </message>
         <message>
             <source>Cannot change remote speed limits</source>
