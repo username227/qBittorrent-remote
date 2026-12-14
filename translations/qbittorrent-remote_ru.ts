@@ -7791,7 +7791,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Existing data on seeding server:</source>
-            <translation>Существующие данные на семянном сервере:</translation>
+            <translation>Существующие данные на сервере раздачи:</translation>
         </message>
         <message>
             <source>Absolute file or folder path</source>
@@ -7879,7 +7879,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Drop a locally mapped file or folder</source>
-            <translation>Скачать локально зашифрованный файл или папку</translation>
+            <translation>Перетащите сюда файл или папку с сопоставленным локальным путём</translation>
         </message>
         <message>
             <source>%1 KiB</source>
@@ -7891,11 +7891,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Save torrent locally:</source>
-            <translation>Скачать торрент на местном уровне:</translation>
+            <translation>Сохранить торрент локально:</translation>
         </message>
         <message>
             <source>Choose a local .torrent filename</source>
-            <translation>Выберите местное имя .torrent</translation>
+            <translation>Выберите имя локального файла .torrent</translation>
         </message>
         <message>
             <source>Browse…</source>
@@ -7903,7 +7903,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Checking server torrent creation support…</source>
-            <translation>Проверка сервера Torrent Creation поддержка...</translation>
+            <translation>Проверка поддержки создания торрентов на сервере…</translation>
         </message>
         <message>
             <source>Cannot establish the server's torrent format capabilities.</source>
@@ -7911,7 +7911,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Files will be hashed by the selected server.</source>
-            <translation>Файлы будут зашифрованы выбранным сервером.</translation>
+            <translation>Выбранный сервер вычислит хеши файлов.</translation>
         </message>
         <message>
             <source>Torrent creation API unavailable: %1</source>
@@ -7923,7 +7923,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Torrent saved locally. Adding it to %1…</source>
-            <translation>Торрент спас местно. добавляя его в %1...</translation>
+            <translation>Торрент сохранён локально. Добавление на %1…</translation>
         </message>
         <message>
             <source>Torrent saved locally. Seeding on %1 could not start: server disconnected.</source>
@@ -7935,11 +7935,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Torrent saved locally. Immediate seeding was requested on %1.</source>
-            <translation>Торент спас местно. незамедлительное сечение было запрошено на %1.</translation>
+            <translation>Торрент сохранён локально. Запрошен немедленный запуск раздачи на %1.</translation>
         </message>
         <message>
             <source>Torrent saved locally. Seeding on %1 could not be confirmed: %2</source>
-            <translation>Сечение на %1 не могло быть подтверждено: %2</translation>
+            <translation>Торрент сохранён локально. Не удалось подтвердить раздачу на %1: %2</translation>
         </message>
         <message>
             <source>Save Torrent</source>
@@ -7951,7 +7951,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Retry Status</source>
-            <translation>Статус возвращения</translation>
+            <translation>Повторно проверить состояние</translation>
         </message>
         <message>
             <source>Cancel Task</source>
@@ -7959,7 +7959,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>The selected local path is not mapped to this server. Configure Remote Paths or type the server path.</source>
-            <translation>Выбранный локальный маршрут не перенаправляется на этот сервер.Настройка удаленных маршрутов или введите маршрут сервера.</translation>
+            <translation>Выбранный локальный путь не сопоставлен с этим сервером. Настройте удалённые пути или введите путь на сервере.</translation>
         </message>
         <message>
             <source>Folder</source>
@@ -7975,7 +7975,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Save torrent locally</source>
-            <translation>Сохранение торрента локально</translation>
+            <translation>Сохранить торрент локально</translation>
         </message>
         <message>
             <source>Enter an absolute path on the selected server.</source>
@@ -7987,15 +7987,15 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Choose an absolute local output filename.</source>
-            <translation>Выберите абсолютную фамилию местного производства.</translation>
+            <translation>Выберите абсолютный путь для локального выходного файла.</translation>
         </message>
         <message>
             <source>The selected seeding server is not connected.</source>
-            <translation>Выбранный семянный сервер не подключен.</translation>
+            <translation>Выбранный сервер раздачи не подключён.</translation>
         </message>
         <message>
             <source>Enter the absolute existing file or folder path on the seeding server, with the same name as the source.</source>
-            <translation>Введите абсолютный существующий файл или папку на семянном сервере, с тем же названием, что и источник.</translation>
+            <translation>Введите абсолютный путь к существующему файлу или папке на сервере раздачи с тем же именем, что и у источника.</translation>
         </message>
         <message>
             <source>Seed on another server</source>

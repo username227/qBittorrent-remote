@@ -7823,7 +7823,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Existing data on seeding server:</source>
-            <translation>種子サーバーの既存データ:</translation>
+            <translation>シード先サーバーにある既存のデータ:</translation>
         </message>
         <message>
             <source>Absolute file or folder path</source>
@@ -7867,11 +7867,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Absolute path on the selected server</source>
-            <translation>選択されたサーバーの絶対的なルート</translation>
+            <translation>選択したサーバー上の絶対パス</translation>
         </message>
         <message>
             <source>Drop a locally mapped file or folder</source>
-            <translation>地元にマップされたファイルまたはフォルダーを削除する</translation>
+            <translation>ローカルパスがマッピングされたファイルまたはフォルダーをここにドロップ</translation>
         </message>
         <message>
             <source>%1 KiB</source>
@@ -7883,11 +7883,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Save torrent locally:</source>
-            <translation>ローカルでトレントを保存する:</translation>
+            <translation>トレントをローカルに保存:</translation>
         </message>
         <message>
             <source>Choose a local .torrent filename</source>
-            <translation>地元の .torrent ファイル名を選択する</translation>
+            <translation>ローカルの .torrent ファイル名を選択</translation>
         </message>
         <message>
             <source>Browse…</source>
@@ -7895,7 +7895,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Checking server torrent creation support…</source>
-            <translation>チェックサーバー トレント 作成サポート...</translation>
+            <translation>サーバーがトレントの作成に対応しているか確認中…</translation>
         </message>
         <message>
             <source>Cannot establish the server's torrent format capabilities.</source>
@@ -7903,7 +7903,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Files will be hashed by the selected server.</source>
-            <translation>ファイルは、選択したサーバーによってハッシュされます。</translation>
+            <translation>選択したサーバーがファイルのハッシュ値を計算します。</translation>
         </message>
         <message>
             <source>Torrent creation API unavailable: %1</source>
@@ -7915,7 +7915,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Torrent saved locally. Adding it to %1…</source>
-            <translation>トレントは地元で保存されました. %1に追加して...</translation>
+            <translation>トレントをローカルに保存しました。%1 に追加中…</translation>
         </message>
         <message>
             <source>Torrent saved locally. Seeding on %1 could not start: server disconnected.</source>
@@ -7927,11 +7927,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Torrent saved locally. Immediate seeding was requested on %1.</source>
-            <translation>トレントは地元で保存されました. %1 で即時種子が要求されました。</translation>
+            <translation>トレントをローカルに保存しました。%1 で直ちにシードを開始するよう要求しました。</translation>
         </message>
         <message>
             <source>Torrent saved locally. Seeding on %1 could not be confirmed: %2</source>
-            <translation>%1の種子は確認できませんでした: %2</translation>
+            <translation>トレントをローカルに保存しました。%1 でのシードを確認できませんでした: %2</translation>
         </message>
         <message>
             <source>Save Torrent</source>
@@ -7943,7 +7943,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Retry Status</source>
-            <translation>リトリーステータス</translation>
+            <translation>状態を再確認</translation>
         </message>
         <message>
             <source>Cancel Task</source>
@@ -7951,7 +7951,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>The selected local path is not mapped to this server. Configure Remote Paths or type the server path.</source>
-            <translation>選択したローカルパスは、このサーバーにマップされていません. Remote Paths を設定するか、サーバーパスをタップします。</translation>
+            <translation>選択したローカルパスはこのサーバーにマッピングされていません。リモートパスを設定するか、サーバー上のパスを入力してください。</translation>
         </message>
         <message>
             <source>Folder</source>
@@ -7967,7 +7967,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Save torrent locally</source>
-            <translation>ローカルでトレントを保存</translation>
+            <translation>トレントをローカルに保存</translation>
         </message>
         <message>
             <source>Enter an absolute path on the selected server.</source>
@@ -7979,15 +7979,15 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Choose an absolute local output filename.</source>
-            <translation>絶対地元出力ファイル名を選択します。</translation>
+            <translation>ローカルの出力ファイルの絶対パスを選択してください。</translation>
         </message>
         <message>
             <source>The selected seeding server is not connected.</source>
-            <translation>選択した種子サーバーは接続されていません。</translation>
+            <translation>選択したシード先サーバーに接続されていません。</translation>
         </message>
         <message>
             <source>Enter the absolute existing file or folder path on the seeding server, with the same name as the source.</source>
-            <translation>種子サーバーで既存の絶対ファイルまたはフォルダーパスを入力し、ソースと同じ名前で入力します。</translation>
+            <translation>シード先サーバーに存在するファイルまたはフォルダーの絶対パスを入力してください。名前は元のデータと同じである必要があります。</translation>
         </message>
         <message>
             <source>Seed on another server</source>

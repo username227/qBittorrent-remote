@@ -7783,7 +7783,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Existing data on seeding server:</source>
-            <translation>씨앗 서버에 있는 데이터:</translation>
+            <translation>시딩 서버에 있는 기존 데이터:</translation>
         </message>
         <message>
             <source>Absolute file or folder path</source>
@@ -7867,11 +7867,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Absolute path on the selected server</source>
-            <translation>선택한 서버에 대한 절대적인 경로</translation>
+            <translation>선택한 서버의 절대 경로</translation>
         </message>
         <message>
             <source>Drop a locally mapped file or folder</source>
-            <translation>현지적으로 지도된 파일 또는 폴더를 제거합니다.</translation>
+            <translation>로컬 경로가 매핑된 파일 또는 폴더를 여기에 끌어 놓으세요</translation>
         </message>
         <message>
             <source>%1 KiB</source>
@@ -7883,11 +7883,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Save torrent locally:</source>
-            <translation>토렌트를 현지적으로 저장하십시오 :</translation>
+            <translation>토렌트를 로컬에 저장:</translation>
         </message>
         <message>
             <source>Choose a local .torrent filename</source>
-            <translation>지역 .torrent 파일 이름을 선택합니다.</translation>
+            <translation>로컬 .torrent 파일 이름 선택</translation>
         </message>
         <message>
             <source>Browse…</source>
@@ -7895,7 +7895,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Checking server torrent creation support…</source>
-            <translation>서버 확인 토렌트 창조 지원...</translation>
+            <translation>서버의 토렌트 생성 지원 여부 확인 중…</translation>
         </message>
         <message>
             <source>Cannot establish the server's torrent format capabilities.</source>
@@ -7903,7 +7903,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Files will be hashed by the selected server.</source>
-            <translation>파일은 선택한 서버에 의해 해시됩니다.</translation>
+            <translation>선택한 서버에서 파일의 해시 값을 계산합니다.</translation>
         </message>
         <message>
             <source>Torrent creation API unavailable: %1</source>
@@ -7915,7 +7915,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Torrent saved locally. Adding it to %1…</source>
-            <translation>토렌트는 현지적으로 저장되었습니다. %1에 추가하여 ...</translation>
+            <translation>토렌트를 로컬에 저장했습니다. %1에 추가하는 중…</translation>
         </message>
         <message>
             <source>Torrent saved locally. Seeding on %1 could not start: server disconnected.</source>
@@ -7927,11 +7927,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Torrent saved locally. Immediate seeding was requested on %1.</source>
-            <translation>토렌트는 현지적으로 저장되었습니다. 즉각적인 씨앗은 %1에서 요청되었습니다.</translation>
+            <translation>토렌트를 로컬에 저장했습니다. %1에서 즉시 시딩을 시작하도록 요청했습니다.</translation>
         </message>
         <message>
             <source>Torrent saved locally. Seeding on %1 could not be confirmed: %2</source>
-            <translation>%1에 씨앗이 확인되지 않았습니다 : %2</translation>
+            <translation>토렌트를 로컬에 저장했습니다. %1에서 시딩을 확인할 수 없습니다: %2</translation>
         </message>
         <message>
             <source>Save Torrent</source>
@@ -7943,7 +7943,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Retry Status</source>
-            <translation>리트리 상태</translation>
+            <translation>상태 다시 확인</translation>
         </message>
         <message>
             <source>Cancel Task</source>
@@ -7951,7 +7951,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>The selected local path is not mapped to this server. Configure Remote Paths or type the server path.</source>
-            <translation>선택한 로컬 경로는 이 서버에 맵화되지 않습니다.Remote Paths를 설정하거나 서버 경로를 입력합니다.</translation>
+            <translation>선택한 로컬 경로가 이 서버에 매핑되어 있지 않습니다. 원격 경로를 설정하거나 서버 경로를 입력하세요.</translation>
         </message>
         <message>
             <source>Folder</source>
@@ -7967,7 +7967,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Save torrent locally</source>
-            <translation>토렌트를 현지적으로 저장하세요.</translation>
+            <translation>토렌트를 로컬에 저장</translation>
         </message>
         <message>
             <source>Enter an absolute path on the selected server.</source>
@@ -7979,15 +7979,15 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Choose an absolute local output filename.</source>
-            <translation>절대적인 현지 출력 파일 이름을 선택합니다.</translation>
+            <translation>로컬 출력 파일의 절대 경로를 선택하세요.</translation>
         </message>
         <message>
             <source>The selected seeding server is not connected.</source>
-            <translation>선택한 씨앗 서버가 연결되어 있지 않습니다.</translation>
+            <translation>선택한 시딩 서버에 연결되어 있지 않습니다.</translation>
         </message>
         <message>
             <source>Enter the absolute existing file or folder path on the seeding server, with the same name as the source.</source>
-            <translation>씨앗 서버에 존재하는 절대 파일 또는 폴더 경로를 입력하여 출처와 동일한 이름을 지정합니다.</translation>
+            <translation>시딩 서버에 있는 기존 파일 또는 폴더의 절대 경로를 입력하세요. 이름은 원본과 같아야 합니다.</translation>
         </message>
         <message>
             <source>Seed on another server</source>

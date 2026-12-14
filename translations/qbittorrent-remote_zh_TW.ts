@@ -7783,7 +7783,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Existing data on seeding server:</source>
-            <translation>種子伺服器上的現有資料:</translation>
+            <translation>做種伺服器上的現有資料：</translation>
         </message>
         <message>
             <source>Absolute file or folder path</source>
@@ -7867,11 +7867,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Absolute path on the selected server</source>
-            <translation>選擇的伺服器上的絕對路徑</translation>
+            <translation>所選伺服器上的絕對路徑</translation>
         </message>
         <message>
             <source>Drop a locally mapped file or folder</source>
-            <translation>刪除本地地地圖檔案或資料夾</translation>
+            <translation>將已建立本機路徑對應的檔案或資料夾拖放至此處</translation>
         </message>
         <message>
             <source>%1 KiB</source>
@@ -7883,11 +7883,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Save torrent locally:</source>
-            <translation>地點儲存Torrent:</translation>
+            <translation>將種子儲存至本機：</translation>
         </message>
         <message>
             <source>Choose a local .torrent filename</source>
-            <translation>選擇本地 .torrent 檔名</translation>
+            <translation>選擇本機 .torrent 檔名</translation>
         </message>
         <message>
             <source>Browse…</source>
@@ -7895,7 +7895,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Checking server torrent creation support…</source>
-            <translation>查詢伺服器 torrent 建立支援</translation>
+            <translation>正在檢查伺服器是否支援建立種子…</translation>
         </message>
         <message>
             <source>Cannot establish the server's torrent format capabilities.</source>
@@ -7903,7 +7903,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Files will be hashed by the selected server.</source>
-            <translation>檔案將由所選擇的伺服器編輯。</translation>
+            <translation>所選伺服器將計算檔案的雜湊值。</translation>
         </message>
         <message>
             <source>Torrent creation API unavailable: %1</source>
@@ -7915,7 +7915,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Torrent saved locally. Adding it to %1…</source>
-            <translation>託倫特儲存了本地. 新增到 %1...</translation>
+            <translation>種子已儲存至本機。正在新增至 %1…</translation>
         </message>
         <message>
             <source>Torrent saved locally. Seeding on %1 could not start: server disconnected.</source>
@@ -7927,11 +7927,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Torrent saved locally. Immediate seeding was requested on %1.</source>
-            <translation>在 %1 上被要求立即種植。</translation>
+            <translation>種子已儲存至本機。已要求在 %1 上立即開始做種。</translation>
         </message>
         <message>
             <source>Torrent saved locally. Seeding on %1 could not be confirmed: %2</source>
-            <translation>在 %1 上種植不能確認: %2</translation>
+            <translation>種子已儲存至本機。無法確認在 %1 上做種：%2</translation>
         </message>
         <message>
             <source>Save Torrent</source>
@@ -7943,7 +7943,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Retry Status</source>
-            <translation>退休狀態</translation>
+            <translation>重新查詢狀態</translation>
         </message>
         <message>
             <source>Cancel Task</source>
@@ -7951,7 +7951,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>The selected local path is not mapped to this server. Configure Remote Paths or type the server path.</source>
-            <translation>選擇的本地路徑不被地圖到此伺服器. 設定遠端路徑或輸入伺服器路徑。</translation>
+            <translation>所選本機路徑未對應至此伺服器。請設定遠端路徑或輸入伺服器路徑。</translation>
         </message>
         <message>
             <source>Folder</source>
@@ -7967,7 +7967,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Save torrent locally</source>
-            <translation>儲存Torrent本地</translation>
+            <translation>將種子儲存至本機</translation>
         </message>
         <message>
             <source>Enter an absolute path on the selected server.</source>
@@ -7979,15 +7979,15 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Choose an absolute local output filename.</source>
-            <translation>選擇一個絕對的本地輸出檔名。</translation>
+            <translation>請選擇本機輸出檔案的絕對路徑。</translation>
         </message>
         <message>
             <source>The selected seeding server is not connected.</source>
-            <translation>選擇的種子伺服器不連線。</translation>
+            <translation>所選做種伺服器尚未連線。</translation>
         </message>
         <message>
             <source>Enter the absolute existing file or folder path on the seeding server, with the same name as the source.</source>
-            <translation>在種子伺服器上輸入絕對現有檔案或資料夾路徑,與來源相同的名稱。</translation>
+            <translation>請輸入做種伺服器上現有檔案或資料夾的絕對路徑，其名稱必須與來源相同。</translation>
         </message>
         <message>
             <source>Seed on another server</source>

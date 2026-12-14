@@ -7783,7 +7783,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Existing data on seeding server:</source>
-            <translation>Servis üzerinde mevcut veriler:</translation>
+            <translation>Gönderim sunucusundaki mevcut veriler:</translation>
         </message>
         <message>
             <source>Absolute file or folder path</source>
@@ -7867,11 +7867,11 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Absolute path on the selected server</source>
-            <translation>Seçilen sunucu üzerinde mutlak yol</translation>
+            <translation>Seçilen sunucudaki mutlak yol</translation>
         </message>
         <message>
             <source>Drop a locally mapped file or folder</source>
-            <translation>Yerel olarak haritalan bir dosya veya klasör atmak</translation>
+            <translation>Yerel yolu eşlenmiş bir dosyayı veya klasörü buraya bırakın</translation>
         </message>
         <message>
             <source>%1 KiB</source>
@@ -7883,11 +7883,11 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Save torrent locally:</source>
-            <translation>Torrent yerel olarak kaydetmek için:</translation>
+            <translation>Torrenti yerel olarak kaydet:</translation>
         </message>
         <message>
             <source>Choose a local .torrent filename</source>
-            <translation>Yerel .torrent fil adı seçin</translation>
+            <translation>Yerel .torrent dosya adını seçin</translation>
         </message>
         <message>
             <source>Browse…</source>
@@ -7895,7 +7895,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Checking server torrent creation support…</source>
-            <translation>Torrent Server oluşturma desteği...</translation>
+            <translation>Sunucunun torrent oluşturma desteği denetleniyor…</translation>
         </message>
         <message>
             <source>Cannot establish the server's torrent format capabilities.</source>
@@ -7903,7 +7903,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Files will be hashed by the selected server.</source>
-            <translation>Dosyalar seçilen sunucu tarafından hash edilecektir.</translation>
+            <translation>Seçilen sunucu dosyaların karma değerlerini hesaplayacak.</translation>
         </message>
         <message>
             <source>Torrent creation API unavailable: %1</source>
@@ -7915,7 +7915,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Torrent saved locally. Adding it to %1…</source>
-            <translation>Torrent yerel olarak kurtarıldı. %1'ye ekleyerek...</translation>
+            <translation>Torrent yerel olarak kaydedildi. %1 sunucusuna ekleniyor…</translation>
         </message>
         <message>
             <source>Torrent saved locally. Seeding on %1 could not start: server disconnected.</source>
@@ -7927,11 +7927,11 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Torrent saved locally. Immediate seeding was requested on %1.</source>
-            <translation>Torrent yerel olarak kurtarıldı. %1'de hemen tohumlama istendi.</translation>
+            <translation>Torrent yerel olarak kaydedildi. %1 üzerinde gönderimin hemen başlatılması istendi.</translation>
         </message>
         <message>
             <source>Torrent saved locally. Seeding on %1 could not be confirmed: %2</source>
-            <translation>%1 üzerinde tohumlama doğrulanamazdı: %2</translation>
+            <translation>Torrent yerel olarak kaydedildi. %1 üzerinde gönderim doğrulanamadı: %2</translation>
         </message>
         <message>
             <source>Save Torrent</source>
@@ -7943,7 +7943,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Retry Status</source>
-            <translation>Retry Durumu</translation>
+            <translation>Durumu yeniden denetle</translation>
         </message>
         <message>
             <source>Cancel Task</source>
@@ -7951,7 +7951,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>The selected local path is not mapped to this server. Configure Remote Paths or type the server path.</source>
-            <translation>Seçilen yerel yoldan bu sunucuda haritalama yapılmamaktadır. uzaktan yoldan ayarlayın veya sunucuda yoldan girin.</translation>
+            <translation>Seçilen yerel yol bu sunucuyla eşlenmemiş. Uzak yolları yapılandırın veya sunucudaki yolu girin.</translation>
         </message>
         <message>
             <source>Folder</source>
@@ -7967,7 +7967,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Save torrent locally</source>
-            <translation>Torrent'i yerel olarak kurtar</translation>
+            <translation>Torrenti yerel olarak kaydet</translation>
         </message>
         <message>
             <source>Enter an absolute path on the selected server.</source>
@@ -7979,15 +7979,15 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Choose an absolute local output filename.</source>
-            <translation>Mutlak yerel çıkış filenaması seçin.</translation>
+            <translation>Yerel çıktı dosyası için mutlak bir yol seçin.</translation>
         </message>
         <message>
             <source>The selected seeding server is not connected.</source>
-            <translation>Seçilen tohum sunucusu bağlantılı değildir.</translation>
+            <translation>Seçilen gönderim sunucusu bağlı değil.</translation>
         </message>
         <message>
             <source>Enter the absolute existing file or folder path on the seeding server, with the same name as the source.</source>
-            <translation>Mutlak mevcut dosya veya klasör yolu tohum sunucusuna girin, kaynağı ile aynı isimle.</translation>
+            <translation>Gönderim sunucusundaki mevcut dosya veya klasörün mutlak yolunu girin. Adı kaynakla aynı olmalıdır.</translation>
         </message>
         <message>
             <source>Seed on another server</source>

@@ -7783,7 +7783,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Existing data on seeding server:</source>
-            <translation>种子服务器上的现有数据:</translation>
+            <translation>做种服务器上的现有数据：</translation>
         </message>
         <message>
             <source>Absolute file or folder path</source>
@@ -7867,11 +7867,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Absolute path on the selected server</source>
-            <translation>选择的服务器上的绝对路径</translation>
+            <translation>所选服务器上的绝对路径</translation>
         </message>
         <message>
             <source>Drop a locally mapped file or folder</source>
-            <translation>删除本地地地图文件或文件夹</translation>
+            <translation>将已建立本地路径映射的文件或文件夹拖放到此处</translation>
         </message>
         <message>
             <source>%1 KiB</source>
@@ -7883,7 +7883,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Save torrent locally:</source>
-            <translation>地点保存Torrent:</translation>
+            <translation>将种子保存到本地：</translation>
         </message>
         <message>
             <source>Choose a local .torrent filename</source>
@@ -7895,7 +7895,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Checking server torrent creation support…</source>
-            <translation>查询服务器 torrent 创建支持</translation>
+            <translation>正在检查服务器是否支持创建种子…</translation>
         </message>
         <message>
             <source>Cannot establish the server's torrent format capabilities.</source>
@@ -7903,7 +7903,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Files will be hashed by the selected server.</source>
-            <translation>文件将由所选择的服务器编辑。</translation>
+            <translation>所选服务器将计算文件的哈希值。</translation>
         </message>
         <message>
             <source>Torrent creation API unavailable: %1</source>
@@ -7915,7 +7915,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Torrent saved locally. Adding it to %1…</source>
-            <translation>托伦特保存了本地. 添加到 %1...</translation>
+            <translation>种子已保存到本地。正在添加到 %1…</translation>
         </message>
         <message>
             <source>Torrent saved locally. Seeding on %1 could not start: server disconnected.</source>
@@ -7927,11 +7927,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Torrent saved locally. Immediate seeding was requested on %1.</source>
-            <translation>在 %1 上被要求立即种植。</translation>
+            <translation>种子已保存到本地。已请求在 %1 上立即开始做种。</translation>
         </message>
         <message>
             <source>Torrent saved locally. Seeding on %1 could not be confirmed: %2</source>
-            <translation>在 %1 上种植不能确认: %2</translation>
+            <translation>种子已保存到本地。无法确认在 %1 上做种：%2</translation>
         </message>
         <message>
             <source>Save Torrent</source>
@@ -7943,7 +7943,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Retry Status</source>
-            <translation>退休状态</translation>
+            <translation>重新查询状态</translation>
         </message>
         <message>
             <source>Cancel Task</source>
@@ -7951,7 +7951,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>The selected local path is not mapped to this server. Configure Remote Paths or type the server path.</source>
-            <translation>选择的本地路径不被地图到此服务器. 设置远程路径或输入服务器路径。</translation>
+            <translation>所选本地路径未映射到此服务器。请配置远程路径或输入服务器路径。</translation>
         </message>
         <message>
             <source>Folder</source>
@@ -7967,7 +7967,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Save torrent locally</source>
-            <translation>保存Torrent本地</translation>
+            <translation>将种子保存到本地</translation>
         </message>
         <message>
             <source>Enter an absolute path on the selected server.</source>
@@ -7979,15 +7979,15 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Choose an absolute local output filename.</source>
-            <translation>选择一个绝对的本地输出文件名。</translation>
+            <translation>请选择本地输出文件的绝对路径。</translation>
         </message>
         <message>
             <source>The selected seeding server is not connected.</source>
-            <translation>选择的种子服务器不连接。</translation>
+            <translation>所选做种服务器未连接。</translation>
         </message>
         <message>
             <source>Enter the absolute existing file or folder path on the seeding server, with the same name as the source.</source>
-            <translation>在种子服务器上输入绝对现有文件或文件夹路径,与来源相同的名称。</translation>
+            <translation>请输入做种服务器上现有文件或文件夹的绝对路径，其名称必须与源文件或文件夹相同。</translation>
         </message>
         <message>
             <source>Seed on another server</source>

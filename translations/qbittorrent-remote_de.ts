@@ -7787,7 +7787,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Existing data on seeding server:</source>
-            <translation>Bestehende Daten auf dem Seeding-Server:</translation>
+            <translation>Vorhandene Daten auf dem Seeding-Server:</translation>
         </message>
         <message>
             <source>Absolute file or folder path</source>
@@ -7871,11 +7871,11 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Absolute path on the selected server</source>
-            <translation>Absolute Route auf dem ausgewählten Server</translation>
+            <translation>Absoluter Pfad auf dem ausgewählten Server</translation>
         </message>
         <message>
             <source>Drop a locally mapped file or folder</source>
-            <translation>Entfernen Sie eine lokalerweise mappierte Datei oder Ordner</translation>
+            <translation>Lokal zugeordnete Datei oder Ordner hierher ziehen</translation>
         </message>
         <message>
             <source>%1 KiB</source>
@@ -7887,11 +7887,11 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Save torrent locally:</source>
-            <translation>Speichern Sie Torrent lokal:</translation>
+            <translation>Torrent lokal speichern:</translation>
         </message>
         <message>
             <source>Choose a local .torrent filename</source>
-            <translation>Wählen Sie einen lokalen .torrent Dateiname</translation>
+            <translation>Lokalen .torrent-Dateinamen auswählen</translation>
         </message>
         <message>
             <source>Browse…</source>
@@ -7899,7 +7899,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Checking server torrent creation support…</source>
-            <translation>Überprüfung Server Torrent Creation Support ...</translation>
+            <translation>Unterstützung der Torrent-Erstellung auf dem Server wird geprüft…</translation>
         </message>
         <message>
             <source>Cannot establish the server's torrent format capabilities.</source>
@@ -7907,7 +7907,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Files will be hashed by the selected server.</source>
-            <translation>Die Dateien werden von dem ausgewählten Server gehackt.</translation>
+            <translation>Der ausgewählte Server berechnet die Hashwerte der Dateien.</translation>
         </message>
         <message>
             <source>Torrent creation API unavailable: %1</source>
@@ -7919,7 +7919,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Torrent saved locally. Adding it to %1…</source>
-            <translation>Torrent wurde lokal gerettet. fügen Sie es zu %1...</translation>
+            <translation>Torrent lokal gespeichert. Wird zu %1 hinzugefügt…</translation>
         </message>
         <message>
             <source>Torrent saved locally. Seeding on %1 could not start: server disconnected.</source>
@@ -7931,11 +7931,11 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Torrent saved locally. Immediate seeding was requested on %1.</source>
-            <translation>Torrent wurde lokal gerettet. Immediate Samen wurde auf %1 gebeten.</translation>
+            <translation>Torrent lokal gespeichert. Sofortiges Seeding auf %1 wurde angefordert.</translation>
         </message>
         <message>
             <source>Torrent saved locally. Seeding on %1 could not be confirmed: %2</source>
-            <translation>Seeding auf %1 konnte nicht bestätigt werden: %2</translation>
+            <translation>Torrent lokal gespeichert. Seeding auf %1 konnte nicht bestätigt werden: %2</translation>
         </message>
         <message>
             <source>Save Torrent</source>
@@ -7947,7 +7947,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Retry Status</source>
-            <translation>Rückkehr Status</translation>
+            <translation>Status erneut abfragen</translation>
         </message>
         <message>
             <source>Cancel Task</source>
@@ -7955,7 +7955,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>The selected local path is not mapped to this server. Configure Remote Paths or type the server path.</source>
-            <translation>Die ausgewählte lokale Strecke wird nicht auf diesen Server mappiert. Konfigurieren Sie Remote Paths oder geben Sie den Server-Strecke ein.</translation>
+            <translation>Der ausgewählte lokale Pfad ist diesem Server nicht zugeordnet. Konfigurieren Sie die Remote-Pfade oder geben Sie den Serverpfad ein.</translation>
         </message>
         <message>
             <source>Folder</source>
@@ -7971,7 +7971,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Save torrent locally</source>
-            <translation>Torrent lokal zu speichern</translation>
+            <translation>Torrent lokal speichern</translation>
         </message>
         <message>
             <source>Enter an absolute path on the selected server.</source>
@@ -7983,15 +7983,15 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Choose an absolute local output filename.</source>
-            <translation>Wählen Sie einen absoluten lokalen Produktionsfilennamen.</translation>
+            <translation>Wählen Sie einen absoluten lokalen Ausgabedateipfad.</translation>
         </message>
         <message>
             <source>The selected seeding server is not connected.</source>
-            <translation>Der ausgewählte Seed-Server ist nicht verbunden.</translation>
+            <translation>Der ausgewählte Seeding-Server ist nicht verbunden.</translation>
         </message>
         <message>
             <source>Enter the absolute existing file or folder path on the seeding server, with the same name as the source.</source>
-            <translation>Geben Sie den absoluten bestehenden Datei- oder Ordnerweg auf dem Seed-Server mit dem gleichen Namen wie der Quelle ein.</translation>
+            <translation>Geben Sie den absoluten Pfad einer vorhandenen Datei oder eines Ordners auf dem Seeding-Server ein. Der Name muss mit dem der Quelle übereinstimmen.</translation>
         </message>
         <message>
             <source>Seed on another server</source>

@@ -7791,7 +7791,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Existing data on seeding server:</source>
-            <translation>Istniejące dane na serwerze nasion:</translation>
+            <translation>Istniejące dane na serwerze udostępniającym:</translation>
         </message>
         <message>
             <source>Absolute file or folder path</source>
@@ -7875,11 +7875,11 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Absolute path on the selected server</source>
-            <translation>Absolutna ścieżka na wybranym serwerze</translation>
+            <translation>Ścieżka bezwzględna na wybranym serwerze</translation>
         </message>
         <message>
             <source>Drop a locally mapped file or folder</source>
-            <translation>Usuwanie lokalnie mapowanego pliku lub folderu</translation>
+            <translation>Upuść tutaj plik lub folder z mapowaną ścieżką lokalną</translation>
         </message>
         <message>
             <source>%1 KiB</source>
@@ -7891,11 +7891,11 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Save torrent locally:</source>
-            <translation>Zachowaj torrent lokalnie:</translation>
+            <translation>Zapisz torrent lokalnie:</translation>
         </message>
         <message>
             <source>Choose a local .torrent filename</source>
-            <translation>Wybierz nazwę lokalną .torrent</translation>
+            <translation>Wybierz nazwę lokalnego pliku .torrent</translation>
         </message>
         <message>
             <source>Browse…</source>
@@ -7903,7 +7903,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Checking server torrent creation support…</source>
-            <translation>Obsługa serwera Torrent Creation...</translation>
+            <translation>Sprawdzanie obsługi tworzenia torrentów na serwerze…</translation>
         </message>
         <message>
             <source>Cannot establish the server's torrent format capabilities.</source>
@@ -7911,7 +7911,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Files will be hashed by the selected server.</source>
-            <translation>Pliki zostaną usunięte przez wybrany serwer.</translation>
+            <translation>Wybrany serwer obliczy skróty plików.</translation>
         </message>
         <message>
             <source>Torrent creation API unavailable: %1</source>
@@ -7923,7 +7923,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Torrent saved locally. Adding it to %1…</source>
-            <translation>Torrent został uratowany lokalnie. Dodając go do %1...</translation>
+            <translation>Torrent zapisany lokalnie. Dodawanie na %1…</translation>
         </message>
         <message>
             <source>Torrent saved locally. Seeding on %1 could not start: server disconnected.</source>
@@ -7935,11 +7935,11 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Torrent saved locally. Immediate seeding was requested on %1.</source>
-            <translation>Torrent został uratowany lokalnie. natychmiastowe nasienie zostało poproszone na %1.</translation>
+            <translation>Torrent zapisany lokalnie. Zażądano natychmiastowego rozpoczęcia udostępniania na %1.</translation>
         </message>
         <message>
             <source>Torrent saved locally. Seeding on %1 could not be confirmed: %2</source>
-            <translation>Seeding na %1 nie może być potwierdzony: %2</translation>
+            <translation>Torrent zapisany lokalnie. Nie udało się potwierdzić udostępniania na %1: %2</translation>
         </message>
         <message>
             <source>Save Torrent</source>
@@ -7951,7 +7951,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Retry Status</source>
-            <translation>Status powrotu</translation>
+            <translation>Sprawdź stan ponownie</translation>
         </message>
         <message>
             <source>Cancel Task</source>
@@ -7959,7 +7959,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>The selected local path is not mapped to this server. Configure Remote Paths or type the server path.</source>
-            <translation>Wybrane lokalne ścieżki nie są mapowane do tego serwera. skonfiguruj Remote Paths lub wpisz ścieżkę serwera.</translation>
+            <translation>Wybrana ścieżka lokalna nie jest mapowana na ten serwer. Skonfiguruj ścieżki zdalne lub wpisz ścieżkę na serwerze.</translation>
         </message>
         <message>
             <source>Folder</source>
@@ -7975,7 +7975,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Save torrent locally</source>
-            <translation>Zachowaj torrent lokalnie</translation>
+            <translation>Zapisz torrent lokalnie</translation>
         </message>
         <message>
             <source>Enter an absolute path on the selected server.</source>
@@ -7987,15 +7987,15 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Choose an absolute local output filename.</source>
-            <translation>Wybierz absolutną nazwę lokalnej produkcji.</translation>
+            <translation>Wybierz bezwzględną ścieżkę lokalnego pliku wyjściowego.</translation>
         </message>
         <message>
             <source>The selected seeding server is not connected.</source>
-            <translation>Wybrany serwer nasienia nie jest podłączony.</translation>
+            <translation>Wybrany serwer udostępniający jest rozłączony.</translation>
         </message>
         <message>
             <source>Enter the absolute existing file or folder path on the seeding server, with the same name as the source.</source>
-            <translation>Wprowadź absolutną istniejącą drogę pliku lub folderu na serwerze nasion, z tą samą nazwą jak źródło.</translation>
+            <translation>Wprowadź bezwzględną ścieżkę istniejącego pliku lub folderu na serwerze udostępniającym, o tej samej nazwie co źródło.</translation>
         </message>
         <message>
             <source>Seed on another server</source>
