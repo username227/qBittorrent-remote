@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "gui/RemotePreferencesDialog.h"
+#include "gui/Localization.h"
 #include "api/ServerPath.h"
 #include "gui/DatePresentation.h"
 #include "gui/WildcardPattern.h"
@@ -571,6 +572,15 @@ void RemotePreferencesDialog::loadLocalBehaviorControls()
         if (auto *combo = qobject_cast<QComboBox *>(widget))
             combo->view()->setEnabled(true);
     };
+    unlock(m_ui->comboLanguage);
+    Localization::populateLanguageCombo(*m_ui->comboLanguage, m_settings);
+    auto *translationsFolder = new QPushButton(
+        QCoreApplication::translate("Localization", "Open translations folder"), this);
+    translationsFolder->setObjectName(QStringLiteral("openTranslationsFolder"));
+    m_ui->layoutLanguage->insertWidget(2, translationsFolder);
+    connect(translationsFolder, &QPushButton::clicked, this, [this] {
+        Localization::openTranslationsFolder(this);
+    });
     // Associations are OS-level actions, independent of staged server settings.
 #if defined(Q_OS_LINUX)
     m_ui->defaultProgramPanel->hide();
@@ -821,6 +831,8 @@ void RemotePreferencesDialog::loadLocalBehaviorControls()
     connect(m_ui->checkDefaultDeleteTorrentContent, &QCheckBox::toggled, this, dirty);
     connect(m_ui->checkBoxFullTrackerURL, &QCheckBox::toggled, this, dirty);
     connect(m_ui->checkDecimalUnits, &QCheckBox::toggled, this, dirty);
+    connect(m_ui->comboLanguage, QOverload<int>::of(&QComboBox::currentIndexChanged),
+        this, [dirty](int) { dirty(); });
     connect(m_ui->comboDateFormat, QOverload<int>::of(&QComboBox::currentIndexChanged),
         this, [dirty](int) { dirty(); });
 #if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
@@ -4290,6 +4302,8 @@ bool RemotePreferencesDialog::applyLocalChanges()
             m_ui->checkBoxFullTrackerURL->isChecked());
         m_settings.setValue(QStringLiteral("Preferences/Behavior/DecimalUnits"),
             m_ui->checkDecimalUnits->isChecked());
+        m_settings.setValue(QStringLiteral("Appearance/Language"),
+            m_ui->comboLanguage->currentData().toString());
         m_settings.setValue(QStringLiteral("Preferences/Behavior/DateFormat"),
             m_ui->comboDateFormat->currentData().toString());
 #if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)

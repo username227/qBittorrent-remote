@@ -110,7 +110,7 @@ jobs:
               apt-get install -y --no-install-recommends \
                 build-essential debhelper dpkg-dev fakeroot gdb \
                 cmake ninja-build pkg-config git python3 openssl \
-                qt6-base-dev qt6-svg-dev qt6-multimedia-dev qtkeychain-qt6-dev \
+                qt6-base-dev qt6-tools-dev qt6-l10n-tools qt6-translations-l10n qt6-svg-dev qt6-multimedia-dev qtkeychain-qt6-dev \
                 qt6-qpa-plugins "$svg_plugins" desktop-file-utils \
                 libglib2.0-bin xdg-utils ca-certificates xz-utils fonts-dejavu-core
               useradd -m qbt-builder

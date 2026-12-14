@@ -43,7 +43,7 @@ jobs:
         run: ctest --preset audit --no-tests=error
       - name: Install remaining Arch development dependencies
         if: steps.scope.outputs.audit_only != 'true'
-        run: pacman -S --noconfirm --needed gcc pkgconf qt6-base qt6-svg qt6-multimedia openssl desktop-file-utils glib2
+        run: pacman -S --noconfirm --needed gcc pkgconf qt6-base qt6-tools qt6-translations qt6-svg qt6-multimedia openssl desktop-file-utils glib2
       - name: Configure and compile native Linux app
         if: steps.scope.outputs.audit_only != 'true'
         run: |
@@ -54,6 +54,19 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
         run: ctest --preset dev --output-on-failure
+      # Localization development: extract the actual Qt message keys after the build.
+      # The generated files are an artifact only, never committed by CI.
+      - name: Extract current Qt translation catalogs
+        id: translation_extract
+        if: ${{ !cancelled() && github.head_ref == 'feature/localization' }}
+        run: cmake --build --preset dev --target update_remote_translations
+      - name: Upload extracted translation catalogs
+        if: ${{ !cancelled() && steps.translation_extract.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: qt-extracted-translations
+          path: translations/*.ts
+          if-no-files-found: error
 
   arch-release-package:
     if: inputs.release_version != ''
@@ -65,7 +78,7 @@ jobs:
       SOURCE_SHA: ${{ inputs.source_sha }}
     steps:
       - name: Install Arch packaging dependencies
-        run: pacman -Syu --noconfirm --needed base-devel git cmake ninja python pkgconf qt6-base qt6-svg qt6-multimedia qtkeychain-qt6 openssl desktop-file-utils glib2 ca-certificates xdg-utils
+        run: pacman -Syu --noconfirm --needed base-devel git cmake ninja python pkgconf qt6-base qt6-tools qt6-translations qt6-svg qt6-multimedia qtkeychain-qt6 openssl desktop-file-utils glib2 ca-certificates xdg-utils
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.source_sha }}
