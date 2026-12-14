@@ -7104,7 +7104,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Manage tags</source>
-            <translation>Etiket Yönetimi</translation>
+            <translation>Etiketleri yönet</translation>
         </message>
         <message>
             <source>Invalid tag names.</source>
@@ -7112,35 +7112,35 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Add tags</source>
-            <translation>Etiketleri ekle</translation>
+            <translation>Etiket ekle</translation>
         </message>
         <message>
             <source>Remove tags</source>
-            <translation>Etiket kaldırma</translation>
+            <translation>Etiketleri kaldır</translation>
         </message>
         <message>
             <source>Change torrent tags</source>
-            <translation>Torrent etiketlerini değiştirin</translation>
+            <translation>Torrent etiketlerini değiştir</translation>
         </message>
         <message>
             <source>Invalid selection or tag names.</source>
-            <translation>Invalid seçim veya etiket isimleri.</translation>
+            <translation>Geçersiz seçim veya etiket adları.</translation>
         </message>
         <message>
             <source>Add torrent tags</source>
-            <translation>Torrent etiketleri eklemek</translation>
+            <translation>Torrentlere etiket ekle</translation>
         </message>
         <message>
             <source>Remove torrent tags</source>
-            <translation>Torrent etiketleri kaldırın</translation>
+            <translation>Torrentlerden etiketleri kaldır</translation>
         </message>
         <message>
             <source>Create torrent tags</source>
-            <translation>Torrent etiketleri oluşturun</translation>
+            <translation>Torrent etiketleri oluştur</translation>
         </message>
         <message>
             <source>%1 [received %2 of %3 bytes; elapsed %4 s; average %5 bytes/s]</source>
-            <translation>%1 [%2'yi %3 baytlarından aldı; %4 s'yi elapsed; ortalama %5 baytları/s]</translation>
+            <translation>%1 [%3 bayttan %2 bayt alındı; geçen süre %4 sn; ortalama %5 bayt/sn]</translation>
         </message>
         <message>
             <source>Remote file retrieval is not available on this connection.</source>
@@ -7164,7 +7164,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>File retrieval failed (HTTP %1, network error %2): %3</source>
-            <translation>Dosya geri yükleme başarısız (HTTP %1, ağ hatası %2): %3</translation>
+            <translation>Dosya alma başarısız oldu (HTTP %1, ağ hatası %2): %3</translation>
         </message>
         <message>
             <source>The received file size does not match the server's file listing.</source>
@@ -7184,7 +7184,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Server is disconnected or torrent hash is invalid.</source>
-            <translation>Sunucu devre dışı bırakılır veya torrent hash geçersizdir.</translation>
+            <translation>Sunucuya bağlı değil veya torrent özeti geçersiz.</translation>
         </message>
         <message>
             <source>Rename torrent folder</source>
@@ -7196,11 +7196,11 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Invalid torrent or content path.</source>
-            <translation>Torrent veya içerik yolu geçersizdir.</translation>
+            <translation>Geçersiz torrent veya içerik yolu.</translation>
         </message>
         <message>
             <source>Invalid file path.</source>
-            <translation>Değişken dosya yolu.</translation>
+            <translation>Geçersiz dosya yolu.</translation>
         </message>
         <message>
             <source>This server only supports renaming one known file within its original directory.</source>
@@ -7212,7 +7212,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Invalid torrent or server path.</source>
-            <translation>Torrent veya server yolu geçersizdir.</translation>
+            <translation>Geçersiz torrent veya sunucu yolu.</translation>
         </message>
         <message>
             <source>Set incomplete torrent path</source>
@@ -7220,11 +7220,11 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Set torrent speed limit</source>
-            <translation>Torrent Hız Sınırı</translation>
+            <translation>Torrent hız sınırını ayarla</translation>
         </message>
         <message>
             <source>Invalid selection or speed.</source>
-            <translation>Seçim veya hız bozukluğu.</translation>
+            <translation>Geçersiz seçim veya hız.</translation>
         </message>
         <message>
             <source>Set torrent share limits</source>
@@ -7300,7 +7300,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>A valid torrent hash and nonempty name are required.</source>
-            <translation>Geçerli bir torrent hash ve nonempty adı gerektirir.</translation>
+            <translation>Geçerli bir torrent özeti ve boş olmayan bir ad gerekli.</translation>
         </message>
         <message>
             <source>The selected server cannot confirm support for the requested addition option: %1.</source>

@@ -7116,15 +7116,15 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid selection or tag names.</source>
-            <translation>무효 선택 또는 태그 이름.</translation>
+            <translation>선택 항목 또는 태그 이름이 잘못되었습니다.</translation>
         </message>
         <message>
             <source>Add torrent tags</source>
-            <translation>토렌트 태그 추가</translation>
+            <translation>토렌트에 태그 추가</translation>
         </message>
         <message>
             <source>Remove torrent tags</source>
-            <translation>토렌트 태그 제거</translation>
+            <translation>토렌트에서 태그 제거</translation>
         </message>
         <message>
             <source>Create torrent tags</source>
@@ -7136,7 +7136,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>%1 [received %2 of %3 bytes; elapsed %4 s; average %5 bytes/s]</source>
-            <translation>%1 [%2를 %3 바이트에서 받았습니다; %4 s를 잃어 버렸습니다; 평균 %5 바이트/s]</translation>
+            <translation>%1 [%3바이트 중 %2바이트 수신, 경과 시간 %4초, 평균 %5바이트/초]</translation>
         </message>
         <message>
             <source>Remote file retrieval is not available on this connection.</source>
@@ -7160,7 +7160,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>File retrieval failed (HTTP %1, network error %2): %3</source>
-            <translation>파일 복구 실패 (HTTP %1, 네트워크 오류 %2): %3</translation>
+            <translation>파일 가져오기 실패 (HTTP %1, 네트워크 오류 %2): %3</translation>
         </message>
         <message>
             <source>The received file size does not match the server's file listing.</source>
@@ -7180,7 +7180,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Server is disconnected or torrent hash is invalid.</source>
-            <translation>서버가 분리되거나 토렌트 해시가 무효입니다.</translation>
+            <translation>서버에 연결되어 있지 않거나 토렌트 해시가 유효하지 않습니다.</translation>
         </message>
         <message>
             <source>Rename torrent folder</source>
@@ -7192,11 +7192,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid torrent or content path.</source>
-            <translation>무효 토렌트 또는 콘텐츠 경로.</translation>
+            <translation>토렌트 또는 콘텐츠 경로가 유효하지 않습니다.</translation>
         </message>
         <message>
             <source>Invalid file path.</source>
-            <translation>무효 파일 경로</translation>
+            <translation>파일 경로가 유효하지 않습니다.</translation>
         </message>
         <message>
             <source>This server only supports renaming one known file within its original directory.</source>
@@ -7208,7 +7208,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid torrent or server path.</source>
-            <translation>무효 토렌트 또는 서버 경로</translation>
+            <translation>토렌트 또는 서버 경로가 유효하지 않습니다.</translation>
         </message>
         <message>
             <source>Set incomplete torrent path</source>
@@ -7220,7 +7220,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid selection or speed.</source>
-            <translation>무효 선택 또는 속도.</translation>
+            <translation>선택 항목 또는 속도가 유효하지 않습니다.</translation>
         </message>
         <message>
             <source>Set torrent share limits</source>
@@ -7296,7 +7296,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>A valid torrent hash and nonempty name are required.</source>
-            <translation>유효한 토렌트 해시와 비공개 이름이 필요합니다.</translation>
+            <translation>유효한 토렌트 해시와 비어 있지 않은 이름이 필요합니다.</translation>
         </message>
         <message>
             <source>The selected server cannot confirm support for the requested addition option: %1.</source>

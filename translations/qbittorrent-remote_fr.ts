@@ -7108,7 +7108,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Manage tags</source>
-            <translation>Gestion des tags</translation>
+            <translation>Gérer les étiquettes</translation>
         </message>
         <message>
             <source>Invalid tag names.</source>
@@ -7120,31 +7120,31 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Remove tags</source>
-            <translation>Supprimer les tags</translation>
+            <translation>Supprimer des étiquettes</translation>
         </message>
         <message>
             <source>Change torrent tags</source>
-            <translation>Modifier les tags torrent</translation>
+            <translation>Modifier les étiquettes des torrents</translation>
         </message>
         <message>
             <source>Invalid selection or tag names.</source>
-            <translation>Selection invalide ou nom de marque.</translation>
+            <translation>Sélection ou noms d’étiquettes non valides.</translation>
         </message>
         <message>
             <source>Add torrent tags</source>
-            <translation>Ajoutez les tags torrent</translation>
+            <translation>Ajouter des étiquettes aux torrents</translation>
         </message>
         <message>
             <source>Remove torrent tags</source>
-            <translation>Supprimer les tags torrent</translation>
+            <translation>Retirer les étiquettes des torrents</translation>
         </message>
         <message>
             <source>Create torrent tags</source>
-            <translation>Créer des tags torrent</translation>
+            <translation>Créer des étiquettes de torrents</translation>
         </message>
         <message>
             <source>%1 [received %2 of %3 bytes; elapsed %4 s; average %5 bytes/s]</source>
-            <translation>%1 [recevant %2 des bytes %3; élapsé %4 s; moyenne %5 bytes/s]</translation>
+            <translation>%1 [%2 octets reçus sur %3 ; temps écoulé : %4 s ; moyenne : %5 octets/s]</translation>
         </message>
         <message>
             <source>Remote file retrieval is not available on this connection.</source>
@@ -7168,7 +7168,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>File retrieval failed (HTTP %1, network error %2): %3</source>
-            <translation>Récupération de fichiers échoué (HTTP %1, erreur réseau %2): %3</translation>
+            <translation>Échec de la récupération du fichier (HTTP %1, erreur réseau %2) : %3</translation>
         </message>
         <message>
             <source>The received file size does not match the server's file listing.</source>
@@ -7188,7 +7188,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Server is disconnected or torrent hash is invalid.</source>
-            <translation>Le serveur est disconnecté ou le hash torrent est invalide.</translation>
+            <translation>Le serveur est déconnecté ou le hachage du torrent est invalide.</translation>
         </message>
         <message>
             <source>Rename torrent folder</source>
@@ -7200,11 +7200,11 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Invalid torrent or content path.</source>
-            <translation>Le torrent ou le contenu invalide.</translation>
+            <translation>Torrent ou chemin du contenu invalide.</translation>
         </message>
         <message>
             <source>Invalid file path.</source>
-            <translation>Route de fichier invalide.</translation>
+            <translation>Chemin de fichier invalide.</translation>
         </message>
         <message>
             <source>This server only supports renaming one known file within its original directory.</source>
@@ -7216,7 +7216,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Invalid torrent or server path.</source>
-            <translation>Le torrent ou la route du serveur.</translation>
+            <translation>Torrent ou chemin sur le serveur invalide.</translation>
         </message>
         <message>
             <source>Set incomplete torrent path</source>
@@ -7224,11 +7224,11 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Set torrent speed limit</source>
-            <translation>Régime de vitesse de torrent</translation>
+            <translation>Définir la limite de vitesse du torrent</translation>
         </message>
         <message>
             <source>Invalid selection or speed.</source>
-            <translation>Sélection invalide ou vitesse.</translation>
+            <translation>Sélection ou vitesse invalide.</translation>
         </message>
         <message>
             <source>Set torrent share limits</source>
@@ -7304,7 +7304,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>A valid torrent hash and nonempty name are required.</source>
-            <translation>Un hash torrent valide et un nom non-empty sont requis.</translation>
+            <translation>Un hachage de torrent valide et un nom non vide sont requis.</translation>
         </message>
         <message>
             <source>The selected server cannot confirm support for the requested addition option: %1.</source>

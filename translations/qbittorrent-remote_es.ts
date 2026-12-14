@@ -7100,7 +7100,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Manage tags</source>
-            <translation>Gestión de tags</translation>
+            <translation>Administrar etiquetas</translation>
         </message>
         <message>
             <source>Invalid tag names.</source>
@@ -7112,27 +7112,27 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Remove tags</source>
-            <translation>Eliminar las etiquetas</translation>
+            <translation>Eliminar etiquetas</translation>
         </message>
         <message>
             <source>Change torrent tags</source>
-            <translation>Cambiar las etiquetas de torrent</translation>
+            <translation>Cambiar etiquetas de torrents</translation>
         </message>
         <message>
             <source>Invalid selection or tag names.</source>
-            <translation>Selección Invalida o nombre de etiquetas.</translation>
+            <translation>Selección o nombres de etiquetas no válidos.</translation>
         </message>
         <message>
             <source>Add torrent tags</source>
-            <translation>Añadir las etiquetas torrent</translation>
+            <translation>Añadir etiquetas a los torrents</translation>
         </message>
         <message>
             <source>Remove torrent tags</source>
-            <translation>Descargar las etiquetas torrent</translation>
+            <translation>Quitar etiquetas de los torrents</translation>
         </message>
         <message>
             <source>Create torrent tags</source>
-            <translation>Crear las etiquetas torrent</translation>
+            <translation>Crear etiquetas de torrents</translation>
         </message>
         <message>
             <source>Automatic Torrent Management</source>
@@ -7140,7 +7140,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>%1 [received %2 of %3 bytes; elapsed %4 s; average %5 bytes/s]</source>
-            <translation>%1 [recibido %2 de bytes %3; elapsado %4 s; promedio %5 bytes/s]</translation>
+            <translation>%1 [%2 de %3 bytes recibidos; tiempo transcurrido: %4 s; media: %5 bytes/s]</translation>
         </message>
         <message>
             <source>Remote file retrieval is not available on this connection.</source>
@@ -7164,7 +7164,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>File retrieval failed (HTTP %1, network error %2): %3</source>
-            <translation>Recuperación de archivos fracasado (HTTP %1, error de red %2): %3</translation>
+            <translation>No se pudo recuperar el archivo (HTTP %1, error de red %2): %3</translation>
         </message>
         <message>
             <source>The received file size does not match the server's file listing.</source>
@@ -7184,7 +7184,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Server is disconnected or torrent hash is invalid.</source>
-            <translation>El servidor está desconectado o el hash torrent es inadecuado.</translation>
+            <translation>El servidor está desconectado o el hash del torrent no es válido.</translation>
         </message>
         <message>
             <source>Rename torrent folder</source>
@@ -7196,11 +7196,11 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Invalid torrent or content path.</source>
-            <translation>Torrent Invalid o Path de contenido.</translation>
+            <translation>Torrent o ruta de contenido no válidos.</translation>
         </message>
         <message>
             <source>Invalid file path.</source>
-            <translation>Paseo de archivo invalido.</translation>
+            <translation>Ruta de archivo no válida.</translation>
         </message>
         <message>
             <source>This server only supports renaming one known file within its original directory.</source>
@@ -7212,7 +7212,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Invalid torrent or server path.</source>
-            <translation>Torrente Invalido o Path del servidor.</translation>
+            <translation>Torrent o ruta del servidor no válidos.</translation>
         </message>
         <message>
             <source>Set incomplete torrent path</source>
@@ -7220,11 +7220,11 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Set torrent speed limit</source>
-            <translation>El límite de velocidad de torrent</translation>
+            <translation>Establecer el límite de velocidad del torrent</translation>
         </message>
         <message>
             <source>Invalid selection or speed.</source>
-            <translation>Selección invalida o velocidad.</translation>
+            <translation>Selección o velocidad no válidas.</translation>
         </message>
         <message>
             <source>Set torrent share limits</source>
@@ -7300,7 +7300,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>A valid torrent hash and nonempty name are required.</source>
-            <translation>Se requiere un hash de torrent válido y un nombre no vacío.</translation>
+            <translation>Se requieren un hash de torrent válido y un nombre no vacío.</translation>
         </message>
         <message>
             <source>The selected server cannot confirm support for the requested addition option: %1.</source>

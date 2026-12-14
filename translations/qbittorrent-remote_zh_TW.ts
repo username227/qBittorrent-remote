@@ -7112,23 +7112,23 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Change torrent tags</source>
-            <translation>改變 Torrent 標籤</translation>
+            <translation>變更 Torrent 標籤</translation>
         </message>
         <message>
             <source>Invalid selection or tag names.</source>
-            <translation>不合格的選擇或標籤名稱。</translation>
+            <translation>選取項目或標籤名稱無效。</translation>
         </message>
         <message>
             <source>Add torrent tags</source>
-            <translation>新增 Torrent 標籤</translation>
+            <translation>為 Torrent 新增標籤</translation>
         </message>
         <message>
             <source>Remove torrent tags</source>
-            <translation>刪除 torrent 標籤</translation>
+            <translation>移除 Torrent 標籤</translation>
         </message>
         <message>
             <source>Create torrent tags</source>
-            <translation>建立Torrent標籤</translation>
+            <translation>建立 Torrent 標籤</translation>
         </message>
         <message>
             <source>Automatic Torrent Management</source>
@@ -7136,7 +7136,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>%1 [received %2 of %3 bytes; elapsed %4 s; average %5 bytes/s]</source>
-            <translation>%1 [接收 %2 %3 位元; 收集 %4 s; 平均 %5 位元/s]</translation>
+            <translation>%1 [已接收 %2/%3 位元組；經過 %4 秒；平均 %5 位元組/秒]</translation>
         </message>
         <message>
             <source>Remote file retrieval is not available on this connection.</source>
@@ -7160,7 +7160,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>File retrieval failed (HTTP %1, network error %2): %3</source>
-            <translation>檔案恢復失敗(HTTP %1,網路錯誤%2):%3</translation>
+            <translation>檔案擷取失敗（HTTP %1，網路錯誤 %2）：%3</translation>
         </message>
         <message>
             <source>The received file size does not match the server's file listing.</source>
@@ -7180,7 +7180,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Server is disconnected or torrent hash is invalid.</source>
-            <translation>伺服器已關閉或 torrent hash 已關閉。</translation>
+            <translation>伺服器未連線或 Torrent 雜湊值無效。</translation>
         </message>
         <message>
             <source>Rename torrent folder</source>
@@ -7192,11 +7192,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid torrent or content path.</source>
-            <translation>無效的託倫特或內容路徑。</translation>
+            <translation>Torrent 或內容路徑無效。</translation>
         </message>
         <message>
             <source>Invalid file path.</source>
-            <translation>不合格的檔案路徑。</translation>
+            <translation>檔案路徑無效。</translation>
         </message>
         <message>
             <source>This server only supports renaming one known file within its original directory.</source>
@@ -7208,7 +7208,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid torrent or server path.</source>
-            <translation>無效的託倫特或伺服器路徑。</translation>
+            <translation>Torrent 或伺服器路徑無效。</translation>
         </message>
         <message>
             <source>Set incomplete torrent path</source>
@@ -7216,11 +7216,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Set torrent speed limit</source>
-            <translation>設定Torrent速度限制</translation>
+            <translation>設定 Torrent 速度限制</translation>
         </message>
         <message>
             <source>Invalid selection or speed.</source>
-            <translation>不合格的選擇或速度。</translation>
+            <translation>選取項目或速度無效。</translation>
         </message>
         <message>
             <source>Set torrent share limits</source>
@@ -7296,7 +7296,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>A valid torrent hash and nonempty name are required.</source>
-            <translation>需要有效的 torrent hash 和 nonempty 名稱。</translation>
+            <translation>需要有效的 Torrent 雜湊值及非空白名稱。</translation>
         </message>
         <message>
             <source>The selected server cannot confirm support for the requested addition option: %1.</source>

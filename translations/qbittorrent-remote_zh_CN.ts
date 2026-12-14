@@ -7120,27 +7120,27 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Change torrent tags</source>
-            <translation>改變 Torrent 標籤</translation>
+            <translation>更改 Torrent 标签</translation>
         </message>
         <message>
             <source>Invalid selection or tag names.</source>
-            <translation>不合格的选择或标签名称。</translation>
+            <translation>选择或标签名称无效。</translation>
         </message>
         <message>
             <source>Add torrent tags</source>
-            <translation>添加 Torrent 标签</translation>
+            <translation>为 Torrent 添加标签</translation>
         </message>
         <message>
             <source>Remove torrent tags</source>
-            <translation>删除 torrent 标签</translation>
+            <translation>移除 Torrent 标签</translation>
         </message>
         <message>
             <source>Create torrent tags</source>
-            <translation>创建Torrent标签</translation>
+            <translation>创建 Torrent 标签</translation>
         </message>
         <message>
             <source>%1 [received %2 of %3 bytes; elapsed %4 s; average %5 bytes/s]</source>
-            <translation>%1 [接收 %2 %3 比特; 收集 %4 s; 平均 %5 比特/s]</translation>
+            <translation>%1 [已接收 %2/%3 字节；耗时 %4 秒；平均 %5 字节/秒]</translation>
         </message>
         <message>
             <source>Remote file retrieval is not available on this connection.</source>
@@ -7164,7 +7164,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>File retrieval failed (HTTP %1, network error %2): %3</source>
-            <translation>文件恢复失败(HTTP %1,网络错误%2):%3</translation>
+            <translation>文件获取失败（HTTP %1，网络错误 %2）：%3</translation>
         </message>
         <message>
             <source>The received file size does not match the server's file listing.</source>
@@ -7184,7 +7184,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Server is disconnected or torrent hash is invalid.</source>
-            <translation>服务器已关闭或 torrent hash 已关闭。</translation>
+            <translation>服务器未连接或 Torrent 哈希值无效。</translation>
         </message>
         <message>
             <source>Rename torrent folder</source>
@@ -7196,11 +7196,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid torrent or content path.</source>
-            <translation>无效的托伦特或内容路径。</translation>
+            <translation>Torrent 或内容路径无效。</translation>
         </message>
         <message>
             <source>Invalid file path.</source>
-            <translation>不合格的文件路径。</translation>
+            <translation>文件路径无效。</translation>
         </message>
         <message>
             <source>This server only supports renaming one known file within its original directory.</source>
@@ -7212,7 +7212,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid torrent or server path.</source>
-            <translation>无效的托伦特或服务器路径。</translation>
+            <translation>Torrent 或服务器路径无效。</translation>
         </message>
         <message>
             <source>Set incomplete torrent path</source>
@@ -7220,11 +7220,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Set torrent speed limit</source>
-            <translation>设置Torrent速度限制</translation>
+            <translation>设置 Torrent 速度限制</translation>
         </message>
         <message>
             <source>Invalid selection or speed.</source>
-            <translation>不合格的选择或速度。</translation>
+            <translation>选择或速度无效。</translation>
         </message>
         <message>
             <source>Set torrent share limits</source>
@@ -7300,7 +7300,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>A valid torrent hash and nonempty name are required.</source>
-            <translation>需要有效的 torrent hash 和 nonempty 名称。</translation>
+            <translation>需要有效的 Torrent 哈希值和非空名称。</translation>
         </message>
         <message>
             <source>The selected server cannot confirm support for the requested addition option: %1.</source>

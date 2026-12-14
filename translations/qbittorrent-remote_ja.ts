@@ -7104,7 +7104,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Manage tags</source>
-            <translation>タグ管理</translation>
+            <translation>タグを管理</translation>
         </message>
         <message>
             <source>Invalid tag names.</source>
@@ -7112,35 +7112,35 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Add tags</source>
-            <translation>タグの追加</translation>
+            <translation>タグを追加</translation>
         </message>
         <message>
             <source>Remove tags</source>
-            <translation>タグ削除</translation>
+            <translation>タグを削除</translation>
         </message>
         <message>
             <source>Change torrent tags</source>
-            <translation>トレントタグの変更</translation>
+            <translation>トレントのタグを変更</translation>
         </message>
         <message>
             <source>Invalid selection or tag names.</source>
-            <translation>無効な選択またはタグ名</translation>
+            <translation>選択内容またはタグ名が無効です。</translation>
         </message>
         <message>
             <source>Add torrent tags</source>
-            <translation>トレントタグを追加する</translation>
+            <translation>トレントにタグを追加</translation>
         </message>
         <message>
             <source>Remove torrent tags</source>
-            <translation>トレントタグを削除する</translation>
+            <translation>トレントからタグを削除</translation>
         </message>
         <message>
             <source>Create torrent tags</source>
-            <translation>トレントタグを作成する</translation>
+            <translation>トレントのタグを作成</translation>
         </message>
         <message>
             <source>%1 [received %2 of %3 bytes; elapsed %4 s; average %5 bytes/s]</source>
-            <translation>%1 [受信 %2 %3 バイト; エラプス %4 s; 平均 %5 バイト/s]</translation>
+            <translation>%1 [%3 バイト中 %2 バイト受信、経過時間 %4 秒、平均 %5 バイト/秒]</translation>
         </message>
         <message>
             <source>Remote file retrieval is not available on this connection.</source>
@@ -7164,7 +7164,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>File retrieval failed (HTTP %1, network error %2): %3</source>
-            <translation>ファイル回収が失敗した(HTTP %1、ネットワークエラー %2):%3</translation>
+            <translation>ファイルの取得に失敗しました (HTTP %1、ネットワークエラー %2): %3</translation>
         </message>
         <message>
             <source>The received file size does not match the server's file listing.</source>
@@ -7184,7 +7184,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Server is disconnected or torrent hash is invalid.</source>
-            <translation>サーバーが無効か、トレントハッシュが無効か。</translation>
+            <translation>サーバーに接続されていないか、トレントのハッシュが無効です。</translation>
         </message>
         <message>
             <source>Rename torrent folder</source>
@@ -7196,11 +7196,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid torrent or content path.</source>
-            <translation>無効なトレントまたはコンテンツパス</translation>
+            <translation>トレントまたはコンテンツのパスが無効です。</translation>
         </message>
         <message>
             <source>Invalid file path.</source>
-            <translation>無効なファイルパス</translation>
+            <translation>ファイルパスが無効です。</translation>
         </message>
         <message>
             <source>This server only supports renaming one known file within its original directory.</source>
@@ -7212,7 +7212,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid torrent or server path.</source>
-            <translation>無効なトレントまたはサーバーパス</translation>
+            <translation>トレントまたはサーバー上のパスが無効です。</translation>
         </message>
         <message>
             <source>Set incomplete torrent path</source>
@@ -7220,11 +7220,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Set torrent speed limit</source>
-            <translation>トレント速度制限</translation>
+            <translation>トレントの速度制限を設定</translation>
         </message>
         <message>
             <source>Invalid selection or speed.</source>
-            <translation>選択やスピードが不適切です。</translation>
+            <translation>選択内容または速度が無効です。</translation>
         </message>
         <message>
             <source>Set torrent share limits</source>
@@ -7300,7 +7300,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>A valid torrent hash and nonempty name are required.</source>
-            <translation>有効なトレントハッシュと無名の名前が必要です。</translation>
+            <translation>有効なトレントのハッシュと空でない名前が必要です。</translation>
         </message>
         <message>
             <source>The selected server cannot confirm support for the requested addition option: %1.</source>

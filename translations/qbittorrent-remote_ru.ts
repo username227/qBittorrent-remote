@@ -7112,31 +7112,31 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Add tags</source>
-            <translation>Добавить метки</translation>
+            <translation>Добавить теги</translation>
         </message>
         <message>
             <source>Remove tags</source>
-            <translation>Удаление тегов</translation>
+            <translation>Удалить теги</translation>
         </message>
         <message>
             <source>Change torrent tags</source>
-            <translation>Изменить торрент теги</translation>
+            <translation>Изменить теги торрентов</translation>
         </message>
         <message>
             <source>Invalid selection or tag names.</source>
-            <translation>Инвалидный выбор или названия знаков.</translation>
+            <translation>Недопустимый выбор или имена тегов.</translation>
         </message>
         <message>
             <source>Add torrent tags</source>
-            <translation>Добавить торрент теги</translation>
+            <translation>Добавить теги торрентов</translation>
         </message>
         <message>
             <source>Remove torrent tags</source>
-            <translation>Удаление торрент-таг</translation>
+            <translation>Удалить теги торрентов</translation>
         </message>
         <message>
             <source>Create torrent tags</source>
-            <translation>Создание торрент тегов</translation>
+            <translation>Создать теги торрентов</translation>
         </message>
         <message>
             <source>Automatic Torrent Management</source>
@@ -7144,7 +7144,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>%1 [received %2 of %3 bytes; elapsed %4 s; average %5 bytes/s]</source>
-            <translation>%1 [приемный %2 байтов %3; элапсированный %4; средний %5 байтов/с]</translation>
+            <translation>%1 [получено %2 из %3 байт; прошло %4 с; средняя скорость %5 байт/с]</translation>
         </message>
         <message>
             <source>Remote file retrieval is not available on this connection.</source>
@@ -7168,7 +7168,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>File retrieval failed (HTTP %1, network error %2): %3</source>
-            <translation>Файл восстановления провалился (HTTP %1, сетевая ошибка %2): %3</translation>
+            <translation>Не удалось получить файл (HTTP %1, ошибка сети %2): %3</translation>
         </message>
         <message>
             <source>The received file size does not match the server's file listing.</source>
@@ -7188,7 +7188,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Server is disconnected or torrent hash is invalid.</source>
-            <translation>Сервер отключен или торрент-хаш не работает.</translation>
+            <translation>Сервер не подключён или хеш торрента недействителен.</translation>
         </message>
         <message>
             <source>Rename torrent folder</source>
@@ -7200,11 +7200,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid torrent or content path.</source>
-            <translation>Инвалидный торрент или контентный маршрут.</translation>
+            <translation>Недопустимый торрент или путь к содержимому.</translation>
         </message>
         <message>
             <source>Invalid file path.</source>
-            <translation>Инвалидный маршрут файлов.</translation>
+            <translation>Недопустимый путь к файлу.</translation>
         </message>
         <message>
             <source>This server only supports renaming one known file within its original directory.</source>
@@ -7216,7 +7216,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid torrent or server path.</source>
-            <translation>Инвалидный торент или серверный маршрут.</translation>
+            <translation>Недопустимый торрент или путь на сервере.</translation>
         </message>
         <message>
             <source>Set incomplete torrent path</source>
@@ -7224,11 +7224,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Set torrent speed limit</source>
-            <translation>Ограничение скорости торрента</translation>
+            <translation>Установить ограничение скорости торрента</translation>
         </message>
         <message>
             <source>Invalid selection or speed.</source>
-            <translation>Инвалидный выбор или скорость.</translation>
+            <translation>Недопустимый выбор или скорость.</translation>
         </message>
         <message>
             <source>Set torrent share limits</source>
@@ -7304,7 +7304,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>A valid torrent hash and nonempty name are required.</source>
-            <translation>Требуется валидный торрент-хаш и ненасыщенное имя.</translation>
+            <translation>Требуются действительный хеш торрента и непустое имя.</translation>
         </message>
         <message>
             <source>The selected server cannot confirm support for the requested addition option: %1.</source>

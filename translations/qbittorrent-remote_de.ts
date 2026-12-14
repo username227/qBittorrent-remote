@@ -7108,7 +7108,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Manage tags</source>
-            <translation>Verwaltung Tags</translation>
+            <translation>Tags verwalten</translation>
         </message>
         <message>
             <source>Invalid tag names.</source>
@@ -7116,35 +7116,35 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Add tags</source>
-            <translation>Label hinzufügen</translation>
+            <translation>Tags hinzufügen</translation>
         </message>
         <message>
             <source>Remove tags</source>
-            <translation>Tag entfernen</translation>
+            <translation>Tags entfernen</translation>
         </message>
         <message>
             <source>Change torrent tags</source>
-            <translation>Veränderung von Torrent-Tags</translation>
+            <translation>Torrent-Tags ändern</translation>
         </message>
         <message>
             <source>Invalid selection or tag names.</source>
-            <translation>Invalid Selection oder Tagnamen.</translation>
+            <translation>Ungültige Auswahl oder ungültige Tag-Namen.</translation>
         </message>
         <message>
             <source>Add torrent tags</source>
-            <translation>Torrent tags hinzufügen</translation>
+            <translation>Torrent-Tags hinzufügen</translation>
         </message>
         <message>
             <source>Remove torrent tags</source>
-            <translation>Entfernen torrent tags</translation>
+            <translation>Torrent-Tags entfernen</translation>
         </message>
         <message>
             <source>Create torrent tags</source>
-            <translation>Erstellen von torrent tags</translation>
+            <translation>Torrent-Tags erstellen</translation>
         </message>
         <message>
             <source>%1 [received %2 of %3 bytes; elapsed %4 s; average %5 bytes/s]</source>
-            <translation>%1 [%2 erhalten von %3-Bytes; Elapsed %4 s; durchschnittlich %5-Bytes/s]</translation>
+            <translation>%1 [%2 von %3 Bytes empfangen; vergangene Zeit: %4 s; Durchschnitt: %5 Bytes/s]</translation>
         </message>
         <message>
             <source>Remote file retrieval is not available on this connection.</source>
@@ -7168,7 +7168,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>File retrieval failed (HTTP %1, network error %2): %3</source>
-            <translation>File retrieval failed (HTTP %1, Netzwerkfehler %2): %3</translation>
+            <translation>Dateiabruf fehlgeschlagen (HTTP %1, Netzwerkfehler %2): %3</translation>
         </message>
         <message>
             <source>The received file size does not match the server's file listing.</source>
@@ -7188,7 +7188,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Server is disconnected or torrent hash is invalid.</source>
-            <translation>Der Server ist abgeschaltet oder der Torrent-Hash ist unfunktionell.</translation>
+            <translation>Der Server ist nicht verbunden oder der Torrent-Hash ist ungültig.</translation>
         </message>
         <message>
             <source>Rename torrent folder</source>
@@ -7200,11 +7200,11 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Invalid torrent or content path.</source>
-            <translation>Invalid Torrent oder Content Path.</translation>
+            <translation>Ungültiger Torrent oder ungültiger Inhaltspfad.</translation>
         </message>
         <message>
             <source>Invalid file path.</source>
-            <translation>Invalid Dateiweg.</translation>
+            <translation>Ungültiger Dateipfad.</translation>
         </message>
         <message>
             <source>This server only supports renaming one known file within its original directory.</source>
@@ -7216,7 +7216,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Invalid torrent or server path.</source>
-            <translation>Invalid Torrent oder Server Path.</translation>
+            <translation>Ungültiger Torrent oder ungültiger Serverpfad.</translation>
         </message>
         <message>
             <source>Set incomplete torrent path</source>
@@ -7224,11 +7224,11 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Set torrent speed limit</source>
-            <translation>Torrent Geschwindigkeitsgrenze</translation>
+            <translation>Torrent-Geschwindigkeitslimit festlegen</translation>
         </message>
         <message>
             <source>Invalid selection or speed.</source>
-            <translation>Invalid Auswahl oder Geschwindigkeit.</translation>
+            <translation>Ungültige Auswahl oder Geschwindigkeit.</translation>
         </message>
         <message>
             <source>Set torrent share limits</source>
@@ -7304,7 +7304,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>A valid torrent hash and nonempty name are required.</source>
-            <translation>Ein gültiges Torrent-Hash und ein Nonempty-Namen sind erforderlich.</translation>
+            <translation>Ein gültiger Torrent-Hash und ein nicht leerer Name sind erforderlich.</translation>
         </message>
         <message>
             <source>The selected server cannot confirm support for the requested addition option: %1.</source>
