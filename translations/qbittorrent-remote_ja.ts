@@ -4295,7 +4295,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Local desktop polling interval for all connected servers. Short intervals increase server and network load.</source>
-            <translation>すべての接続されたサーバーのための地元のデスクトップ検索インターバル 短いインターバルはサーバーとネットワークの負荷を増やす。</translation>
+            <translation>接続中のすべてのサーバーに対するデスクトップアプリのポーリング間隔です。間隔を短くすると、サーバーとネットワークの負荷が増加します。</translation>
         </message>
         <message>
             <source>Applies to the selected remote daemon, not this desktop. Use Apply to save.</source>
@@ -4315,11 +4315,11 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Invalid outgoing ports</source>
-            <translation>無効出発港</translation>
+            <translation>送信ポートが無効です</translation>
         </message>
         <message>
             <source>The server must expose both outgoing port limits and the minimum must not exceed the maximum.</source>
-            <translation>サーバーは外出ポートの両方の制限を明らかにし、最低限は最大限を超えることはできません。</translation>
+            <translation>サーバーが送信ポートの上下限を両方提供しており、最小値が最大値を超えていない必要があります。</translation>
         </message>
         <message>
             <source>Change Advanced server settings</source>
@@ -4411,7 +4411,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Desktop preferences are local. Remote preferences load from the server selected when this dialog opens. Unsupported controls remain disabled.</source>
-            <translation>デスクトップの好みはローカルです. この対話が開くときに選択されたサーバーからリモートの好みをロードします. サポートされていないコントロールは無効に残ります。</translation>
+            <translation>デスクトップの設定はローカルに適用されます。リモート設定は、このダイアログを開いた時点で選択されていたサーバーから読み込まれます。未対応の項目は無効のままです。</translation>
         </message>
         <message>
             <source>Preferences — %1</source>
@@ -4435,7 +4435,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Default handler could not be determined.</source>
-            <translation>デフォルト・トレーダーは決められなかった。</translation>
+            <translation>既定のアプリケーションを特定できませんでした。</translation>
         </message>
         <message>
             <source>Current default: qBittorrent Remote</source>

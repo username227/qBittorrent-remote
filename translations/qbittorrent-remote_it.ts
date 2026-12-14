@@ -4295,7 +4295,7 @@ Disabilita la crittografia: connettiti solo ai peer senza crittografia protocoll
         </message>
         <message>
             <source>Local desktop polling interval for all connected servers. Short intervals increase server and network load.</source>
-            <translation>Intervallo di sondaggio desktop locale per tutti i server connessi. intervallo corto aumenta la carica del server e della rete.</translation>
+            <translation>Intervallo di interrogazione dell’applicazione desktop per tutti i server connessi. Intervalli brevi aumentano il carico del server e della rete.</translation>
         </message>
         <message>
             <source>Applies to the selected remote daemon, not this desktop. Use Apply to save.</source>
@@ -4315,11 +4315,11 @@ Disabilita la crittografia: connettiti solo ai peer senza crittografia protocoll
         </message>
         <message>
             <source>Invalid outgoing ports</source>
-            <translation>I porti invalidati</translation>
+            <translation>Porte in uscita non valide</translation>
         </message>
         <message>
             <source>The server must expose both outgoing port limits and the minimum must not exceed the maximum.</source>
-            <translation>Il server deve esponere sia i limiti dei porti in uscita e il minimo non deve superare il massimo.</translation>
+            <translation>Il server deve fornire entrambi i limiti delle porte in uscita e il minimo non deve superare il massimo.</translation>
         </message>
         <message>
             <source>Change Advanced server settings</source>
@@ -4371,7 +4371,7 @@ Disabilita la crittografia: connettiti solo ai peer senza crittografia protocoll
         </message>
         <message>
             <source>Make Preferred</source>
-            <translation>Fare preferito</translation>
+            <translation>Imposta come preferita</translation>
         </message>
         <message>
             <source>Move this mapping to the top. If multiple mappings match the same local directory, the first equally specific mapping is used for remote destinations.</source>
@@ -4427,7 +4427,7 @@ Disabilita la crittografia: connettiti solo ai peer senza crittografia protocoll
         </message>
         <message>
             <source>Desktop preferences are local. Remote preferences load from the server selected when this dialog opens. Unsupported controls remain disabled.</source>
-            <translation>Le preferenze desktop sono locali. rimozione delle preferenze carica dal server selezionato quando si apre questo dialogo. controlli non supportati rimangono disattivati.</translation>
+            <translation>Le preferenze desktop sono locali. Le preferenze remote vengono caricate dal server selezionato all’apertura di questa finestra. I controlli non supportati rimangono disabilitati.</translation>
         </message>
         <message>
             <source>Preferences — %1</source>
@@ -4451,7 +4451,7 @@ Disabilita la crittografia: connettiti solo ai peer senza crittografia protocoll
         </message>
         <message>
             <source>Default handler could not be determined.</source>
-            <translation>Il traduttore di default non può essere determinato.</translation>
+            <translation>Impossibile determinare l’applicazione predefinita.</translation>
         </message>
         <message>
             <source>Current default: qBittorrent Remote</source>

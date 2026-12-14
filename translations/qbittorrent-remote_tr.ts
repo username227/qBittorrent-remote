@@ -4291,7 +4291,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Local desktop polling interval for all connected servers. Short intervals increase server and network load.</source>
-            <translation>Tüm bağlantılı sunucular için yerel masaüstü sorgulama aralığı. kısa aralıklar sunucunun ve ağ yükünü arttırır.</translation>
+            <translation>Bağlı tüm sunucular için masaüstü uygulamasının sorgulama aralığı. Kısa aralıklar sunucu ve ağ yükünü artırır.</translation>
         </message>
         <message>
             <source>Applies to the selected remote daemon, not this desktop. Use Apply to save.</source>
@@ -4311,11 +4311,11 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Invalid outgoing ports</source>
-            <translation>Engelli çıkış limanları</translation>
+            <translation>Geçersiz giden bağlantı portları</translation>
         </message>
         <message>
             <source>The server must expose both outgoing port limits and the minimum must not exceed the maximum.</source>
-            <translation>Sunucu hem çıkış limiti hem de minimum limiti en fazla olmamalıdır.</translation>
+            <translation>Sunucu, giden bağlantı portlarının her iki sınırını da sağlamalıdır ve alt sınır üst sınırı aşmamalıdır.</translation>
         </message>
         <message>
             <source>Change Advanced server settings</source>
@@ -4367,7 +4367,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Make Preferred</source>
-            <translation>Öncelikle yapın</translation>
+            <translation>Tercih edilen olarak ayarla</translation>
         </message>
         <message>
             <source>Move this mapping to the top. If multiple mappings match the same local directory, the first equally specific mapping is used for remote destinations.</source>
@@ -4423,7 +4423,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Desktop preferences are local. Remote preferences load from the server selected when this dialog opens. Unsupported controls remain disabled.</source>
-            <translation>masaüstü tercihleri yerel. bu diyalog açıldığında seçilen sunucudan uzaktan tercih yükleme. desteklenmemiş kontroller devre dışı bırakılır.</translation>
+            <translation>Masaüstü tercihleri yereldir. Uzak tercihler, bu iletişim kutusu açıldığında seçili olan sunucudan yüklenir. Desteklenmeyen denetimler devre dışı kalır.</translation>
         </message>
         <message>
             <source>Preferences — %1</source>
@@ -4447,7 +4447,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Default handler could not be determined.</source>
-            <translation>Default trader belirlenemez.</translation>
+            <translation>Varsayılan uygulama belirlenemedi.</translation>
         </message>
         <message>
             <source>Current default: qBittorrent Remote</source>

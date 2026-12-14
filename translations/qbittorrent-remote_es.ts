@@ -4295,7 +4295,7 @@ Deshabilitar encriptación: Solo conectar a pares sin encriptación de protocolo
         </message>
         <message>
             <source>Local desktop polling interval for all connected servers. Short intervals increase server and network load.</source>
-            <translation>Intervalo de encuesta de escritorio local para todos los servidores conectados. intervalos cortos aumentan la carga del servidor y la red.</translation>
+            <translation>Intervalo de consulta de la aplicación de escritorio para todos los servidores conectados. Los intervalos cortos aumentan la carga del servidor y de la red.</translation>
         </message>
         <message>
             <source>Applies to the selected remote daemon, not this desktop. Use Apply to save.</source>
@@ -4315,11 +4315,11 @@ Deshabilitar encriptación: Solo conectar a pares sin encriptación de protocolo
         </message>
         <message>
             <source>Invalid outgoing ports</source>
-            <translation>Los puertos de salida invalidos</translation>
+            <translation>Puertos de salida no válidos</translation>
         </message>
         <message>
             <source>The server must expose both outgoing port limits and the minimum must not exceed the maximum.</source>
-            <translation>El servidor debe exponer tanto los límites de los puertos que salen y el mínimo no debe exceder el máximo.</translation>
+            <translation>El servidor debe proporcionar ambos límites de puertos de salida y el mínimo no debe superar al máximo.</translation>
         </message>
         <message>
             <source>Change Advanced server settings</source>
@@ -4371,7 +4371,7 @@ Deshabilitar encriptación: Solo conectar a pares sin encriptación de protocolo
         </message>
         <message>
             <source>Make Preferred</source>
-            <translation>Hacer preferido</translation>
+            <translation>Establecer como preferida</translation>
         </message>
         <message>
             <source>Move this mapping to the top. If multiple mappings match the same local directory, the first equally specific mapping is used for remote destinations.</source>
@@ -4427,7 +4427,7 @@ Deshabilitar encriptación: Solo conectar a pares sin encriptación de protocolo
         </message>
         <message>
             <source>Desktop preferences are local. Remote preferences load from the server selected when this dialog opens. Unsupported controls remain disabled.</source>
-            <translation>Las preferencias de escritorio son locales. cargar las preferencias remotas desde el servidor seleccionado cuando se abre este diálogo. los controles no apoyados permanecen desactivados.</translation>
+            <translation>Las preferencias de escritorio son locales. Las preferencias remotas se cargan desde el servidor seleccionado al abrir este diálogo. Los controles no compatibles permanecen desactivados.</translation>
         </message>
         <message>
             <source>Preferences — %1</source>
@@ -4451,7 +4451,7 @@ Deshabilitar encriptación: Solo conectar a pares sin encriptación de protocolo
         </message>
         <message>
             <source>Default handler could not be determined.</source>
-            <translation>El comerciante defectuoso no puede ser determinado.</translation>
+            <translation>No se pudo determinar la aplicación predeterminada.</translation>
         </message>
         <message>
             <source>Current default: qBittorrent Remote</source>

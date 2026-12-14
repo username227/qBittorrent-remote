@@ -4299,7 +4299,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Local desktop polling interval for all connected servers. Short intervals increase server and network load.</source>
-            <translation>Местный рабочий стол для всех подключенных серверов. короткие интервалы увеличивают серверную и сетевую нагрузку.</translation>
+            <translation>Интервал опроса всех подключённых серверов настольным приложением. Короткие интервалы увеличивают нагрузку на серверы и сеть.</translation>
         </message>
         <message>
             <source>Applies to the selected remote daemon, not this desktop. Use Apply to save.</source>
@@ -4319,11 +4319,11 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Invalid outgoing ports</source>
-            <translation>Недостаточные выходящие порты</translation>
+            <translation>Недопустимые исходящие порты</translation>
         </message>
         <message>
             <source>The server must expose both outgoing port limits and the minimum must not exceed the maximum.</source>
-            <translation>Сервер должен выявлять и выходящие портовые границы, и минимальный не должен превышать максимального.</translation>
+            <translation>Сервер должен предоставлять оба предельных значения исходящих портов, причём минимальное значение не должно превышать максимальное.</translation>
         </message>
         <message>
             <source>Change Advanced server settings</source>
@@ -4375,7 +4375,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Make Preferred</source>
-            <translation>Сделайте предпочтение</translation>
+            <translation>Сделать предпочтительным</translation>
         </message>
         <message>
             <source>Move this mapping to the top. If multiple mappings match the same local directory, the first equally specific mapping is used for remote destinations.</source>
@@ -4431,7 +4431,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Desktop preferences are local. Remote preferences load from the server selected when this dialog opens. Unsupported controls remain disabled.</source>
-            <translation>Десктопные предпочтения локальны. удаленные предпочтения загрузки с выбранного сервера, когда этот диалог открывается.</translation>
+            <translation>Настройки настольного приложения являются локальными. Удалённые настройки загружаются с сервера, выбранного при открытии этого диалогового окна. Неподдерживаемые элементы управления остаются недоступными.</translation>
         </message>
         <message>
             <source>Preferences — %1</source>
@@ -4455,7 +4455,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Default handler could not be determined.</source>
-            <translation>Дефинированный трейдер не может быть определен.</translation>
+            <translation>Не удалось определить приложение по умолчанию.</translation>
         </message>
         <message>
             <source>Current default: qBittorrent Remote</source>

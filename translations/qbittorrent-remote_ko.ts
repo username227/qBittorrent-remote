@@ -4291,7 +4291,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Local desktop polling interval for all connected servers. Short intervals increase server and network load.</source>
-            <translation>모든 연결된 서버에 대한 로컬 데스크톱 설문 조사 간격. 짧은 간격은 서버 및 네트워크 부하를 증가시킵니다.</translation>
+            <translation>연결된 모든 서버에 대한 데스크톱 앱의 폴링 간격입니다. 간격이 짧으면 서버 및 네트워크 부하가 증가합니다.</translation>
         </message>
         <message>
             <source>Applies to the selected remote daemon, not this desktop. Use Apply to save.</source>
@@ -4311,11 +4311,11 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Invalid outgoing ports</source>
-            <translation>불법 출구 항구</translation>
+            <translation>잘못된 발신 포트</translation>
         </message>
         <message>
             <source>The server must expose both outgoing port limits and the minimum must not exceed the maximum.</source>
-            <translation>서버는 출력 포트 한계를 모두 노출해야하며 최소는 최대 한계를 초과해서는 안됩니다.</translation>
+            <translation>서버에서 발신 포트의 최솟값과 최댓값을 모두 제공해야 하며, 최솟값은 최댓값을 초과할 수 없습니다.</translation>
         </message>
         <message>
             <source>Change Advanced server settings</source>
@@ -4367,7 +4367,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Make Preferred</source>
-            <translation>선호해 주세요</translation>
+            <translation>우선 사용으로 설정</translation>
         </message>
         <message>
             <source>Move this mapping to the top. If multiple mappings match the same local directory, the first equally specific mapping is used for remote destinations.</source>
@@ -4423,7 +4423,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Desktop preferences are local. Remote preferences load from the server selected when this dialog opens. Unsupported controls remain disabled.</source>
-            <translation>데스크톱 선호도는 로컬입니다.이 대화가 열릴 때 선택한 서버에서 원격 선호도 로드. 지원되지 않은 컨트롤은 여전히 차단됩니다.</translation>
+            <translation>데스크톱 설정은 로컬에 적용됩니다. 원격 설정은 이 대화 상자를 열 때 선택된 서버에서 불러옵니다. 지원되지 않는 설정 항목은 비활성화된 상태로 유지됩니다.</translation>
         </message>
         <message>
             <source>Preferences — %1</source>
@@ -4447,7 +4447,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Default handler could not be determined.</source>
-            <translation>가상 거래자는 결정할 수 없었다.</translation>
+            <translation>기본 응용 프로그램을 확인할 수 없습니다.</translation>
         </message>
         <message>
             <source>Current default: qBittorrent Remote</source>

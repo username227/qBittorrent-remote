@@ -4299,7 +4299,7 @@ Wyłącz szyfrowanie: łącz się tylko z partnerami bez szyfrowania protokołu<
         </message>
         <message>
             <source>Local desktop polling interval for all connected servers. Short intervals increase server and network load.</source>
-            <translation>Lokalne interfejsy polecania na pulpicie dla wszystkich podłączonych serwerów. krótkie interfejsy zwiększają obciążenie serwera i sieci.</translation>
+            <translation>Interwał odpytywania wszystkich połączonych serwerów przez aplikację komputerową. Krótkie interwały zwiększają obciążenie serwera i sieci.</translation>
         </message>
         <message>
             <source>Applies to the selected remote daemon, not this desktop. Use Apply to save.</source>
@@ -4319,11 +4319,11 @@ Wyłącz szyfrowanie: łącz się tylko z partnerami bez szyfrowania protokołu<
         </message>
         <message>
             <source>Invalid outgoing ports</source>
-            <translation>Niepełnosprawne porty wyjściowe</translation>
+            <translation>Nieprawidłowe porty wychodzące</translation>
         </message>
         <message>
             <source>The server must expose both outgoing port limits and the minimum must not exceed the maximum.</source>
-            <translation>Serwer musi narażać zarówno granice portu wyjściowego, jak i minimum nie może przekraczać maksymalnego.</translation>
+            <translation>Serwer musi udostępniać oba limity portów wychodzących, a wartość minimalna nie może przekraczać maksymalnej.</translation>
         </message>
         <message>
             <source>Change Advanced server settings</source>
@@ -4375,7 +4375,7 @@ Wyłącz szyfrowanie: łącz się tylko z partnerami bez szyfrowania protokołu<
         </message>
         <message>
             <source>Make Preferred</source>
-            <translation>Zrób preferowany</translation>
+            <translation>Ustaw jako preferowane</translation>
         </message>
         <message>
             <source>Move this mapping to the top. If multiple mappings match the same local directory, the first equally specific mapping is used for remote destinations.</source>
@@ -4431,7 +4431,7 @@ Wyłącz szyfrowanie: łącz się tylko z partnerami bez szyfrowania protokołu<
         </message>
         <message>
             <source>Desktop preferences are local. Remote preferences load from the server selected when this dialog opens. Unsupported controls remain disabled.</source>
-            <translation>Preferencje na pulpicie są lokalne.Remote preferences load from the server selected when this dialog opens.Unsupported controls remain disabled.</translation>
+            <translation>Ustawienia aplikacji komputerowej są lokalne. Ustawienia zdalne są wczytywane z serwera wybranego podczas otwierania tego okna. Nieobsługiwane elementy sterujące pozostają nieaktywne.</translation>
         </message>
         <message>
             <source>Preferences — %1</source>
@@ -4455,7 +4455,7 @@ Wyłącz szyfrowanie: łącz się tylko z partnerami bez szyfrowania protokołu<
         </message>
         <message>
             <source>Default handler could not be determined.</source>
-            <translation>Nie można ustalić fałszywego obrotu.</translation>
+            <translation>Nie udało się ustalić domyślnej aplikacji.</translation>
         </message>
         <message>
             <source>Current default: qBittorrent Remote</source>

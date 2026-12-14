@@ -4295,7 +4295,7 @@ Verschlüsselung deaktivieren: Nur zu Peers ohne Prokokollverschlüsselung verbi
         </message>
         <message>
             <source>Local desktop polling interval for all connected servers. Short intervals increase server and network load.</source>
-            <translation>Lokale Desktop-Fragungsintervall für alle verbundenen Servern. Kurzintervallen erhöhen die Server- und Netzwerklast.</translation>
+            <translation>Lokales Abfrageintervall der Desktop-Anwendung für alle verbundenen Server. Kurze Intervalle erhöhen die Server- und Netzwerklast.</translation>
         </message>
         <message>
             <source>Applies to the selected remote daemon, not this desktop. Use Apply to save.</source>
@@ -4315,11 +4315,11 @@ Verschlüsselung deaktivieren: Nur zu Peers ohne Prokokollverschlüsselung verbi
         </message>
         <message>
             <source>Invalid outgoing ports</source>
-            <translation>Invalid Ausgangshafen</translation>
+            <translation>Ungültige ausgehende Ports</translation>
         </message>
         <message>
             <source>The server must expose both outgoing port limits and the minimum must not exceed the maximum.</source>
-            <translation>Der Server muss sowohl die Ausgangsbegrenzungen als auch die Ausgangsbegrenzungen exponieren und das Minimum darf das Maximum nicht überschreiten.</translation>
+            <translation>Der Server muss beide Grenzwerte für ausgehende Ports bereitstellen, und der Mindestwert darf den Höchstwert nicht überschreiten.</translation>
         </message>
         <message>
             <source>Change Advanced server settings</source>
@@ -4371,7 +4371,7 @@ Verschlüsselung deaktivieren: Nur zu Peers ohne Prokokollverschlüsselung verbi
         </message>
         <message>
             <source>Make Preferred</source>
-            <translation>zu bevorzugen</translation>
+            <translation>Bevorzugen</translation>
         </message>
         <message>
             <source>Move this mapping to the top. If multiple mappings match the same local directory, the first equally specific mapping is used for remote destinations.</source>
@@ -4427,7 +4427,7 @@ Verschlüsselung deaktivieren: Nur zu Peers ohne Prokokollverschlüsselung verbi
         </message>
         <message>
             <source>Desktop preferences are local. Remote preferences load from the server selected when this dialog opens. Unsupported controls remain disabled.</source>
-            <translation>Desktop-Preferenzen sind lokal. Entfernung Preferenzen Laden vom ausgewählten Server, wenn dieser Dialog geöffnet wird. Ununterstützte Steuerungen bleiben deaktiviert.</translation>
+            <translation>Desktop-Einstellungen gelten lokal. Servereinstellungen werden von dem Server geladen, der beim Öffnen dieses Dialogs ausgewählt ist. Nicht unterstützte Bedienelemente bleiben deaktiviert.</translation>
         </message>
         <message>
             <source>Preferences — %1</source>
@@ -4451,7 +4451,7 @@ Verschlüsselung deaktivieren: Nur zu Peers ohne Prokokollverschlüsselung verbi
         </message>
         <message>
             <source>Default handler could not be determined.</source>
-            <translation>Default-Handler kann nicht bestimmt werden.</translation>
+            <translation>Die Standardanwendung konnte nicht ermittelt werden.</translation>
         </message>
         <message>
             <source>Current default: qBittorrent Remote</source>

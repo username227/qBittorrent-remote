@@ -4291,7 +4291,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Local desktop polling interval for all connected servers. Short intervals increase server and network load.</source>
-            <translation>所有連線伺服器的本地桌面查詢間隔 短間隔增加伺服器和網路負載。</translation>
+            <translation>桌面應用程式輪詢所有已連線伺服器的時間間隔。較短的間隔會增加伺服器和網路負載。</translation>
         </message>
         <message>
             <source>Applies to the selected remote daemon, not this desktop. Use Apply to save.</source>
@@ -4311,11 +4311,11 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Invalid outgoing ports</source>
-            <translation>無效出口港口</translation>
+            <translation>無效的傳出連接埠</translation>
         </message>
         <message>
             <source>The server must expose both outgoing port limits and the minimum must not exceed the maximum.</source>
-            <translation>伺服器必須暴露出埠邊界,最低限度不得超過最高限度。</translation>
+            <translation>伺服器必須提供傳出連接埠的兩個限制值，且最小值不得超過最大值。</translation>
         </message>
         <message>
             <source>Change Advanced server settings</source>
@@ -4367,7 +4367,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Make Preferred</source>
-            <translation>做偏好</translation>
+            <translation>設為優先</translation>
         </message>
         <message>
             <source>Move this mapping to the top. If multiple mappings match the same local directory, the first equally specific mapping is used for remote destinations.</source>
@@ -4423,7 +4423,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Desktop preferences are local. Remote preferences load from the server selected when this dialog opens. Unsupported controls remain disabled.</source>
-            <translation>桌面偏好是本地的. 在此對話開啟時從選擇的伺服器上載遠端偏好. 未支援的控制器仍然被禁用。</translation>
+            <translation>桌面偏好設定僅在本機生效。遠端偏好設定從開啟此對話方塊時選取的伺服器載入。不受支援的控制項將維持停用狀態。</translation>
         </message>
         <message>
             <source>Preferences — %1</source>
@@ -4447,7 +4447,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Default handler could not be determined.</source>
-            <translation>預設交易者無法確定。</translation>
+            <translation>無法判斷預設處理程式。</translation>
         </message>
         <message>
             <source>Current default: qBittorrent Remote</source>

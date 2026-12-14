@@ -4295,7 +4295,7 @@ Désactiver le chiffrement : Se connecter uniquement aux pairs sans protocole de
         </message>
         <message>
             <source>Local desktop polling interval for all connected servers. Short intervals increase server and network load.</source>
-            <translation>Intervalle de sondage de bureau local pour tous les serveurs connectés. courts intervalles augmentent la charge du serveur et du réseau.</translation>
+            <translation>Intervalle d’interrogation de l’application de bureau pour tous les serveurs connectés. Des intervalles courts augmentent la charge du serveur et du réseau.</translation>
         </message>
         <message>
             <source>Applies to the selected remote daemon, not this desktop. Use Apply to save.</source>
@@ -4315,11 +4315,11 @@ Désactiver le chiffrement : Se connecter uniquement aux pairs sans protocole de
         </message>
         <message>
             <source>Invalid outgoing ports</source>
-            <translation>Les ports en sortie invalides</translation>
+            <translation>Ports sortants non valides</translation>
         </message>
         <message>
             <source>The server must expose both outgoing port limits and the minimum must not exceed the maximum.</source>
-            <translation>Le serveur doit exposer les deux limites de ports sortants et le minimum ne doit pas dépasser le maximum.</translation>
+            <translation>Le serveur doit fournir les deux limites de ports sortants et le minimum ne doit pas dépasser le maximum.</translation>
         </message>
         <message>
             <source>Change Advanced server settings</source>
@@ -4371,7 +4371,7 @@ Désactiver le chiffrement : Se connecter uniquement aux pairs sans protocole de
         </message>
         <message>
             <source>Make Preferred</source>
-            <translation>Faites préféré</translation>
+            <translation>Définir comme préférée</translation>
         </message>
         <message>
             <source>Move this mapping to the top. If multiple mappings match the same local directory, the first equally specific mapping is used for remote destinations.</source>
@@ -4427,7 +4427,7 @@ Désactiver le chiffrement : Se connecter uniquement aux pairs sans protocole de
         </message>
         <message>
             <source>Desktop preferences are local. Remote preferences load from the server selected when this dialog opens. Unsupported controls remain disabled.</source>
-            <translation>Les préférences de bureau sont locales. chargement des préférences à distance du serveur sélectionné lorsque ce dialogue s'ouvre. les contrôles non supportés restent désactivés.</translation>
+            <translation>Les préférences de bureau sont locales. Les préférences distantes sont chargées depuis le serveur sélectionné à l’ouverture de cette boîte de dialogue. Les contrôles non pris en charge restent désactivés.</translation>
         </message>
         <message>
             <source>Preferences — %1</source>
@@ -4451,7 +4451,7 @@ Désactiver le chiffrement : Se connecter uniquement aux pairs sans protocole de
         </message>
         <message>
             <source>Default handler could not be determined.</source>
-            <translation>Le défaut de l'opérateur ne pouvait pas être déterminé.</translation>
+            <translation>Impossible de déterminer l’application par défaut.</translation>
         </message>
         <message>
             <source>Current default: qBittorrent Remote</source>
