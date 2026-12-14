@@ -7991,7 +7991,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Seed on another server</source>
-            <translation>다른 서버에 뿌리</translation>
+            <translation>다른 서버에서 시딩</translation>
         </message>
         <message>
             <source>Start seeding on %1 using existing data at:
@@ -8009,7 +8009,7 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>Submitting creation task to server…</source>
-            <translation>창조 작업을 서버에 전달하는 ...</translation>
+            <translation>서버에 생성 작업을 제출하는 중…</translation>
         </message>
         <message>
             <source>The server did not return a task ID. Check its Torrent Creator before resubmitting.</source>
@@ -8021,31 +8021,31 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>Checking server creation task…</source>
-            <translation>서버 창조 작업을 확인하십시오.</translation>
+            <translation>서버의 생성 작업을 확인하는 중…</translation>
         </message>
         <message>
             <source>Torrent created on the server. Retrieving metadata…</source>
-            <translation>토렌트가 서버에 생성되었습니다.Retrieving metadata...</translation>
+            <translation>서버에서 토렌트가 생성되었습니다. 메타데이터를 가져오는 중…</translation>
         </message>
         <message>
             <source>Server creation failed: %1</source>
-            <translation>서버 만들기 실패 : %1</translation>
+            <translation>서버에서 토렌트 생성 실패: %1</translation>
         </message>
         <message>
             <source>Queued on server…</source>
-            <translation>서버에 대한 혐의...</translation>
+            <translation>서버 대기열에서 대기 중…</translation>
         </message>
         <message>
             <source>Hashing on server…</source>
-            <translation>서버에 대한 해킹...</translation>
+            <translation>서버에서 해시 값을 계산하는 중…</translation>
         </message>
         <message>
             <source>Unrecognized task status. Task ID: %1</source>
-            <translation>인식되지 않은 작업 상태. 작업 ID: %1</translation>
+            <translation>알 수 없는 작업 상태입니다. 작업 ID: %1</translation>
         </message>
         <message>
             <source>Cannot read task status: %1. Task ID: %2</source>
-            <translation>읽을 수 없는 작업 상태: %1. 작업 ID: %2</translation>
+            <translation>작업 상태를 읽을 수 없습니다: %1. 작업 ID: %2</translation>
         </message>
         <message>
             <source>Replace file?</source>
@@ -8061,19 +8061,19 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>Invalid torrent metadata: %1. The server task was retained.</source>
-            <translation>무효 토렌트 메타 데이터: %1. 서버 작업이 유지되었습니다.</translation>
+            <translation>토렌트 메타데이터가 유효하지 않습니다: %1. 서버의 작업은 유지되었습니다.</translation>
         </message>
         <message>
             <source>Cannot save local torrent: %1. Choose another file and retry.</source>
-            <translation>현지 토렌트를 저장할 수 없습니다: %1. 다른 파일을 선택하고 리트리.</translation>
+            <translation>토렌트를 로컬에 저장할 수 없습니다: %1. 다른 파일을 선택하고 다시 시도하세요.</translation>
         </message>
         <message>
             <source>Cannot retrieve torrent: %1. Retry saving.</source>
-            <translation>토렌트를 복구 할 수 없습니다 : %1. 복구 절약.</translation>
+            <translation>토렌트를 가져올 수 없습니다: %1. 저장을 다시 시도하세요.</translation>
         </message>
         <message>
             <source>Torrent saved locally. Removing completed task…</source>
-            <translation>토렌트는 현지적으로 저장되었습니다.제거 완료 된 작업 ...</translation>
+            <translation>토렌트를 로컬에 저장했습니다. 완료된 작업을 제거하는 중…</translation>
         </message>
         <message>
             <source>Removing server task…</source>
@@ -8081,11 +8081,11 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>Torrent saved locally. Immediate seeding was requested on the server.</source>
-            <translation>토렌트는 현지적으로 저장되었습니다 즉시 씨앗이 서버에 요청되었습니다.</translation>
+            <translation>토렌트를 로컬에 저장했습니다. 서버에서 즉시 시딩을 시작하도록 요청했습니다.</translation>
         </message>
         <message>
             <source>Torrent saved locally. Seeding was not requested.</source>
-            <translation>토렌트는 현지적으로 구조되었습니다. 씨앗은 요청되지 않았습니다.</translation>
+            <translation>토렌트를 로컬에 저장했습니다. 시딩을 요청하지 않았습니다.</translation>
         </message>
         <message>
             <source>%1 Server task %2 could not be removed: %3</source>
@@ -8093,7 +8093,7 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>Torrent saved locally.</source>
-            <translation>토렌트는 현지적으로 구출되었습니다.</translation>
+            <translation>토렌트를 로컬에 저장했습니다.</translation>
         </message>
         <message>
             <source>Cancellation not confirmed.</source>

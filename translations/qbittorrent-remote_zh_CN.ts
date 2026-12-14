@@ -7991,7 +7991,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Seed on another server</source>
-            <translation>种子在另一个服务器</translation>
+            <translation>在另一台服务器上做种</translation>
         </message>
         <message>
             <source>Start seeding on %1 using existing data at:
@@ -8009,7 +8009,7 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>Submitting creation task to server…</source>
-            <translation>提交创作任务到服务器...</translation>
+            <translation>正在向服务器提交创建种子的任务…</translation>
         </message>
         <message>
             <source>The server did not return a task ID. Check its Torrent Creator before resubmitting.</source>
@@ -8021,31 +8021,31 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>Checking server creation task…</source>
-            <translation>查询服务器创建任务</translation>
+            <translation>正在检查服务器上的种子创建任务…</translation>
         </message>
         <message>
             <source>Torrent created on the server. Retrieving metadata…</source>
-            <translation>托伦特创建在服务器上. 恢复数据...</translation>
+            <translation>种子已在服务器上创建。正在获取元数据…</translation>
         </message>
         <message>
             <source>Server creation failed: %1</source>
-            <translation>服务器创建失败:%1</translation>
+            <translation>服务器创建种子失败：%1</translation>
         </message>
         <message>
             <source>Queued on server…</source>
-            <translation>在服务器上播放...</translation>
+            <translation>正在服务器上排队…</translation>
         </message>
         <message>
             <source>Hashing on server…</source>
-            <translation>在服务器上使用Hashing</translation>
+            <translation>正在服务器上计算哈希值…</translation>
         </message>
         <message>
             <source>Unrecognized task status. Task ID: %1</source>
-            <translation>未识别任务状态. 任务 ID: %1</translation>
+            <translation>无法识别的任务状态。任务 ID：%1</translation>
         </message>
         <message>
             <source>Cannot read task status: %1. Task ID: %2</source>
-            <translation>无法阅读任务状态: %1. 任务 ID: %2</translation>
+            <translation>无法读取任务状态：%1。任务 ID：%2</translation>
         </message>
         <message>
             <source>Replace file?</source>
@@ -8061,19 +8061,19 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>Invalid torrent metadata: %1. The server task was retained.</source>
-            <translation>无效的 torrent 数据: %1. 服务器任务被保留。</translation>
+            <translation>种子元数据无效：%1。服务器上的任务已保留。</translation>
         </message>
         <message>
             <source>Cannot save local torrent: %1. Choose another file and retry.</source>
-            <translation>无法存储本地托伦特: %1. 选择另一个文件和退出。</translation>
+            <translation>无法将种子保存到本地：%1。请选择其他文件并重试。</translation>
         </message>
         <message>
             <source>Cannot retrieve torrent: %1. Retry saving.</source>
-            <translation>无法获取 torrent: %1. 退款储蓄。</translation>
+            <translation>无法获取种子：%1。请重试保存。</translation>
         </message>
         <message>
             <source>Torrent saved locally. Removing completed task…</source>
-            <translation>托伦特保存了本地. 删除完成任务...</translation>
+            <translation>种子已保存到本地。正在移除已完成的任务…</translation>
         </message>
         <message>
             <source>Removing server task…</source>
@@ -8081,11 +8081,11 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>Torrent saved locally. Immediate seeding was requested on the server.</source>
-            <translation>托伦特在本地保存,即时种植在服务器上被要求。</translation>
+            <translation>种子已保存到本地。已请求在服务器上立即开始做种。</translation>
         </message>
         <message>
             <source>Torrent saved locally. Seeding was not requested.</source>
-            <translation>托伦特被当地救出,种子没有被要求。</translation>
+            <translation>种子已保存到本地。未请求做种。</translation>
         </message>
         <message>
             <source>%1 Server task %2 could not be removed: %3</source>
@@ -8093,7 +8093,7 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>Torrent saved locally.</source>
-            <translation>托伦特是当地的。</translation>
+            <translation>种子已保存到本地。</translation>
         </message>
         <message>
             <source>Cancellation not confirmed.</source>

@@ -7991,7 +7991,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Seed on another server</source>
-            <translation>別のサーバーで種子</translation>
+            <translation>別のサーバーでシードする</translation>
         </message>
         <message>
             <source>Start seeding on %1 using existing data at:
@@ -8009,7 +8009,7 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>Submitting creation task to server…</source>
-            <translation>作成作業をサーバーに提出する...</translation>
+            <translation>作成タスクをサーバーに送信中…</translation>
         </message>
         <message>
             <source>The server did not return a task ID. Check its Torrent Creator before resubmitting.</source>
@@ -8021,31 +8021,31 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>Checking server creation task…</source>
-            <translation>サーバー作成のチェック...</translation>
+            <translation>サーバー上の作成タスクを確認中…</translation>
         </message>
         <message>
             <source>Torrent created on the server. Retrieving metadata…</source>
-            <translation>サーバーで作成されたトレント. メタデータをリリース...</translation>
+            <translation>サーバー上でトレントが作成されました。メタデータを取得中…</translation>
         </message>
         <message>
             <source>Server creation failed: %1</source>
-            <translation>サーバー作成が失敗: %1</translation>
+            <translation>サーバー上でのトレント作成に失敗しました: %1</translation>
         </message>
         <message>
             <source>Queued on server…</source>
-            <translation>サーバーでクイズ...</translation>
+            <translation>サーバー上で待機中…</translation>
         </message>
         <message>
             <source>Hashing on server…</source>
-            <translation>サーバーでのハッシュ...</translation>
+            <translation>サーバー上でハッシュ値を計算中…</translation>
         </message>
         <message>
             <source>Unrecognized task status. Task ID: %1</source>
-            <translation>タスク ID: %1</translation>
+            <translation>不明なタスク状態です。タスク ID: %1</translation>
         </message>
         <message>
             <source>Cannot read task status: %1. Task ID: %2</source>
-            <translation>タスクステータス: %1. タスクID: %2</translation>
+            <translation>タスクの状態を取得できません: %1。タスク ID: %2</translation>
         </message>
         <message>
             <source>Replace file?</source>
@@ -8061,19 +8061,19 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>Invalid torrent metadata: %1. The server task was retained.</source>
-            <translation>無効なトレントメタデータ: %1. サーバータスクが保存されました。</translation>
+            <translation>トレントのメタデータが無効です: %1。サーバー上のタスクは保持されています。</translation>
         </message>
         <message>
             <source>Cannot save local torrent: %1. Choose another file and retry.</source>
-            <translation>地元のトレントを保存することはできません: %1. 別のファイルを選択し、リトリューします。</translation>
+            <translation>トレントをローカルに保存できません: %1。別のファイルを選んで再試行してください。</translation>
         </message>
         <message>
             <source>Cannot retrieve torrent: %1. Retry saving.</source>
-            <translation>トレントを回収できない: %1。</translation>
+            <translation>トレントを取得できません: %1。保存を再試行してください。</translation>
         </message>
         <message>
             <source>Torrent saved locally. Removing completed task…</source>
-            <translation>トレントは地元で保存され、完成したタスクを削除...</translation>
+            <translation>トレントをローカルに保存しました。完了したタスクを削除中…</translation>
         </message>
         <message>
             <source>Removing server task…</source>
@@ -8081,11 +8081,11 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>Torrent saved locally. Immediate seeding was requested on the server.</source>
-            <translation>トレントは地元で保存され、サーバーで即時種子が要求されました。</translation>
+            <translation>トレントをローカルに保存しました。サーバー上で直ちにシードを開始するよう要求しました。</translation>
         </message>
         <message>
             <source>Torrent saved locally. Seeding was not requested.</source>
-            <translation>トレントは地元で救出され、種子は要求されなかった。</translation>
+            <translation>トレントをローカルに保存しました。シードは要求されていません。</translation>
         </message>
         <message>
             <source>%1 Server task %2 could not be removed: %3</source>
@@ -8093,7 +8093,7 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>Torrent saved locally.</source>
-            <translation>トレントは地元で救われた。</translation>
+            <translation>トレントをローカルに保存しました。</translation>
         </message>
         <message>
             <source>Cancellation not confirmed.</source>

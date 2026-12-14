@@ -7995,7 +7995,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Seed on another server</source>
-            <translation>Seed auf einem anderen Server</translation>
+            <translation>Auf einem anderen Server seeden</translation>
         </message>
         <message>
             <source>Start seeding on %1 using existing data at:
@@ -8013,7 +8013,7 @@ Es werden nur Torrent-Metadaten übertragen. Bestätigen Sie, dass es sich um di
         </message>
         <message>
             <source>Submitting creation task to server…</source>
-            <translation>Erstellen von Schöpfungsaufgaben an den Server ...</translation>
+            <translation>Erstellungsaufgabe wird an den Server übermittelt…</translation>
         </message>
         <message>
             <source>The server did not return a task ID. Check its Torrent Creator before resubmitting.</source>
@@ -8025,31 +8025,31 @@ Es werden nur Torrent-Metadaten übertragen. Bestätigen Sie, dass es sich um di
         </message>
         <message>
             <source>Checking server creation task…</source>
-            <translation>Überprüfung der Server-Creation-Task</translation>
+            <translation>Erstellungsaufgabe auf dem Server wird überprüft…</translation>
         </message>
         <message>
             <source>Torrent created on the server. Retrieving metadata…</source>
-            <translation>Torrent auf dem Server geschaffen. Metadaten zurückzuführen...</translation>
+            <translation>Torrent auf dem Server erstellt. Metadaten werden abgerufen…</translation>
         </message>
         <message>
             <source>Server creation failed: %1</source>
-            <translation>Server-Erstellung versagt: %1</translation>
+            <translation>Torrent-Erstellung auf dem Server fehlgeschlagen: %1</translation>
         </message>
         <message>
             <source>Queued on server…</source>
-            <translation>Auf dem Server...</translation>
+            <translation>In der Warteschlange des Servers…</translation>
         </message>
         <message>
             <source>Hashing on server…</source>
-            <translation>Hashing auf dem Server...</translation>
+            <translation>Hashwerte werden auf dem Server berechnet…</translation>
         </message>
         <message>
             <source>Unrecognized task status. Task ID: %1</source>
-            <translation>Unbekannte Aufgabenstatus. Aufgaben-ID: %1</translation>
+            <translation>Unbekannter Aufgabenstatus. Aufgaben-ID: %1</translation>
         </message>
         <message>
             <source>Cannot read task status: %1. Task ID: %2</source>
-            <translation>Nicht lesen Aufgabenstatus: %1. Aufgaben-ID: %2</translation>
+            <translation>Aufgabenstatus kann nicht gelesen werden: %1. Aufgaben-ID: %2</translation>
         </message>
         <message>
             <source>Replace file?</source>
@@ -8065,19 +8065,19 @@ Es werden nur Torrent-Metadaten übertragen. Bestätigen Sie, dass es sich um di
         </message>
         <message>
             <source>Invalid torrent metadata: %1. The server task was retained.</source>
-            <translation>Invalid Torrent Metadata: %1. Die Server-Task wurde beibehalten.</translation>
+            <translation>Ungültige Torrent-Metadaten: %1. Die Serveraufgabe wurde beibehalten.</translation>
         </message>
         <message>
             <source>Cannot save local torrent: %1. Choose another file and retry.</source>
-            <translation>Es ist nicht möglich, einen lokalen Torrent zu speichern: %1. Wählen Sie eine andere Datei und Retry.</translation>
+            <translation>Torrent kann nicht lokal gespeichert werden: %1. Wählen Sie eine andere Datei und versuchen Sie es erneut.</translation>
         </message>
         <message>
             <source>Cannot retrieve torrent: %1. Retry saving.</source>
-            <translation>Torrent kann nicht zurückgegeben werden: %1. Retry Saving.</translation>
+            <translation>Torrent kann nicht abgerufen werden: %1. Versuchen Sie erneut, ihn zu speichern.</translation>
         </message>
         <message>
             <source>Torrent saved locally. Removing completed task…</source>
-            <translation>Torrent gerettet lokal. Entfernen der abgeschlossenen Aufgabe ...</translation>
+            <translation>Torrent lokal gespeichert. Abgeschlossene Aufgabe wird entfernt…</translation>
         </message>
         <message>
             <source>Removing server task…</source>
@@ -8085,11 +8085,11 @@ Es werden nur Torrent-Metadaten übertragen. Bestätigen Sie, dass es sich um di
         </message>
         <message>
             <source>Torrent saved locally. Immediate seeding was requested on the server.</source>
-            <translation>Torrent wurde lokalerweise gerettet. Immediate Samen wurde auf dem Server gebeten.</translation>
+            <translation>Torrent lokal gespeichert. Sofortiges Seeding auf dem Server wurde angefordert.</translation>
         </message>
         <message>
             <source>Torrent saved locally. Seeding was not requested.</source>
-            <translation>Torrent wurde lokal gerettet. Seeding wurde nicht gebeten.</translation>
+            <translation>Torrent lokal gespeichert. Seeding wurde nicht angefordert.</translation>
         </message>
         <message>
             <source>%1 Server task %2 could not be removed: %3</source>
@@ -8097,7 +8097,7 @@ Es werden nur Torrent-Metadaten übertragen. Bestätigen Sie, dass es sich um di
         </message>
         <message>
             <source>Torrent saved locally.</source>
-            <translation>Torrent wurde lokal gerettet.</translation>
+            <translation>Torrent lokal gespeichert.</translation>
         </message>
         <message>
             <source>Cancellation not confirmed.</source>

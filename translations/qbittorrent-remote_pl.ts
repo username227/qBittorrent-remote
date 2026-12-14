@@ -7999,7 +7999,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Seed on another server</source>
-            <translation>Nasiona na innym serwerze</translation>
+            <translation>Udostępniaj na innym serwerze</translation>
         </message>
         <message>
             <source>Start seeding on %1 using existing data at:
@@ -8017,7 +8017,7 @@ Potwierdź, że są to te same dane i są dostępne do tego serwera.</translatio
         </message>
         <message>
             <source>Submitting creation task to server…</source>
-            <translation>Przesyłanie zadania do serwera...</translation>
+            <translation>Wysyłanie zadania tworzenia torrenta na serwer…</translation>
         </message>
         <message>
             <source>The server did not return a task ID. Check its Torrent Creator before resubmitting.</source>
@@ -8029,31 +8029,31 @@ Potwierdź, że są to te same dane i są dostępne do tego serwera.</translatio
         </message>
         <message>
             <source>Checking server creation task…</source>
-            <translation>Zadania sprawdzające tworzenie serwera...</translation>
+            <translation>Sprawdzanie zadania tworzenia torrenta na serwerze…</translation>
         </message>
         <message>
             <source>Torrent created on the server. Retrieving metadata…</source>
-            <translation>Torrent stworzony na serwerze.Retrieving metadata...</translation>
+            <translation>Torrent utworzony na serwerze. Pobieranie metadanych…</translation>
         </message>
         <message>
             <source>Server creation failed: %1</source>
-            <translation>Tworzenie serwera nie powiodło: %1</translation>
+            <translation>Nie udało się utworzyć torrenta na serwerze: %1</translation>
         </message>
         <message>
             <source>Queued on server…</source>
-            <translation>Na serwerze jest...</translation>
+            <translation>W kolejce na serwerze…</translation>
         </message>
         <message>
             <source>Hashing on server…</source>
-            <translation>Hashing na serwerze.</translation>
+            <translation>Obliczanie skrótów na serwerze…</translation>
         </message>
         <message>
             <source>Unrecognized task status. Task ID: %1</source>
-            <translation>Nieznany status zadania. ID zadania: %1</translation>
+            <translation>Nieznany stan zadania. ID zadania: %1</translation>
         </message>
         <message>
             <source>Cannot read task status: %1. Task ID: %2</source>
-            <translation>Nie można przeczytać stanu zadania: %1. ID zadania: %2</translation>
+            <translation>Nie można odczytać stanu zadania: %1. ID zadania: %2</translation>
         </message>
         <message>
             <source>Replace file?</source>
@@ -8069,19 +8069,19 @@ Potwierdź, że są to te same dane i są dostępne do tego serwera.</translatio
         </message>
         <message>
             <source>Invalid torrent metadata: %1. The server task was retained.</source>
-            <translation>Nieprawidłowe metadane torrentowe: %1. Zadania serwera zostały utrzymane.</translation>
+            <translation>Nieprawidłowe metadane torrenta: %1. Zadanie zachowano na serwerze.</translation>
         </message>
         <message>
             <source>Cannot save local torrent: %1. Choose another file and retry.</source>
-            <translation>Nie można zaoszczędzić lokalnego torrent: %1. Wybierz inny plik i wycofaj się.</translation>
+            <translation>Nie można zapisać torrenta lokalnie: %1. Wybierz inny plik i spróbuj ponownie.</translation>
         </message>
         <message>
             <source>Cannot retrieve torrent: %1. Retry saving.</source>
-            <translation>Nie można odzyskać torrent: %1.</translation>
+            <translation>Nie można pobrać torrenta: %1. Ponów próbę zapisu.</translation>
         </message>
         <message>
             <source>Torrent saved locally. Removing completed task…</source>
-            <translation>Torrent uratował lokalnie. usunięcie zakończone zadania...</translation>
+            <translation>Torrent zapisany lokalnie. Usuwanie ukończonego zadania…</translation>
         </message>
         <message>
             <source>Removing server task…</source>
@@ -8089,11 +8089,11 @@ Potwierdź, że są to te same dane i są dostępne do tego serwera.</translatio
         </message>
         <message>
             <source>Torrent saved locally. Immediate seeding was requested on the server.</source>
-            <translation>Torrent został uratowany lokalnie. natychmiastowe nasienie zostało poproszone na serwerze.</translation>
+            <translation>Torrent zapisany lokalnie. Zażądano natychmiastowego rozpoczęcia udostępniania na serwerze.</translation>
         </message>
         <message>
             <source>Torrent saved locally. Seeding was not requested.</source>
-            <translation>Torrent został uratowany lokalnie. nasienie nie zostało poproszone.</translation>
+            <translation>Torrent zapisany lokalnie. Nie zażądano udostępniania.</translation>
         </message>
         <message>
             <source>%1 Server task %2 could not be removed: %3</source>
@@ -8101,7 +8101,7 @@ Potwierdź, że są to te same dane i są dostępne do tego serwera.</translatio
         </message>
         <message>
             <source>Torrent saved locally.</source>
-            <translation>Torrent został uratowany lokalnie.</translation>
+            <translation>Torrent zapisany lokalnie.</translation>
         </message>
         <message>
             <source>Cancellation not confirmed.</source>

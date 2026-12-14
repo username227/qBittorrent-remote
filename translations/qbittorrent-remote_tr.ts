@@ -7991,7 +7991,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Seed on another server</source>
-            <translation>Başka bir sunucuda tohum</translation>
+            <translation>Başka bir sunucuda gönder</translation>
         </message>
         <message>
             <source>Start seeding on %1 using existing data at:
@@ -8009,7 +8009,7 @@ Sadece torrent metadata gönderilecektir. bu aynı veri olduğunu ve o sunucuya 
         </message>
         <message>
             <source>Submitting creation task to server…</source>
-            <translation>Yaratma Görevini Server’a Göndermek...</translation>
+            <translation>Oluşturma görevi sunucuya gönderiliyor…</translation>
         </message>
         <message>
             <source>The server did not return a task ID. Check its Torrent Creator before resubmitting.</source>
@@ -8021,31 +8021,31 @@ Sadece torrent metadata gönderilecektir. bu aynı veri olduğunu ve o sunucuya 
         </message>
         <message>
             <source>Checking server creation task…</source>
-            <translation>Server oluşturma görevi kontrolü...</translation>
+            <translation>Sunucudaki oluşturma görevi denetleniyor…</translation>
         </message>
         <message>
             <source>Torrent created on the server. Retrieving metadata…</source>
-            <translation>Sunucu üzerinde oluşturulan torrent. metadata geri dönüştürmek...</translation>
+            <translation>Torrent sunucuda oluşturuldu. Üst veriler alınıyor…</translation>
         </message>
         <message>
             <source>Server creation failed: %1</source>
-            <translation>Server oluşturma başarısız: %1</translation>
+            <translation>Sunucuda torrent oluşturulamadı: %1</translation>
         </message>
         <message>
             <source>Queued on server…</source>
-            <translation>Sunucu üzerinde şifreleme...</translation>
+            <translation>Sunucuda sırada bekliyor…</translation>
         </message>
         <message>
             <source>Hashing on server…</source>
-            <translation>Sunucu üzerinde hashing...</translation>
+            <translation>Sunucuda karma değerleri hesaplanıyor…</translation>
         </message>
         <message>
             <source>Unrecognized task status. Task ID: %1</source>
-            <translation>Tanımlanmamış Görev Durumu. Görev Kimliği: %1</translation>
+            <translation>Bilinmeyen görev durumu. Görev kimliği: %1</translation>
         </message>
         <message>
             <source>Cannot read task status: %1. Task ID: %2</source>
-            <translation>Görev Durumu okunamaz: %1. Görev Kimliği: %2</translation>
+            <translation>Görev durumu okunamadı: %1. Görev kimliği: %2</translation>
         </message>
         <message>
             <source>Replace file?</source>
@@ -8061,19 +8061,19 @@ Sadece torrent metadata gönderilecektir. bu aynı veri olduğunu ve o sunucuya 
         </message>
         <message>
             <source>Invalid torrent metadata: %1. The server task was retained.</source>
-            <translation>Geçersiz torrent metadata: %1. Sunucu görevi korunmuştur.</translation>
+            <translation>Geçersiz torrent üst verileri: %1. Sunucudaki görev korundu.</translation>
         </message>
         <message>
             <source>Cannot save local torrent: %1. Choose another file and retry.</source>
-            <translation>Yerel torrent kaydedilemez: %1. Başka bir dosya seçin ve geri çekin.</translation>
+            <translation>Torrent yerel olarak kaydedilemedi: %1. Başka bir dosya seçip yeniden deneyin.</translation>
         </message>
         <message>
             <source>Cannot retrieve torrent: %1. Retry saving.</source>
-            <translation>Torrent geri çekilemez: %1. geri dönüş tasarrufu.</translation>
+            <translation>Torrent alınamadı: %1. Kaydetmeyi yeniden deneyin.</translation>
         </message>
         <message>
             <source>Torrent saved locally. Removing completed task…</source>
-            <translation>Torrent yerel olarak kurtarıldı. Tamamlanmış görevi kaldırmak...</translation>
+            <translation>Torrent yerel olarak kaydedildi. Tamamlanan görev kaldırılıyor…</translation>
         </message>
         <message>
             <source>Removing server task…</source>
@@ -8081,11 +8081,11 @@ Sadece torrent metadata gönderilecektir. bu aynı veri olduğunu ve o sunucuya 
         </message>
         <message>
             <source>Torrent saved locally. Immediate seeding was requested on the server.</source>
-            <translation>Torrent yerel olarak kurtarıldı. anında tohumlama sunucuda talep edildi.</translation>
+            <translation>Torrent yerel olarak kaydedildi. Sunucuda gönderimin hemen başlatılması istendi.</translation>
         </message>
         <message>
             <source>Torrent saved locally. Seeding was not requested.</source>
-            <translation>Torrent yerel olarak kurtarıldı. tohum talep edilmedi.</translation>
+            <translation>Torrent yerel olarak kaydedildi. Gönderim istenmedi.</translation>
         </message>
         <message>
             <source>%1 Server task %2 could not be removed: %3</source>
@@ -8093,7 +8093,7 @@ Sadece torrent metadata gönderilecektir. bu aynı veri olduğunu ve o sunucuya 
         </message>
         <message>
             <source>Torrent saved locally.</source>
-            <translation>Torrent yerel olarak kurtarıldı.</translation>
+            <translation>Torrent yerel olarak kaydedildi.</translation>
         </message>
         <message>
             <source>Cancellation not confirmed.</source>
