@@ -7673,19 +7673,19 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>More than one file would use the same path.</source>
-            <translation>Więcej niż jeden plik będzie korzystać z tej samej drogi.</translation>
+            <translation>Więcej niż jeden plik miałby tę samą ścieżkę.</translation>
         </message>
         <message>
             <source>Invalid torrent-relative file path: %1</source>
-            <translation>Nieprawidłowy torrent-relatywny tryb pliku: %1</translation>
+            <translation>Nieprawidłowa ścieżka pliku względem katalogu głównego torrenta: %1</translation>
         </message>
         <message>
             <source>Destination conflicts with an existing torrent file: %1</source>
-            <translation>Konflikty docelowe z istniejącym plikiem torrentowym: %1</translation>
+            <translation>Ścieżka docelowa koliduje z istniejącym plikiem torrenta: %1</translation>
         </message>
         <message>
             <source>A file would also be used as a directory.</source>
-            <translation>Archiwum można również używać jako katalog.</translation>
+            <translation>Plik zostałby również użyty jako katalog.</translation>
         </message>
     </context>
     <context>
@@ -7708,7 +7708,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>File priorities can be changed after adding the torrent in the Content tab.</source>
-            <translation>Priorytety pliku można zmienić po dodaniu torrent w zakładce Zawartość.</translation>
+            <translation>Priorytety plików można zmienić na karcie Zawartość po dodaniu torrenta.</translation>
         </message>
         <message>
             <source>High</source>

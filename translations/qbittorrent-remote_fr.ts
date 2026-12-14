@@ -7669,19 +7669,19 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>More than one file would use the same path.</source>
-            <translation>Plus d'un fichier utiliserait la même voie.</translation>
+            <translation>Plusieurs fichiers utiliseraient le même chemin.</translation>
         </message>
         <message>
             <source>Invalid torrent-relative file path: %1</source>
-            <translation>Route de fichier torrent-relatif invalide: %1</translation>
+            <translation>Chemin de fichier relatif au torrent invalide : %1</translation>
         </message>
         <message>
             <source>Destination conflicts with an existing torrent file: %1</source>
-            <translation>Conflicts de destination avec un fichier torrent existant: %1</translation>
+            <translation>Le chemin de destination entre en conflit avec un fichier existant du torrent : %1</translation>
         </message>
         <message>
             <source>A file would also be used as a directory.</source>
-            <translation>Un fichier sera également utilisé en tant que fichier.</translation>
+            <translation>Un fichier serait également utilisé comme dossier.</translation>
         </message>
     </context>
     <context>
@@ -7704,7 +7704,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>File priorities can be changed after adding the torrent in the Content tab.</source>
-            <translation>Les priorités du fichier peuvent être modifiées après avoir ajouté le torrent dans la barre Contenu.</translation>
+            <translation>Les priorités des fichiers peuvent être modifiées dans l’onglet Contenu après l’ajout du torrent.</translation>
         </message>
         <message>
             <source>High</source>

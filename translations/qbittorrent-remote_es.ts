@@ -7669,15 +7669,15 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>More than one file would use the same path.</source>
-            <translation>Más de un archivo utilizaría el mismo camino.</translation>
+            <translation>Más de un archivo utilizaría la misma ruta.</translation>
         </message>
         <message>
             <source>Invalid torrent-relative file path: %1</source>
-            <translation>Ruta de archivo de torrente invalida: %1</translation>
+            <translation>Ruta de archivo relativa al torrent no válida: %1</translation>
         </message>
         <message>
             <source>Destination conflicts with an existing torrent file: %1</source>
-            <translation>Conflictos de destino con un archivo de torrent existente: %1</translation>
+            <translation>La ruta de destino entra en conflicto con un archivo existente del torrent: %1</translation>
         </message>
         <message>
             <source>A file would also be used as a directory.</source>
@@ -7704,7 +7704,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>File priorities can be changed after adding the torrent in the Content tab.</source>
-            <translation>Las prioridades de archivo se pueden cambiar después de agregar el torrent en la tabla Contenido.</translation>
+            <translation>Las prioridades de los archivos se pueden cambiar después de añadir el torrent, en la pestaña Contenido.</translation>
         </message>
         <message>
             <source>High</source>

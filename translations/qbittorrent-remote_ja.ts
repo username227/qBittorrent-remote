@@ -7665,19 +7665,19 @@ Feeds: %5</source>
         </message>
         <message>
             <source>More than one file would use the same path.</source>
-            <translation>複数のファイルが同じコースを使用します。</translation>
+            <translation>複数のファイルが同じパスを使用することになります。</translation>
         </message>
         <message>
             <source>Invalid torrent-relative file path: %1</source>
-            <translation>無効のトレント関連ファイルパス: %1</translation>
+            <translation>トレントのルートからの相対ファイルパスが無効です: %1</translation>
         </message>
         <message>
             <source>Destination conflicts with an existing torrent file: %1</source>
-            <translation>既存のトレントファイルとの目的地紛争: %1</translation>
+            <translation>変更先のパスがトレント内の既存ファイルと競合しています: %1</translation>
         </message>
         <message>
             <source>A file would also be used as a directory.</source>
-            <translation>ファイルもディレクトリとして使用されます。</translation>
+            <translation>ファイルがディレクトリとしても使用されることになります。</translation>
         </message>
     </context>
     <context>
@@ -7700,7 +7700,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>File priorities can be changed after adding the torrent in the Content tab.</source>
-            <translation>ファイルの優先順位は、コンテンツタブにトレントを追加した後に変更することができます。</translation>
+            <translation>トレントを追加した後に、コンテンツタブでファイルの優先度を変更できます。</translation>
         </message>
         <message>
             <source>High</source>

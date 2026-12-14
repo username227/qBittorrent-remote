@@ -7665,15 +7665,15 @@ Feeds: %5</source>
         </message>
         <message>
             <source>More than one file would use the same path.</source>
-            <translation>更多檔案將使用相同的路徑。</translation>
+            <translation>多個檔案將使用相同的路徑。</translation>
         </message>
         <message>
             <source>Invalid torrent-relative file path: %1</source>
-            <translation>無效的 torrent 相關檔案路徑: %1</translation>
+            <translation>相對於 Torrent 根目錄的檔案路徑無效：%1</translation>
         </message>
         <message>
             <source>Destination conflicts with an existing torrent file: %1</source>
-            <translation>與現有 torrent 檔案的目的地衝突: %1</translation>
+            <translation>目標路徑與 Torrent 中現有的檔案衝突：%1</translation>
         </message>
         <message>
             <source>A file would also be used as a directory.</source>
@@ -7700,7 +7700,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>File priorities can be changed after adding the torrent in the Content tab.</source>
-            <translation>檔案優先事項可以在內容選項卡中新增 torrent 後更改。</translation>
+            <translation>新增 Torrent 後，可以在「內容」分頁中變更檔案優先順序。</translation>
         </message>
         <message>
             <source>High</source>

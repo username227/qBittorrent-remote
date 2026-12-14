@@ -7665,19 +7665,19 @@ Feeds: %5</source>
         </message>
         <message>
             <source>More than one file would use the same path.</source>
-            <translation>한 개 이상의 파일이 동일한 경로를 사용합니다.</translation>
+            <translation>둘 이상의 파일이 동일한 경로를 사용하게 됩니다.</translation>
         </message>
         <message>
             <source>Invalid torrent-relative file path: %1</source>
-            <translation>무효 토렌트 관련 파일 경로: %1</translation>
+            <translation>토렌트 루트 기준 상대 파일 경로가 유효하지 않습니다: %1</translation>
         </message>
         <message>
             <source>Destination conflicts with an existing torrent file: %1</source>
-            <translation>기존 토렌트 파일과 목적지 갈등: %1</translation>
+            <translation>대상 경로가 토렌트의 기존 파일과 충돌합니다: %1</translation>
         </message>
         <message>
             <source>A file would also be used as a directory.</source>
-            <translation>파일은 또한 디렉토리로 사용됩니다.</translation>
+            <translation>파일이 디렉터리로도 사용되게 됩니다.</translation>
         </message>
     </context>
     <context>
@@ -7700,7 +7700,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>File priorities can be changed after adding the torrent in the Content tab.</source>
-            <translation>파일 우선 순위는 콘텐츠 탭에 토렌트를 추가한 후 변경될 수 있습니다.</translation>
+            <translation>토렌트를 추가한 후 콘텐츠 탭에서 파일 우선순위를 변경할 수 있습니다.</translation>
         </message>
         <message>
             <source>High</source>

@@ -7665,7 +7665,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>Rename error</source>
-            <translation>Il nome errore</translation>
+            <translation>Errore di rinomina</translation>
         </message>
         <message>
             <source>More than one file would use the same path.</source>
@@ -7677,11 +7677,11 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>Destination conflicts with an existing torrent file: %1</source>
-            <translation>Conflitti di destinazione con un file torrent esistente: %1</translation>
+            <translation>Il percorso di destinazione è in conflitto con un file esistente del torrent: %1</translation>
         </message>
         <message>
             <source>A file would also be used as a directory.</source>
-            <translation>Un file sarà utilizzato anche come directory.</translation>
+            <translation>Un file verrebbe utilizzato anche come directory.</translation>
         </message>
     </context>
     <context>
@@ -7704,7 +7704,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>File priorities can be changed after adding the torrent in the Content tab.</source>
-            <translation>Le priorità del file possono essere modificate dopo aver aggiunto il torrent nella scheda Contenuti.</translation>
+            <translation>Le priorità dei file possono essere modificate nella scheda Contenuto dopo aver aggiunto il torrent.</translation>
         </message>
         <message>
             <source>High</source>

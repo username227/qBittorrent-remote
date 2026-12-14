@@ -7669,15 +7669,15 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>More than one file would use the same path.</source>
-            <translation>Mehr als eine Datei würde den gleichen Weg verwenden.</translation>
+            <translation>Mehrere Dateien würden denselben Pfad verwenden.</translation>
         </message>
         <message>
             <source>Invalid torrent-relative file path: %1</source>
-            <translation>Invalid torrent-relative Dateiweg: %1</translation>
+            <translation>Ungültiger Dateipfad relativ zum Torrent: %1</translation>
         </message>
         <message>
             <source>Destination conflicts with an existing torrent file: %1</source>
-            <translation>Zielkonflikte mit einem bestehenden Torrent-Datei: %1</translation>
+            <translation>Der Zielpfad kollidiert mit einer vorhandenen Datei des Torrents: %1</translation>
         </message>
         <message>
             <source>A file would also be used as a directory.</source>
@@ -7704,7 +7704,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>File priorities can be changed after adding the torrent in the Content tab.</source>
-            <translation>Die Datei Prioritäten können nach dem Hinzufügen des Torrents in der Inhaltskarte geändert werden.</translation>
+            <translation>Die Dateiprioritäten können nach dem Hinzufügen des Torrents im Tab Inhalt geändert werden.</translation>
         </message>
         <message>
             <source>High</source>

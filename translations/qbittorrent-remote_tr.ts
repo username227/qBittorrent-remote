@@ -7665,19 +7665,19 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>More than one file would use the same path.</source>
-            <translation>Birden fazla dosya aynı yolu kullanır.</translation>
+            <translation>Birden fazla dosya aynı yolu kullanacak.</translation>
         </message>
         <message>
             <source>Invalid torrent-relative file path: %1</source>
-            <translation>geçersiz torrent-relatif dosya yolu: %1</translation>
+            <translation>Torrent köküne göre göreli dosya yolu geçersiz: %1</translation>
         </message>
         <message>
             <source>Destination conflicts with an existing torrent file: %1</source>
-            <translation>Mevcut bir torrent dosyası ile hedef çatışmaları: %1</translation>
+            <translation>Hedef yol, torrentteki mevcut bir dosyayla çakışıyor: %1</translation>
         </message>
         <message>
             <source>A file would also be used as a directory.</source>
-            <translation>Bir dosya bir dizin olarak da kullanılır.</translation>
+            <translation>Bir dosya aynı zamanda dizin olarak kullanılacak.</translation>
         </message>
     </context>
     <context>
@@ -7700,7 +7700,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>File priorities can be changed after adding the torrent in the Content tab.</source>
-            <translation>Dosya öncelikleri içerik sekmesine torrent ekledikten sonra değiştirilebilir.</translation>
+            <translation>Dosya öncelikleri, torrent eklendikten sonra İçerik sekmesinde değiştirilebilir.</translation>
         </message>
         <message>
             <source>High</source>

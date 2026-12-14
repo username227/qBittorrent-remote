@@ -7673,11 +7673,11 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Invalid torrent-relative file path: %1</source>
-            <translation>Caminho de arquivo torrent-relativo inválido: %1</translation>
+            <translation>Caminho de arquivo relativo ao torrent inválido: %1</translation>
         </message>
         <message>
             <source>Destination conflicts with an existing torrent file: %1</source>
-            <translation>Conflictos de destino com um arquivo de torrent existente: %1</translation>
+            <translation>O caminho de destino entra em conflito com um arquivo existente do torrent: %1</translation>
         </message>
         <message>
             <source>A file would also be used as a directory.</source>
@@ -7704,7 +7704,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>File priorities can be changed after adding the torrent in the Content tab.</source>
-            <translation>As prioridades de arquivo podem ser alteradas depois de adicionar o torrent na guia Conteúdo.</translation>
+            <translation>As prioridades dos arquivos podem ser alteradas na aba Conteúdo após adicionar o torrent.</translation>
         </message>
         <message>
             <source>High</source>

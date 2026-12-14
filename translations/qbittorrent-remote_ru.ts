@@ -7673,15 +7673,15 @@ Feeds: %5</source>
         </message>
         <message>
             <source>More than one file would use the same path.</source>
-            <translation>Более одного файла будет использовать тот же путь.</translation>
+            <translation>Несколько файлов будут иметь один и тот же путь.</translation>
         </message>
         <message>
             <source>Invalid torrent-relative file path: %1</source>
-            <translation>Инвалидный торрент-релативный маршрут файла: %1</translation>
+            <translation>Недопустимый путь к файлу относительно корня торрента: %1</translation>
         </message>
         <message>
             <source>Destination conflicts with an existing torrent file: %1</source>
-            <translation>Конфликты назначения с существующим файлом торрента: %1</translation>
+            <translation>Путь назначения конфликтует с существующим файлом торрента: %1</translation>
         </message>
         <message>
             <source>A file would also be used as a directory.</source>
@@ -7708,7 +7708,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>File priorities can be changed after adding the torrent in the Content tab.</source>
-            <translation>Приоритеты файла могут быть изменены после добавления торрента в раздел Контент.</translation>
+            <translation>Приоритеты файлов можно изменить на вкладке «Содержимое» после добавления торрента.</translation>
         </message>
         <message>
             <source>High</source>
