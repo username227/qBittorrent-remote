@@ -7783,7 +7783,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Ignore dotfiles</source>
-            <translation>Игнорировать скрытые файлы</translation>
+            <translation>Игнорировать файлы, имена которых начинаются с точки</translation>
         </message>
         <message>
             <source>Server that will seed the completed torrent</source>

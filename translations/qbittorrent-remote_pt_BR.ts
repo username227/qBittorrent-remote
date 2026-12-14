@@ -7775,11 +7775,11 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>If checked, filenames starting with a period punctuation mark `.` will not be added to the created torrent.</source>
-            <translation>Se marcada, os nomes de arquivos que começam com um ponto final `.` não serão adicionados ao torrent criado.</translation>
+            <translation>Se marcada, os arquivos cujo nome começa com um ponto `.` não serão adicionados ao torrent criado.</translation>
         </message>
         <message>
             <source>Ignore dotfiles</source>
-            <translation>Ignorar arquivos de ponto</translation>
+            <translation>Ignorar arquivos cujo nome começa com ponto</translation>
         </message>
         <message>
             <source>Server that will seed the completed torrent</source>

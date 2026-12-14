@@ -7783,7 +7783,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Ignore dotfiles</source>
-            <translation>Ignoruj ​​pliki dotfiles</translation>
+            <translation>Ignoruj pliki o nazwach zaczynających się od kropki</translation>
         </message>
         <message>
             <source>Server that will seed the completed torrent</source>
@@ -7799,7 +7799,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Ignore share ratio limits for this torrent</source>
-            <translation>Ignoruj limity współczynnika udziału dla tego torrenta</translation>
+            <translation>Ignoruj limity współczynnika udostępniania dla tego torrenta</translation>
         </message>
         <message>
             <source>Optimize alignment</source>

@@ -7771,11 +7771,11 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>If checked, filenames starting with a period punctuation mark `.` will not be added to the created torrent.</source>
-            <translation>Eğer işaretlendiyse, nokta noktalama işareti `.` ile başlayan dosya adları oluşturulan torrent'e eklenmeyecektir.</translation>
+            <translation>İşaretlenirse adı `.` ile başlayan dosyalar oluşturulan torrente eklenmez.</translation>
         </message>
         <message>
             <source>Ignore dotfiles</source>
-            <translation>Nokta dosyaları yoksay</translation>
+            <translation>Adı noktayla başlayan dosyaları yoksay</translation>
         </message>
         <message>
             <source>Server that will seed the completed torrent</source>

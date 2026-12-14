@@ -7739,7 +7739,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Align to piece boundary for files larger than:</source>
-            <translation>次のサイズを超えるファイルのピース境界を揃える:</translation>
+            <translation>次のサイズを超えるファイルをピース境界に揃える:</translation>
         </message>
         <message>
             <source>Auto</source>
@@ -7771,7 +7771,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Ignore share ratio limits for this torrent</source>
-            <translation>このTorrentは共有比制限を無視する</translation>
+            <translation>このトレントの共有比率制限を無視する</translation>
         </message>
         <message>
             <source>Optimize alignment</source>
@@ -7811,11 +7811,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>If checked, filenames starting with a period punctuation mark `.` will not be added to the created torrent.</source>
-            <translation>チェックされた場合、期間点数マーク `.` から始まるファイル名は、作成されたトーレントに追加されません。</translation>
+            <translation>チェックすると、名前が `.` で始まるファイルは作成するトレントに追加されません。</translation>
         </message>
         <message>
             <source>Ignore dotfiles</source>
-            <translation>無視ドットフィルム</translation>
+            <translation>ドットファイルを無視する</translation>
         </message>
         <message>
             <source>Server that will seed the completed torrent</source>

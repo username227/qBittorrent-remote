@@ -7771,11 +7771,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>If checked, filenames starting with a period punctuation mark `.` will not be added to the created torrent.</source>
-            <translation>선택하면 마침표 구두점 `.`로 시작하는 파일 이름이 생성된 토렌트에 추가되지 않습니다.</translation>
+            <translation>선택하면 이름이 `.`으로 시작하는 파일은 생성할 토렌트에 추가되지 않습니다.</translation>
         </message>
         <message>
             <source>Ignore dotfiles</source>
-            <translation>점 파일 무시</translation>
+            <translation>점(.)으로 시작하는 파일 무시</translation>
         </message>
         <message>
             <source>Server that will seed the completed torrent</source>
@@ -7855,7 +7855,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>You can separate tracker tiers / groups with an empty line.</source>
-            <translation>트래커 계층 / 그룹을 빈 선으로 구분할 수 있습니다.</translation>
+            <translation>빈 줄로 트래커 계층 / 그룹을 구분할 수 있습니다.</translation>
         </message>
         <message>
             <source>Torrent saved locally. Seeding on %1 could not be confirmed: server disconnected.</source>

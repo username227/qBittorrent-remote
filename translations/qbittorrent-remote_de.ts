@@ -7743,7 +7743,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Align to piece boundary for files larger than:</source>
-            <translation>An Stückgrenze ausrichten für Dateien, die größer sind als:</translation>
+            <translation>Dateien, die größer als der folgende Wert sind, an Teilgrenzen ausrichten:</translation>
         </message>
         <message>
             <source>Auto</source>

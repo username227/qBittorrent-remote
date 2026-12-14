@@ -7775,7 +7775,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Ignore dotfiles</source>
-            <translation>忽略点文件</translation>
+            <translation>忽略名称以点开头的文件</translation>
         </message>
         <message>
             <source>Server that will seed the completed torrent</source>

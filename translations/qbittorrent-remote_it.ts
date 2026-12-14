@@ -7743,7 +7743,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>Align to piece boundary for files larger than:</source>
-            <translation>Allinea al bordo del pezzo per file più grandi di:</translation>
+            <translation>Allinea ai confini dei segmenti i file più grandi di:</translation>
         </message>
         <message>
             <source>Auto</source>
@@ -7779,7 +7779,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>Ignore dotfiles</source>
-            <translation>Ignora i file punto</translation>
+            <translation>Ignora i file il cui nome inizia con un punto</translation>
         </message>
         <message>
             <source>Server that will seed the completed torrent</source>

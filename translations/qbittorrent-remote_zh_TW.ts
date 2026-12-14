@@ -7739,7 +7739,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Align to piece boundary for files larger than:</source>
-            <translation>對齊大於以下內容的檔案邊界：</translation>
+            <translation>將大於下列大小的檔案對齊至分塊邊界：</translation>
         </message>
         <message>
             <source>Auto</source>
@@ -7771,11 +7771,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>If checked, filenames starting with a period punctuation mark `.` will not be added to the created torrent.</source>
-            <translation>若勾選，以英式句點「.」開頭的檔案名稱將不會新增至建立的 torrent 中。</translation>
+            <translation>若勾選，名稱以半形句點 `.` 開頭的檔案將不會新增至建立的種子中。</translation>
         </message>
         <message>
             <source>Ignore dotfiles</source>
-            <translation>忽略點檔案</translation>
+            <translation>忽略名稱以點開頭的檔案</translation>
         </message>
         <message>
             <source>Server that will seed the completed torrent</source>
@@ -7791,7 +7791,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Ignore share ratio limits for this torrent</source>
-            <translation>忽略這 torrent 的分享率設定</translation>
+            <translation>忽略此種子的分享率限制</translation>
         </message>
         <message>
             <source>Optimize alignment</source>

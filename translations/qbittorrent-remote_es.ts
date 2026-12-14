@@ -7779,7 +7779,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Ignore dotfiles</source>
-            <translation>Ignorar archivos ocultos</translation>
+            <translation>Ignorar archivos cuyo nombre empieza por un punto</translation>
         </message>
         <message>
             <source>Server that will seed the completed torrent</source>
