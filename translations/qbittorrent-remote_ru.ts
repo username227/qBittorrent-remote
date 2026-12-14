@@ -4495,7 +4495,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Show the complete tracker URL in the transfer list. URLs may contain private tracker passkeys.</source>
-            <translation>Показать полный URL-адрес отслеживателя в списке передачи. URL-адрес может содержать частные паскеи отслеживателя.</translation>
+            <translation>Показывать полный URL трекера в списке передач. URL могут содержать ключи доступа к приватным трекерам.</translation>
         </message>
         <message>
             <source>Display sizes and transfer rates using powers of 1000 instead of 1024. Server settings and actual byte values are unchanged.</source>
@@ -4579,7 +4579,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Edit server RSS rules. Rule changes take effect immediately, independently of Preferences Apply/Cancel.</source>
-            <translation>Редактировать правила сервера RSS. Правила изменения вступают в силу немедленно, независимо от предпочтений Применить/Отменить.</translation>
+            <translation>Редактировать правила RSS на сервере. Изменения правил вступают в силу немедленно, независимо от кнопок «Применить» и «Отмена» в настройках.</translation>
         </message>
         <message>
             <source>Enable server RSS downloads</source>
@@ -6840,11 +6840,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid RSS rules returned by the server.</source>
-            <translation>Инвалидные правила RSS возвращены сервером.</translation>
+            <translation>Сервер вернул недопустимые правила RSS.</translation>
         </message>
         <message>
             <source>Invalid RSS rule returned by the server.</source>
-            <translation>Невалидное правило RSS возвращено сервером.</translation>
+            <translation>Сервер вернул недопустимое правило RSS.</translation>
         </message>
         <message>
             <source>RSS rule import is unavailable, or the file exceeds the size limit.</source>
@@ -7152,7 +7152,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid remote file identity or size.</source>
-            <translation>Идентификация удаленного файла или его размер.</translation>
+            <translation>Недопустимый идентификатор или размер удалённого файла.</translation>
         </message>
         <message>
             <source>Destination is unavailable or already reserved, or replacement was not authorized.</source>
@@ -7176,7 +7176,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Cannot publish the downloaded file safely.</source>
-            <translation>Нельзя публиковать загруженный файл безопасно.</translation>
+            <translation>Не удалось безопасно сохранить загруженный файл по пути назначения.</translation>
         </message>
         <message>
             <source>File retrieval cancelled.</source>
@@ -7220,7 +7220,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Set incomplete torrent path</source>
-            <translation>Неполный маршрут торрента</translation>
+            <translation>Задать путь для незавершённых загрузок торрента</translation>
         </message>
         <message>
             <source>Set torrent speed limit</source>
@@ -7232,7 +7232,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Set torrent share limits</source>
-            <translation>Определение границ торрента</translation>
+            <translation>Задать ограничения раздачи торрента</translation>
         </message>
         <message>
             <source>The server's share limit contract is unknown, or required configured settings are missing or invalid.</source>
@@ -7586,7 +7586,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Estimated uptime:</source>
-            <translation>Оценка Uptime:</translation>
+            <translation>Расчётное время работы:</translation>
         </message>
         <message>
             <source>Calculated from the server launch timestamp and the desktop clock; clock differences may affect this estimate.</source>
@@ -7795,7 +7795,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Absolute file or folder path</source>
-            <translation>Абсолютный файл или папка</translation>
+            <translation>Абсолютный путь к файлу или папке</translation>
         </message>
         <message>
             <source>Ignore share ratio limits for this torrent</source>

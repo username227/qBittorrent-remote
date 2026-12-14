@@ -4487,7 +4487,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Show the complete tracker URL in the transfer list. URLs may contain private tracker passkeys.</source>
-            <translation>在传输列表中显示完整的跟踪器 URL. URL 可能包含私人跟踪器的错误。</translation>
+            <translation>在传输列表中显示完整的 Tracker URL。URL 可能包含私有 Tracker 的访问密钥。</translation>
         </message>
         <message>
             <source>Display sizes and transfer rates using powers of 1000 instead of 1024. Server settings and actual byte values are unchanged.</source>
@@ -4571,7 +4571,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Edit server RSS rules. Rule changes take effect immediately, independently of Preferences Apply/Cancel.</source>
-            <translation>编辑服务器 RSS 规则变更即时生效,无论偏好应用/取消。</translation>
+            <translation>编辑服务器上的 RSS 规则。规则更改立即生效，不受首选项中的“应用”或“取消”影响。</translation>
         </message>
         <message>
             <source>Enable server RSS downloads</source>
@@ -6840,11 +6840,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid RSS rules returned by the server.</source>
-            <translation>错误 RSS 规则由服务器返回。</translation>
+            <translation>服务器返回了无效的 RSS 规则。</translation>
         </message>
         <message>
             <source>Invalid RSS rule returned by the server.</source>
-            <translation>错误 RSS 规则由服务器返回。</translation>
+            <translation>服务器返回了无效的 RSS 规则。</translation>
         </message>
         <message>
             <source>RSS rule import is unavailable, or the file exceeds the size limit.</source>
@@ -7148,7 +7148,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid remote file identity or size.</source>
-            <translation>不有效的远程文件身份或大小。</translation>
+            <translation>远程文件的标识或大小无效。</translation>
         </message>
         <message>
             <source>Destination is unavailable or already reserved, or replacement was not authorized.</source>
@@ -7172,7 +7172,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Cannot publish the downloaded file safely.</source>
-            <translation>无法安全地发布下载的文件。</translation>
+            <translation>无法将下载的文件安全地保存到目标位置。</translation>
         </message>
         <message>
             <source>File retrieval cancelled.</source>
@@ -7216,7 +7216,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Set incomplete torrent path</source>
-            <translation>不完整的多伦多路线</translation>
+            <translation>设置 Torrent 未完成下载路径</translation>
         </message>
         <message>
             <source>Set torrent speed limit</source>
@@ -7228,7 +7228,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Set torrent share limits</source>
-            <translation>设置Torrent股份限制</translation>
+            <translation>设置 Torrent 分享限制</translation>
         </message>
         <message>
             <source>The server's share limit contract is unknown, or required configured settings are missing or invalid.</source>
@@ -7578,7 +7578,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Estimated uptime:</source>
-            <translation>估计时间:</translation>
+            <translation>预计运行时长：</translation>
         </message>
         <message>
             <source>Calculated from the server launch timestamp and the desktop clock; clock differences may affect this estimate.</source>

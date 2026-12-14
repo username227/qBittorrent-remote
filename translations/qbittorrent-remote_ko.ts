@@ -4487,7 +4487,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Show the complete tracker URL in the transfer list. URLs may contain private tracker passkeys.</source>
-            <translation>전송 목록에 전체 트래커 URL을 표시합니다.URL에는 개인 트래커 패스케이가 포함될 수 있습니다.</translation>
+            <translation>전송 목록에 전체 트래커 URL을 표시합니다. URL에는 비공개 트래커의 패스키가 포함될 수 있습니다.</translation>
         </message>
         <message>
             <source>Display sizes and transfer rates using powers of 1000 instead of 1024. Server settings and actual byte values are unchanged.</source>
@@ -4571,7 +4571,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Edit server RSS rules. Rule changes take effect immediately, independently of Preferences Apply/Cancel.</source>
-            <translation>서버 RSS 규칙을 편집합니다.이 규칙의 변경은 응용/ 취소 선호도에 관계없이 즉시 효력을 발생합니다.</translation>
+            <translation>서버의 RSS 규칙을 편집합니다. 규칙 변경은 환경 설정의 적용 또는 취소와 관계없이 즉시 반영됩니다.</translation>
         </message>
         <message>
             <source>Enable server RSS downloads</source>
@@ -6832,11 +6832,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid RSS rules returned by the server.</source>
-            <translation>서버에 의해 반환되는 불법 RSS 규칙.</translation>
+            <translation>서버에서 올바르지 않은 RSS 규칙이 반환되었습니다.</translation>
         </message>
         <message>
             <source>Invalid RSS rule returned by the server.</source>
-            <translation>무효 RSS 규칙은 서버에 의해 반환됩니다.</translation>
+            <translation>서버에서 올바르지 않은 RSS 규칙이 반환되었습니다.</translation>
         </message>
         <message>
             <source>RSS rule import is unavailable, or the file exceeds the size limit.</source>
@@ -7144,7 +7144,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid remote file identity or size.</source>
-            <translation>무효 원격 파일 정체성 또는 크기.</translation>
+            <translation>원격 파일의 식별 정보 또는 크기가 올바르지 않습니다.</translation>
         </message>
         <message>
             <source>Destination is unavailable or already reserved, or replacement was not authorized.</source>
@@ -7168,7 +7168,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Cannot publish the downloaded file safely.</source>
-            <translation>다운로드 된 파일을 안전하게 게시 할 수 없습니다.</translation>
+            <translation>다운로드한 파일을 대상 경로에 안전하게 저장할 수 없습니다.</translation>
         </message>
         <message>
             <source>File retrieval cancelled.</source>
@@ -7212,7 +7212,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Set incomplete torrent path</source>
-            <translation>불완전한 토렌트 경로 설정</translation>
+            <translation>토렌트 미완료 다운로드 경로 설정</translation>
         </message>
         <message>
             <source>Set torrent speed limit</source>
@@ -7224,7 +7224,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Set torrent share limits</source>
-            <translation>토렌트 지분 제한 설정</translation>
+            <translation>토렌트 공유 제한 설정</translation>
         </message>
         <message>
             <source>The server's share limit contract is unknown, or required configured settings are missing or invalid.</source>
@@ -7578,7 +7578,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Estimated uptime:</source>
-            <translation>추정된 오프 타임 :</translation>
+            <translation>예상 가동 시간:</translation>
         </message>
         <message>
             <source>Calculated from the server launch timestamp and the desktop clock; clock differences may affect this estimate.</source>

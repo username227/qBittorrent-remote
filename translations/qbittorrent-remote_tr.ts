@@ -4487,7 +4487,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Show the complete tracker URL in the transfer list. URLs may contain private tracker passkeys.</source>
-            <translation>Transfer listesinde tam izleyicinin URL'sini gösterin. URL'ler özel izleyicinin passkeys içerebilir.</translation>
+            <translation>Aktarım listesinde tam izleyici URL'sini göster. URL'ler özel izleyicilerin erişim anahtarlarını içerebilir.</translation>
         </message>
         <message>
             <source>Display sizes and transfer rates using powers of 1000 instead of 1024. Server settings and actual byte values are unchanged.</source>
@@ -4571,7 +4571,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Edit server RSS rules. Rule changes take effect immediately, independently of Preferences Apply/Cancel.</source>
-            <translation>Sunucu RSS kurallarını düzenleyin. kural değişiklikleri öncelikleri Uygulama / İptal bağımsız olarak hemen yürürlüğe girer.</translation>
+            <translation>Sunucunun RSS kurallarını düzenle. Kural değişiklikleri, tercihlerdeki Uygula veya İptal düğmelerinden bağımsız olarak hemen geçerli olur.</translation>
         </message>
         <message>
             <source>Enable server RSS downloads</source>
@@ -6840,11 +6840,11 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Invalid RSS rules returned by the server.</source>
-            <translation>RSS kuralları sunucu tarafından iade edilir.</translation>
+            <translation>Sunucu geçersiz RSS kuralları döndürdü.</translation>
         </message>
         <message>
             <source>Invalid RSS rule returned by the server.</source>
-            <translation>RSS kuralı sunucu tarafından iade edilir.</translation>
+            <translation>Sunucu geçersiz bir RSS kuralı döndürdü.</translation>
         </message>
         <message>
             <source>RSS rule import is unavailable, or the file exceeds the size limit.</source>
@@ -7148,7 +7148,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Invalid remote file identity or size.</source>
-            <translation>Farklı dosya kimliği veya boyutu geçersizdir.</translation>
+            <translation>Uzak dosyanın kimliği veya boyutu geçersiz.</translation>
         </message>
         <message>
             <source>Destination is unavailable or already reserved, or replacement was not authorized.</source>
@@ -7172,7 +7172,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Cannot publish the downloaded file safely.</source>
-            <translation>indirilen dosyayı güvenli bir şekilde yayınlayamazsınız.</translation>
+            <translation>İndirilen dosya hedef konuma güvenli biçimde kaydedilemiyor.</translation>
         </message>
         <message>
             <source>File retrieval cancelled.</source>
@@ -7216,7 +7216,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Set incomplete torrent path</source>
-            <translation>Tamamlanmamış Torrent Yolu</translation>
+            <translation>Torrentin tamamlanmamış indirme yolunu ayarla</translation>
         </message>
         <message>
             <source>Set torrent speed limit</source>
@@ -7228,7 +7228,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Set torrent share limits</source>
-            <translation>Torrent payı sınırları</translation>
+            <translation>Torrent paylaşım sınırlarını ayarla</translation>
         </message>
         <message>
             <source>The server's share limit contract is unknown, or required configured settings are missing or invalid.</source>
@@ -7578,7 +7578,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Estimated uptime:</source>
-            <translation>Değerlendirilmiş Uptime:</translation>
+            <translation>Tahmini çalışma süresi:</translation>
         </message>
         <message>
             <source>Calculated from the server launch timestamp and the desktop clock; clock differences may affect this estimate.</source>
@@ -7787,7 +7787,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Absolute file or folder path</source>
-            <translation>Mükemmel dosya veya klasör yolu</translation>
+            <translation>Mutlak dosya veya klasör yolu</translation>
         </message>
         <message>
             <source>Ignore share ratio limits for this torrent</source>

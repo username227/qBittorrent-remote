@@ -4475,7 +4475,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Show the complete tracker URL in the transfer list. URLs may contain private tracker passkeys.</source>
-            <translation>転送リストに完全なトラッカーURLを表示します. URL にはプライベートトラッカーパスケイが含まれる可能性があります。</translation>
+            <translation>転送リストにトラッカーの完全な URL を表示します。URL にはプライベートトラッカーのパスキーが含まれる場合があります。</translation>
         </message>
         <message>
             <source>Display sizes and transfer rates using powers of 1000 instead of 1024. Server settings and actual byte values are unchanged.</source>
@@ -4559,7 +4559,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
         </message>
         <message>
             <source>Edit server RSS rules. Rule changes take effect immediately, independently of Preferences Apply/Cancel.</source>
-            <translation>サーバー RSS のルールを編集します. ルールの変更は、プライバシーアプリケーション/キャンセルに関係なく、直ちに有効になります。</translation>
+            <translation>サーバーの RSS ルールを編集します。ルールの変更は、設定画面の「適用」や「キャンセル」に関係なく、直ちに反映されます。</translation>
         </message>
         <message>
             <source>Enable server RSS downloads</source>
@@ -6840,11 +6840,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid RSS rules returned by the server.</source>
-            <translation>Invalid RSS ルールはサーバーによって返却されます。</translation>
+            <translation>サーバーから無効な RSS ルールが返されました。</translation>
         </message>
         <message>
             <source>Invalid RSS rule returned by the server.</source>
-            <translation>無効 RSS ルールはサーバーによって返却されます。</translation>
+            <translation>サーバーから無効な RSS ルールが返されました。</translation>
         </message>
         <message>
             <source>RSS rule import is unavailable, or the file exceeds the size limit.</source>
@@ -7148,7 +7148,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Invalid remote file identity or size.</source>
-            <translation>無効のリモートファイルアイデンティティまたはサイズ</translation>
+            <translation>リモートファイルの識別情報またはサイズが無効です。</translation>
         </message>
         <message>
             <source>Destination is unavailable or already reserved, or replacement was not authorized.</source>
@@ -7172,7 +7172,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Cannot publish the downloaded file safely.</source>
-            <translation>ダウンロードされたファイルを安全に公開することはできません。</translation>
+            <translation>ダウンロードしたファイルを保存先に安全に保存できません。</translation>
         </message>
         <message>
             <source>File retrieval cancelled.</source>
@@ -7216,7 +7216,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Set incomplete torrent path</source>
-            <translation>不完全なトレントパス</translation>
+            <translation>トレントの未完了ダウンロード先を設定</translation>
         </message>
         <message>
             <source>Set torrent speed limit</source>
@@ -7228,7 +7228,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Set torrent share limits</source>
-            <translation>トレント株式制限設定</translation>
+            <translation>トレントの共有制限を設定</translation>
         </message>
         <message>
             <source>The server's share limit contract is unknown, or required configured settings are missing or invalid.</source>
@@ -7827,7 +7827,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Absolute file or folder path</source>
-            <translation>絶対ファイルまたはフォルダーパス</translation>
+            <translation>ファイルまたはフォルダーの絶対パス</translation>
         </message>
         <message>
             <source>Source:</source>

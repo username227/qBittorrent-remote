@@ -4491,7 +4491,7 @@ Désactiver le chiffrement : Se connecter uniquement aux pairs sans protocole de
         </message>
         <message>
             <source>Show the complete tracker URL in the transfer list. URLs may contain private tracker passkeys.</source>
-            <translation>Afficher l'URL du tracker complet dans la liste de transfert. les URL peuvent contenir des passes de tracker privées.</translation>
+            <translation>Afficher l’URL complète du tracker dans la liste des transferts. Les URL peuvent contenir des clés d’accès de trackers privés.</translation>
         </message>
         <message>
             <source>Display sizes and transfer rates using powers of 1000 instead of 1024. Server settings and actual byte values are unchanged.</source>
@@ -4575,7 +4575,7 @@ Désactiver le chiffrement : Se connecter uniquement aux pairs sans protocole de
         </message>
         <message>
             <source>Edit server RSS rules. Rule changes take effect immediately, independently of Preferences Apply/Cancel.</source>
-            <translation>Modifier les règles du serveur RSS. Les modifications de la règle entrent en vigueur immédiatement, indépendamment des Préférences Apply/Cancel.</translation>
+            <translation>Modifier les règles RSS du serveur. Les changements prennent effet immédiatement, indépendamment des boutons Appliquer ou Annuler des préférences.</translation>
         </message>
         <message>
             <source>Enable server RSS downloads</source>
@@ -6844,11 +6844,11 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Invalid RSS rules returned by the server.</source>
-            <translation>Les règles Invalid RSS sont retournées par le serveur.</translation>
+            <translation>Le serveur a renvoyé des règles RSS non valides.</translation>
         </message>
         <message>
             <source>Invalid RSS rule returned by the server.</source>
-            <translation>La règle Invalid RSS est retournée par le serveur.</translation>
+            <translation>Le serveur a renvoyé une règle RSS non valide.</translation>
         </message>
         <message>
             <source>RSS rule import is unavailable, or the file exceeds the size limit.</source>
@@ -7152,7 +7152,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Invalid remote file identity or size.</source>
-            <translation>L’identité ou la taille du fichier à distance invalide.</translation>
+            <translation>Identifiant ou taille du fichier distant non valide.</translation>
         </message>
         <message>
             <source>Destination is unavailable or already reserved, or replacement was not authorized.</source>
@@ -7176,7 +7176,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Cannot publish the downloaded file safely.</source>
-            <translation>Vous ne pouvez pas publier le fichier téléchargé en toute sécurité.</translation>
+            <translation>Impossible d’enregistrer en toute sécurité le fichier téléchargé à son emplacement de destination.</translation>
         </message>
         <message>
             <source>File retrieval cancelled.</source>
@@ -7220,7 +7220,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Set incomplete torrent path</source>
-            <translation>Réservez un itinéraire torrent incomplète</translation>
+            <translation>Définir le chemin des téléchargements incomplets du torrent</translation>
         </message>
         <message>
             <source>Set torrent speed limit</source>
@@ -7232,7 +7232,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Set torrent share limits</source>
-            <translation>Définir les limites de participation de torrent</translation>
+            <translation>Définir les limites de partage du torrent</translation>
         </message>
         <message>
             <source>The server's share limit contract is unknown, or required configured settings are missing or invalid.</source>
@@ -7791,7 +7791,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Absolute file or folder path</source>
-            <translation>Fiche absolue ou parcours de dossiers</translation>
+            <translation>Chemin absolu du fichier ou du dossier</translation>
         </message>
         <message>
             <source>Ignore share ratio limits for this torrent</source>

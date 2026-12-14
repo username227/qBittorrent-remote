@@ -4495,7 +4495,7 @@ Wyłącz szyfrowanie: łącz się tylko z partnerami bez szyfrowania protokołu<
         </message>
         <message>
             <source>Show the complete tracker URL in the transfer list. URLs may contain private tracker passkeys.</source>
-            <translation>Pokaż pełny adres URL śledzącego na liście transferowej. adresy URL mogą zawierać prywatne paskie śledzącego.</translation>
+            <translation>Wyświetl pełny adres URL trackera na liście transferów. Adresy URL mogą zawierać klucze dostępu do prywatnych trackerów.</translation>
         </message>
         <message>
             <source>Display sizes and transfer rates using powers of 1000 instead of 1024. Server settings and actual byte values are unchanged.</source>
@@ -4579,7 +4579,7 @@ Wyłącz szyfrowanie: łącz się tylko z partnerami bez szyfrowania protokołu<
         </message>
         <message>
             <source>Edit server RSS rules. Rule changes take effect immediately, independently of Preferences Apply/Cancel.</source>
-            <translation>Edytuj zasady serwera RSS. Zmiany zasady wchodzą w życie natychmiast, niezależnie od Preferences Apply/Cancel.</translation>
+            <translation>Edytuj reguły RSS serwera. Zmiany reguł obowiązują natychmiast, niezależnie od przycisków Zastosuj i Anuluj w ustawieniach.</translation>
         </message>
         <message>
             <source>Enable server RSS downloads</source>
@@ -6848,11 +6848,11 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Invalid RSS rules returned by the server.</source>
-            <translation>Nieprawidłowe zasady RSS zwracane przez serwer.</translation>
+            <translation>Serwer zwrócił nieprawidłowe reguły RSS.</translation>
         </message>
         <message>
             <source>Invalid RSS rule returned by the server.</source>
-            <translation>Nieprawidłowe zasady RSS zwracane przez serwer.</translation>
+            <translation>Serwer zwrócił nieprawidłową regułę RSS.</translation>
         </message>
         <message>
             <source>RSS rule import is unavailable, or the file exceeds the size limit.</source>
@@ -7156,7 +7156,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Invalid remote file identity or size.</source>
-            <translation>Nieważna tożsamość lub rozmiar pliku zdalnego.</translation>
+            <translation>Nieprawidłowy identyfikator lub rozmiar pliku zdalnego.</translation>
         </message>
         <message>
             <source>Destination is unavailable or already reserved, or replacement was not authorized.</source>
@@ -7180,7 +7180,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Cannot publish the downloaded file safely.</source>
-            <translation>Nie można bezpiecznie opublikować pobranego pliku.</translation>
+            <translation>Nie można bezpiecznie zapisać pobranego pliku w miejscu docelowym.</translation>
         </message>
         <message>
             <source>File retrieval cancelled.</source>
@@ -7224,7 +7224,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Set incomplete torrent path</source>
-            <translation>Niepełna torrent trasa</translation>
+            <translation>Ustaw ścieżkę nieukończonych pobrań torrenta</translation>
         </message>
         <message>
             <source>Set torrent speed limit</source>
@@ -7236,7 +7236,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Set torrent share limits</source>
-            <translation>Określenie granic akcji torrentów</translation>
+            <translation>Ustaw limity udostępniania torrenta</translation>
         </message>
         <message>
             <source>The server's share limit contract is unknown, or required configured settings are missing or invalid.</source>
@@ -7586,7 +7586,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Estimated uptime:</source>
-            <translation>Szacowany uptime:</translation>
+            <translation>Szacowany czas pracy:</translation>
         </message>
         <message>
             <source>Calculated from the server launch timestamp and the desktop clock; clock differences may affect this estimate.</source>
@@ -7795,7 +7795,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Absolute file or folder path</source>
-            <translation>Absolutny plik lub ścieżka folderu</translation>
+            <translation>Bezwzględna ścieżka pliku lub folderu</translation>
         </message>
         <message>
             <source>Ignore share ratio limits for this torrent</source>

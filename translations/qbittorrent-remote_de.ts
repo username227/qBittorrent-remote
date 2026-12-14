@@ -4491,7 +4491,7 @@ Verschlüsselung deaktivieren: Nur zu Peers ohne Prokokollverschlüsselung verbi
         </message>
         <message>
             <source>Show the complete tracker URL in the transfer list. URLs may contain private tracker passkeys.</source>
-            <translation>Zeigen Sie die vollständige Tracker-URL in der Übertragungsliste an. URLs können private Tracker-Passeys enthalten.</translation>
+            <translation>Die vollständige Tracker-URL in der Transferliste anzeigen. URLs können Passkeys privater Tracker enthalten.</translation>
         </message>
         <message>
             <source>Display sizes and transfer rates using powers of 1000 instead of 1024. Server settings and actual byte values are unchanged.</source>
@@ -4575,7 +4575,7 @@ Verschlüsselung deaktivieren: Nur zu Peers ohne Prokokollverschlüsselung verbi
         </message>
         <message>
             <source>Edit server RSS rules. Rule changes take effect immediately, independently of Preferences Apply/Cancel.</source>
-            <translation>Edit Server RSS Regeln. Regelnänderungen treten unmittelbar in Kraft, unabhängig von Preferences Apply/Cancel.</translation>
+            <translation>RSS-Regeln des Servers bearbeiten. Änderungen an den Regeln werden sofort wirksam, unabhängig von „Anwenden“ oder „Abbrechen“ in den Einstellungen.</translation>
         </message>
         <message>
             <source>Enable server RSS downloads</source>
@@ -6844,11 +6844,11 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Invalid RSS rules returned by the server.</source>
-            <translation>Invalid RSS Regeln, die vom Server zurückgegeben werden.</translation>
+            <translation>Der Server hat ungültige RSS-Regeln zurückgegeben.</translation>
         </message>
         <message>
             <source>Invalid RSS rule returned by the server.</source>
-            <translation>Invalid RSS-Regel, die vom Server zurückgegeben wird.</translation>
+            <translation>Der Server hat eine ungültige RSS-Regel zurückgegeben.</translation>
         </message>
         <message>
             <source>RSS rule import is unavailable, or the file exceeds the size limit.</source>
@@ -7152,7 +7152,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Invalid remote file identity or size.</source>
-            <translation>Invalid Remote Datei-Identität oder Größe.</translation>
+            <translation>Ungültige Kennung oder Größe der Serverdatei.</translation>
         </message>
         <message>
             <source>Destination is unavailable or already reserved, or replacement was not authorized.</source>
@@ -7176,7 +7176,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Cannot publish the downloaded file safely.</source>
-            <translation>Die heruntergeladenen Dateien können nicht sicher veröffentlicht werden.</translation>
+            <translation>Die heruntergeladene Datei kann nicht sicher am Ziel gespeichert werden.</translation>
         </message>
         <message>
             <source>File retrieval cancelled.</source>
@@ -7220,7 +7220,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Set incomplete torrent path</source>
-            <translation>Unvollständige Torrent-Path</translation>
+            <translation>Pfad für unvollständige Torrents festlegen</translation>
         </message>
         <message>
             <source>Set torrent speed limit</source>
@@ -7232,7 +7232,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Set torrent share limits</source>
-            <translation>Torrent-Zahlgrenze festgelegt</translation>
+            <translation>Seeding-Limits des Torrents festlegen</translation>
         </message>
         <message>
             <source>The server's share limit contract is unknown, or required configured settings are missing or invalid.</source>
@@ -7582,7 +7582,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Estimated uptime:</source>
-            <translation>Prognose für Uptime:</translation>
+            <translation>Geschätzte Betriebszeit:</translation>
         </message>
         <message>
             <source>Calculated from the server launch timestamp and the desktop clock; clock differences may affect this estimate.</source>
@@ -7791,7 +7791,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Absolute file or folder path</source>
-            <translation>Absolute Datei oder Folderweg</translation>
+            <translation>Absoluter Datei- oder Ordnerpfad</translation>
         </message>
         <message>
             <source>Ignore share ratio limits for this torrent</source>

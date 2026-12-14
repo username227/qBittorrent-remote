@@ -4491,7 +4491,7 @@ Deshabilitar encriptación: Solo conectar a pares sin encriptación de protocolo
         </message>
         <message>
             <source>Show the complete tracker URL in the transfer list. URLs may contain private tracker passkeys.</source>
-            <translation>Mostrar la URL completa del rastreador en la lista de transferencias. URLs pueden contener passkeys de rastreador privados.</translation>
+            <translation>Mostrar la URL completa del tracker en la lista de transferencias. Las URL pueden contener claves de acceso de trackers privados.</translation>
         </message>
         <message>
             <source>Display sizes and transfer rates using powers of 1000 instead of 1024. Server settings and actual byte values are unchanged.</source>
@@ -4575,7 +4575,7 @@ Deshabilitar encriptación: Solo conectar a pares sin encriptación de protocolo
         </message>
         <message>
             <source>Edit server RSS rules. Rule changes take effect immediately, independently of Preferences Apply/Cancel.</source>
-            <translation>Redigir las reglas del servidor RSS. Los cambios de la regla entrarán en vigor de inmediato, independientemente de Preferencias Apply/Cancel.</translation>
+            <translation>Editar las reglas RSS del servidor. Los cambios en las reglas se aplican de inmediato, independientemente de Aplicar o Cancelar en Preferencias.</translation>
         </message>
         <message>
             <source>Enable server RSS downloads</source>
@@ -6836,11 +6836,11 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Invalid RSS rules returned by the server.</source>
-            <translation>Reglas Invalidas RSS devueltas por el servidor.</translation>
+            <translation>El servidor devolvió reglas RSS no válidas.</translation>
         </message>
         <message>
             <source>Invalid RSS rule returned by the server.</source>
-            <translation>Regla Invalida RSS devuelta por el servidor.</translation>
+            <translation>El servidor devolvió una regla RSS no válida.</translation>
         </message>
         <message>
             <source>RSS rule import is unavailable, or the file exceeds the size limit.</source>
@@ -7148,7 +7148,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Invalid remote file identity or size.</source>
-            <translation>Invalida identidad o tamaño de archivo remoto.</translation>
+            <translation>Identificador o tamaño del archivo remoto no válido.</translation>
         </message>
         <message>
             <source>Destination is unavailable or already reserved, or replacement was not authorized.</source>
@@ -7172,7 +7172,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Cannot publish the downloaded file safely.</source>
-            <translation>No se puede publicar el archivo descargado de forma segura.</translation>
+            <translation>No se puede guardar de forma segura el archivo descargado en su destino.</translation>
         </message>
         <message>
             <source>File retrieval cancelled.</source>
@@ -7216,7 +7216,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Set incomplete torrent path</source>
-            <translation>El camino de torrente incompleto</translation>
+            <translation>Establecer la ruta de descargas incompletas del torrent</translation>
         </message>
         <message>
             <source>Set torrent speed limit</source>
@@ -7228,7 +7228,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Set torrent share limits</source>
-            <translation>Definición de límites de participación de torrent</translation>
+            <translation>Establecer límites de compartición del torrent</translation>
         </message>
         <message>
             <source>The server's share limit contract is unknown, or required configured settings are missing or invalid.</source>
@@ -7582,7 +7582,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Estimated uptime:</source>
-            <translation>La actualización estimada:</translation>
+            <translation>Tiempo de actividad estimado:</translation>
         </message>
         <message>
             <source>Calculated from the server launch timestamp and the desktop clock; clock differences may affect this estimate.</source>
@@ -7791,7 +7791,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Absolute file or folder path</source>
-            <translation>Paseo de archivo o folder absoluto</translation>
+            <translation>Ruta absoluta de archivo o carpeta</translation>
         </message>
         <message>
             <source>Ignore share ratio limits for this torrent</source>
