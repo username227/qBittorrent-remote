@@ -7907,7 +7907,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Cannot establish the server's torrent format capabilities.</source>
-            <translation>Нельзя устанавливать возможности торрентного формата сервера.</translation>
+            <translation>Не удалось определить, какие форматы торрентов поддерживает сервер.</translation>
         </message>
         <message>
             <source>Files will be hashed by the selected server.</source>
@@ -7919,7 +7919,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Cannot read server build information: %1</source>
-            <translation>Нельзя читать информацию о строительстве сервера: %1</translation>
+            <translation>Не удалось прочитать сведения о сборке сервера: %1</translation>
         </message>
         <message>
             <source>Torrent saved locally. Adding it to %1…</source>
@@ -8021,11 +8021,11 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>The server did not return a task ID. Check its Torrent Creator before resubmitting.</source>
-            <translation>Сервер не возвращал идентификатор задания. проверить его Torrent Creator перед переподпиской.</translation>
+            <translation>Сервер не вернул идентификатор задания. Проверьте создание торрентов на сервере перед повторной отправкой задания.</translation>
         </message>
         <message>
             <source>Creation could not be confirmed: %1. Check the server before resubmitting.</source>
-            <translation>Создание не может быть подтверждено: %1. Проверьте сервер, прежде чем переподписывать.</translation>
+            <translation>Не удалось подтвердить создание торрента: %1. Проверьте сервер перед повторной отправкой задания.</translation>
         </message>
         <message>
             <source>Checking server creation task…</source>

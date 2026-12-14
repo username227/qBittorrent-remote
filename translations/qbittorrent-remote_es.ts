@@ -7903,7 +7903,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Cannot establish the server's torrent format capabilities.</source>
-            <translation>No se pueden establecer las capacidades de formato torrent del servidor.</translation>
+            <translation>No se pudo determinar qué formatos de torrent admite el servidor.</translation>
         </message>
         <message>
             <source>Files will be hashed by the selected server.</source>
@@ -7915,7 +7915,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Cannot read server build information: %1</source>
-            <translation>No se puede leer la información de construcción del servidor: %1</translation>
+            <translation>No se pudo leer la información de compilación del servidor: %1</translation>
         </message>
         <message>
             <source>Torrent saved locally. Adding it to %1…</source>
@@ -8017,11 +8017,11 @@ Sólo se enviarán metadatos torrent. confirmar que estos son los mismos datos y
         </message>
         <message>
             <source>The server did not return a task ID. Check its Torrent Creator before resubmitting.</source>
-            <translation>El servidor no devolvió un ID de tarea. comprobar su Creador de Torrent antes de reenviar.</translation>
+            <translation>El servidor no devolvió un ID de tarea. Compruebe el creador de torrents del servidor antes de volver a enviar la tarea.</translation>
         </message>
         <message>
             <source>Creation could not be confirmed: %1. Check the server before resubmitting.</source>
-            <translation>No se puede confirmar la creación: %1. Verificar el servidor antes de reenviar.</translation>
+            <translation>No se pudo confirmar la creación: %1. Compruebe el servidor antes de volver a enviar la tarea.</translation>
         </message>
         <message>
             <source>Checking server creation task…</source>

@@ -7899,7 +7899,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Cannot establish the server's torrent format capabilities.</source>
-            <translation>Sunucu'nun torrent format kapasitelerini belirleyemezsiniz.</translation>
+            <translation>Sunucunun desteklediği torrent biçimleri belirlenemedi.</translation>
         </message>
         <message>
             <source>Files will be hashed by the selected server.</source>
@@ -7911,7 +7911,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Cannot read server build information: %1</source>
-            <translation>Sunucu oluşturma bilgileri okunamaz: %1</translation>
+            <translation>Sunucunun derleme bilgileri okunamadı: %1</translation>
         </message>
         <message>
             <source>Torrent saved locally. Adding it to %1…</source>
@@ -8013,11 +8013,11 @@ Sadece torrent metadata gönderilecektir. bu aynı veri olduğunu ve o sunucuya 
         </message>
         <message>
             <source>The server did not return a task ID. Check its Torrent Creator before resubmitting.</source>
-            <translation>Sunucu bir görev kimliğini iade etmedi. yeniden göndermeden önce Torrent Creator'u kontrol edin.</translation>
+            <translation>Sunucu bir görev kimliği döndürmedi. Görevi yeniden göndermeden önce sunucudaki Torrent Oluşturucu'yu kontrol edin.</translation>
         </message>
         <message>
             <source>Creation could not be confirmed: %1. Check the server before resubmitting.</source>
-            <translation>Oluşturma doğrulanamaz: %1. yeniden sunmadan önce sunucuyu kontrol edin.</translation>
+            <translation>Oluşturma doğrulanamadı: %1. Görevi yeniden göndermeden önce sunucuyu kontrol edin.</translation>
         </message>
         <message>
             <source>Checking server creation task…</source>

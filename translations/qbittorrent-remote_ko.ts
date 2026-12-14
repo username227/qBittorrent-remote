@@ -7899,7 +7899,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Cannot establish the server's torrent format capabilities.</source>
-            <translation>서버의 토렌트 형식 기능을 설정할 수 없습니다.</translation>
+            <translation>서버에서 지원하는 토렌트 형식을 확인할 수 없습니다.</translation>
         </message>
         <message>
             <source>Files will be hashed by the selected server.</source>
@@ -7911,7 +7911,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Cannot read server build information: %1</source>
-            <translation>서버 구축 정보를 읽을 수 없습니다: %1</translation>
+            <translation>서버 빌드 정보를 읽을 수 없습니다: %1</translation>
         </message>
         <message>
             <source>Torrent saved locally. Adding it to %1…</source>
@@ -8013,11 +8013,11 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>The server did not return a task ID. Check its Torrent Creator before resubmitting.</source>
-            <translation>서버는 작업 ID를 반환하지 않았습니다. 다시 제출하기 전에 Torrent Creator를 확인합니다.</translation>
+            <translation>서버가 작업 ID를 반환하지 않았습니다. 다시 제출하기 전에 서버의 토렌트 생성기를 확인하세요.</translation>
         </message>
         <message>
             <source>Creation could not be confirmed: %1. Check the server before resubmitting.</source>
-            <translation>창조는 확인할 수 없었다: %1. 다시 제출하기 전에 서버를 확인합니다.</translation>
+            <translation>생성 여부를 확인할 수 없습니다: %1. 다시 제출하기 전에 서버를 확인하세요.</translation>
         </message>
         <message>
             <source>Checking server creation task…</source>

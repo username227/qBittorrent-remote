@@ -7903,7 +7903,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Cannot establish the server's torrent format capabilities.</source>
-            <translation>Il est impossible de définir les capacités de format torrent du serveur.</translation>
+            <translation>Impossible de déterminer les formats de torrent pris en charge par le serveur.</translation>
         </message>
         <message>
             <source>Files will be hashed by the selected server.</source>
@@ -7915,7 +7915,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Cannot read server build information: %1</source>
-            <translation>Vous ne pouvez pas lire les informations de construction du serveur: %1</translation>
+            <translation>Impossible de lire les informations de compilation du serveur : %1</translation>
         </message>
         <message>
             <source>Torrent saved locally. Adding it to %1…</source>
@@ -8017,11 +8017,11 @@ Seuls les métadonnées torrent seront envoyées. confirmer que ces données son
         </message>
         <message>
             <source>The server did not return a task ID. Check its Torrent Creator before resubmitting.</source>
-            <translation>Le serveur n'a pas retourné un identifiant de tâche. vérifier son créateur de torrent avant de remettre.</translation>
+            <translation>Le serveur n’a pas renvoyé d’identifiant de tâche. Vérifiez son créateur de torrents avant de soumettre à nouveau la tâche.</translation>
         </message>
         <message>
             <source>Creation could not be confirmed: %1. Check the server before resubmitting.</source>
-            <translation>La création ne pouvait pas être confirmée: %1. Vérifiez le serveur avant de remettre.</translation>
+            <translation>La création n’a pas pu être confirmée : %1. Vérifiez le serveur avant de soumettre à nouveau la tâche.</translation>
         </message>
         <message>
             <source>Checking server creation task…</source>

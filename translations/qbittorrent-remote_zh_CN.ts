@@ -7899,7 +7899,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Cannot establish the server's torrent format capabilities.</source>
-            <translation>无法设置服务器的托伦特格式功能。</translation>
+            <translation>无法确定服务器支持哪些种子格式。</translation>
         </message>
         <message>
             <source>Files will be hashed by the selected server.</source>
@@ -7911,7 +7911,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Cannot read server build information: %1</source>
-            <translation>无法阅读服务器构建信息: %1</translation>
+            <translation>无法读取服务器的编译信息：%1</translation>
         </message>
         <message>
             <source>Torrent saved locally. Adding it to %1…</source>
@@ -8013,11 +8013,11 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>The server did not return a task ID. Check its Torrent Creator before resubmitting.</source>
-            <translation>服务器没有返回任务 ID. 在重新提交之前检查其 Torrent Creator。</translation>
+            <translation>服务器未返回任务 ID。重新提交任务前请检查服务器上的种子制作工具。</translation>
         </message>
         <message>
             <source>Creation could not be confirmed: %1. Check the server before resubmitting.</source>
-            <translation>创建无法确认: %1. 重新提交之前检查服务器。</translation>
+            <translation>无法确认种子是否已创建：%1。重新提交任务前请检查服务器。</translation>
         </message>
         <message>
             <source>Checking server creation task…</source>

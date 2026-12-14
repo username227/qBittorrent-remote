@@ -7907,7 +7907,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Cannot establish the server's torrent format capabilities.</source>
-            <translation>Nie można ustalić możliwości formatu torrentowego serwera.</translation>
+            <translation>Nie można ustalić, które formaty torrentów obsługuje serwer.</translation>
         </message>
         <message>
             <source>Files will be hashed by the selected server.</source>
@@ -7919,7 +7919,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Cannot read server build information: %1</source>
-            <translation>Nie można przeczytać informacji o budowie serwera: %1</translation>
+            <translation>Nie można odczytać informacji o kompilacji serwera: %1</translation>
         </message>
         <message>
             <source>Torrent saved locally. Adding it to %1…</source>
@@ -8021,11 +8021,11 @@ Potwierdź, że są to te same dane i są dostępne do tego serwera.</translatio
         </message>
         <message>
             <source>The server did not return a task ID. Check its Torrent Creator before resubmitting.</source>
-            <translation>Serwer nie zwrócił identyfikatorów zadań. sprawdź Twórca Torrent przed ponownym subskrypcją.</translation>
+            <translation>Serwer nie zwrócił identyfikatora zadania. Sprawdź kreator torrentów na serwerze przed ponownym wysłaniem zadania.</translation>
         </message>
         <message>
             <source>Creation could not be confirmed: %1. Check the server before resubmitting.</source>
-            <translation>Tworzenie nie mogło być potwierdzone: %1. Sprawdź serwer przed ponownym subskrypcją.</translation>
+            <translation>Nie udało się potwierdzić utworzenia torrenta: %1. Sprawdź serwer przed ponownym wysłaniem zadania.</translation>
         </message>
         <message>
             <source>Checking server creation task…</source>

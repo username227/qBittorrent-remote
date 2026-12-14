@@ -7903,7 +7903,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>Cannot establish the server's torrent format capabilities.</source>
-            <translation>Non è possibile stabilire le capacità del formato torrent del server.</translation>
+            <translation>Impossibile determinare i formati torrent supportati dal server.</translation>
         </message>
         <message>
             <source>Files will be hashed by the selected server.</source>
@@ -7915,7 +7915,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>Cannot read server build information: %1</source>
-            <translation>Non è possibile leggere le informazioni sul server: %1</translation>
+            <translation>Impossibile leggere le informazioni di compilazione del server: %1</translation>
         </message>
         <message>
             <source>Torrent saved locally. Adding it to %1…</source>
@@ -8017,11 +8017,11 @@ Solo i metadati torrent saranno inviati. conferma che questi dati sono gli stess
         </message>
         <message>
             <source>The server did not return a task ID. Check its Torrent Creator before resubmitting.</source>
-            <translation>Il server non ha restituito un ID di compito. verifica il suo Torrent Creator prima di rimborsare.</translation>
+            <translation>Il server non ha restituito un ID attività. Controlla il creatore di torrent del server prima di inviare nuovamente l’attività.</translation>
         </message>
         <message>
             <source>Creation could not be confirmed: %1. Check the server before resubmitting.</source>
-            <translation>La creazione non poteva essere confermata: %1. Controlla il server prima di riassegnare.</translation>
+            <translation>Impossibile confermare la creazione: %1. Controlla il server prima di inviare nuovamente l’attività.</translation>
         </message>
         <message>
             <source>Checking server creation task…</source>

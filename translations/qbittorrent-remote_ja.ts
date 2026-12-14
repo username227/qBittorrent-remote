@@ -7899,7 +7899,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Cannot establish the server's torrent format capabilities.</source>
-            <translation>サーバーのトレントフォーマット機能を確立することはできません。</translation>
+            <translation>サーバーが対応するトレント形式を確認できません。</translation>
         </message>
         <message>
             <source>Files will be hashed by the selected server.</source>
@@ -7911,7 +7911,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Cannot read server build information: %1</source>
-            <translation>サーバー構築情報を読むことができない: %1</translation>
+            <translation>サーバーのビルド情報を取得できません: %1</translation>
         </message>
         <message>
             <source>Torrent saved locally. Adding it to %1…</source>
@@ -8013,11 +8013,11 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>The server did not return a task ID. Check its Torrent Creator before resubmitting.</source>
-            <translation>サーバーはタスク ID を返さなかったので、再提出前に Torrent Creator をチェックします。</translation>
+            <translation>サーバーからタスク ID が返されませんでした。再送信する前にサーバーのトレント作成ツールを確認してください。</translation>
         </message>
         <message>
             <source>Creation could not be confirmed: %1. Check the server before resubmitting.</source>
-            <translation>作成は確認できません: %1. 再提出前にサーバーをチェックします。</translation>
+            <translation>作成を確認できませんでした: %1。再送信する前にサーバーを確認してください。</translation>
         </message>
         <message>
             <source>Checking server creation task…</source>

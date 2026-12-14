@@ -7903,7 +7903,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Cannot establish the server's torrent format capabilities.</source>
-            <translation>Es können nicht die Torrent-Format-Fähigkeiten des Server festgelegt werden.</translation>
+            <translation>Die vom Server unterstützten Torrent-Formate konnten nicht ermittelt werden.</translation>
         </message>
         <message>
             <source>Files will be hashed by the selected server.</source>
@@ -7915,7 +7915,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Cannot read server build information: %1</source>
-            <translation>Server-Informationen nicht lesen können: %1</translation>
+            <translation>Build-Informationen des Servers konnten nicht gelesen werden: %1</translation>
         </message>
         <message>
             <source>Torrent saved locally. Adding it to %1…</source>
@@ -8017,11 +8017,11 @@ Es werden nur Torrent-Metadaten übertragen. Bestätigen Sie, dass es sich um di
         </message>
         <message>
             <source>The server did not return a task ID. Check its Torrent Creator before resubmitting.</source>
-            <translation>Der Server kehrte keine Aufgabe-ID zurück. Prüfen Sie seinen Torrent Creator vor der Wiederuntergabe.</translation>
+            <translation>Der Server hat keine Aufgaben-ID zurückgegeben. Prüfen Sie den Torrent-Ersteller auf dem Server, bevor Sie die Aufgabe erneut übermitteln.</translation>
         </message>
         <message>
             <source>Creation could not be confirmed: %1. Check the server before resubmitting.</source>
-            <translation>Die Erstellung konnte nicht bestätigt werden: %1. Prüfen Sie den Server, bevor Sie erneut einreichen.</translation>
+            <translation>Die Erstellung konnte nicht bestätigt werden: %1. Prüfen Sie den Server, bevor Sie die Aufgabe erneut übermitteln.</translation>
         </message>
         <message>
             <source>Checking server creation task…</source>
