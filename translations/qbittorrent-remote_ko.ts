@@ -8005,7 +8005,7 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>This server copies the comment into the source field. Use identical values for both, or upgrade qBittorrent.</source>
-            <translation>이 서버는 코멘트를 원본 필드에 복사합니다. 둘 다에 대해 동일한 값을 사용하거나 qBittorrent를 업그레이드합니다.</translation>
+            <translation>이 서버는 주석을 소스 필드에 복사합니다. 두 필드에 동일한 값을 사용하거나 qBittorrent를 업그레이드하세요.</translation>
         </message>
         <message>
             <source>Submitting creation task to server…</source>
@@ -8089,7 +8089,7 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>%1 Server task %2 could not be removed: %3</source>
-            <translation>%1 서버 작업 %2 제거 할 수 없습니다 : %3</translation>
+            <translation>%1 서버 작업 %2을(를) 제거하지 못했습니다: %3</translation>
         </message>
         <message>
             <source>Torrent saved locally.</source>
@@ -8097,7 +8097,7 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>Cancellation not confirmed.</source>
-            <translation>취소는 확인되지 않았다.</translation>
+            <translation>취소가 확인되지 않았습니다.</translation>
         </message>
         <message>
             <source>Remove torrent creation task</source>

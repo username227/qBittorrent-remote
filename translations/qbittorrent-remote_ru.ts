@@ -8013,7 +8013,7 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>This server copies the comment into the source field. Use identical values for both, or upgrade qBittorrent.</source>
-            <translation>Этот сервер копирует комментарий в поле источника. Используйте идентичные значения для обоих, или обновляйте qBittorrent.</translation>
+            <translation>Этот сервер копирует комментарий в поле источника. Укажите одинаковые значения в обоих полях или обновите qBittorrent.</translation>
         </message>
         <message>
             <source>Submitting creation task to server…</source>
@@ -8097,7 +8097,7 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>%1 Server task %2 could not be removed: %3</source>
-            <translation>%1 Серверная задача %2 не может быть удалена: %3</translation>
+            <translation>%1 Не удалось удалить задачу %2 на сервере: %3</translation>
         </message>
         <message>
             <source>Torrent saved locally.</source>

@@ -8013,7 +8013,7 @@ Potwierdź, że są to te same dane i są dostępne do tego serwera.</translatio
         </message>
         <message>
             <source>This server copies the comment into the source field. Use identical values for both, or upgrade qBittorrent.</source>
-            <translation>Ten serwer kopiuje komentarz do pola źródłowego. użyj identycznych wartości dla obu lub uaktualnij qBittorrent.</translation>
+            <translation>Ten serwer kopiuje komentarz do pola źródła. Użyj identycznych wartości w obu polach lub zaktualizuj qBittorrent.</translation>
         </message>
         <message>
             <source>Submitting creation task to server…</source>
@@ -8105,7 +8105,7 @@ Potwierdź, że są to te same dane i są dostępne do tego serwera.</translatio
         </message>
         <message>
             <source>Cancellation not confirmed.</source>
-            <translation>Anulacja nie została potwierdzona.</translation>
+            <translation>Nie potwierdzono anulowania.</translation>
         </message>
         <message>
             <source>Remove torrent creation task</source>

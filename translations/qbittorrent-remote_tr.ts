@@ -8005,7 +8005,7 @@ Sadece torrent metadata gönderilecektir. bu aynı veri olduğunu ve o sunucuya 
         </message>
         <message>
             <source>This server copies the comment into the source field. Use identical values for both, or upgrade qBittorrent.</source>
-            <translation>Bu sunucu yorumun kaynağı alanına kopyalanmasını sağlar. her ikisi için de aynı değerleri kullanın veya qBittorrent'yi yükseltin.</translation>
+            <translation>Bu sunucu açıklamayı kaynak alanına kopyalar. Her iki alanda da aynı değeri kullanın veya qBittorrent'i yükseltin.</translation>
         </message>
         <message>
             <source>Submitting creation task to server…</source>
@@ -8089,7 +8089,7 @@ Sadece torrent metadata gönderilecektir. bu aynı veri olduğunu ve o sunucuya 
         </message>
         <message>
             <source>%1 Server task %2 could not be removed: %3</source>
-            <translation>%1 Server Görev %2 kaldırılamazdı: %3</translation>
+            <translation>%1 Sunucudaki %2 görevi kaldırılamadı: %3</translation>
         </message>
         <message>
             <source>Torrent saved locally.</source>
@@ -8097,7 +8097,7 @@ Sadece torrent metadata gönderilecektir. bu aynı veri olduğunu ve o sunucuya 
         </message>
         <message>
             <source>Cancellation not confirmed.</source>
-            <translation>İptal edilmesi doğrulanmamıştır.</translation>
+            <translation>İptal işlemi doğrulanmadı.</translation>
         </message>
         <message>
             <source>Remove torrent creation task</source>

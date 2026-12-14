@@ -8009,7 +8009,7 @@ Solo i metadati torrent saranno inviati. conferma che questi dati sono gli stess
         </message>
         <message>
             <source>This server copies the comment into the source field. Use identical values for both, or upgrade qBittorrent.</source>
-            <translation>Questo server copia il commento nel campo sorgente. utilizzare valori identici per entrambi, o aggiornare qBittorrent.</translation>
+            <translation>Questo server copia il commento nel campo sorgente. Usa valori identici per entrambi i campi oppure aggiorna qBittorrent.</translation>
         </message>
         <message>
             <source>Submitting creation task to server…</source>
@@ -8093,7 +8093,7 @@ Solo i metadati torrent saranno inviati. conferma che questi dati sono gli stess
         </message>
         <message>
             <source>%1 Server task %2 could not be removed: %3</source>
-            <translation>%1 Server task %2 non poteva essere rimosso: %3</translation>
+            <translation>%1 Impossibile rimuovere l’attività %2 dal server: %3</translation>
         </message>
         <message>
             <source>Torrent saved locally.</source>

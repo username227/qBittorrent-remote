@@ -8005,7 +8005,7 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>This server copies the comment into the source field. Use identical values for both, or upgrade qBittorrent.</source>
-            <translation>此伺服器將評論複製到源欄位. 使用相同的值,或升級 qBittorrent。</translation>
+            <translation>此伺服器會將註解複製到來源欄位。請在兩個欄位中填入相同的值，或升級 qBittorrent。</translation>
         </message>
         <message>
             <source>Submitting creation task to server…</source>
@@ -8089,7 +8089,7 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>%1 Server task %2 could not be removed: %3</source>
-            <translation>%1 伺服器任務 %2 無法刪除: %3</translation>
+            <translation>%1 無法移除伺服器工作 %2：%3</translation>
         </message>
         <message>
             <source>Torrent saved locally.</source>

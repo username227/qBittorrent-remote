@@ -8093,7 +8093,7 @@ Somente metadados torrent serão enviados. confirme que estes são os mesmos dad
         </message>
         <message>
             <source>%1 Server task %2 could not be removed: %3</source>
-            <translation>%1 tarefa do servidor %2 não poderia ser removido: %3</translation>
+            <translation>%1 Não foi possível remover a tarefa %2 do servidor: %3</translation>
         </message>
         <message>
             <source>Torrent saved locally.</source>
@@ -8101,7 +8101,7 @@ Somente metadados torrent serão enviados. confirme que estes são os mesmos dad
         </message>
         <message>
             <source>Cancellation not confirmed.</source>
-            <translation>Cancelamento não foi confirmado.</translation>
+            <translation>O cancelamento não foi confirmado.</translation>
         </message>
         <message>
             <source>Remove torrent creation task</source>

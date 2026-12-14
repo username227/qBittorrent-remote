@@ -8005,7 +8005,7 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>This server copies the comment into the source field. Use identical values for both, or upgrade qBittorrent.</source>
-            <translation>このサーバーはコメントをソースフィールドにコピーします. 両方とも同じ値を使用するか、または qBittorrent をアップグレードします。</translation>
+            <translation>このサーバーはコメントをソース欄にコピーします。両方の欄に同じ値を入力するか、qBittorrent をアップグレードしてください。</translation>
         </message>
         <message>
             <source>Submitting creation task to server…</source>
@@ -8089,7 +8089,7 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>%1 Server task %2 could not be removed: %3</source>
-            <translation>%1 サーバー タスク %2 は削除できません: %3</translation>
+            <translation>%1 サーバーのタスク %2 を削除できませんでした: %3</translation>
         </message>
         <message>
             <source>Torrent saved locally.</source>
@@ -8097,7 +8097,7 @@ Only torrent metadata will be sent. Confirm that this is the same data and is ac
         </message>
         <message>
             <source>Cancellation not confirmed.</source>
-            <translation>キャンセルは確認されていない。</translation>
+            <translation>キャンセルを確認できませんでした。</translation>
         </message>
         <message>
             <source>Remove torrent creation task</source>

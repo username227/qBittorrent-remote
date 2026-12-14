@@ -8093,7 +8093,7 @@ Es werden nur Torrent-Metadaten übertragen. Bestätigen Sie, dass es sich um di
         </message>
         <message>
             <source>%1 Server task %2 could not be removed: %3</source>
-            <translation>%1 Server-Task %2 kann nicht entfernt werden: %3</translation>
+            <translation>%1 Serveraufgabe %2 konnte nicht entfernt werden: %3</translation>
         </message>
         <message>
             <source>Torrent saved locally.</source>
@@ -8101,7 +8101,7 @@ Es werden nur Torrent-Metadaten übertragen. Bestätigen Sie, dass es sich um di
         </message>
         <message>
             <source>Cancellation not confirmed.</source>
-            <translation>Die Kündigung wurde nicht bestätigt.</translation>
+            <translation>Abbruch nicht bestätigt.</translation>
         </message>
         <message>
             <source>Remove torrent creation task</source>
