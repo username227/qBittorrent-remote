@@ -7514,15 +7514,15 @@ Feeds: %5</source>
         <name>RemoteStatisticsDialog</name>
         <message>
             <source>All-time download:</source>
-            <translation>合計總下載：</translation>
+            <translation>累計下載量：</translation>
         </message>
         <message>
             <source>All-time share ratio:</source>
-            <translation>合計總分享率：</translation>
+            <translation>累計分享率：</translation>
         </message>
         <message>
             <source>All-time upload:</source>
-            <translation>合計總上傳：</translation>
+            <translation>累計上傳量：</translation>
         </message>
         <message>
             <source>Average time in queue:</source>
@@ -7534,7 +7534,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Connected peers:</source>
-            <translation>已連線的下載者：</translation>
+            <translation>已連線的對等節點：</translation>
         </message>
         <message>
             <source>Performance statistics</source>
@@ -7546,7 +7546,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Queued tracker announces:</source>
-            <translation>排入佇列的 tracker 公告：</translation>
+            <translation>佇列中等待傳送的 Tracker 通告：</translation>
         </message>
         <message>
             <source>Server information</source>
@@ -7558,7 +7558,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Web API version:</source>
-            <translation>網頁 API 版本:</translation>
+            <translation>Web API 版本：</translation>
         </message>
         <message>
             <source>libtorrent version:</source>
@@ -7570,11 +7570,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Launch time:</source>
-            <translation>啟動時間:</translation>
+            <translation>啟動時間：</translation>
         </message>
         <message>
             <source>Server launch time, displayed in the desktop's local time zone.</source>
-            <translation>伺服器啟動時間,顯示在桌面的本地時間區。</translation>
+            <translation>伺服器啟動時間，以桌面電腦的本機時區顯示。</translation>
         </message>
         <message>
             <source>Estimated uptime:</source>
@@ -7582,15 +7582,15 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Calculated from the server launch timestamp and the desktop clock; clock differences may affect this estimate.</source>
-            <translation>計算從伺服器啟動時間表和桌面時鐘;時鐘差異可能會影響這個估計。</translation>
+            <translation>根據伺服器啟動時間戳記與桌面電腦的時鐘計算；時鐘的差異可能影響此估計值。</translation>
         </message>
         <message>
             <source>Read cache hits:</source>
-            <translation>讀取快取次數：</translation>
+            <translation>讀取快取命中：</translation>
         </message>
         <message>
             <source>Read cache overload:</source>
-            <translation>讀取快取超過負荷：</translation>
+            <translation>讀取快取超載：</translation>
         </message>
         <message>
             <source>Request latency:</source>
@@ -7598,7 +7598,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Session waste:</source>
-            <translation>今期丟棄：</translation>
+            <translation>本次工作階段丟棄的資料：</translation>
         </message>
         <message>
             <source>Statistics</source>
@@ -7606,7 +7606,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>The time it takes from receiving a request from a peer until we're sending the response back on the socket</source>
-            <translation>從收到 peer 的請求，到透過插座回傳回應所花費的時間</translation>
+            <translation>從收到對等節點的請求到透過通訊端傳送回應所需的時間</translation>
         </message>
         <message>
             <source>Total buffer size:</source>
@@ -7614,7 +7614,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Total queued size:</source>
-            <translation>總佇列大小：</translation>
+            <translation>佇列資料總大小：</translation>
         </message>
         <message>
             <source>Tracker statistics</source>
@@ -7626,11 +7626,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Write cache overload:</source>
-            <translation>寫入快取超過負荷：</translation>
+            <translation>寫入快取超載：</translation>
         </message>
         <message>
             <source>Statistics — %1</source>
-            <translation>統計 - %1</translation>
+            <translation>統計資料 — %1</translation>
         </message>
         <message>
             <source>%1 d %2</source>

@@ -7518,15 +7518,15 @@ Arquivo da tag: %5</translation>
         <name>RemoteStatisticsDialog</name>
         <message>
             <source>All-time download:</source>
-            <translation>Download de todos os tempos:</translation>
+            <translation>Total baixado:</translation>
         </message>
         <message>
             <source>All-time share ratio:</source>
-            <translation>Proporção do compartilhamento de todos os tempos:</translation>
+            <translation>Proporção de compartilhamento global:</translation>
         </message>
         <message>
             <source>All-time upload:</source>
-            <translation>Upload de todos os tempos:</translation>
+            <translation>Total enviado:</translation>
         </message>
         <message>
             <source>Average time in queue:</source>
@@ -7550,7 +7550,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Queued tracker announces:</source>
-            <translation>O rastreador na fila anuncia:</translation>
+            <translation>Anúncios aos rastreadores na fila:</translation>
         </message>
         <message>
             <source>Server information</source>
@@ -7562,7 +7562,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Web API version:</source>
-            <translation>Versão API da Web:</translation>
+            <translation>Versão da API Web:</translation>
         </message>
         <message>
             <source>libtorrent version:</source>
@@ -7574,11 +7574,11 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Launch time:</source>
-            <translation>Tempo de lançamento:</translation>
+            <translation>Horário de inicialização:</translation>
         </message>
         <message>
             <source>Server launch time, displayed in the desktop's local time zone.</source>
-            <translation>Horário de lançamento do servidor, exibido na zona horária local do desktop.</translation>
+            <translation>Horário de inicialização do servidor, exibido no fuso horário local do computador.</translation>
         </message>
         <message>
             <source>Estimated uptime:</source>
@@ -7586,7 +7586,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Calculated from the server launch timestamp and the desktop clock; clock differences may affect this estimate.</source>
-            <translation>Calculado a partir do horário de lançamento do servidor e do relógio de escritório; as diferenças de relógio podem afetar essa estimativa.</translation>
+            <translation>Calculado a partir do registro de data e hora da inicialização do servidor e do relógio do computador; diferenças entre os relógios podem afetar essa estimativa.</translation>
         </message>
         <message>
             <source>Read cache hits:</source>
@@ -7598,11 +7598,11 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Request latency:</source>
-            <translation>Latência de solicitação:</translation>
+            <translation>Latência das solicitações:</translation>
         </message>
         <message>
             <source>Session waste:</source>
-            <translation>Perdas da sessão:</translation>
+            <translation>Dados desperdiçados durante a sessão:</translation>
         </message>
         <message>
             <source>Statistics</source>
@@ -7610,7 +7610,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>The time it takes from receiving a request from a peer until we're sending the response back on the socket</source>
-            <translation>O tempo que leva desde o recebimento de uma solicitação de um peer até enviarmos a resposta de volta ao soquete</translation>
+            <translation>Tempo decorrido entre o recebimento de uma solicitação de um par e o envio da resposta pelo soquete</translation>
         </message>
         <message>
             <source>Total buffer size:</source>
@@ -7618,7 +7618,7 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Total queued size:</source>
-            <translation>Tamanho total na fila:</translation>
+            <translation>Tamanho total dos dados na fila:</translation>
         </message>
         <message>
             <source>Tracker statistics</source>
@@ -7630,11 +7630,11 @@ Arquivo da tag: %5</translation>
         </message>
         <message>
             <source>Write cache overload:</source>
-            <translation>Sobrecarga do cache da gravação:</translation>
+            <translation>Sobrecarga do cache de gravação:</translation>
         </message>
         <message>
             <source>Statistics — %1</source>
-            <translation>Estadística - %1</translation>
+            <translation>Estatísticas — %1</translation>
         </message>
         <message>
             <source>%1 d %2</source>

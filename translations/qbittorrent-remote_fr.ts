@@ -7522,7 +7522,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>All-time share ratio:</source>
-            <translation>Total du ratio de partage :</translation>
+            <translation>Ratio de partage global :</translation>
         </message>
         <message>
             <source>All-time upload:</source>
@@ -7538,7 +7538,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Connected peers:</source>
-            <translation>Clients connectés :</translation>
+            <translation>Pairs connectés :</translation>
         </message>
         <message>
             <source>Performance statistics</source>
@@ -7550,7 +7550,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Queued tracker announces:</source>
-            <translation>Le tracker en file d'attente annonce :</translation>
+            <translation>Annonces aux trackers en file d’attente :</translation>
         </message>
         <message>
             <source>Server information</source>
@@ -7562,7 +7562,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Web API version:</source>
-            <translation>La version API :</translation>
+            <translation>Version de l’API Web :</translation>
         </message>
         <message>
             <source>libtorrent version:</source>
@@ -7574,11 +7574,11 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Launch time:</source>
-            <translation>Temps de lancement :</translation>
+            <translation>Heure de démarrage :</translation>
         </message>
         <message>
             <source>Server launch time, displayed in the desktop's local time zone.</source>
-            <translation>L'heure de lancement du serveur, affichée dans la zone horaire locale du bureau.</translation>
+            <translation>Heure de démarrage du serveur, affichée dans le fuseau horaire local du poste de travail.</translation>
         </message>
         <message>
             <source>Estimated uptime:</source>
@@ -7586,7 +7586,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Calculated from the server launch timestamp and the desktop clock; clock differences may affect this estimate.</source>
-            <translation>Calculé à partir de l'horloge de lancement du serveur et de l'horloge de bureau; les différences d'horloge peuvent affecter cette estimation.</translation>
+            <translation>Calculé à partir de l’horodatage de démarrage du serveur et de l’horloge du poste de travail ; les écarts entre les horloges peuvent affecter cette estimation.</translation>
         </message>
         <message>
             <source>Read cache hits:</source>
@@ -7594,15 +7594,15 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Read cache overload:</source>
-            <translation>Surcharge du tampon de lecture :</translation>
+            <translation>Surcharge du cache en lecture :</translation>
         </message>
         <message>
             <source>Request latency:</source>
-            <translation>Latence de la requête :</translation>
+            <translation>Latence des requêtes :</translation>
         </message>
         <message>
             <source>Session waste:</source>
-            <translation>Gaspillé durant la session :</translation>
+            <translation>Données gaspillées durant la session :</translation>
         </message>
         <message>
             <source>Statistics</source>
@@ -7610,7 +7610,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>The time it takes from receiving a request from a peer until we're sending the response back on the socket</source>
-            <translation>Le temps écoulé entre la réception d'une requête provenant d'un pair et l'envoi de la réponse sur le socket.</translation>
+            <translation>Le temps écoulé entre la réception d’une requête d’un pair et l’envoi de la réponse sur le socket</translation>
         </message>
         <message>
             <source>Total buffer size:</source>
@@ -7618,7 +7618,7 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Total queued size:</source>
-            <translation>Taille totale des fichiers en file d'attente :</translation>
+            <translation>Taille totale des données en file d’attente :</translation>
         </message>
         <message>
             <source>Tracker statistics</source>
@@ -7630,11 +7630,11 @@ Filtre d'épisode : %4
         </message>
         <message>
             <source>Write cache overload:</source>
-            <translation>Surcharge du tampon d'écriture :</translation>
+            <translation>Surcharge du cache en écriture :</translation>
         </message>
         <message>
             <source>Statistics — %1</source>
-            <translation>Étiquette : %1</translation>
+            <translation>Statistiques — %1</translation>
         </message>
         <message>
             <source>%1 d %2</source>

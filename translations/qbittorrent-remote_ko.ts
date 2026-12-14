@@ -7514,15 +7514,15 @@ Feeds: %5</source>
         <name>RemoteStatisticsDialog</name>
         <message>
             <source>All-time download:</source>
-            <translation>전체 시간 다운로드:</translation>
+            <translation>누적 다운로드:</translation>
         </message>
         <message>
             <source>All-time share ratio:</source>
-            <translation>전체 시간 공유 비율:</translation>
+            <translation>누적 공유 비율:</translation>
         </message>
         <message>
             <source>All-time upload:</source>
-            <translation>전체 시간 업로드:</translation>
+            <translation>누적 업로드:</translation>
         </message>
         <message>
             <source>Average time in queue:</source>
@@ -7546,7 +7546,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Queued tracker announces:</source>
-            <translation>대기 중인 트래커가 알림을 보냅니다:</translation>
+            <translation>대기 중인 트래커 알림:</translation>
         </message>
         <message>
             <source>Server information</source>
@@ -7570,11 +7570,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Launch time:</source>
-            <translation>시작 시간 :</translation>
+            <translation>시작 시각:</translation>
         </message>
         <message>
             <source>Server launch time, displayed in the desktop's local time zone.</source>
-            <translation>서버 시작 시간, 데스크톱의 현지 시간 영역에 표시됩니다.</translation>
+            <translation>서버 시작 시각을 데스크톱의 현지 시간대로 표시합니다.</translation>
         </message>
         <message>
             <source>Estimated uptime:</source>
@@ -7582,7 +7582,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Calculated from the server launch timestamp and the desktop clock; clock differences may affect this estimate.</source>
-            <translation>서버 출발 시간표와 데스크톱 시계에서 계산; 시계 차이가이 추정치에 영향을 미칠 수 있습니다.</translation>
+            <translation>서버 시작 타임스탬프와 데스크톱 시계를 기준으로 계산합니다. 두 시계의 차이로 인해 추정값이 달라질 수 있습니다.</translation>
         </message>
         <message>
             <source>Read cache hits:</source>
@@ -7598,7 +7598,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Session waste:</source>
-            <translation>낭비된 세션:</translation>
+            <translation>세션 중 낭비된 데이터:</translation>
         </message>
         <message>
             <source>Statistics</source>
@@ -7606,7 +7606,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>The time it takes from receiving a request from a peer until we're sending the response back on the socket</source>
-            <translation>피어로부터 요청을 받은 시점부터 소켓으로 응답을 다시 전송하기까지 걸리는 시간</translation>
+            <translation>피어로부터 요청을 받은 시점부터 소켓을 통해 응답을 보내기까지 걸리는 시간</translation>
         </message>
         <message>
             <source>Total buffer size:</source>
@@ -7614,7 +7614,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Total queued size:</source>
-            <translation>전체 대기열 크기:</translation>
+            <translation>대기열에 있는 데이터의 전체 크기:</translation>
         </message>
         <message>
             <source>Tracker statistics</source>
@@ -7630,7 +7630,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Statistics — %1</source>
-            <translation>통계 - %1</translation>
+            <translation>통계 — %1</translation>
         </message>
         <message>
             <source>%1 d %2</source>

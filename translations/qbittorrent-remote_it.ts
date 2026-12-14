@@ -7518,15 +7518,15 @@ Sito ufficiale: %5</translation>
         <name>RemoteStatisticsDialog</name>
         <message>
             <source>All-time download:</source>
-            <translation>Download in generale:</translation>
+            <translation>Totale scaricato:</translation>
         </message>
         <message>
             <source>All-time share ratio:</source>
-            <translation>Rapporto condivisione da sempre:</translation>
+            <translation>Rapporto di condivisione complessivo:</translation>
         </message>
         <message>
             <source>All-time upload:</source>
-            <translation>Invii da sempre:</translation>
+            <translation>Totale caricato:</translation>
         </message>
         <message>
             <source>Average time in queue:</source>
@@ -7538,7 +7538,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>Connected peers:</source>
-            <translation>Nodi connessi:</translation>
+            <translation>Peer connessi:</translation>
         </message>
         <message>
             <source>Performance statistics</source>
@@ -7550,7 +7550,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>Queued tracker announces:</source>
-            <translation>Annunci tracker in coda:</translation>
+            <translation>Annunci ai tracker in coda:</translation>
         </message>
         <message>
             <source>Server information</source>
@@ -7562,7 +7562,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>Web API version:</source>
-            <translation>Versione di Web API:</translation>
+            <translation>Versione API Web:</translation>
         </message>
         <message>
             <source>libtorrent version:</source>
@@ -7574,11 +7574,11 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>Launch time:</source>
-            <translation>Tempo di lancio:</translation>
+            <translation>Ora di avvio:</translation>
         </message>
         <message>
             <source>Server launch time, displayed in the desktop's local time zone.</source>
-            <translation>Tempo di lancio del server, visualizzato nella zona oraria locale del desktop.</translation>
+            <translation>Ora di avvio del server, visualizzata nel fuso orario locale del computer.</translation>
         </message>
         <message>
             <source>Estimated uptime:</source>
@@ -7586,23 +7586,23 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>Calculated from the server launch timestamp and the desktop clock; clock differences may affect this estimate.</source>
-            <translation>Calcolato dall'orario di lancio del server e dall'orario desktop; le differenze di orario possono influenzare questa stima.</translation>
+            <translation>Calcolato dal timestamp di avvio del server e dall’orologio del computer; eventuali differenze tra gli orologi possono influire sulla stima.</translation>
         </message>
         <message>
             <source>Read cache hits:</source>
-            <translation>Hit lettura cache:</translation>
+            <translation>Successi della cache di lettura:</translation>
         </message>
         <message>
             <source>Read cache overload:</source>
-            <translation>Sovraccarico cache lettura:</translation>
+            <translation>Sovraccarico della cache di lettura:</translation>
         </message>
         <message>
             <source>Request latency:</source>
-            <translation>Latenza richiesta:</translation>
+            <translation>Latenza delle richieste:</translation>
         </message>
         <message>
             <source>Session waste:</source>
-            <translation>Spreco sessione:</translation>
+            <translation>Dati sprecati nella sessione:</translation>
         </message>
         <message>
             <source>Statistics</source>
@@ -7610,7 +7610,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>The time it takes from receiving a request from a peer until we're sending the response back on the socket</source>
-            <translation>Il tempo impiegato dalla ricezione di una richiesta da un peer fino all'invio della risposta nel socket</translation>
+            <translation>Tempo trascorso tra la ricezione di una richiesta da un peer e l’invio della risposta tramite il socket</translation>
         </message>
         <message>
             <source>Total buffer size:</source>
@@ -7618,7 +7618,7 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>Total queued size:</source>
-            <translation>Dimensione totale in coda:</translation>
+            <translation>Dimensione totale dei dati in coda:</translation>
         </message>
         <message>
             <source>Tracker statistics</source>
@@ -7630,11 +7630,11 @@ Sito ufficiale: %5</translation>
         </message>
         <message>
             <source>Write cache overload:</source>
-            <translation>Sovraccarico cache scrittura:</translation>
+            <translation>Sovraccarico della cache di scrittura:</translation>
         </message>
         <message>
             <source>Statistics — %1</source>
-            <translation>Statistiche - %1</translation>
+            <translation>Statistiche — %1</translation>
         </message>
         <message>
             <source>%1 d %2</source>

@@ -7522,15 +7522,15 @@ Filtr odcinka: %4
         <name>RemoteStatisticsDialog</name>
         <message>
             <source>All-time download:</source>
-            <translation>Pobieranie absolutne:</translation>
+            <translation>Łącznie pobrano:</translation>
         </message>
         <message>
             <source>All-time share ratio:</source>
-            <translation>Współczynnik udziału absolutny:</translation>
+            <translation>Łączny współczynnik udostępniania:</translation>
         </message>
         <message>
             <source>All-time upload:</source>
-            <translation>Wysyłanie absolutne:</translation>
+            <translation>Łącznie wysłano:</translation>
         </message>
         <message>
             <source>Average time in queue:</source>
@@ -7542,7 +7542,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Connected peers:</source>
-            <translation>Połączone peery:</translation>
+            <translation>Połączeni peerzy:</translation>
         </message>
         <message>
             <source>Performance statistics</source>
@@ -7554,7 +7554,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Queued tracker announces:</source>
-            <translation>Ogłoszenia trackera w kolejce:</translation>
+            <translation>Zgłoszenia do trackerów w kolejce:</translation>
         </message>
         <message>
             <source>Server information</source>
@@ -7566,7 +7566,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Web API version:</source>
-            <translation>Wersja API:</translation>
+            <translation>Wersja Web API:</translation>
         </message>
         <message>
             <source>libtorrent version:</source>
@@ -7582,7 +7582,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Server launch time, displayed in the desktop's local time zone.</source>
-            <translation>Czas uruchomienia serwera, wyświetlany w lokalnej strefie czasu na pulpicie.</translation>
+            <translation>Czas uruchomienia serwera w lokalnej strefie czasowej komputera.</translation>
         </message>
         <message>
             <source>Estimated uptime:</source>
@@ -7590,15 +7590,15 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Calculated from the server launch timestamp and the desktop clock; clock differences may affect this estimate.</source>
-            <translation>Obliczone z terminu uruchomienia serwera i zegarka na pulpicie; różnice zegarka mogą wpływać na tę szacunek.</translation>
+            <translation>Obliczany na podstawie znacznika czasu uruchomienia serwera i zegara komputera; różnice między zegarami mogą wpływać na oszacowanie.</translation>
         </message>
         <message>
             <source>Read cache hits:</source>
-            <translation>Odsłony pamięci podręcznej odczytu:</translation>
+            <translation>Trafienia w pamięci podręcznej odczytu:</translation>
         </message>
         <message>
             <source>Read cache overload:</source>
-            <translation>Przepełnienie pamięci podręcznej odczytu:</translation>
+            <translation>Przeciążenie pamięci podręcznej odczytu:</translation>
         </message>
         <message>
             <source>Request latency:</source>
@@ -7606,7 +7606,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Session waste:</source>
-            <translation>Strata sesji:</translation>
+            <translation>Zmarnowane dane w sesji:</translation>
         </message>
         <message>
             <source>Statistics</source>
@@ -7614,7 +7614,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>The time it takes from receiving a request from a peer until we're sending the response back on the socket</source>
-            <translation>Czas od momentu otrzymania żądania od partnera do wysłania odpowiedzi przez gniazdo.</translation>
+            <translation>Czas od otrzymania żądania od peera do wysłania odpowiedzi przez gniazdo</translation>
         </message>
         <message>
             <source>Total buffer size:</source>
@@ -7622,7 +7622,7 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Total queued size:</source>
-            <translation>Całkowity rozmiar kolejki:</translation>
+            <translation>Łączny rozmiar danych w kolejce:</translation>
         </message>
         <message>
             <source>Tracker statistics</source>
@@ -7634,11 +7634,11 @@ Filtr odcinka: %4
         </message>
         <message>
             <source>Write cache overload:</source>
-            <translation>Przepełnienie pamięci podręcznej zapisu:</translation>
+            <translation>Przeciążenie pamięci podręcznej zapisu:</translation>
         </message>
         <message>
             <source>Statistics — %1</source>
-            <translation>Statystyki - %1</translation>
+            <translation>Statystyki — %1</translation>
         </message>
         <message>
             <source>%1 d %2</source>

@@ -7518,11 +7518,11 @@ Etiquetas: %5</translation>
         <name>RemoteStatisticsDialog</name>
         <message>
             <source>All-time download:</source>
-            <translation>Total bajado:</translation>
+            <translation>Total descargado:</translation>
         </message>
         <message>
             <source>All-time share ratio:</source>
-            <translation>Ratio de comparticíon:</translation>
+            <translation>Ratio de compartición global:</translation>
         </message>
         <message>
             <source>All-time upload:</source>
@@ -7550,7 +7550,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Queued tracker announces:</source>
-            <translation>Avisar de tracker en cola:</translation>
+            <translation>Anuncios a rastreadores en cola:</translation>
         </message>
         <message>
             <source>Server information</source>
@@ -7562,7 +7562,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Web API version:</source>
-            <translation>Versión web de API:</translation>
+            <translation>Versión de la API web:</translation>
         </message>
         <message>
             <source>libtorrent version:</source>
@@ -7574,11 +7574,11 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Launch time:</source>
-            <translation>Tiempo de lanzamiento:</translation>
+            <translation>Hora de inicio:</translation>
         </message>
         <message>
             <source>Server launch time, displayed in the desktop's local time zone.</source>
-            <translation>Horario de lanzamiento del servidor, que se muestra en la zona horaria local del escritorio.</translation>
+            <translation>Hora de inicio del servidor, mostrada en la zona horaria local del equipo.</translation>
         </message>
         <message>
             <source>Estimated uptime:</source>
@@ -7586,11 +7586,11 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Calculated from the server launch timestamp and the desktop clock; clock differences may affect this estimate.</source>
-            <translation>Calculado desde el timestamp de lanzamiento del servidor y el reloj de escritorio; las diferencias de reloj pueden afectar a esta estimación.</translation>
+            <translation>Se calcula a partir de la marca de tiempo de inicio del servidor y del reloj del equipo; las diferencias entre relojes pueden afectar a esta estimación.</translation>
         </message>
         <message>
             <source>Read cache hits:</source>
-            <translation>Uso de la caché de lectura:</translation>
+            <translation>Aciertos de la caché de lectura:</translation>
         </message>
         <message>
             <source>Read cache overload:</source>
@@ -7598,11 +7598,11 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Request latency:</source>
-            <translation>Latencia de la solicitud:</translation>
+            <translation>Latencia de las solicitudes:</translation>
         </message>
         <message>
             <source>Session waste:</source>
-            <translation>Desperdicio de sesión:</translation>
+            <translation>Datos desperdiciados durante la sesión:</translation>
         </message>
         <message>
             <source>Statistics</source>
@@ -7610,7 +7610,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>The time it takes from receiving a request from a peer until we're sending the response back on the socket</source>
-            <translation>El tiempo que transcurre desde que recibimos una solicitud de un par hasta que enviamos la respuesta de vuelta a través del socket</translation>
+            <translation>Tiempo transcurrido desde que se recibe una solicitud de un par hasta que se envía la respuesta por el socket</translation>
         </message>
         <message>
             <source>Total buffer size:</source>
@@ -7618,7 +7618,7 @@ Etiquetas: %5</translation>
         </message>
         <message>
             <source>Total queued size:</source>
-            <translation>Tamaño total de cola:</translation>
+            <translation>Tamaño total de los datos en cola:</translation>
         </message>
         <message>
             <source>Tracker statistics</source>

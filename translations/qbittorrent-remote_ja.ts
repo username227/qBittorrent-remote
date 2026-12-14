@@ -7514,15 +7514,15 @@ Feeds: %5</source>
         <name>RemoteStatisticsDialog</name>
         <message>
             <source>All-time download:</source>
-            <translation>総合ダウンロード量:</translation>
+            <translation>累計ダウンロード量:</translation>
         </message>
         <message>
             <source>All-time share ratio:</source>
-            <translation>総合共有比:</translation>
+            <translation>累計共有率:</translation>
         </message>
         <message>
             <source>All-time upload:</source>
-            <translation>総合アップロード量:</translation>
+            <translation>累計アップロード量:</translation>
         </message>
         <message>
             <source>Average time in queue:</source>
@@ -7546,11 +7546,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>The time it takes from receiving a request from a peer until we're sending the response back on the socket</source>
-            <translation>カップルからのリクエストを受け取るまで、私たちはサッカーに返信を送るまで時間がかかります。</translation>
+            <translation>ピアからリクエストを受信してからソケットを通じて応答を送信するまでの時間</translation>
         </message>
         <message>
             <source>Request latency:</source>
-            <translation>ラテンシップの要請:</translation>
+            <translation>リクエストの遅延時間:</translation>
         </message>
         <message>
             <source>Tracker statistics</source>
@@ -7558,7 +7558,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Queued tracker announces:</source>
-            <translation>Queued Tracker は次のように発表しています。</translation>
+            <translation>待機中のトラッカーへのアナウンス数:</translation>
         </message>
         <message>
             <source>Server information</source>
@@ -7582,11 +7582,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Launch time:</source>
-            <translation>出発時間:</translation>
+            <translation>起動時刻:</translation>
         </message>
         <message>
             <source>Server launch time, displayed in the desktop's local time zone.</source>
-            <translation>サーバーの起動時間は、デスクトップのローカルタイムゾーンに表示されます。</translation>
+            <translation>サーバーの起動時刻をデスクトップのローカルタイムゾーンで表示します。</translation>
         </message>
         <message>
             <source>Estimated uptime:</source>
@@ -7594,7 +7594,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Calculated from the server launch timestamp and the desktop clock; clock differences may affect this estimate.</source>
-            <translation>サーバーのリリースタイムスタンプとデスクトップ時計から計算され、時計の違いはこの推定に影響を与える可能性があります。</translation>
+            <translation>サーバーの起動タイムスタンプとデスクトップの時計から計算します。時計のずれが推定値に影響する場合があります。</translation>
         </message>
         <message>
             <source>Read cache hits:</source>
@@ -7602,11 +7602,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Read cache overload:</source>
-            <translation>読み込みキャッシュオーバーロード:</translation>
+            <translation>読み込みキャッシュの過負荷:</translation>
         </message>
         <message>
             <source>Session waste:</source>
-            <translation>セッション破棄:</translation>
+            <translation>セッション中の無駄なデータ量:</translation>
         </message>
         <message>
             <source>Statistics</source>
@@ -7618,7 +7618,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Total queued size:</source>
-            <translation>総キューサイズ:</translation>
+            <translation>キュー内のデータの合計サイズ:</translation>
         </message>
         <message>
             <source>User statistics</source>
@@ -7626,11 +7626,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Write cache overload:</source>
-            <translation>書き込みキャッシュオーバーロード:</translation>
+            <translation>書き込みキャッシュの過負荷:</translation>
         </message>
         <message>
             <source>Statistics — %1</source>
-            <translation>統計 - %1</translation>
+            <translation>統計 — %1</translation>
         </message>
         <message>
             <source>%1 d %2</source>

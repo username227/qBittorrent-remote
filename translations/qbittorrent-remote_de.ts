@@ -7518,15 +7518,15 @@ Nächster Beitrag: %5</translation>
         <name>RemoteStatisticsDialog</name>
         <message>
             <source>All-time download:</source>
-            <translation>Gesamter DL:</translation>
+            <translation>Insgesamt heruntergeladen:</translation>
         </message>
         <message>
             <source>All-time share ratio:</source>
-            <translation>Gesamtes Shareverhältnis:</translation>
+            <translation>Gesamtes Freigabeverhältnis:</translation>
         </message>
         <message>
             <source>All-time upload:</source>
-            <translation>Gesamter UL:</translation>
+            <translation>Insgesamt hochgeladen:</translation>
         </message>
         <message>
             <source>Average time in queue:</source>
@@ -7562,7 +7562,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Web API version:</source>
-            <translation>Web API Version:</translation>
+            <translation>Web-API-Version:</translation>
         </message>
         <message>
             <source>libtorrent version:</source>
@@ -7574,11 +7574,11 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Launch time:</source>
-            <translation>Startzeit :</translation>
+            <translation>Startzeit:</translation>
         </message>
         <message>
             <source>Server launch time, displayed in the desktop's local time zone.</source>
-            <translation>Server-Startzeit, die in der lokalen Zeitzone des Desktops angezeigt wird.</translation>
+            <translation>Startzeit des Servers, angezeigt in der lokalen Zeitzone des Desktops.</translation>
         </message>
         <message>
             <source>Estimated uptime:</source>
@@ -7586,23 +7586,23 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Calculated from the server launch timestamp and the desktop clock; clock differences may affect this estimate.</source>
-            <translation>Berechnet von der Server-Start-Timestamp und der Desktop-Stunde; Uhrunterschiede können diese Schätzung beeinflussen.</translation>
+            <translation>Berechnet anhand des Startzeitstempels des Servers und der Desktop-Uhr; Abweichungen der Uhren können die Schätzung beeinflussen.</translation>
         </message>
         <message>
             <source>Read cache hits:</source>
-            <translation>Zugriffe Lesepuffer:</translation>
+            <translation>Lesecache-Treffer:</translation>
         </message>
         <message>
             <source>Read cache overload:</source>
-            <translation>Überlastlesepuffer:</translation>
+            <translation>Lesecache-Überlastung:</translation>
         </message>
         <message>
             <source>Request latency:</source>
-            <translation>Latenz für Anforderung:</translation>
+            <translation>Anfragelatenz:</translation>
         </message>
         <message>
             <source>Session waste:</source>
-            <translation>Abfall in dieser Sitzung:</translation>
+            <translation>Verworfene Daten dieser Sitzung:</translation>
         </message>
         <message>
             <source>Statistics</source>
@@ -7610,7 +7610,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>The time it takes from receiving a request from a peer until we're sending the response back on the socket</source>
-            <translation>Die Zeit, die vom Empfang einer Anfrage von einem Peer bis zum Zurücksenden der Antwort über den Socket vergeht</translation>
+            <translation>Die Zeit vom Empfang einer Anfrage eines Peers bis zum Senden der Antwort über den Socket</translation>
         </message>
         <message>
             <source>Total buffer size:</source>
@@ -7618,7 +7618,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Total queued size:</source>
-            <translation>Gesamte Warteschlangengröße:</translation>
+            <translation>Gesamtgröße der Daten in der Warteschlange:</translation>
         </message>
         <message>
             <source>Tracker statistics</source>
@@ -7630,7 +7630,7 @@ Nächster Beitrag: %5</translation>
         </message>
         <message>
             <source>Write cache overload:</source>
-            <translation>Überlastschreibpuffer:</translation>
+            <translation>Schreibcache-Überlastung:</translation>
         </message>
         <message>
             <source>Statistics — %1</source>

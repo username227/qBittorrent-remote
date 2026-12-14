@@ -7526,7 +7526,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>All-time share ratio:</source>
-            <translation>Общий рейтинг раздачи:</translation>
+            <translation>Общий коэффициент раздачи:</translation>
         </message>
         <message>
             <source>All-time upload:</source>
@@ -7554,7 +7554,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Queued tracker announces:</source>
-            <translation>Анонсов трекера в очереди:</translation>
+            <translation>Анонсы трекерам в очереди:</translation>
         </message>
         <message>
             <source>Server information</source>
@@ -7566,7 +7566,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Web API version:</source>
-            <translation>Веб API версия:</translation>
+            <translation>Версия Web API:</translation>
         </message>
         <message>
             <source>libtorrent version:</source>
@@ -7582,7 +7582,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Server launch time, displayed in the desktop's local time zone.</source>
-            <translation>Время запуска сервера, отображаемое в местной временной зоне на рабочем столе.</translation>
+            <translation>Время запуска сервера в местном часовом поясе компьютера.</translation>
         </message>
         <message>
             <source>Estimated uptime:</source>
@@ -7590,7 +7590,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Calculated from the server launch timestamp and the desktop clock; clock differences may affect this estimate.</source>
-            <translation>Расчёт из расчёта времени запуска сервера и рабочего часа; различия часов могут повлиять на эту оценку.</translation>
+            <translation>Рассчитывается по метке времени запуска сервера и часам компьютера; расхождение часов может повлиять на оценку.</translation>
         </message>
         <message>
             <source>Read cache hits:</source>
@@ -7614,7 +7614,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>The time it takes from receiving a request from a peer until we're sending the response back on the socket</source>
-            <translation>Время от получения запроса от пира до отправки ответа обратно через сокет</translation>
+            <translation>Время от получения запроса от пира до отправки ответа через сокет</translation>
         </message>
         <message>
             <source>Total buffer size:</source>
@@ -7622,7 +7622,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Total queued size:</source>
-            <translation>Общий размер очереди:</translation>
+            <translation>Общий объём данных в очереди:</translation>
         </message>
         <message>
             <source>Tracker statistics</source>

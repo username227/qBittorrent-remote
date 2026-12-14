@@ -7514,15 +7514,15 @@ Feeds: %5</source>
         <name>RemoteStatisticsDialog</name>
         <message>
             <source>All-time download:</source>
-            <translation>总计下载：</translation>
+            <translation>累计下载量：</translation>
         </message>
         <message>
             <source>All-time share ratio:</source>
-            <translation>全局分享率：</translation>
+            <translation>累计分享率：</translation>
         </message>
         <message>
             <source>All-time upload:</source>
-            <translation>全局上传：</translation>
+            <translation>累计上传量：</translation>
         </message>
         <message>
             <source>Average time in queue:</source>
@@ -7534,7 +7534,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Connected peers:</source>
-            <translation>已连接的用户数：</translation>
+            <translation>已连接的对等节点：</translation>
         </message>
         <message>
             <source>Performance statistics</source>
@@ -7546,7 +7546,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Queued tracker announces:</source>
-            <translation>排队的 Tracker 通告：</translation>
+            <translation>排队等待的 Tracker 通告：</translation>
         </message>
         <message>
             <source>Server information</source>
@@ -7558,7 +7558,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Web API version:</source>
-            <translation>网页 API 版本:</translation>
+            <translation>Web API 版本：</translation>
         </message>
         <message>
             <source>libtorrent version:</source>
@@ -7570,11 +7570,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Launch time:</source>
-            <translation>启动时间:</translation>
+            <translation>启动时间：</translation>
         </message>
         <message>
             <source>Server launch time, displayed in the desktop's local time zone.</source>
-            <translation>服务器启动时间,显示在桌面的本地时间区。</translation>
+            <translation>服务器启动时间，以桌面电脑的本地时区显示。</translation>
         </message>
         <message>
             <source>Estimated uptime:</source>
@@ -7582,15 +7582,15 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Calculated from the server launch timestamp and the desktop clock; clock differences may affect this estimate.</source>
-            <translation>计算从服务器启动时间表和桌面时钟;时钟差异可能会影响这个估计。</translation>
+            <translation>根据服务器启动时间戳和桌面电脑时钟计算；时钟之间的偏差可能影响此估计值。</translation>
         </message>
         <message>
             <source>Read cache hits:</source>
-            <translation>读缓存次数：</translation>
+            <translation>读取缓存命中：</translation>
         </message>
         <message>
             <source>Read cache overload:</source>
-            <translation>读取缓存超负荷：</translation>
+            <translation>读取缓存过载：</translation>
         </message>
         <message>
             <source>Request latency:</source>
@@ -7606,7 +7606,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>The time it takes from receiving a request from a peer until we're sending the response back on the socket</source>
-            <translation>从接收到对等节点发来的请求到通过套接字发送回响应所花费的时间</translation>
+            <translation>从收到对等节点的请求到通过套接字发出响应所需的时间</translation>
         </message>
         <message>
             <source>Total buffer size:</source>
@@ -7614,7 +7614,7 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Total queued size:</source>
-            <translation>总队列大小：</translation>
+            <translation>排队数据总大小：</translation>
         </message>
         <message>
             <source>Tracker statistics</source>
@@ -7626,11 +7626,11 @@ Feeds: %5</source>
         </message>
         <message>
             <source>Write cache overload:</source>
-            <translation>写入缓存超负荷：</translation>
+            <translation>写入缓存过载：</translation>
         </message>
         <message>
             <source>Statistics — %1</source>
-            <translation>统计 - %1</translation>
+            <translation>统计 — %1</translation>
         </message>
         <message>
             <source>%1 d %2</source>

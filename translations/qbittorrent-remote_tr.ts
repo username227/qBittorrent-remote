@@ -7514,15 +7514,15 @@ Bölüm Filtresi: %4
         <name>RemoteStatisticsDialog</name>
         <message>
             <source>All-time download:</source>
-            <translation>Tüm zaman indirilen:</translation>
+            <translation>Toplam indirilen:</translation>
         </message>
         <message>
             <source>All-time share ratio:</source>
-            <translation>Tüm zaman paylaşma oranı:</translation>
+            <translation>Toplam paylaşım oranı:</translation>
         </message>
         <message>
             <source>All-time upload:</source>
-            <translation>Tüm zaman gönderilen:</translation>
+            <translation>Toplam gönderilen:</translation>
         </message>
         <message>
             <source>Average time in queue:</source>
@@ -7534,7 +7534,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Connected peers:</source>
-            <translation>Bağlı kişi:</translation>
+            <translation>Bağlı eşler:</translation>
         </message>
         <message>
             <source>Performance statistics</source>
@@ -7546,7 +7546,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Queued tracker announces:</source>
-            <translation>Kuyruğa alınmış izleyici duyuruları:</translation>
+            <translation>Kuyruktaki izleyici bildirimleri:</translation>
         </message>
         <message>
             <source>Server information</source>
@@ -7558,7 +7558,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Web API version:</source>
-            <translation>Web API versiyonu:</translation>
+            <translation>Web API sürümü:</translation>
         </message>
         <message>
             <source>libtorrent version:</source>
@@ -7570,11 +7570,11 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Launch time:</source>
-            <translation>Başlatma Süresi :</translation>
+            <translation>Başlatılma zamanı:</translation>
         </message>
         <message>
             <source>Server launch time, displayed in the desktop's local time zone.</source>
-            <translation>Server başlatma süresi, masaüstünün yerel zaman bölgesinde görüntülenir.</translation>
+            <translation>Sunucunun başlatılma zamanı, masaüstü bilgisayarın yerel saat diliminde gösterilir.</translation>
         </message>
         <message>
             <source>Estimated uptime:</source>
@@ -7582,11 +7582,11 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Calculated from the server launch timestamp and the desktop clock; clock differences may affect this estimate.</source>
-            <translation>Sunucu başlatma saati ve masaüstü saati ile hesaplanır; saat farklılıkları bu tahminleri etkileyebilir.</translation>
+            <translation>Sunucunun başlatılma zaman damgası ve masaüstü bilgisayarın saati kullanılarak hesaplanır; saatler arasındaki farklar bu tahmini etkileyebilir.</translation>
         </message>
         <message>
             <source>Read cache hits:</source>
-            <translation>Okuma önbelleği yoklaması:</translation>
+            <translation>Okuma önbelleği isabetleri:</translation>
         </message>
         <message>
             <source>Read cache overload:</source>
@@ -7598,7 +7598,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Session waste:</source>
-            <translation>Oturum israfı:</translation>
+            <translation>Oturumda boşa harcanan veri:</translation>
         </message>
         <message>
             <source>Statistics</source>
@@ -7606,7 +7606,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>The time it takes from receiving a request from a peer until we're sending the response back on the socket</source>
-            <translation>Bir kişiden istek almamızdan, yanıtı sokete geri göndermemize kadar geçen süre</translation>
+            <translation>Bir eşten istek alınmasından yanıtın soket üzerinden gönderilmesine kadar geçen süre</translation>
         </message>
         <message>
             <source>Total buffer size:</source>
@@ -7614,7 +7614,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Total queued size:</source>
-            <translation>Toplam kuyruğa alınmış boyut:</translation>
+            <translation>Kuyruktaki verilerin toplam boyutu:</translation>
         </message>
         <message>
             <source>Tracker statistics</source>
@@ -7630,7 +7630,7 @@ Bölüm Filtresi: %4
         </message>
         <message>
             <source>Statistics — %1</source>
-            <translation>İstatistikleri - %1</translation>
+            <translation>İstatistikler — %1</translation>
         </message>
         <message>
             <source>%1 d %2</source>
