@@ -74,7 +74,9 @@ private:
     void quitCompletely();
     void connectToProfile(const Remote::ServerProfile &profile, const QString &password,
                           const Remote::ServerProfile &previousWebUIProfile = {}, bool preserveCredential = false,
-                          bool silentReconnect = false);
+                          bool silentReconnect = false, bool automaticReconnect = false,
+                          const QList<QNetworkCookie> &recoveryCookies = {});
+    void retryConnection(const std::shared_ptr<SessionContext> &connection);
     void reconnectConnection(const std::shared_ptr<SessionContext> &connection);
     void disconnectCurrentServer();
     void startFileRetrievalBatch(const std::shared_ptr<SessionContext> &connection,
@@ -85,7 +87,8 @@ private:
     void processTorrentAdditions();
     QString disconnectedStatus(const SessionContext &connection) const;
     void updateServerTab(const std::shared_ptr<SessionContext> &connection);
-    void disconnectConnection(const std::shared_ptr<SessionContext> &connection, const QString &reason);
+    void disconnectConnection(const std::shared_ptr<SessionContext> &connection, const QString &reason,
+                              bool retry = false);
     void removeConnection(const std::shared_ptr<SessionContext> &connection, bool showPlaceholder = true);
     bool containsConnection(const std::shared_ptr<SessionContext> &connection) const;
     std::shared_ptr<SessionContext> activeConnection() const;

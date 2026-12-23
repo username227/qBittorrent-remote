@@ -37,6 +37,7 @@ public:
     void refreshBytePresentation();
     void displayDetails(const QString &hash, int tab, const QJsonValue &data);
     void displayError(const QString &hash, int tab, const QString &reason);
+    void clearRates();
     void appendRates(double downloadBytesPerSec, double uploadBytesPerSec);
     void setContentPathMappings(const QList<Remote::PathMapping> &mappings);
     void setContentDragEnabled(bool enabled);

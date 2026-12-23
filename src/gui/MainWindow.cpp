@@ -512,6 +512,7 @@ int defaultFontPointSize()
     return qMax(1, qCeil(info.pixelSize() * 72.0 / dpi));
 }
 
+constexpr int reconnectIntervalMs = 30000;
 constexpr int maxFontSize = 28;
 constexpr auto fontSettingsKey = "Appearance/FontPointSize";
 
@@ -529,6 +530,12 @@ struct MainWindow::SessionContext
     bool loginUsedBlank = false;
     bool credentialsRejected = false;
     QString disconnectReason;
+    QTimer *retryTimer = nullptr; // owned by this tab's pane
+    bool recovering = false;
+    // In-memory only, for the lifetime of this open session. Never persist
+    // unremembered credentials or pass them to a different server identity.
+    std::optional<QString> retryPassword;
+    QList<QNetworkCookie> retryCookies;
     bool altSpeedModeKnown = false;
     QJsonValue dhtEnabled;
     bool dhtPreferenceRequested = false;
@@ -794,7 +801,7 @@ void MainWindow::setupMainArea()
             menu.addSeparator();
             auto *disconnect = menu.addAction(upstreamIcon("disconnected"), tr("Disconnect"));
             disconnect->setObjectName(QStringLiteral("serverTabDisconnect"));
-            disconnect->setEnabled(connection->session != nullptr);
+            disconnect->setEnabled(connection->session || connection->retryTimer->isActive());
             connect(disconnect, &QAction::triggered, this, [this, connection]() {
                 disconnectConnection(connection, tr("Disconnected manually."));
             });
@@ -2297,7 +2304,7 @@ void MainWindow::updateTrayActionState()
     if (m_trayDisconnectMenu)
     {
         const bool anyConnected = std::any_of(m_connections.cbegin(), m_connections.cend(),
-            [](const auto &connection) { return connection && connection->connected; });
+            [](const auto &connection) { return connection && (connection->session || connection->retryTimer->isActive()); });
         m_trayDisconnectMenu->setEnabled(anyConnected);
     }
 }
@@ -2312,9 +2319,9 @@ void MainWindow::updateStatusBarIndicators()
     const char *connectionIcon = "disconnected";
     QString explanation;
     if (!ready)
-        explanation = server && !server->disconnectReason.isEmpty()
-            ? tr("Not connected to %1: %2").arg(server->profile.name, server->disconnectReason)
-            : tr("Not connected to a server");
+        explanation = server && server->session
+            ? (server->recovering ? tr("Reconnecting to %1...") : tr("Connecting to %1...")).arg(server->profile.name)
+            : server ? disconnectedStatus(*server) : tr("Not connected to a server");
     else if (status == QLatin1String("connected"))
     {
         connectionIcon = "connected";
@@ -2356,15 +2363,19 @@ void MainWindow::refreshTrayDisconnectMenu()
     m_trayDisconnectMenu->clear();
     for (const auto &connection : m_connections)
     {
-        if (!connection || !connection->connected)
+        if (!connection || (!connection->session && !connection->retryTimer->isActive()))
             continue;
         const QString profileId = connection->profile.id;
         auto *action = m_trayDisconnectMenu->addAction(connection->profile.name);
         action->setData(profileId);
         connect(action, &QAction::triggered, this, [this, profileId]() {
             if (m_interfaceLocked) return;
-            if (const auto live = connectedById(profileId))
-                disconnectConnection(live, tr("Disconnected manually."));
+            for (const auto &live : m_connections)
+                if (live->profile.id == profileId)
+                {
+                    disconnectConnection(live, tr("Disconnected manually."));
+                    break;
+                }
             // This is strictly a client-side disconnect + Web API logout;
             // downloading and seeding on the server keep running.
         });
@@ -2815,7 +2826,7 @@ void MainWindow::updateActiveUi()
     }
     m_searchEdit->setEnabled(transfers || (ready && rss));
     m_searchBy->setEnabled(transfers);
-    m_disconnectAction->setEnabled(connection && connection->session);
+    m_disconnectAction->setEnabled(connection && (connection->session || connection->retryTimer->isActive()));
     m_reconnectAction->setEnabled(connection && !connection->session);
     m_closeTabAction->setEnabled(static_cast<bool>(connection));
     if (pane)
@@ -2848,7 +2859,8 @@ void MainWindow::updateActiveUi()
         }
         else if (connection->session)
             m_ui->statusBar->showMessage(
-                tr("Connecting to %1...").arg(connection->profile.name));
+                (connection->recovering ? tr("Reconnecting to %1...") : tr("Connecting to %1..."))
+                    .arg(connection->profile.name));
         else
         {
             m_ui->statusBar->showMessage(disconnectedStatus(*connection));
@@ -2910,8 +2922,8 @@ QString MainWindow::disconnectedStatus(const SessionContext &connection) const
 {
     QString message = tr("Not connected to %1: %2")
         .arg(connection.profile.name, connection.disconnectReason);
-    if (connection.pane->model()->hasFullSync())
-        message += tr(" Last known torrent data is stale.");
+    if (connection.retryTimer->isActive())
+        message += tr(" Retrying in 30 seconds.");
     return message;
 }
 
@@ -2922,9 +2934,12 @@ void MainWindow::updateServerTab(const std::shared_ptr<SessionContext> &connecti
         return;
     m_views->setTabText(index, connection->profile.name);
     if (connection->statistics) connection->statistics->setServerName(connection->profile.name);
-    const bool offline = !connection->session;
+    const bool offline = !connection->connected;
     m_views->setTabIcon(index, upstreamIcon(offline ? "disconnected" : "folder-remote"));
-    QString tooltip = offline ? disconnectedStatus(*connection) : connection->profile.name;
+    QString tooltip = connection->session && !connection->connected
+        ? (connection->recovering ? tr("Reconnecting to %1...") : tr("Connecting to %1..."))
+            .arg(connection->profile.name)
+        : offline ? disconnectedStatus(*connection) : connection->profile.name;
     if (!offline && connection->connected)
     {
         const auto warning = connection->session->capabilities().versionWarning();
@@ -2936,15 +2951,28 @@ void MainWindow::updateServerTab(const std::shared_ptr<SessionContext> &connecti
 }
 
 void MainWindow::disconnectConnection(const std::shared_ptr<SessionContext> &connection,
-                                      const QString &reason)
+                                      const QString &reason, bool retry)
 {
-    if (!containsConnection(connection) || !connection->session)
+    if (!containsConnection(connection))
         return;
+    connection->retryTimer->stop();
+    if (!retry)
+    {
+        connection->retryPassword.reset();
+        connection->retryCookies.clear();
+        connection->recovering = false;
+    }
     auto *session = connection->session;
     // Clear readiness BEFORE abort/logout: pending callbacks and modal
     // operations must never treat a stale connection as authenticated.
     connection->session = nullptr;
     connection->connected = false;
+    if (session)
+    {
+        QObject::disconnect(session, nullptr, this, nullptr);
+        QObject::disconnect(session, nullptr, connection->pane, nullptr);
+        QObject::disconnect(connection->pane, nullptr, session, nullptr);
+    }
     connection->disconnectReason = reason;
     connection->pane->setRssAvailable(nullptr, false);
     connection->pane->setLogAvailable(nullptr, false, 15);
@@ -2954,15 +2982,16 @@ void MainWindow::disconnectConnection(const std::shared_ptr<SessionContext> &con
     connection->dhtPreferenceRequested = false;
     connection->pendingOriginalDeletions.clear();
     connection->incompleteCompletionTimes.clear();
-    connection->pane->clearQueueCapability();
-    connection->pane->resetTrackerHealth();
     connection->pane->setEnabled(false);
+    connection->pane->clearRemoteData();
     Diagnostics::record(QStringLiteral("gui.pane_disabled index=%1").arg(m_views->indexOf(connection->pane)));
-    session->cancelFileDownloads();
-    QObject::disconnect(session, nullptr, this, nullptr);
-    QObject::disconnect(session, nullptr, connection->pane, nullptr);
-    QObject::disconnect(connection->pane, nullptr, session, nullptr);
-    session->disconnectFromServer(); // session owns its asynchronous logout/deletion
+    if (session)
+    {
+        session->cancelFileDownloads();
+        session->disconnectFromServer(); // session owns its asynchronous logout/deletion
+    }
+    if (retry)
+        connection->retryTimer->start();
     updateServerTab(connection);
     updateActiveUi();
 }
@@ -3078,10 +3107,35 @@ bool MainWindow::showConnectionDialog(const QString &profileId)
     return true;
 }
 
+void MainWindow::retryConnection(const std::shared_ptr<SessionContext> &connection)
+{
+    if (!containsConnection(connection) || connection->session || !connection->retryPassword)
+        return;
+    // Never send a cached credential or cookie to an edited or removed
+    // profile. Require the user to explicitly reconnect in that case.
+    for (const auto &profile : Remote::ProfileStore(*m_settings).profiles())
+    {
+        if (profile.id == connection->profile.id && profile.url == connection->profile.url
+            && profile.username == connection->profile.username)
+        {
+            const QString password = *connection->retryPassword;
+            const auto cookies = connection->retryCookies;
+            connectToProfile(profile, password, {}, true, true, true, cookies);
+            return;
+        }
+    }
+    disconnectConnection(connection, tr("Server profile changed. Reconnect manually."));
+}
+
 void MainWindow::reconnectConnection(const std::shared_ptr<SessionContext> &connection)
 {
     if (!containsConnection(connection) || connection->session)
         return;
+    if (connection->retryTimer->isActive())
+    {
+        retryConnection(connection);
+        return;
+    }
     // Read current saved metadata, not stale endpoints or remember flags
     // from a disconnected tab. Edited identities require explicit review.
     for (const auto &profile : Remote::ProfileStore(*m_settings).profiles())
@@ -3104,7 +3158,8 @@ void MainWindow::reconnectConnection(const std::shared_ptr<SessionContext> &conn
 void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
                                   const QString &password,
                                   const Remote::ServerProfile &previousWebUIProfile,
-                                  bool preserveCredential, bool silentReconnect)
+                                  bool preserveCredential, bool silentReconnect,
+                                  bool automaticReconnect, const QList<QNetworkCookie> &recoveryCookies)
 {
     // A live profile keeps its session; an offline profile or edited
     // endpoint receives a fresh session/model at the same tab position.
@@ -3148,7 +3203,18 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
     connection->profile = profile;
     connection->blankLoginVerified = verifiedBlank;
     connection->loginUsedBlank = password.isEmpty();
+    connection->recovering = automaticReconnect;
+    connection->retryPassword = password;
     connection->pane = new ServerPane(m_views);
+    connection->retryTimer = new QTimer(connection->pane);
+    connection->retryTimer->setObjectName(QStringLiteral("serverReconnectTimer"));
+    connection->retryTimer->setSingleShot(true);
+    connection->retryTimer->setInterval(reconnectIntervalMs);
+    connection->retryTimer->setTimerType(Qt::PreciseTimer);
+    connect(connection->retryTimer, &QTimer::timeout, this,
+        [this, weakConnection = std::weak_ptr<SessionContext>(connection)] {
+            if (const auto live = weakConnection.lock()) retryConnection(live);
+        });
     connection->pane->setPresentation(
         m_settings->value(QStringLiteral("Preferences/Behavior/FullTrackerURL"), false).toBool(),
         m_settings->value(QStringLiteral("Preferences/Behavior/DateFormat")).toString());
@@ -4114,9 +4180,10 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
     Remote::ProfileStore trustStore(*m_settings);
     session->setCertificateTrust(
         trustStore.trustedCertificateFingerprint(profile),
-        [this, profile](const Remote::CertificateChallenge &challenge) {
-            // Never approve or display a trust challenge behind the interface lock.
-            if (m_interfaceLocked) return false;
+        [this, profile, automaticReconnect](const Remote::CertificateChallenge &challenge) {
+            // Automatic recovery must never open a trust dialog or accept
+            // a changed certificate. Explicit reconnect allows user review.
+            if (m_interfaceLocked || automaticReconnect) return false;
             const bool changed = !challenge.previousFingerprint.isEmpty();
             QMessageBox prompt(this);
             prompt.setObjectName(QStringLiteral("certificateTrustDialog"));
@@ -4192,18 +4259,23 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
                                                const QString &apiVersion) {
             if (!containsConnection(connection))
                 return;
-            connection->connected = true;
             connection->blankLoginVerified = connection->loginUsedBlank;
             connection->credentialsRejected = false;
-            connection->disconnectReason.clear();
-            connection->pane->setEnabled(true);
-            Diagnostics::record(QStringLiteral("gui.pane_enabled index=%1").arg(m_views->indexOf(connection->pane)));
-            connection->pane->setRssAvailable(connection->session, m_rssAction && m_rssAction->isChecked());
-            connection->pane->setLogAvailable(connection->session, m_ui->actionExecutionLogs->isChecked(),
-                m_settings->value("Layout/ExecutionLogTypes", 15).toInt());
-            updateServerTab(connection);
             connection->version = version;
             connection->apiVersion = apiVersion;
+            // On recovery keep actions disabled until the first complete,
+            // validated snapshot (version reads alone are not sufficient).
+            if (!connection->recovering)
+            {
+                connection->connected = true;
+                connection->disconnectReason.clear();
+                connection->pane->setEnabled(true);
+                Diagnostics::record(QStringLiteral("gui.pane_enabled index=%1").arg(m_views->indexOf(connection->pane)));
+                connection->pane->setRssAvailable(connection->session, m_rssAction && m_rssAction->isChecked());
+                connection->pane->setLogAvailable(connection->session, m_ui->actionExecutionLogs->isChecked(),
+                    m_settings->value("Layout/ExecutionLogTypes", 15).toInt());
+            }
+            updateServerTab(connection);
             using Feature = Remote::ServerCapabilities::Feature;
             const auto &capabilities = connection->session->capabilities();
             connection->pane->sidebar()->setCategoryEditingReason(
@@ -4290,6 +4362,20 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
             }
             const auto previousNodes = connection->pane->serverState().value(QStringLiteral("dht_nodes"));
             connection->pane->applySync(payload);
+            if (connection->recovering && connection->pane->hasFullSync())
+            {
+                connection->recovering = false;
+                connection->connected = true;
+                connection->disconnectReason.clear();
+                connection->retryCookies.clear();
+                connection->pane->setEnabled(true);
+                Diagnostics::record(QStringLiteral("gui.pane_enabled index=%1").arg(m_views->indexOf(connection->pane)));
+                connection->pane->setRssAvailable(connection->session, m_rssAction && m_rssAction->isChecked());
+                connection->pane->setLogAvailable(connection->session, m_ui->actionExecutionLogs->isChecked(),
+                    m_settings->value("Layout/ExecutionLogTypes", 15).toInt());
+                updateServerTab(connection);
+                if (activeConnection() == connection) updateActiveUi();
+            }
             connection->pane->checkTrackerHealth(connection->session);
             const auto nodes = connection->pane->serverState().value(QStringLiteral("dht_nodes"));
             // One authenticated read when DHT telemetry first appears, and
@@ -4399,15 +4485,19 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
             connection->blankLoginVerified = false;
         });
     connect(session, &Remote::RemoteSession::failed, this,
-        [this, connection, silentReconnect, promptForCredentials](const QString &reason) {
-            if (!containsConnection(connection))
+        [this, connection, session, silentReconnect, automaticReconnect, promptForCredentials](const QString &reason) {
+            if (!containsConnection(connection) || connection->session != session)
                 return;
-            disconnectConnection(connection, reason);
-            if (silentReconnect && connection->credentialsRejected)
+            const bool retry = session->canRetryFailure() && connection->retryPassword.has_value()
+                && (connection->pane->hasFullSync() || connection->recovering);
+            if (retry)
+                connection->retryCookies = session->recoveryCookies();
+            disconnectConnection(connection, reason, retry);
+            if (silentReconnect && !automaticReconnect && connection->credentialsRejected)
                 promptForCredentials();
         });
 
-    if (profile.rememberPassword && password.isEmpty() && m_vault->available()
+    if (!automaticReconnect && profile.rememberPassword && password.isEmpty() && m_vault->available()
         && previousWebUIProfile.id.isEmpty())
     {
         QPointer<MainWindow> safeWindow(this);
@@ -4433,12 +4523,13 @@ void MainWindow::connectToProfile(const Remote::ServerProfile &profile,
                     return;
                 }
                 live->loginUsedBlank = !found || savedPassword.isEmpty();
+                live->retryPassword = found ? savedPassword : QString();
                 live->session->connectToServer(profile,
                                                 found ? savedPassword : QString());
             });
     }
     else
-        session->connectToServer(profile, password);
+        session->connectToServer(profile, password, recoveryCookies);
 }
 
 void MainWindow::startFileRetrievalBatch(const std::shared_ptr<SessionContext> &connection,
@@ -4881,8 +4972,13 @@ void MainWindow::closeEvent(QCloseEvent *event)
         }
     }
     for (const auto &connection : m_connections)
+    {
+        connection->retryTimer->stop();
+        connection->retryPassword.reset();
+        connection->retryCookies.clear();
         if (connection->pane)
             connection->pane->saveLayout(*m_settings, connection->profile.id);
+    }
     if (m_emptyPane)
         m_emptyPane->saveLayout(*m_settings, QStringLiteral("empty-pane"));
 

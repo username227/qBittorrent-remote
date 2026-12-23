@@ -354,7 +354,8 @@ void RemoteSession::handleEncrypted(QNetworkReply *reply)
 }
 
 void RemoteSession::connectToServer(const ServerProfile &profile,
-                                    const QString &password)
+                                    const QString &password,
+                                    const QList<QNetworkCookie> &recoveryCookies)
 {
     if (m_pendingReply || m_connected)
     {
@@ -364,6 +365,7 @@ void RemoteSession::connectToServer(const ServerProfile &profile,
 
     Diagnostics::record(QStringLiteral("session.connect session=%1").arg(m_diagnosticSession));
     m_syncTimer.stop();
+    m_retryableFailure = false;
     m_operations.clear();
     m_legacySpeedModeBusy = false;
     m_capabilities = {};
@@ -385,13 +387,38 @@ void RemoteSession::connectToServer(const ServerProfile &profile,
         return;
     }
 
+    // A new session owns a new network manager and starts synchronization
+    // at rid=0. Reuse only cookies from the unchanged, previously authenticated
+    // endpoint. The password is needed only if that session has expired.
+    const auto versionUrl = m_address->apiUrl(QStringLiteral("api/v2/app/version"));
+    if (!recoveryCookies.isEmpty()
+        && m_network.cookieJar()->setCookiesFromUrl(recoveryCookies, versionUrl))
+    {
+        m_resumingCookies = true;
+        m_resumeUsername = profile.username;
+        m_resumePassword = password;
+        requestVersion();
+    }
+    else
+        login(profile.username, password);
+}
+
+QList<QNetworkCookie> RemoteSession::recoveryCookies() const
+{
+    if (!m_address) return {};
+    return m_network.cookieJar()->cookiesForUrl(
+        m_address->apiUrl(QStringLiteral("api/v2/app/version")));
+}
+
+void RemoteSession::login(const QString &username, const QString &password)
+{
     QNetworkRequest request = requestFor(QStringLiteral("api/v2/auth/login"));
     request.setHeader(QNetworkRequest::ContentTypeHeader,
                       QStringLiteral("application/x-www-form-urlencoded"));
 
-    const QByteArray body = QByteArrayLiteral("username=") + QUrl::toPercentEncoding(profile.username)
+    const QByteArray body = QByteArrayLiteral("username=") + QUrl::toPercentEncoding(username)
         + QByteArrayLiteral("&password=") + QUrl::toPercentEncoding(password);
-    // No password is saved in a profile, certificate store or session object.
+    // Credentials are never written to a profile or certificate store.
 
     QNetworkReply *reply = m_network.post(request, body);
     armReply(reply);
@@ -408,13 +435,7 @@ void RemoteSession::connectToServer(const ServerProfile &profile,
                 return;
             }
             requestVersion();
-        }, [this, status](const QString &reason) {
-            // A 403 may mean an IP ban; do not prompt or retry on that
-            // response, transport failures, or certificate failures.
-            if (status == 401)
-                emit loginCredentialsRejected();
-            fail(reason);
-        }, true);
+        }, {}, true, false, true);
     });
 }
 
@@ -422,7 +443,7 @@ void RemoteSession::checkReply(
     QNetworkReply *reply,
     const std::function<void(const QByteArray &)> &onSuccess,
     const std::function<void(const QString &)> &onFailure,
-    bool allowNoContent, bool allowAccepted)
+    bool allowNoContent, bool allowAccepted, bool loginRequest)
 {
     if (m_pendingReply != reply)
     {
@@ -430,11 +451,11 @@ void RemoteSession::checkReply(
         return;
     }
     m_pendingReply.clear();
-    const auto reject = [this, &onFailure](const QString &reason) {
+    const auto reject = [this, &onFailure](const QString &reason, bool retryable = false) {
         if (onFailure)
             onFailure(reason);
         else
-            fail(reason);
+            fail(reason, retryable);
     };
 
     const int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
@@ -475,6 +496,31 @@ void RemoteSession::checkReply(
         reject(tr("The server redirected the API request. Redirects are blocked."));
         return;
     }
+    if ((status == 401 || status == 403) && m_resumingCookies && !onFailure)
+    {
+        // The old cookie is no longer authorized. Attempt one fresh login
+        // (never a second cookie probe or an automatic replay of mutations).
+        m_resumingCookies = false;
+        m_connected = false;
+        m_syncTimer.stop();
+        m_operations.clear();
+        m_capabilities = {};
+        m_network.setCookieJar(new QNetworkCookieJar(&m_network));
+        const QString username = std::exchange(m_resumeUsername, QString());
+        const QString password = std::exchange(m_resumePassword, QString());
+        login(username, password);
+        return;
+    }
+    if ((status == 401 || status == 403) && m_connected && !onFailure && m_syncRid != 0)
+    {
+        // A verified session expired. Discard the denied cookie; a fresh
+        // login on the next retry is allowed, but login rejection is terminal.
+        m_network.setCookieJar(new QNetworkCookieJar(&m_network));
+        reject(status == 403
+            ? tr("Server synchronization denied (HTTP 403). The session may have expired or access was revoked. Reconnect to continue.")
+            : tr("Server synchronization rejected (HTTP 401). The session is no longer authorized. Reconnect to continue."), true);
+        return;
+    }
     if (status == 403)
     {
         // Missing/expired sessions and operation-specific permissions can
@@ -489,6 +535,7 @@ void RemoteSession::checkReply(
     }
     if (status == 401)
     {
+        if (loginRequest) emit loginCredentialsRejected();
         if (m_connected && !onFailure)
             reject(tr("Server synchronization rejected (HTTP 401). The session is no longer authorized. Reconnect to continue."));
         else
@@ -508,7 +555,7 @@ void RemoteSession::checkReply(
             ? tr("The server reported an internal error (HTTP %1).").arg(status)
             : tr("The server rejected the request (HTTP %1).").arg(status);
         reject(serverDetail.isEmpty() ? reason
-            : tr("%1 %2").arg(reason, serverDetail));
+            : tr("%1 %2").arg(reason, serverDetail), status >= 500 || status == 408);
         return;
     }
     if (error != QNetworkReply::NoError)
@@ -516,7 +563,15 @@ void RemoteSession::checkReply(
         if (error == QNetworkReply::SslHandshakeFailedError)
             reject(tr("TLS certificate validation failed. The certificate was not trusted."));
         else
-            reject(tr("Cannot reach the server: %1").arg(errorText));
+        {
+            const bool transient = status == 0 && (error == QNetworkReply::ConnectionRefusedError
+                || error == QNetworkReply::RemoteHostClosedError || error == QNetworkReply::HostNotFoundError
+                || error == QNetworkReply::TimeoutError || error == QNetworkReply::TemporaryNetworkFailureError
+                || error == QNetworkReply::NetworkSessionFailedError || error == QNetworkReply::ProxyConnectionRefusedError
+                || error == QNetworkReply::ProxyConnectionClosedError || error == QNetworkReply::ProxyNotFoundError
+                || error == QNetworkReply::ProxyTimeoutError || error == QNetworkReply::UnknownNetworkError);
+            reject(tr("Cannot reach the server: %1").arg(errorText), transient);
+        }
         return;
     }
     if (status != 200 && !(allowNoContent && status == 204)
@@ -673,6 +728,9 @@ void RemoteSession::requestMainData()
             }
 
             m_syncRid = rid;
+            m_resumingCookies = false;
+            m_resumeUsername.clear();
+            m_resumePassword.clear();
             emit mainDataUpdated(payload);
         });
     });
@@ -3828,6 +3886,8 @@ bool RemoteSession::isConnected() const noexcept
 void RemoteSession::disconnectFromServer()
 {
     Diagnostics::record(QStringLiteral("session.disconnect session=%1").arg(m_diagnosticSession));
+    m_resumeUsername.clear();
+    m_resumePassword.clear();
     stopFileDownloads(tr("Server disconnected."));
     m_syncTimer.stop();
     m_operations.clear();
@@ -3858,8 +3918,11 @@ void RemoteSession::disconnectFromServer()
     });
 }
 
-void RemoteSession::fail(const QString &reason)
+void RemoteSession::fail(const QString &reason, bool retryable)
 {
+    m_retryableFailure = retryable;
+    m_resumeUsername.clear();
+    m_resumePassword.clear();
     Diagnostics::record(QStringLiteral("session.failed session=%1").arg(m_diagnosticSession));
     stopFileDownloads(reason);
     m_syncTimer.stop();

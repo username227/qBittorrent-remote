@@ -814,6 +814,26 @@ void ServerPane::clearQueueCapability()
     updateQueueColumn();
 }
 
+void ServerPane::clearRemoteData()
+{
+    m_serverState = {};
+    m_categories.clear();
+    m_categoryDefinitions = {};
+    m_tags.clear();
+    m_trackers.clear();
+    m_hasFullSync = false;
+    resetTrackerHealth();
+    m_table->clearSelection();
+    m_selectedHash.clear();
+    m_details->setSelection({});
+    m_details->clearRates();
+    m_model->clear();
+    m_sidebar->setGroupActionsEnabled(false);
+    m_sidebar->updateCounts({});
+    static_cast<TorrentFilterProxyModel *>(m_proxy)->refresh();
+    updateQueueColumn();
+}
+
 void ServerPane::applySync(const QJsonObject &payload)
 {
     if (payload.value(QStringLiteral("full_update")).toBool())

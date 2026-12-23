@@ -371,6 +371,13 @@ public:
         setMinimumHeight(125);
     }
 
+    void clear()
+    {
+        m_down.clear();
+        m_up.clear();
+        update();
+    }
+
     void append(double down, double up)
     {
         m_down.append(std::max(0.0, down));
@@ -577,6 +584,7 @@ public:
         layout->addWidget(m_graph);
     }
     void append(double down, double up) { m_graph->append(down, up); }
+    void clear() { m_graph->clear(); }
     void refreshBytePresentation() { m_graph->update(); }
 private:
     NativeSpeedGraph *m_graph = nullptr;
@@ -2659,6 +2667,11 @@ void TorrentDetailsWidget::displayError(const QString &hash, int tab, const QStr
     }
     m_error->setText(tr("Could not load torrent details: %1").arg(reason));
     m_error->show();
+}
+
+void TorrentDetailsWidget::clearRates()
+{
+    m_speedGraph->clear();
 }
 
 void TorrentDetailsWidget::appendRates(double downloadBytesPerSec,

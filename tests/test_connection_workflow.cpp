@@ -273,6 +273,7 @@ private:
                         }
                         else if (path == "/api/v2/auth/login")
                         {
+                            ++m_loginRequests;
                             const QUrlQuery data(QString::fromUtf8(body));
                             // Upstream creates a bypass session before loginAction,
                             // which then succeeds even with incorrect credentials.
@@ -1520,6 +1521,15 @@ public:
         return m_webUITransitionActive && !m_server.isListening()
             && m_webUITransitionListener.isListening();
     }
+    quint16 interruptNetwork()
+    {
+        const quint16 port = m_server.serverPort();
+        m_server.close();
+        return port;
+    }
+    bool restoreNetwork(quint16 port) { return m_server.listen(QHostAddress::LocalHost, port); }
+    void acceptPassword(bool accept) { m_acceptPassword = accept; }
+    int loginRequests() const noexcept { return m_loginRequests; }
     int logouts() const noexcept { return m_logouts; }
     int syncRequests() const noexcept { return m_syncRequests; }
     void rejectSync(bool reject) { m_rejectSync = reject; }
@@ -1842,6 +1852,7 @@ private:
     int m_addResponseCode = 0;
     QByteArray m_addResponse;
     int m_logouts = 0;
+    int m_loginRequests = 0;
     bool m_demoTorrents = false;
     QJsonObject m_sidebarSnapshot;
     bool m_completionSyncDemo = false;
@@ -4122,6 +4133,150 @@ private slots:
         dialog->close();
     }
 
+    void automaticReconnectAfterTransportLoss_data()
+    {
+        QTest::addColumn<bool>("expired");
+        QTest::newRow("reuse-cookie") << false;
+        QTest::newRow("expired-cookie") << true;
+    }
+
+    void automaticReconnectAfterTransportLoss()
+    {
+        QFETCH(bool, expired);
+        DemoQbittorrentServer server(true);
+        server.setHistoricalConnectionProfile("5.3.1", "2.16.2", true, false);
+        const QString oldHash(40, QLatin1Char('a')), newHash(40, QLatin1Char('b'));
+        server.setCompletionSnapshot({
+            {"torrents", QJsonObject{{oldHash, QJsonObject{{"name", "Before outage"}, {"state", "uploading"}}}}},
+            {"categories", QJsonObject{{"Old category", QJsonObject{}}}},
+            {"server_state", QJsonObject{{"queueing", true}, {"free_space_on_disk", 1048576}}}
+        });
+        QVERIFY(server.start());
+        QTemporaryDir temp;
+        QVERIFY(temp.isValid());
+        QSettings settings(temp.filePath("automatic-reconnect.ini"), QSettings::IniFormat);
+        settings.setValue("Preferences/Advanced/RefreshInterval", 100);
+        DemoCredentialVault vault;
+        MainWindow window(nullptr, &settings, &vault);
+        window.show();
+        openConnectDialog(window, server.url());
+        auto *tabs = window.findChild<QTabWidget *>("serverTabs");
+        QVERIFY(tabs && tabs->count() == 1);
+        QPointer<ServerPane> pane(qobject_cast<ServerPane *>(tabs->widget(0)));
+        QVERIFY(pane);
+        QTRY_VERIFY_WITH_TIMEOUT(pane->hasFullSync(), 6000);
+        QCOMPARE(pane->table()->model()->rowCount(), 1);
+        QCOMPARE(server.loginRequests(), 1);
+        QVERIFY(!tabs->tabBar()->isVisible());
+        pane->table()->selectRow(0);
+
+        const quint16 port = server.interruptNetwork();
+        QTRY_VERIFY_WITH_TIMEOUT(!pane->isEnabled(), 6000);
+        QCOMPARE(pane->table()->model()->rowCount(), 0);
+        QVERIFY(pane->table()->selectionModel()->selectedRows().isEmpty());
+        QVERIFY(!pane->hasFullSync() && pane->categories().isEmpty() && pane->serverState().isEmpty());
+        auto *timer = pane->findChild<QTimer *>("serverReconnectTimer");
+        QVERIFY(timer && timer->isActive() && timer->isSingleShot());
+        QCOMPARE(timer->interval(), 30000);
+        QVERIFY(window.statusBar()->currentMessage().contains("Retrying in 30 seconds"));
+        auto *start = window.findChild<QAction *>("actionStart");
+        QVERIFY(start && !start->isEnabled());
+
+        // Leave the server down for the first automatic attempt. It must
+        // create one fresh session, remain empty, and schedule the next retry.
+        timer->start(1);
+        QTRY_VERIFY_WITH_TIMEOUT(pane.isNull(), 6000);
+        pane = qobject_cast<ServerPane *>(tabs->widget(0));
+        QVERIFY(pane);
+        timer = pane->findChild<QTimer *>("serverReconnectTimer");
+        QTRY_VERIFY_WITH_TIMEOUT(timer && timer->isActive(), 6000);
+        QCOMPARE(timer->interval(), 30000);
+        QCOMPARE(pane->table()->model()->rowCount(), 0);
+
+        // A new full snapshot must reflect changes made during the outage.
+        server.setCompletionSnapshot({{"torrents", QJsonObject{
+            {newHash, QJsonObject{{"name", "New while offline"}, {"state", "uploading"}}}}}});
+        if (expired) server.expireHistoricalSession();
+        QVERIFY(server.restoreNetwork(port));
+        timer->start(1);
+        QTRY_VERIFY_WITH_TIMEOUT(pane.isNull(), 6000);
+        pane = qobject_cast<ServerPane *>(tabs->widget(0));
+        QVERIFY(pane);
+        QTRY_VERIFY_WITH_TIMEOUT(pane->isEnabled() && pane->hasFullSync(), 6000);
+        QCOMPARE(pane->model()->rowCount(), 1);
+        QVERIFY(!pane->model()->torrents().contains(oldHash));
+        QCOMPARE(pane->model()->torrents().value(newHash).value("name").toString(), QString("New while offline"));
+        QCOMPARE(server.loginRequests(), expired ? 2 : 1); // only reauthenticate if needed
+        QVERIFY(!pane->findChild<QTimer *>("serverReconnectTimer")->isActive());
+        QVERIFY(window.statusBar()->currentMessage().contains("Connected to Demo seedbox"));
+        QCOMPARE(vault.writes, 0); // manual password never persisted
+        QCOMPARE(tabs->count(), 1);
+    }
+
+    void automaticReconnectStops_data()
+    {
+        QTest::addColumn<QString>("mode");
+        QTest::newRow("manual-disconnect") << QString("disconnect");
+        QTest::newRow("close-tab") << QString("close");
+        QTest::newRow("rejected-credentials") << QString("credentials");
+    }
+
+    void automaticReconnectStops()
+    {
+        QFETCH(QString, mode);
+        DemoQbittorrentServer server(true);
+        server.setHistoricalConnectionProfile("5.3.1", "2.16.2", true, false);
+        QVERIFY(server.start());
+        QTemporaryDir temp;
+        QVERIFY(temp.isValid());
+        QSettings settings(temp.filePath("retry-stop.ini"), QSettings::IniFormat);
+        settings.setValue("Preferences/Advanced/RefreshInterval", 100);
+        DemoCredentialVault vault;
+        MainWindow window(nullptr, &settings, &vault);
+        window.show();
+        openConnectDialog(window, server.url());
+        auto *tabs = window.findChild<QTabWidget *>("serverTabs");
+        QVERIFY(tabs);
+        QPointer<ServerPane> pane(qobject_cast<ServerPane *>(tabs->widget(0)));
+        QVERIFY(pane);
+        QTRY_VERIFY_WITH_TIMEOUT(pane->hasFullSync(), 6000);
+        server.expireHistoricalSession();
+        auto *timer = pane->findChild<QTimer *>("serverReconnectTimer");
+        QTRY_VERIFY_WITH_TIMEOUT(timer && timer->isActive(), 6000);
+        const int logins = server.loginRequests();
+        if (mode == "credentials")
+        {
+            server.acceptPassword(false);
+            timer->start(1);
+            QTRY_VERIFY_WITH_TIMEOUT(pane.isNull(), 6000);
+            pane = qobject_cast<ServerPane *>(tabs->widget(0));
+            QVERIFY(pane);
+            QTRY_VERIFY_WITH_TIMEOUT(window.statusBar()->currentMessage().contains("HTTP 401"), 6000);
+            QCOMPARE(server.loginRequests(), logins + 1);
+            QVERIFY(!pane->findChild<QTimer *>("serverReconnectTimer")->isActive());
+            QVERIFY(!window.statusBar()->currentMessage().contains("Retrying"));
+            QVERIFY(!pane->isEnabled());
+            QVERIFY(!QApplication::activeModalWidget());
+        }
+        else
+        {
+            // Arm a short timer, then explicitly cancel it before expiration.
+            timer->start(100);
+            auto *action = window.findChild<QAction *>(mode == "close" ? "closeServerTab" : "disconnectServer");
+            QVERIFY(action && action->isEnabled());
+            action->trigger();
+            QTest::qWait(200);
+            QCOMPARE(server.loginRequests(), logins);
+            if (mode == "close")
+                QVERIFY(pane.isNull());
+            else
+            {
+                QVERIFY(pane && !timer->isActive());
+                QVERIFY(window.statusBar()->currentMessage().contains("Disconnected manually"));
+            }
+        }
+    }
+
     void historicalSessionExpiryIsolation()
     {
         DemoQbittorrentServer legacy(true), modern(true);
@@ -4158,7 +4313,7 @@ private slots:
         {
             auto &expired = i == 0 ? legacy : modern;
             auto &other = i == 0 ? modern : legacy;
-            // Reconnect replaces the stale pane in its original tab slot.
+            // Reconnect replaces the cleared pane in its original tab slot.
             // Resolve current widgets for each iteration, not deleted ones.
             QPointer<ServerPane> pane(qobject_cast<ServerPane *>(tabs->widget(i)));
             QPointer<ServerPane> otherPane(qobject_cast<ServerPane *>(tabs->widget(1 - i)));
@@ -4170,29 +4325,23 @@ private slots:
             QTRY_VERIFY_WITH_TIMEOUT(pane && !pane->isEnabled(), 6000);
             QVERIFY(otherPane->isEnabled());
             QTRY_VERIFY_WITH_TIMEOUT(other.syncRequests() > otherPolls, 6000);
-            QCOMPARE(expired.historicalLogins(), logins); // never auto-retry credentials
-            QCOMPARE(pane->table()->model()->rowCount(), 1); // stale read-only snapshot
+            QCOMPARE(expired.historicalLogins(), logins); // wait for retry interval
+            QCOMPARE(pane->table()->model()->rowCount(), 0);
+            QVERIFY(!pane->hasFullSync());
+            auto *timer = pane->findChild<QTimer *>("serverReconnectTimer");
+            QVERIFY(timer && timer->isActive());
+            QCOMPARE(timer->interval(), 30000);
             tabs->setCurrentWidget(pane.data());
             QVERIFY(window.statusBar()->currentMessage().contains("HTTP 403"));
             QVERIFY(window.statusBar()->currentMessage().contains("session may have expired"));
-            QVERIFY(window.statusBar()->currentMessage().contains("stale"));
+            QVERIFY(window.statusBar()->currentMessage().contains("Retrying in 30 seconds"));
             auto *reconnect = window.findChild<QAction *>("reconnectServer");
             QVERIFY(reconnect && reconnect->isEnabled());
             expired.setCompletionSnapshot(snapshot(i == 0 ? "Legacy refreshed" : "Modern refreshed"));
-            bool entered = false;
-            QTimer::singleShot(0, &window, [&]() {
-                auto *dialog = qobject_cast<ConnectionDialog *>(QApplication::activeModalWidget());
-                QVERIFY(dialog);
-                const auto cleanup = qScopeGuard([dialog]() { if (dialog->isVisible()) dialog->reject(); });
-                auto *password = dialog->findChild<QLineEdit *>("serverPassword");
-                auto *button = dialog->findChild<QPushButton *>("connectServer");
-                QVERIFY(password && button);
-                password->setText("demo-password");
-                entered = true;
-                button->click();
-            });
-            reconnect->trigger();
-            QVERIFY(entered);
+            tabs->setCurrentWidget(otherPane.data());
+            // Accelerate the actual single-shot production timer rather than
+            // using a manual reconnect or waiting 30 seconds in every test.
+            timer->start(1);
             QTRY_COMPARE_WITH_TIMEOUT(expired.historicalLogins(), logins + 1, 6000);
             QTRY_COMPARE_WITH_TIMEOUT(tabs->count(), 2, 6000);
             QTRY_VERIFY_WITH_TIMEOUT(pane.isNull(), 6000);
@@ -4202,6 +4351,7 @@ private slots:
             QTRY_COMPARE_WITH_TIMEOUT(recovered->model()->torrents().value(hash).value("name").toString(),
                 i == 0 ? QString("Legacy refreshed") : QString("Modern refreshed"), 6000);
             QVERIFY(otherPane && otherPane->isEnabled());
+            QCOMPARE(tabs->currentWidget(), static_cast<QWidget *>(otherPane.data()));
             QCOMPARE(tabs->widget(1 - i), static_cast<QWidget *>(otherPane.data()));
             QCOMPARE(otherPane->model()->torrents().value(hash).value("name").toString(),
                 i == 0 ? QString("Modern torrent") : QString("Legacy refreshed"));
@@ -4354,14 +4504,14 @@ private slots:
         server.queueCompletionPatch(bad);
         QTRY_VERIFY_WITH_TIMEOUT(!pane->isEnabled(), 6000);
         QVERIFY(window.statusBar()->currentMessage().contains("Invalid or incomplete /sync/maindata"));
-        QVERIFY(window.statusBar()->currentMessage().contains("stale"));
-        QCOMPARE(pane->table()->model()->rowCount(), 1);
-        QCOMPARE(pane->model()->torrents().value(hash).value("name").toString(), QString("Original"));
-        QVERIFY(pane->categories().contains("Keep"));
-        // Disconnect deliberately invalidates queue capability, independently
-        // of the malformed patch. Retained telemetry must remain unchanged.
-        QVERIFY(!pane->serverState().contains("queueing"));
-        QCOMPARE(pane->serverState().value("free_space_on_disk").toInteger(-1), qint64(1048576));
+        // Protocol corruption never partially applies the malformed data
+        // or leaves a misleading old snapshot visible. Manual review is required.
+        QCOMPARE(pane->table()->model()->rowCount(), 0);
+        QVERIFY(!pane->hasFullSync());
+        QVERIFY(pane->categories().isEmpty());
+        QVERIFY(pane->serverState().isEmpty());
+        auto *timer = pane->findChild<QTimer *>("serverReconnectTimer");
+        QVERIFY(timer && !timer->isActive());
         auto *reconnect = window.findChild<QAction *>("reconnectServer");
         QVERIFY(reconnect && reconnect->isEnabled());
     }
@@ -13303,12 +13453,12 @@ private slots:
         tabs->setCurrentIndex(0);
         QTRY_VERIFY_WITH_TIMEOUT(!tabs->widget(1)->isEnabled(), 6000);
         QCOMPARE(tabs->count(), 2);
-        QVERIFY(tabs->tabToolTip(1).contains(QStringLiteral("stale")));
+        QVERIFY(tabs->tabToolTip(1).contains(QStringLiteral("Retrying in 30 seconds")));
         QVERIFY(window.statusBar()->currentMessage().contains(QStringLiteral("Connected to Demo seedbox")));
         tabs->setCurrentIndex(1);
         QVERIFY(window.statusBar()->currentMessage().contains(QStringLiteral("Not connected to Red seedbox")));
-        QVERIFY(window.statusBar()->currentMessage().contains(QStringLiteral("stale")));
-        QCOMPARE(reopenedTable->model()->rowCount(), 2);
+        QVERIFY(window.statusBar()->currentMessage().contains(QStringLiteral("Retrying in 30 seconds")));
+        QCOMPARE(reopenedTable->model()->rowCount(), 0);
         auto *reconnect = window.findChild<QAction *>(QStringLiteral("reconnectServer"));
         QVERIFY(reconnect && reconnect->isEnabled());
 

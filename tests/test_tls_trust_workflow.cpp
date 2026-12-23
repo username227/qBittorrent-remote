@@ -2,6 +2,7 @@
 #include "api/ServerProfile.h"
 #include "gui/ConnectionDialog.h"
 #include "gui/MainWindow.h"
+#include "gui/ServerPane.h"
 
 #include <QAbstractButton>
 #include <QAction>
@@ -24,6 +25,8 @@
 #include <QSslSocket>
 #include <QStandardPaths>
 #include <QStatusBar>
+#include <QTabWidget>
+#include <QPointer>
 #include <QTcpServer>
 #include <QTcpSocket>
 #include <QTemporaryDir>
@@ -220,6 +223,13 @@ public:
 
     int loginRequests() const noexcept { return m_loginRequests; }
     bool start() { return m_server.listen(QHostAddress::LocalHost, 0); }
+    quint16 interruptNetwork()
+    {
+        const quint16 port = m_server.serverPort();
+        m_server.close();
+        return port;
+    }
+    bool restoreNetwork(quint16 port) { return m_server.listen(QHostAddress::LocalHost, port); }
     QString url() const
     {
         return QStringLiteral("https://127.0.0.1:%1").arg(m_server.serverPort());
@@ -489,6 +499,56 @@ private slots:
                  QString::fromLatin1(replacement.certificate.digest(
                      QCryptographicHash::Sha256).toHex()));
         qApp->removeEventFilter(&driver);
+    }
+
+    void automaticReconnectRejectsChangedCertificateWithoutPrompt()
+    {
+        QTemporaryDir temp;
+        QVERIFY(temp.isValid());
+        EphemeralCertificate original, replacement;
+        QVERIFY(original.generate(temp.path(), "recovery-original", "IP:127.0.0.1"));
+        QVERIFY(replacement.generate(temp.path(), "recovery-replacement", "IP:127.0.0.1"));
+        DemoHttpsServer server;
+        server.useCertificate(original);
+        QVERIFY(server.start());
+        QSettings settings(temp.filePath("reconnect-tls.ini"), QSettings::IniFormat);
+        settings.setValue("Preferences/Advanced/RefreshInterval", 100);
+        MainWindow window(nullptr, &settings);
+        window.show();
+        CertificateDialogDriver approve(CertificateDialogDriver::Decision::Approve);
+        qApp->installEventFilter(&approve);
+        connectThroughMenu(window, server.url());
+        auto *tabs = window.findChild<QTabWidget *>("serverTabs");
+        QVERIFY(tabs);
+        QPointer<ServerPane> pane(qobject_cast<ServerPane *>(tabs->widget(0)));
+        QVERIFY(pane);
+        QTRY_VERIFY_WITH_TIMEOUT(pane->hasFullSync(), 6000);
+        qApp->removeEventFilter(&approve);
+        QCOMPARE(approve.prompts(), 1);
+        Remote::ProfileStore store(settings);
+        const auto profile = store.profiles().first();
+        const auto fingerprint = store.trustedCertificateFingerprint(profile);
+        const int logins = server.loginRequests();
+
+        const quint16 port = server.interruptNetwork();
+        auto *timer = pane->findChild<QTimer *>("serverReconnectTimer");
+        QTRY_VERIFY_WITH_TIMEOUT(timer && timer->isActive(), 6000);
+        server.useCertificate(replacement);
+        QVERIFY(server.restoreNetwork(port));
+        CertificateDialogDriver reject(CertificateDialogDriver::Decision::Reject);
+        qApp->installEventFilter(&reject);
+        timer->start(1);
+        QTRY_VERIFY_WITH_TIMEOUT(pane.isNull(), 6000);
+        pane = qobject_cast<ServerPane *>(tabs->widget(0));
+        QVERIFY(pane);
+        QTRY_VERIFY_WITH_TIMEOUT(window.statusBar()->currentMessage().contains("trust declined")
+            || window.statusBar()->currentMessage().contains("not trusted"), 6000);
+        QCOMPARE(reject.prompts(), 0);
+        QVERIFY(!pane->isEnabled());
+        QVERIFY(!pane->findChild<QTimer *>("serverReconnectTimer")->isActive());
+        QCOMPARE(server.loginRequests(), logins);
+        QCOMPARE(store.trustedCertificateFingerprint(profile), fingerprint);
+        qApp->removeEventFilter(&reject);
     }
 
     void mismatchedCertificateRequiresExplicitEndpointTrust()

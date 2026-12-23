@@ -8,6 +8,7 @@
 #include "api/ServerCapabilities.h"
 
 #include <QNetworkAccessManager>
+#include <QNetworkCookie>
 #include <QNetworkReply>
 #include <QNetworkRequest>
 #include <QJsonObject>
@@ -112,7 +113,11 @@ public:
     explicit RemoteSession(QObject *parent = nullptr);
 
     void setCertificateTrust(QString pinnedFingerprint, CertificateConfirmation confirmation);
-    void connectToServer(const ServerProfile &profile, const QString &password);
+    void connectToServer(const ServerProfile &profile, const QString &password,
+                         const QList<QNetworkCookie> &recoveryCookies = {});
+    // Only used by the owning, still-open server tab after a failed session.
+    bool canRetryFailure() const noexcept { return m_retryableFailure; }
+    QList<QNetworkCookie> recoveryCookies() const;
     void disconnectFromServer();
     bool isConnected() const noexcept;
     const ServerCapabilities &capabilities() const noexcept { return m_capabilities; }
@@ -294,8 +299,10 @@ private:
     void checkReply(QNetworkReply *reply,
                     const std::function<void(const QByteArray &)> &onSuccess,
                     const std::function<void(const QString &)> &onFailure = {},
-                    bool allowNoContent = false, bool allowAccepted = false);
-    void fail(const QString &reason);
+                    bool allowNoContent = false, bool allowAccepted = false,
+                    bool loginRequest = false);
+    void login(const QString &username, const QString &password);
+    void fail(const QString &reason, bool retryable = false);
 
     struct QueuedOperation
     {
@@ -338,6 +345,10 @@ private:
     QString m_pinnedFingerprint;
     CertificateConfirmation m_confirmation;
     bool m_connected = false;
+    bool m_retryableFailure = false;
+    bool m_resumingCookies = false;
+    QString m_resumeUsername;
+    QString m_resumePassword;
     bool m_legacySpeedModeBusy = false;
     ServerCapabilities m_capabilities;
     bool m_detailTrackersKnown = false;

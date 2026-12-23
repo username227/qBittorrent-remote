@@ -55,6 +55,7 @@ public:
     const QJsonObject &serverState() const noexcept { return m_serverState; }
     bool queueingEnabled() const { return m_serverState.value(QStringLiteral("queueing")).toBool(); }
     void clearQueueCapability();
+    void clearRemoteData();
     QSortFilterProxyModel *proxy() const noexcept { return m_proxy; }
 
     void setRssAvailable(Remote::RemoteSession *session, bool visible);
