@@ -366,6 +366,9 @@ void RemoteSession::connectToServer(const ServerProfile &profile,
     Diagnostics::record(QStringLiteral("session.connect session=%1").arg(m_diagnosticSession));
     m_syncTimer.stop();
     m_retryableFailure = false;
+    m_resumingCookies = false;
+    m_resumeUsername.clear();
+    m_resumePassword.clear();
     m_operations.clear();
     m_legacySpeedModeBusy = false;
     m_capabilities = {};
@@ -564,7 +567,11 @@ void RemoteSession::checkReply(
             reject(tr("TLS certificate validation failed. The certificate was not trusted."));
         else
         {
-            const bool transient = status == 0 && (error == QNetworkReply::ConnectionRefusedError
+            // Some Qt backends abort a reply when its transfer timeout
+            // expires. Explicit disconnect clears m_pendingReply before
+            // aborting, and TLS rejections have already been handled above.
+            const bool transient = status < 400 && (error == QNetworkReply::OperationCanceledError
+                || error == QNetworkReply::ConnectionRefusedError
                 || error == QNetworkReply::RemoteHostClosedError || error == QNetworkReply::HostNotFoundError
                 || error == QNetworkReply::TimeoutError || error == QNetworkReply::TemporaryNetworkFailureError
                 || error == QNetworkReply::NetworkSessionFailedError || error == QNetworkReply::ProxyConnectionRefusedError
@@ -3921,6 +3928,7 @@ void RemoteSession::disconnectFromServer()
 void RemoteSession::fail(const QString &reason, bool retryable)
 {
     m_retryableFailure = retryable;
+    m_resumingCookies = false;
     m_resumeUsername.clear();
     m_resumePassword.clear();
     Diagnostics::record(QStringLiteral("session.failed session=%1").arg(m_diagnosticSession));
