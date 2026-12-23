@@ -376,6 +376,11 @@ if(BUILD_TESTING)
         serverTabReconnectUsesVerifiedCredentials
     )
 
+    add_remote_workflow_group(remote_automatic_reconnect_workflow 90
+        automaticReconnectAfterTransportLoss
+        automaticReconnectStops
+    )
+
     add_remote_workflow_group(remote_historical_connection_workflow 120
         historicalCategorySynchronization
         historicalLoginFailures
