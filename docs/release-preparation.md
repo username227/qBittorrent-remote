@@ -1,14 +1,14 @@
 # Prepare a release
 
-Use a plain numeric version (for example `0.9.0`). The CMake project
+Use a plain numeric version (for example `0.9.1`). The CMake project
 version, release notes in `docs/releases/<version>.md`, and tag must agree.
 
 1. Merge and review the release preparation changes.
 2. In Actions → Prepare Release, select the intended branch and enter
-   `v0.9.0` with **Create draft** unchecked. This rehearsal runs the
+   `v0.9.1` with **Create draft** unchecked. This rehearsal runs the
    full release build and validation without creating a release or tag.
-3. After review, tag the exact master commit (e.g. `git tag -a v0.9.0 -m "v0.9.0"`
-   and `git push origin v0.9.0`).
+3. After review, tag the exact master commit (e.g. `git tag -a v0.9.1 -m "v0.9.1"`
+   and `git push origin v0.9.1`).
 4. Run Prepare Release on master with **Create draft** checked. It requires
    the existing tag to resolve to a commit in the selected master history.
    Release assets are built from the tag, not the workflow revision, so

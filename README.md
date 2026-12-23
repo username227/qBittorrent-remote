@@ -57,10 +57,10 @@ yay -S qbittorrent-remote-git
 
 Alternatively, build the desired package using `makepkg -si` from its AUR checkout.
 
-To install the prebuilt Arch package instead, download the `.pkg.tar.zst` file from GitHub Releases and install it using pacman. For example, for version 0.9.0:
+To install the prebuilt Arch package instead, download the `.pkg.tar.zst` file from GitHub Releases and install it using pacman. For example, for version 0.9.1:
 
 ```sh
-sudo pacman -U ./qbittorrent-remote-0.9.0-1-x86_64.pkg.tar.zst
+sudo pacman -U ./qbittorrent-remote-0.9.1-1-x86_64.pkg.tar.zst
 ```
 
 ### Ubuntu and Linux Mint
@@ -82,13 +82,13 @@ Alternatively, download the matching amd64 `.deb` from GitHub Releases and use A
 **Ubuntu 24.04 / Linux Mint 22:**
 
 ```sh
-sudo apt install ./qbittorrent-remote_0.9.0-1~ubuntu24.04mint22+ppa1_amd64.deb
+sudo apt install ./qbittorrent-remote_0.9.1-1~ubuntu24.04mint22+ppa1_amd64.deb
 ```
 
 **Ubuntu 26.04:**
 
 ```sh
-sudo apt install ./qbittorrent-remote_0.9.0-1~ubuntu26.04+ppa1_amd64.deb
+sudo apt install ./qbittorrent-remote_0.9.1-1~ubuntu26.04+ppa1_amd64.deb
 ```
 
 ### Debian and LMDE
@@ -96,7 +96,7 @@ sudo apt install ./qbittorrent-remote_0.9.0-1~ubuntu26.04+ppa1_amd64.deb
 For Debian 13 (Trixie) or LMDE 7, download the Debian 13 amd64 `.deb` from GitHub Releases:
 
 ```sh
-sudo apt install ./qbittorrent-remote_0.9.0-1~debian13_amd64.deb
+sudo apt install ./qbittorrent-remote_0.9.1-1~debian13_amd64.deb
 ```
 
 The Ubuntu and Debian packages are built and tested separately against their target distributions. Mint and LMDE share the corresponding Ubuntu and Debian bases but have not been independently tested.
@@ -105,7 +105,7 @@ For directly downloaded packages, use the matching file from each newer release 
 
 ### Windows
 
-For Windows 10 or 11 (64-bit), download and run `qBittorrent-Remote-0.9.0-Windows-x64-Setup.exe` from GitHub Releases. The NSIS installer bundles the required runtime libraries; Qt, MSYS2 and other development tools are not required.
+For Windows 10 or 11 (64-bit), download and run `qBittorrent-Remote-0.9.1-Windows-x64-Setup.exe` from GitHub Releases. The NSIS installer bundles the required runtime libraries; Qt, MSYS2 and other development tools are not required.
 
 Choose installation for the current user or all users. The latter installs to Program Files by default. Server profiles and personal settings remain associated with your Windows account rather than the installation directory.
 

@@ -46,7 +46,7 @@ InstallDir "$LOCALAPPDATA\Programs\qBittorrent Remote"
 SetCompressor zlib
 BrandingText "qBittorrent Remote"
 !ifndef PRODUCT_VERSION
-  !define PRODUCT_VERSION "0.1.0"
+  !define PRODUCT_VERSION "0.9.1"
 !endif
 !ifndef PRODUCT_DISPLAY_VERSION
   !define PRODUCT_DISPLAY_VERSION "${PRODUCT_VERSION}"
