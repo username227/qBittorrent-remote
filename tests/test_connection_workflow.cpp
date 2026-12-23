@@ -4170,8 +4170,10 @@ private slots:
         QVERIFY(!tabs->tabBar()->isVisible());
         pane->table()->selectRow(0);
 
+        // Allow the production 15-second network timeout plus scheduling margin.
+        constexpr int networkFailureDeadlineMs = 20000;
         const quint16 port = server.interruptNetwork();
-        QTRY_VERIFY_WITH_TIMEOUT(!pane->isEnabled(), 6000);
+        QTRY_VERIFY_WITH_TIMEOUT(!pane->isEnabled(), networkFailureDeadlineMs);
         QCOMPARE(pane->table()->model()->rowCount(), 0);
         QVERIFY(pane->table()->selectionModel()->selectedRows().isEmpty());
         QVERIFY(!pane->hasFullSync() && pane->categories().isEmpty() && pane->serverState().isEmpty());
@@ -4189,7 +4191,7 @@ private slots:
         pane = qobject_cast<ServerPane *>(tabs->widget(0));
         QVERIFY(pane);
         timer = pane->findChild<QTimer *>("serverReconnectTimer");
-        QTRY_VERIFY_WITH_TIMEOUT(timer && timer->isActive(), 6000);
+        QTRY_VERIFY_WITH_TIMEOUT(timer && timer->isActive(), networkFailureDeadlineMs);
         QCOMPARE(timer->interval(), 30000);
         QCOMPARE(pane->table()->model()->rowCount(), 0);
 
