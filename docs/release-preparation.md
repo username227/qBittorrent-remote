@@ -24,12 +24,16 @@ The rehearsal's generated assets are not a public release.
 
 ## Assets
 
+The draft release and its SHA256SUMS contain only the public assets:
 - Windows x64 NSIS installer (unsigned).
-- Arch x86_64 package, stable PKGBUILD and SRCINFO.
-- Native amd64 Debian 13, Ubuntu 24.04 and Ubuntu 26.04 packages.
-- Common Git source archive and complete unsigned source package bundles
-  per distribution, including the three Ubuntu PPA upload sets.
-- SHA256SUMS and BUILD-INFO.txt (exact Git commit).
+- Arch x86_64 package.
+- Native amd64 Debian 13, Ubuntu 24.04, Ubuntu 26.04 and Ubuntu 26.10 packages.
+- Common Git source archive.
+
+The separate prepared-release Actions artifact retains the complete build
+outputs, including stable PKGBUILD and SRCINFO, unsigned distribution
+source bundles, BUILD-INFO.txt (exact Git commit), and its own SHA256SUMS.
+These preparation files are not attached to the draft release.
 
 ## Launchpad PPA
 

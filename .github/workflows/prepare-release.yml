@@ -102,6 +102,31 @@ jobs:
           path: artifacts
       - name: Verify and collect exact release assets
         run: bash packaging/prepare-release-assets.sh artifacts release-assets "$VERSION" "$SOURCE_SHA"
+      - name: Stage public assets and generate public checksums
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir public-assets
+          files=(
+            "qbittorrent-remote-$VERSION-1-x86_64.pkg.tar.zst"
+            "qBittorrent-Remote-$VERSION-Windows-x64-Setup.exe"
+            "qbittorrent-remote_${VERSION}-1~debian13_amd64.deb"
+            "qbittorrent-remote_${VERSION}-1~ubuntu24.04mint22+ppa1_amd64.deb"
+            "qbittorrent-remote_${VERSION}-1~ubuntu26.04+ppa1_amd64.deb"
+            "qbittorrent-remote_${VERSION}-1~ubuntu26.10+ppa1_amd64.deb"
+            "qbittorrent-remote_${VERSION}.orig.tar.xz"
+          )
+          for file in "${files[@]}"; do
+            test -s "release-assets/$file"
+            cp "release-assets/$file" public-assets/
+          done
+          (cd public-assets && sha256sum -- "${files[@]}" > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-release-v${{ needs.validate.outputs.version }}
+          path: public-assets/
+          if-no-files-found: error
+          retention-days: 30
       - uses: actions/upload-artifact@v4
         with:
           name: prepared-release-v${{ needs.validate.outputs.version }}
@@ -128,7 +153,7 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
-          name: prepared-release-v${{ needs.validate.outputs.version }}
+          name: public-release-v${{ needs.validate.outputs.version }}
           path: release-assets
       - name: Create draft only; never publish or replace an existing release
         shell: bash
