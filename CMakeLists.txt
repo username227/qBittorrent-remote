@@ -49,7 +49,7 @@ add_custom_target(qbt_remote_build_version ALL
 # SVG icons from the bundled qBittorrent UI require the QtSvg icon-engine
 # plugin on every platform. Make the dependency explicit so missing SVG
 # support fails at configure time rather than silently hiding all icons.
-find_package(Qt6 6.4 REQUIRED COMPONENTS Core Widgets Network Svg Multimedia)
+find_package(Qt6 6.4 REQUIRED COMPONENTS Core Widgets Network Svg Multimedia LinguistTools)
 find_package(Threads REQUIRED)
 if(UNIX AND NOT APPLE)
     find_package(Qt6 6.4 REQUIRED COMPONENTS DBus)
@@ -143,6 +143,8 @@ add_library(qbittorrent_remote_gui STATIC
     src/gui/GuiDiagnostics.cpp
     src/gui/GuiDiagnostics.h
     src/gui/MainWindow.cpp
+    src/gui/Localization.cpp
+    src/gui/Localization.h
     src/gui/MainWindowLock.cpp
     src/gui/MainWindow.h
     src/gui/WindowsUpdateDialog.cpp
@@ -237,6 +239,40 @@ if(UNIX AND NOT APPLE)
     target_compile_definitions(qbittorrent_remote_gui PRIVATE QBT_REMOTE_WITH_DBUS=1)
 endif()
 
+# Compile checked-in Qt catalogs and embed them in the native application.
+file(GLOB remote_ts CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/translations/qbittorrent-remote_*.ts")
+qt_add_lrelease(qbittorrent_remote_gui TS_FILES ${remote_ts}
+    QM_FILES_OUTPUT_VARIABLE remote_qm OPTIONS -nounfinished)
+qt_add_resources(qbittorrent_remote_gui "remote_translations"
+    PREFIX "/i18n" BASE "${CMAKE_CURRENT_BINARY_DIR}" FILES ${remote_qm})
+# Embed Qt's own widget translations so every supported package has the
+# same standard dialog labels, without relying on the desktop locale.
+get_target_property(remote_qmake Qt6::qmake IMPORTED_LOCATION)
+execute_process(COMMAND "${remote_qmake}" -query QT_INSTALL_TRANSLATIONS
+    OUTPUT_VARIABLE remote_qt_translation_dir OUTPUT_STRIP_TRAILING_WHITESPACE
+    RESULT_VARIABLE remote_qt_translation_result)
+if(NOT remote_qt_translation_result EQUAL 0)
+    message(FATAL_ERROR "Cannot locate Qt framework translations")
+endif()
+set(remote_qt_qm)
+foreach(locale de fr es pt_BR it ru pl zh_CN zh_TW ja ko tr)
+    set(qm "${remote_qt_translation_dir}/qtbase_${locale}.qm")
+    if(NOT EXISTS "${qm}")
+        message(FATAL_ERROR "Missing ${qm}; install the Qt 6 translations package")
+    endif()
+    list(APPEND remote_qt_qm "${qm}")
+endforeach()
+qt_add_resources(qbittorrent_remote_gui "remote_qt_translations"
+    PREFIX "/qt-i18n" BASE "${remote_qt_translation_dir}" FILES ${remote_qt_qm})
+get_target_property(remote_gui_sources qbittorrent_remote_gui SOURCES)
+get_target_property(remote_core_sources qbittorrent_remote_core SOURCES)
+list(FILTER remote_gui_sources INCLUDE REGEX "^src/")
+list(FILTER remote_core_sources INCLUDE REGEX "^src/")
+add_custom_target(update_remote_translations
+    COMMAND Qt6::lupdate ${remote_gui_sources} ${remote_core_sources} src/main.cpp
+        -locations none -ts ${remote_ts}
+    WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}" VERBATIM)
+
 if(WIN32)
     target_link_libraries(qbittorrent_remote_gui PRIVATE shell32)
     enable_language(RC)
@@ -277,7 +313,13 @@ endif()
 if(BUILD_TESTING)
     find_package(Qt6 6.4 REQUIRED COMPONENTS Test)
     include(cmake/CompatibilityTests.cmake)
-
+    add_executable(qbittorrent_remote_localization_test tests/test_localization_workflow.cpp)
+    target_link_libraries(qbittorrent_remote_localization_test PRIVATE qbittorrent_remote_gui Qt6::Test)
+    file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/Testing/qt-workflows")
+    add_test(NAME interface_language_workflow COMMAND qbittorrent_remote_localization_test
+        -o "-,txt" -o "${CMAKE_CURRENT_BINARY_DIR}/Testing/qt-workflows/interface_language_workflow.txt,txt")
+    set_tests_properties(interface_language_workflow PROPERTIES
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 45 LABELS "functional")
 
     # Tests exercise user-visible workflows, not implementation units
     # or hard-coded protocol inputs. All tests run through CTest.

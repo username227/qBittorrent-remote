@@ -6,6 +6,7 @@
 #include "api/RemoteSession.h"
 
 #include <QByteArray>
+#include <QCoreApplication>
 #include <QList>
 #include <QMainWindow>
 #include <QSettings>
@@ -33,6 +34,7 @@ namespace Ui { class MainWindow; }
 
 class MainWindow final : public QMainWindow
 {
+    Q_DECLARE_TR_FUNCTIONS(MainWindow)
 public:
     explicit MainWindow(QWidget *parent = nullptr, QSettings *settings = nullptr,
                         Remote::CredentialVault *vault = nullptr);
